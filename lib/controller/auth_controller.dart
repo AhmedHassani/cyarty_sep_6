@@ -10,7 +10,7 @@ class AuthController extends GetxController {
 
   Widget getFirst() {
     return tokenBox.get(TOKEN, defaultValue: null) == null
-        ? PostsPage()
-        : HomePage();
+        ? HomePage()
+        : PostsPage();
   }
 }

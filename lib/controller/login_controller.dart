@@ -36,6 +36,7 @@ class LoginController extends GetxController {
       });
     }, (r) {
       Get.back();
+      user.value = User.fromMap(r.data['data']);
       tokenBox.put(TOKEN, user.value.token);
       tokenBox.put(TYPE, user.value.type);
       Get.offAll(() => PostsPage());
