@@ -1,15 +1,45 @@
+import 'dart:async';
+
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/register_controller.dart';
+import 'package:cyarty/views/login/login.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:otp_text_field/otp_text_field.dart';
 import 'package:otp_text_field/style.dart';
 
-class VerifyPage extends StatelessWidget {
-  RegisterController registerController =
-      Get.put<RegisterController>(RegisterController());
+class VerifyPage extends StatefulWidget {
+  @override
+  State<VerifyPage> createState() => _VerifyPageState();
+}
+
+class _VerifyPageState extends State<VerifyPage> {
+  RegisterController registerController = Get.find<RegisterController>();
+
   FocusNode focusNode = FocusNode();
+  late Timer _timer;
+  bool enabled = true;
+  Duration myDuration = const Duration(minutes: 1);
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      const reduceSecondsBy = 1;
+      setState(() {
+        final seconds = myDuration.inSeconds - reduceSecondsBy;
+        if (seconds < 0) {
+          enabled = false;
+          _timer.cancel();
+        } else {
+          myDuration = Duration(seconds: seconds);
+        }
+      });
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -18,33 +48,30 @@ class VerifyPage extends StatelessWidget {
         child: SingleChildScrollView(
           child: SizedBox(
             width: size.width,
+            height: size.height * 0.8,
             child: Padding(
               padding: const EdgeInsets.all(14.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  BackButton(
-                    color: Colors.white,
-                  ),
-                  Gap(15),
                   Text(
                     'Sign Up',
                     style: TextStyle(fontSize: 32, color: Colors.white),
                   ),
                   const Gap(50),
-                  Center(
+                  const Center(
                     child: Text(
                       'We have sent a 4 digit OTP to your phone',
                       style: TextStyle(fontSize: 14, color: Colors.white),
                     ),
                   ),
-                  const Gap(15),
+                  const Gap(20),
                   TextFormField(
                       focusNode: focusNode,
-                      controller: registerController.passwordController.value,
+                      controller: registerController.otpController.value,
                       validator: (String? value) {
-                        if (value!.length < 6) {
-                          return "password should be at least 6 character";
+                        if (value!.length < 6 || value.length > 6) {
+                          return "otp should be 6 digits";
                         }
                         return null;
                       },
@@ -69,14 +96,28 @@ class VerifyPage extends StatelessWidget {
                       onSaved: (newValue) {
                         focusNode.unfocus();
                       }),
-                  const Gap(15),
-                  const Gap(25),
+                  const Gap(10),
+                  Center(
+                      child: Text(
+                    '00:${myDuration.inSeconds}',
+                    style: TextStyle(color: Color(0xff999999), fontSize: 14),
+                  )),
+                  const Gap(10),
+                  const Spacer(),
                   SizedBox(
                     width: size.width,
                     height: size.height * 0.055,
                     child: ElevatedButton(
                       style: btnStyle,
-                      onPressed: () {},
+                      onPressed: enabled
+                          ? () async {
+                              bool success = await registerController.verify();
+                              if (success) {
+                                _timer.cancel();
+                                Get.offAll(LoginPage());
+                              }
+                            }
+                          : null,
                       child: const Text(
                         'Verify',
                         style: TextStyle(fontSize: 16, color: Colors.black),

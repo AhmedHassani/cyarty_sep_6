@@ -1,4 +1,5 @@
 import 'package:cyarty/config/constant.dart';
+import 'package:cyarty/controller/auth_controller.dart';
 import 'package:cyarty/core/network_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -15,5 +16,7 @@ class InitApp {
     Get.put<Box>(settingsBox, tag: SETTINGS);
     Get.put<Box>(tokenBox, tag: TOKEN);
     Network.initializeInterceptors();
+    AuthController authController = AuthController();
+    Get.put<AuthController>(authController);
   }
 }

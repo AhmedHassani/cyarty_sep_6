@@ -17,4 +17,5 @@ final btnStyle = ElevatedButton.styleFrom(
 );
 
 const TOKEN = 'token';
+const TYPE = 'type';
 const SETTINGS = 'settings';

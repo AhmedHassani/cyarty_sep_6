@@ -5,5 +5,5 @@ import 'package:flutter/material.dart';
 
 main() async {
   await InitApp.init_db();
-  runApp(const MyApp());
+  runApp(MyApp());
 }

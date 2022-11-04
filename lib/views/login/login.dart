@@ -1,4 +1,5 @@
 import 'package:cyarty/config/constant.dart';
+import 'package:cyarty/controller/login_controller.dart';
 import 'package:cyarty/views/register/register.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -10,6 +11,7 @@ class LoginPage extends StatelessWidget {
 
   FocusNode phoneNode = FocusNode();
   FocusNode passNode = FocusNode();
+  LoginController controller = Get.put<LoginController>(LoginController());
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -41,6 +43,7 @@ class LoginPage extends StatelessWidget {
                     ),
                     TextFormField(
                         focusNode: phoneNode,
+                        controller: controller.phoneController.value,
                         keyboardType: TextInputType.phone,
                         validator: (String? value) {
                           if (value!.length < 11) {
@@ -49,7 +52,7 @@ class LoginPage extends StatelessWidget {
                           return null;
                         },
                         style:
-                            const TextStyle(color: Colors.white, fontSize: 16),
+                            const TextStyle(color: Colors.grey, fontSize: 16),
                         decoration: InputDecoration(
                           hintText: 'PHONE NUMBER',
                           hintStyle: const TextStyle(color: Colors.grey),
@@ -67,9 +70,6 @@ class LoginPage extends StatelessWidget {
                           focusedBorder: outline,
                           disabledBorder: outline,
                         ),
-                        onChanged: (value) {
-                          phoneNode.unfocus();
-                        },
                         onEditingComplete: () {
                           phoneNode.unfocus();
                         },
@@ -82,6 +82,7 @@ class LoginPage extends StatelessWidget {
                     const Gap(25),
                     TextFormField(
                         obscureText: true,
+                        controller: controller.passwordController.value,
                         validator: (String? value) {
                           if (value!.length < 6) {
                             return "password should be at least 6 character";
@@ -106,9 +107,6 @@ class LoginPage extends StatelessWidget {
                           focusedBorder: outline,
                           disabledBorder: outline,
                         ),
-                        onChanged: (value) {
-                          passNode.unfocus();
-                        },
                         onEditingComplete: () {
                           passNode.unfocus();
                         },
@@ -149,7 +147,9 @@ class LoginPage extends StatelessWidget {
                       child: ElevatedButton(
                         style: btnStyle,
                         onPressed: () {
-                          if (formKey.currentState!.validate()) {}
+                          if (formKey.currentState!.validate()) {
+                            controller.login();
+                          }
                         },
                         child: const Text(
                           'LOGIN',

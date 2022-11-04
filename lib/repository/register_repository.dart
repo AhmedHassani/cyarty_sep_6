@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:cyarty/core/network_manager.dart';
 import 'package:cyarty/model/request/register_request.dart';
+import 'package:cyarty/model/request/verify_request.dart';
 import 'package:cyarty/model/response/failure.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
@@ -26,6 +27,23 @@ class RegisterRepository {
       return Left(Failure(
           message: e.response!.data['user_message'],
           errors: e.response!.data['message'],
+          statusCode: e.response!.statusCode.toString()));
+    }
+  }
+
+  Future<Either<Failure, Response>> verify(VerifyRequest verifyRequest) async {
+    try {
+      var formData = jsonEncode({
+        "otp": verifyRequest.otp,
+        "phone": verifyRequest.phone,
+      });
+
+      var response = await Network.dio.post('auth/verify', data: formData);
+      return Right(response);
+    } on DioError catch (e) {
+      return Left(Failure(
+          message: e.response!.data['user_message'],
+          errors: {'erroe': e.response!.data['message']},
           statusCode: e.response!.statusCode.toString()));
     }
   }

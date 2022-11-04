@@ -1,7 +1,9 @@
 import 'package:cyarty/config/user_type.dart';
 import 'package:cyarty/model/request/register_request.dart';
+import 'package:cyarty/model/request/verify_request.dart';
 import 'package:cyarty/model/response/register_response.dart';
 import 'package:cyarty/repository/register_repository.dart';
+import 'package:cyarty/views/login/login.dart';
 import 'package:cyarty/views/verify/verify.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -12,7 +14,9 @@ class RegisterController extends GetxController {
   Rx<TextEditingController> fullNameController = TextEditingController().obs;
   Rx<TextEditingController> phoneController = TextEditingController().obs;
   Rx<TextEditingController> passwordController = TextEditingController().obs;
-  Rx<TextEditingController> confirmpasswordController = TextEditingController().obs;
+  Rx<TextEditingController> confirmpasswordController =
+      TextEditingController().obs;
+  Rx<TextEditingController> otpController = TextEditingController().obs;
 
   Rx<RegisterResponse> registerResponse =
       RegisterResponse(name: '', otp: '', phone: '').obs;
@@ -51,5 +55,32 @@ class RegisterController extends GetxController {
       registerResponse.value = RegisterResponse.fromMap(data['data']);
       Get.offAll(() => VerifyPage());
     });
+  }
+
+  Future<bool> verify() async {
+    Get.defaultDialog(
+      title: '',
+      content: Center(child: const CircularProgressIndicator()),
+    );
+    var response = await registerRepository.verify(
+      VerifyRequest(
+          otp: otpController.value.text, phone: registerResponse.value.phone),
+    );
+    response.fold((l) {
+      Get.back();
+      if (l.errors.isNotEmpty) {
+        l.errors.forEach((key, value) {
+          Get.snackbar(
+            'خطآ',
+            value.first,
+            snackPosition: SnackPosition.BOTTOM,
+          );
+        });
+      }
+      print(l.message);
+    }, (r) {
+      Get.back();
+    });
+    return response.isRight();
   }
 }
