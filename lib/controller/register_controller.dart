@@ -1,0 +1,55 @@
+import 'package:cyarty/config/user_type.dart';
+import 'package:cyarty/model/request/register_request.dart';
+import 'package:cyarty/model/response/register_response.dart';
+import 'package:cyarty/repository/register_repository.dart';
+import 'package:cyarty/views/verify/verify.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:otp_text_field/otp_text_field.dart';
+
+class RegisterController extends GetxController {
+  Rx<UserType> userType = UserType.customer.obs;
+  Rx<TextEditingController> fullNameController = TextEditingController().obs;
+  Rx<TextEditingController> phoneController = TextEditingController().obs;
+  Rx<TextEditingController> passwordController = TextEditingController().obs;
+  Rx<TextEditingController> confirmpasswordController = TextEditingController().obs;
+
+  Rx<RegisterResponse> registerResponse =
+      RegisterResponse(name: '', otp: '', phone: '').obs;
+  Rx<OtpFieldController> otpFieldController = OtpFieldController().obs;
+
+  register() async {
+    Get.defaultDialog(
+      title: '',
+      content: Center(child: const CircularProgressIndicator()),
+    );
+    var response = await registerRepository.register(
+      RegisterRequest(
+        name: fullNameController.value.text,
+        phone: phoneController.value.text,
+        password: passwordController.value.text,
+        c_password: passwordController.value.text,
+        user_type: userType.value == UserType.customer ? "customer" : "vendor",
+      ),
+    );
+    response.fold((l) {
+      Get.back();
+      if (l.errors.isNotEmpty) {
+        l.errors.forEach((key, value) {
+          Get.snackbar(
+            'خطآ',
+            value.first,
+            snackPosition: SnackPosition.BOTTOM,
+          );
+        });
+      }
+      print(l.message);
+    }, (r) {
+      Get.back();
+      print(r.data);
+      var data = r.data;
+      registerResponse.value = RegisterResponse.fromMap(data['data']);
+      Get.offAll(() => VerifyPage());
+    });
+  }
+}
