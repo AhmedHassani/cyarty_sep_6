@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:cyarty/core/network_manager.dart';
 import 'package:cyarty/model/request/login_request.dart';
+import 'package:cyarty/model/request/new_password_request.dart';
 import 'package:cyarty/model/response/failure.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
@@ -12,6 +13,42 @@ class LoginRepository {
       var formData = json.encode(
           {"phone": loginRequest.phone, "password": loginRequest.password});
       final response = await Network.dio.post('auth/login', data: formData);
+
+      return Right(response);
+    } on DioError catch (e) {
+      return Left(Failure(
+          message: e.response!.data['user_message'],
+          errors: {'error': e.response!.data['message']},
+          statusCode: e.response!.statusCode.toString()));
+    }
+  }
+
+  Future<Either<Failure, Response>> forgetPassword(String phone) async {
+    try {
+      var formData = json.encode({"phone": phone});
+      final response =
+          await Network.dio.post('auth/forgetPassword', data: formData);
+
+      return Right(response);
+    } on DioError catch (e) {
+      return Left(Failure(
+          message: e.response!.data['user_message'],
+          errors: {'error': e.response!.data['message']},
+          statusCode: e.response!.statusCode.toString()));
+    }
+  }
+
+  Future<Either<Failure, Response>> resetPassword(
+      NewPasswordRequest newPasswordRequest) async {
+    try {
+      var formData = json.encode({
+        "new_password": newPasswordRequest.newPassowrd,
+        "otp": newPasswordRequest.otp,
+        "phone": newPasswordRequest.phone
+      });
+      print(formData);
+      final response =
+          await Network.dio.post('auth/newPassword', data: formData);
 
       return Right(response);
     } on DioError catch (e) {

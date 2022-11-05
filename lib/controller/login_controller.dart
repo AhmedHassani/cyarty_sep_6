@@ -1,15 +1,23 @@
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/model/request/login_request.dart';
+import 'package:cyarty/model/request/new_password_request.dart';
+import 'package:cyarty/model/request/verify_request.dart';
 import 'package:cyarty/model/response/user.dart';
 import 'package:cyarty/repository/login_repository.dart';
+import 'package:cyarty/repository/register_repository.dart';
+import 'package:cyarty/views/login/login.dart';
 import 'package:cyarty/views/posts/posts.dart';
+import 'package:cyarty/views/reset/reset.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 
 class LoginController extends GetxController {
   Rx<TextEditingController> phoneController = TextEditingController().obs;
+  Rx<TextEditingController> phoneResetController = TextEditingController().obs;
   Rx<TextEditingController> passwordController = TextEditingController().obs;
+  Rx<TextEditingController> otpResetController = TextEditingController().obs;
+  Rx<TextEditingController> newPasswordController = TextEditingController().obs;
 
   Rx<User> user = User().obs;
 
@@ -20,9 +28,12 @@ class LoginController extends GetxController {
       title: '',
       content: Center(child: const CircularProgressIndicator()),
     );
-    final result = await loginRepository.login(LoginRequest(
+    final result = await loginRepository.login(
+      LoginRequest(
         phone: phoneController.value.text,
-        password: passwordController.value.text));
+        password: passwordController.value.text,
+      ),
+    );
 
     result.fold((l) {
       Get.back();
@@ -41,5 +52,61 @@ class LoginController extends GetxController {
       tokenBox.put(TYPE, user.value.type);
       Get.offAll(() => PostsPage());
     });
+  }
+
+  resetPassword() async {
+    Get.defaultDialog(
+      title: '',
+      content: Center(child: const CircularProgressIndicator()),
+    );
+    final result =
+        await loginRepository.forgetPassword(phoneResetController.value.text);
+
+    result.fold((l) {
+      Get.back();
+      print(l);
+    }, (r) {
+      Get.back();
+      print(r.data);
+      if (r.data["success"]) {
+        Get.to(
+          () => ResetPasswordPage(
+            phone: phoneResetController.value.text,
+          ),
+        );
+      }
+    });
+  }
+
+  forgetPassword(String phone) async {
+    Get.defaultDialog(
+      title: '',
+      content: Center(child: const CircularProgressIndicator()),
+    );
+    final result = await loginRepository.resetPassword(NewPasswordRequest(
+        newPassowrd: newPasswordController.value.text,
+        phone: phone,
+        otp: otpResetController.value.text));
+
+    result.fold((l) {
+      Get.back();
+      print(l.errors);
+      print(l.message);
+    }, (r) {
+      Get.back();
+      print(r.data);
+      if (r.data["success"]) {
+        Get.offAll(() => LoginPage());
+      }
+    });
+  }
+
+  @override
+  void onClose() {
+    super.onClose();
+    phoneController.value.dispose();
+    phoneResetController.value.dispose();
+    passwordController.value.dispose();
+    otpResetController.value.dispose();
   }
 }

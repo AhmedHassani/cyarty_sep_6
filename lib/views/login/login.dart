@@ -1,5 +1,6 @@
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/login_controller.dart';
+import 'package:cyarty/views/forget/forget_password.dart';
 import 'package:cyarty/views/register/register.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -136,9 +137,14 @@ class LoginPage extends StatelessWidget {
                       ),
                     ),
                     const Gap(5),
-                    const Text(
-                      'Forget Password',
-                      style: TextStyle(color: Colors.white),
+                    GestureDetector(
+                      onTap: () {
+                        Get.to(() => ForgetPassword());
+                      },
+                      child: const Text(
+                        'Forget Password',
+                        style: TextStyle(color: Colors.white),
+                      ),
                     ),
                     const Gap(25),
                     SizedBox(

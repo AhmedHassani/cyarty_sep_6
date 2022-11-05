@@ -37,7 +37,7 @@ class RegisterRepository {
         "otp": verifyRequest.otp,
         "phone": verifyRequest.phone,
       });
-
+      print(formData);
       var response = await Network.dio.post('auth/verify', data: formData);
       return Right(response);
     } on DioError catch (e) {

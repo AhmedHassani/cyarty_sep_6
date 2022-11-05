@@ -10,11 +10,16 @@ import 'package:otp_text_field/otp_text_field.dart';
 import 'package:otp_text_field/style.dart';
 
 class VerifyPage extends StatefulWidget {
+ 
+
+  const VerifyPage({super.key});
   @override
   State<VerifyPage> createState() => _VerifyPageState();
 }
 
 class _VerifyPageState extends State<VerifyPage> {
+
+
   RegisterController registerController = Get.find<RegisterController>();
 
   FocusNode focusNode = FocusNode();
@@ -24,7 +29,6 @@ class _VerifyPageState extends State<VerifyPage> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       const reduceSecondsBy = 1;
@@ -54,7 +58,7 @@ class _VerifyPageState extends State<VerifyPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  const Text(
                     'Sign Up',
                     style: TextStyle(fontSize: 32, color: Colors.white),
                   ),
@@ -100,7 +104,8 @@ class _VerifyPageState extends State<VerifyPage> {
                   Center(
                       child: Text(
                     '00:${myDuration.inSeconds}',
-                    style: TextStyle(color: Color(0xff999999), fontSize: 14),
+                    style:
+                        const TextStyle(color: Color(0xff999999), fontSize: 14),
                   )),
                   const Gap(10),
                   const Spacer(),

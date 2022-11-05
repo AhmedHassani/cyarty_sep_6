@@ -53,7 +53,9 @@ class RegisterController extends GetxController {
       print(r.data);
       var data = r.data;
       registerResponse.value = RegisterResponse.fromMap(data['data']);
-      Get.offAll(() => VerifyPage());
+      Get.offAll(
+        () => const VerifyPage(),
+      );
     });
   }
 
