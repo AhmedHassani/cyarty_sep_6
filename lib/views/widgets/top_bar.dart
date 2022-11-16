@@ -8,7 +8,21 @@ class TopBar extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Image.asset('assets/images/cyarty_logo.png'),
+        Row(
+          children: [
+            InkWell(
+              onTap: () {
+                Scaffold.of(context).openDrawer();
+              },
+              child: const Icon(
+                Icons.menu,
+                size: 26,
+              ),
+            ),
+            Gap(20),
+            Image.asset('assets/images/cyarty_logo.png'),
+          ],
+        ),
         Row(
           children: [
             Icon(

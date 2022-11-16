@@ -1,5 +1,8 @@
+import 'package:cyarty/views/widgets/bottom.dart';
+import 'package:cyarty/views/widgets/custom_drawer.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -10,6 +13,10 @@ class PostsPage extends StatelessWidget {
     // TODO: implement build
     return Scaffold(
       backgroundColor: Color(0xffE8ECF0),
+      drawer: Drawer(
+          child: CustomDrawer(
+              active: "Home") // Populate the Drawer in the next step.
+          ),
       body: SafeArea(
         child: SingleChildScrollView(
           child: SizedBox(
@@ -23,6 +30,15 @@ class PostsPage extends StatelessWidget {
           ),
         ),
       ),
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: Color(0xff004ABC),
+        onPressed: () {},
+        child: const Icon(
+          Icons.add,
+        ),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      bottomNavigationBar: CustomBottom(active: 0,),
     );
   }
 }

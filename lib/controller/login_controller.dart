@@ -1,4 +1,5 @@
 import 'package:cyarty/config/constant.dart';
+import 'package:cyarty/config/functions.dart';
 import 'package:cyarty/model/request/login_request.dart';
 import 'package:cyarty/model/request/new_password_request.dart';
 import 'package:cyarty/model/request/verify_request.dart';
@@ -7,6 +8,7 @@ import 'package:cyarty/repository/login_repository.dart';
 import 'package:cyarty/repository/register_repository.dart';
 import 'package:cyarty/views/login/login.dart';
 import 'package:cyarty/views/posts/posts.dart';
+import 'package:cyarty/views/profile/profile.dart';
 import 'package:cyarty/views/reset/reset.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -49,8 +51,18 @@ class LoginController extends GetxController {
       Get.back();
       user.value = User.fromMap(r.data['data']);
       tokenBox.put(TOKEN, user.value.token);
+      tokenBox.put(ID, user.value.id);
       tokenBox.put(TYPE, user.value.type);
-      Get.offAll(() => PostsPage());
+      if (user.value.type == "customer") {
+        Get.offAll(() => PostsPage());
+      } else {
+        // ProfilePage
+        Get.offAll(
+          () => ProfilePage(
+            user: user.value,
+          ),
+        );
+      }
     });
   }
 
@@ -90,11 +102,11 @@ class LoginController extends GetxController {
 
     result.fold((l) {
       Get.back();
-      print(l.errors);
-      print(l.message);
+
+      showError(l.message);
     }, (r) {
       Get.back();
-      print(r.data);
+
       if (r.data["success"]) {
         Get.offAll(() => LoginPage());
       }

@@ -13,17 +13,6 @@ class Network {
   );
 
   static Future<void> initializeInterceptors() async {
-    dio.interceptors.add(RetryInterceptor(
-      dio: dio,
-      logPrint: print,
-      retryDelays: const [
-        // set delays between retries (optional)
-        Duration(seconds: 1), // wait 1 sec before first retry
-        Duration(seconds: 2), // wait 2 sec before second retry
-        Duration(seconds: 3), // wait 3 sec before third retry
-      ],
-    ));
-
     dio.interceptors.add(InterceptorsWrapper(
       onRequest: (request, handler) async {
         Box tokenBox = Get.find<Box>(tag: TOKEN);

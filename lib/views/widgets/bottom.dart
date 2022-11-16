@@ -1,0 +1,37 @@
+import 'package:cyarty/views/news/news.dart';
+import 'package:cyarty/views/posts/posts.dart';
+import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:get/get.dart';
+
+class CustomBottom extends StatelessWidget {
+  final int active;
+
+  const CustomBottom({super.key, required this.active});
+  @override
+  Widget build(BuildContext context) {
+    return BottomNavigationBar(
+      currentIndex: active,
+      type: BottomNavigationBarType.fixed,
+      showSelectedLabels: false,
+      showUnselectedLabels: false,
+      selectedItemColor: Colors.black,
+      onTap: (value) {
+        if (value == 0) {
+          Get.offAll(() => PostsPage());
+        } else {
+          Get.offAll(() => NewsPage());
+        }
+      },
+      unselectedItemColor: Colors.grey,
+      items: const [
+        BottomNavigationBarItem(icon: Icon(Icons.house), label: 'HOME'),
+        BottomNavigationBarItem(
+            icon: Icon(
+              FontAwesomeIcons.newspaper,
+            ),
+            label: 'HOME'),
+      ],
+    );
+  }
+}

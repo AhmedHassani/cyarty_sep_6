@@ -10,7 +10,7 @@ class User {
   String? storage_prefix;
   List? images;
   String? service_type;
-  String? service;
+  Map<String, dynamic>? service;
   User([
     this.id,
     this.token,
@@ -23,32 +23,6 @@ class User {
     this.service_type,
     this.service,
   ]);
-
-  User copyWith({
-    int? id,
-    String? token,
-    String? name,
-    String? type,
-    String? phone,
-    String? email,
-    String? storage_prefix,
-    List? images,
-    String? service_type,
-    String? service,
-  }) {
-    return User(
-      id ?? this.id,
-      token ?? this.token,
-      name ?? this.name,
-      type ?? this.type,
-      phone ?? this.phone,
-      email ?? this.email,
-      storage_prefix ?? this.storage_prefix,
-      images ?? this.images,
-      service_type ?? this.service_type,
-      service ?? this.service,
-    );
-  }
 
   Map<String, dynamic> toMap() {
     return {
@@ -76,7 +50,7 @@ class User {
       map['storage_prefix'],
       map['images'] != null ? map['images'] : [],
       map['service_type'],
-      map['service'],
+      map['service'] != null ? map['service'] : {},
     );
   }
 

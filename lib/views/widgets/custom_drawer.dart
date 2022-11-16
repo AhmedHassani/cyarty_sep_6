@@ -1,0 +1,263 @@
+import 'package:cyarty/controller/auth_controller.dart';
+import 'package:cyarty/controller/initialize_controller.dart';
+import 'package:cyarty/views/about_us/about_us.dart';
+import 'package:cyarty/views/my_posts/my_posts.dart';
+import 'package:cyarty/views/posts/posts.dart';
+import 'package:cyarty/views/service/services.dart';
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:get/get.dart';
+
+class CustomDrawer extends StatelessWidget {
+  final String active;
+
+  CustomDrawer({super.key, required this.active});
+
+  InitializeController initializeController = Get.find();
+  AuthController authController = Get.find<AuthController>();
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+    return Container(
+      color: const Color(0xff252B32),
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Gap(50),
+            Image.asset('assets/images/drawer.png'),
+            const Gap(20),
+            Row(
+              children: [
+                Obx(
+                  () => initializeController.user.value.image_path == null
+                      ? SizedBox(
+                          width: 60,
+                          height: 60,
+                          child: Image.asset(
+                            'assets/images/user.png',
+                            fit: BoxFit.cover,
+                          ),
+                        )
+                      : SizedBox(
+                          width: 60,
+                          height: 60,
+                          child: Image.network(
+                            initializeController.user.value.image_path!,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                ),
+                const Gap(15),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Obx(
+                      () => Text(
+                        initializeController.user.value.name ?? '',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 14,
+                        ),
+                      ),
+                    ),
+                    const Gap(3),
+                    Obx(
+                      () => Text(
+                        initializeController.user.value.phone ?? '',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                    const Gap(3),
+                    Obx(
+                      () => Text(
+                        '@${initializeController.user.value.user_type ?? ''}',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+            const Gap(20),
+            active != "Home"
+                ? ListTile(
+                    onTap: () {
+                      Get.offAll(() => PostsPage());
+                    },
+                    title: Text(
+                      'Home',
+                      style: TextStyle(color: Colors.white, fontSize: 18),
+                    ),
+                  )
+                : GestureDetector(
+                    onTap: () {
+                      Get.offAll(() => PostsPage());
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(10)),
+                      child: const Padding(
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                        child: Text(
+                          'Home',
+                          style:
+                              TextStyle(color: Color(0xff004ABC), fontSize: 18),
+                        ),
+                      ),
+                    ),
+                  ),
+            const Gap(10),
+            active != "Services"
+                ? ListTile(
+                    onTap: () {
+                      Get.offAll(() => ServicesPage());
+                    },
+                    title: Text(
+                      'Services',
+                      style: TextStyle(color: Colors.white, fontSize: 18),
+                    ),
+                  )
+                : GestureDetector(
+                    onTap: () {
+                      Get.offAll(() => ServicesPage());
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(10)),
+                      child: const Padding(
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                        child: Text(
+                          'Services',
+                          style:
+                              TextStyle(color: Color(0xff004ABC), fontSize: 18),
+                        ),
+                      ),
+                    ),
+                  ),
+            const Gap(10),
+            active != "Profile"
+                ? const ListTile(
+                    title: Text(
+                      'Profile',
+                      style: TextStyle(color: Colors.white, fontSize: 18),
+                    ),
+                  )
+                : GestureDetector(
+                    onTap: () {},
+                    child: Container(
+                      decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(10)),
+                      child: const Padding(
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                        child: Text(
+                          'Profile',
+                          style:
+                              TextStyle(color: Color(0xff004ABC), fontSize: 18),
+                        ),
+                      ),
+                    ),
+                  ),
+            const Gap(10),
+            active != "My Posts"
+                ? ListTile(
+                    onTap: () {
+                      Get.offAll(() => MyPosts());
+                    },
+                    title: Text(
+                      'My Posts',
+                      style: TextStyle(color: Colors.white, fontSize: 18),
+                    ),
+                  )
+                : GestureDetector(
+                    onTap: () {
+                      Get.offAll(() => MyPosts());
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(10)),
+                      child: const Padding(
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                        child: Text(
+                          'My Posts',
+                          style:
+                              TextStyle(color: Color(0xff004ABC), fontSize: 18),
+                        ),
+                      ),
+                    ),
+                  ),
+            const Gap(10),
+            active != "About us"
+                ? ListTile(
+                    onTap: () {
+                      Get.offAll(() => AboutUsPage());
+                    },
+                    title: Text(
+                      'About us',
+                      style: TextStyle(color: Colors.white, fontSize: 18),
+                    ),
+                  )
+                : GestureDetector(
+                    onTap: () {
+                      Get.offAll(() => AboutUsPage());
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(10)),
+                      child: const Padding(
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                        child: Text(
+                          'About us',
+                          style:
+                              TextStyle(color: Color(0xff004ABC), fontSize: 18),
+                        ),
+                      ),
+                    ),
+                  ),
+            const Spacer(),
+            GestureDetector(
+              onTap: () {
+                authController.logout();
+              },
+              child: Container(
+                width: size.width * 0.6,
+                height: size.height * 0.05,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(25),
+                ),
+                child: const Center(
+                  child: Text(
+                    'LOGOUT',
+                    style: TextStyle(
+                      color: Color(0xff004ABC),
+                      fontSize: 18,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const Spacer(),
+          ],
+        ),
+      ),
+    );
+  }
+}

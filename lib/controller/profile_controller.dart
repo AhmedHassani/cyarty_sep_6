@@ -1,0 +1,143 @@
+import 'dart:io';
+
+import 'package:cyarty/config/functions.dart';
+import 'package:cyarty/model/request/profile_request.dart';
+import 'package:cyarty/model/response/city.dart';
+import 'package:cyarty/model/response/governante.dart';
+import 'package:cyarty/model/response/service_type.dart';
+import 'package:cyarty/model/response/user.dart';
+import 'package:cyarty/repository/profile_repository.dart';
+import 'package:cyarty/views/posts/posts.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+
+class ProfileController extends GetxController {
+  final User user;
+  Rx<TextEditingController> fullNameProfileController =
+      TextEditingController().obs;
+  Rx<TextEditingController> emailProfileController =
+      TextEditingController().obs;
+  Rx<TextEditingController> phoneController = TextEditingController().obs;
+  Rx<TextEditingController> serviceController = TextEditingController().obs;
+  Rx<TextEditingController> addressController = TextEditingController().obs;
+  Rx<TextEditingController> descriptionController = TextEditingController().obs;
+  RxList<ServiceType> serviceTypes = <ServiceType>[].obs;
+  RxList<Governorate> governorates = <Governorate>[].obs;
+  RxList<City> city = <City>[].obs;
+  RxList<File> files = <File>[].obs;
+  RxBool isLoading = false.obs;
+
+  RxInt activeServiceType = 0.obs;
+  RxInt activeServiceGovernante = 0.obs;
+  RxInt activeServiceCity = 0.obs;
+  RxInt active = 0.obs;
+
+  ProfileController(this.user);
+
+  @override
+  void onInit() {
+    fullNameProfileController.value.text = user.name!;
+    phoneController.value.text = user.phone!;
+    fetchAllGovernantes();
+    fetchAllServiceTypes();
+    super.onInit();
+  }
+
+  fetchAllServiceTypes() async {
+    isLoading.value = true;
+    final response = await profileRepository.fetchFields();
+    response.fold((l) {
+      isLoading.value = false;
+    }, (r) {
+      isLoading.value = false;
+      final data = r.data;
+
+      for (var element in data['data']) {
+        serviceTypes.add(ServiceType.fromMap(element));
+      }
+    });
+  }
+
+  fetchAllGovernantes() async {
+    isLoading.value = true;
+    final response = await profileRepository.fetchGovernorates();
+    response.fold((l) {
+      isLoading.value = false;
+    }, (r) {
+      isLoading.value = false;
+      final data = r.data;
+
+      for (var element in data['data']) {
+        governorates.add(Governorate.fromMap(element));
+      }
+    });
+  }
+
+  setServiceType(ServiceType? serviceType) {
+    activeServiceType.value = serviceType!.id;
+  }
+
+  setCity(Governorate? governorate) {
+    city.clear();
+    city.value = governorate!.cities;
+    activeServiceGovernante.value = governorate!.id;
+  }
+
+  setServiceCity(City? city) {
+    activeServiceCity.value = city!.id;
+  }
+
+  updateActive(int index) {
+    if (index == 2) {
+      showError('شلونة الحجي');
+    }
+  }
+
+  Future uploadImages() async {
+    try {
+      List<XFile> images = await ImagePicker().pickMultiImage();
+      print(selectedFiles(images));
+    } on PlatformException catch (e) {
+      print('Failed to pick image: $e');
+    }
+  }
+
+  List<File> selectedFiles(List<XFile> images) {
+    for (var element in images) {
+      files.add(File(element.path));
+    }
+    return files;
+  }
+
+  updateProfile() async {
+    Get.defaultDialog(
+      title: '',
+      content: Center(child: const CircularProgressIndicator()),
+    );
+    final result = await profileRepository.updateProfile(
+        ProfileRequest(
+            name: fullNameProfileController.value.text,
+            service_name: serviceController.value.text,
+            service_governorate_id: activeServiceGovernante.value.toString(),
+            service_city_id: activeServiceCity.value.toString(),
+            service_address: addressController.value.text,
+            service_description: descriptionController.value.text ?? "",
+            service_type_id: activeServiceType.value.toString(),
+            service_phone: phoneController.value.text,
+            service_images: files),
+        user.id.toString());
+    result.fold((l) {
+      Get.back();
+      print(l.message);
+    }, (r) {
+      Get.back();
+      if (r.data['success']) {
+        Get.offAll(() => PostsPage());
+      }
+
+      print(r.data);
+    });
+  }
+}
