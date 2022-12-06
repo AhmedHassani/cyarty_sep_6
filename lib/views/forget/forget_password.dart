@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:intl_phone_field/intl_phone_field.dart';
 
 class ForgetPassword extends StatelessWidget {
   final mykey = GlobalKey<FormState>();
@@ -34,44 +35,39 @@ class ForgetPassword extends StatelessWidget {
                       style: TextStyle(fontSize: 44, color: Colors.white),
                     ),
                     const Gap(35),
-                    TextFormField(
-                        focusNode: phoneNode,
-                        controller: loginController.phoneResetController.value,
-                        keyboardType: TextInputType.phone,
-                        validator: (String? value) {
-                          if (value!.length < 11) {
-                            return "phone number should be at least 11 number";
-                          }
-                          return null;
-                        },
-                        style:
-                            const TextStyle(color: Colors.grey, fontSize: 16),
-                        decoration: InputDecoration(
-                          hintText: 'PHONE NUMBER',
-                          hintStyle: const TextStyle(color: Colors.grey),
-                          prefixIcon: const Icon(
-                            Iconsax.mobile,
-                            color: Colors.grey,
-                            size: 24,
-                          ),
-                          filled: true, //<
-                          fillColor: Colors.white,
-                          focusColor: Colors.white,
-                          border: outline,
-                          enabledBorder: outline,
-                          errorBorder: outline,
-                          focusedBorder: outline,
-                          disabledBorder: outline,
+                    IntlPhoneField(
+                      controller: loginController.phoneResetController.value,
+                      decoration: InputDecoration(
+                        hintText: 'PHONE NUMBER',
+                        hintStyle: const TextStyle(color: Colors.grey),
+                        prefixIcon: const Icon(
+                          Iconsax.mobile,
+                          color: Colors.grey,
+                          size: 24,
                         ),
-                        onEditingComplete: () {
-                          phoneNode.unfocus();
-                        },
-                        onFieldSubmitted: (value) {
-                          phoneNode.unfocus();
-                        },
-                        onSaved: (newValue) {
-                          phoneNode.unfocus();
-                        }),
+                        filled: true, //<
+                        fillColor: Colors.white,
+                        focusColor: Colors.white,
+                        border: outline,
+                        enabledBorder: outline,
+                        errorBorder: outline,
+                        focusedBorder: outline,
+                        disabledBorder: outline,
+                      ),
+                      validator: (p0) {
+                        if (p0!.number.length < 10) {
+                          return "phone number should be at least 10 number";
+                        }
+                        return null;
+                      },
+                      initialCountryCode: 'IQ',
+                      onChanged: (phone) {
+                        print(phone.completeNumber);
+                      },
+                      onCountryChanged: (country) {
+                        print('Country changed to: ' + country.name);
+                      },
+                    ),
                     const Spacer(),
                     SizedBox(
                       width: size.width,

@@ -1,0 +1,39 @@
+import 'dart:io';
+
+import 'package:cyarty/config/functions.dart';
+import 'package:cyarty/repository/post_repository.dart';
+import 'package:cyarty/views/tabs/tabs.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+
+class WorkshopController extends GetxController {
+  RxList<File> files = <File>[].obs;
+
+  Future uploadImages() async {
+    try {
+      List<XFile> images = await ImagePicker().pickMultiImage();
+      print(selectedFiles(images));
+    } on PlatformException catch (e) {
+      print('Failed to pick image: $e');
+    }
+  }
+
+  List<File> selectedFiles(List<XFile> images) {
+    for (var element in images) {
+      files.add(File(element.path));
+    }
+    return files;
+  }
+
+  postData(String content, int price) async {
+    final result = await postRepository.postWorkshops(content, price, files);
+
+    result.fold((l) {
+      print(l);
+    }, (r) {
+      showSuccess('تم اضافة المنشور بنجاح ');
+      Get.offAll(() => TapsPage());
+    });
+  }
+}

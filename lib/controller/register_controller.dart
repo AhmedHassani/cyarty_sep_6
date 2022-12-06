@@ -27,10 +27,15 @@ class RegisterController extends GetxController {
       title: '',
       content: Center(child: const CircularProgressIndicator()),
     );
+
+    String phone = phoneController.value.text;
+
+    phone =
+        phone.startsWith('0') ? phone.replaceFirst('0', '+964') : '+964$phone';
     var response = await registerRepository.register(
       RegisterRequest(
         name: fullNameController.value.text,
-        phone: phoneController.value.text,
+        phone: phone,
         password: passwordController.value.text,
         c_password: passwordController.value.text,
         user_type: userType.value == UserType.customer ? "customer" : "vendor",

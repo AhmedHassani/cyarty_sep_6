@@ -5,6 +5,7 @@ const primaryColor = Color(0xff252B32);
 const secondaryColor = Color(0xff004ABC);
 const scaffoldBackgroundColor = Color(0xffE8ECF0);
     var outputFormat = DateFormat(DateFormat.YEAR_MONTH_DAY);
+final oCcy = new NumberFormat("#,##0.00", "en_US");
 
 const image_url = 'https://cyarty.com/storage/';
 var outline = OutlineInputBorder(
@@ -21,6 +22,7 @@ final btnStyle = ElevatedButton.styleFrom(
 );
 
 const TOKEN = 'token';
+const USER = 'user';
 const ID = 'id';
 const TYPE = 'type';
 const SETTINGS = 'settings';

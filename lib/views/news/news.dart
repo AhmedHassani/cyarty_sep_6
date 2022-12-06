@@ -26,14 +26,14 @@ class NewsPage extends StatelessWidget {
           child: CustomDrawer(
               active: "Home") // Populate the Drawer in the next step.
           ),
-      body: SingleChildScrollView(
-        child: Obx(() => newsController.isLoading.value
-            ? const Center(
-                child: CircularProgressIndicator(
-                  color: secondaryColor,
-                ),
-              )
-            : SafeArea(
+      body: Obx(() => newsController.isLoading.value
+          ? const Center(
+              child: CircularProgressIndicator(
+                color: secondaryColor,
+              ),
+            )
+          : SingleChildScrollView(
+              child: SafeArea(
                 child: SizedBox(
                   width: size.width,
                   child: Padding(
@@ -129,19 +129,8 @@ class NewsPage extends StatelessWidget {
                         ]),
                   ),
                 ),
-              )),
-      ),
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: const Color(0xff004ABC),
-        onPressed: () {},
-        child: const Icon(
-          Icons.add,
-        ),
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      bottomNavigationBar: CustomBottom(
-        active: 1,
-      ),
+              ),
+            )),
     );
   }
 }

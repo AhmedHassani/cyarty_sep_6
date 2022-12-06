@@ -7,7 +7,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 class Network {
   static final dio = Dio(
     BaseOptions(
-      baseUrl: 'http://cyarty.com/api/v1/',
+      baseUrl: 'https://cyarty.com/api/v1/',
       receiveDataWhenStatusError: true,
     ),
   );
@@ -36,6 +36,10 @@ class Network {
         return handler.next(response); // continue
       },
       onError: (error, handler) {
+        print(error.requestOptions.headers);
+        print(error.requestOptions.baseUrl);
+        print(error.requestOptions.path);
+        print(error.response);
         return handler.next(error); //continue
       },
     ));

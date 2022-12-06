@@ -7,8 +7,13 @@ class CustomInput extends StatelessWidget {
   final String? Function(String? z) myFunction;
   final String hint;
   final IconData iconData;
-  const CustomInput({
+  final int? maxLines;
+  final TextInputType? textInputType;
+  const CustomInput(
+    {
     super.key,
+    this.maxLines,
+    this.textInputType,
     required this.node,
     required this.textEditingController,
     required this.myFunction,
@@ -20,9 +25,10 @@ class CustomInput extends StatelessWidget {
     return TextFormField(
         focusNode: node,
         controller: textEditingController,
-        keyboardType: TextInputType.text,
+        keyboardType: textInputType ?? TextInputType.text,
         validator: myFunction,
         style: const TextStyle(color: Colors.grey, fontSize: 16),
+        maxLines: maxLines,
         decoration: InputDecoration(
           hintText: hint,
           hintStyle: const TextStyle(color: Colors.grey),

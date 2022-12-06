@@ -16,8 +16,10 @@ class LoginRepository {
 
       return Right(response);
     } on DioError catch (e) {
+      print(e.response);
+      print(e.error);
       return Left(Failure(
-          message: e.response!.data['user_message'],
+          message: e.response!.data['user_message'].toString(),
           errors: {'error': e.response!.data['message']},
           statusCode: e.response!.statusCode.toString()));
     }

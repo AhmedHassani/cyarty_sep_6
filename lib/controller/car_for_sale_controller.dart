@@ -1,0 +1,88 @@
+import 'dart:io';
+
+import 'package:cyarty/config/functions.dart';
+import 'package:cyarty/model/response/brand.dart';
+import 'package:cyarty/repository/brand_repository.dart';
+import 'package:cyarty/repository/post_repository.dart';
+import 'package:cyarty/views/tabs/tabs.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+
+class CarForSaleController extends GetxController {
+  RxList<File> files = <File>[].obs;
+
+  RxList<Brand> brands = <Brand>[].obs;
+  RxList<Models> models = <Models>[].obs;
+  Rx<Brand> activeBrand = Brand().obs;
+  Rx<Models> activeModel = Models().obs;
+  @override
+  void onInit() {
+    fetchBrands();
+    super.onInit();
+  }
+
+  fetchBrands() async {
+    final result = await brandRepository.fetchBrands();
+
+    result.fold((l) {}, (r) {
+      print(r);
+      List result = r.data;
+
+      for (var element in result) {
+        brands.add(Brand.fromJson(element));
+      }
+    });
+  }
+
+  setBrand(Brand? brand) {
+    print(brand);
+    models.value = brand!.models!;
+    activeBrand.value = brand;
+  }
+
+  setModels(Models? model) {
+    activeModel.value = model!;
+  }
+
+  Future uploadImages() async {
+    try {
+      List<XFile> images = await ImagePicker().pickMultiImage();
+      print(selectedFiles(images));
+    } on PlatformException catch (e) {
+      print('Failed to pick image: $e');
+    }
+  }
+
+  List<File> selectedFiles(List<XFile> images) {
+    for (var element in images) {
+      files.add(File(element.path));
+    }
+    return files;
+  }
+
+  postData(
+    String content,
+    int price,
+    int year,
+    String color,
+    int distance,
+  ) async {
+    final result = await postRepository.postCarForSale(
+        content,
+        price,
+        activeBrand.value.id!,
+        activeModel.value.id!,
+        year,
+        color,
+        distance,
+        files);
+    result.fold((l) {
+      print(l);
+    }, (r) {
+      print(r);
+      showSuccess('تم اضافة المنشور بنجاح ');
+      Get.offAll(() => TapsPage());
+    });
+  }
+}

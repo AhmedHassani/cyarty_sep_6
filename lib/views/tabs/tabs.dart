@@ -1,0 +1,53 @@
+import 'package:cyarty/views/news/news.dart';
+import 'package:cyarty/views/posts/add_post.dart';
+import 'package:cyarty/views/posts/posts.dart';
+import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:get/get.dart';
+
+class TapsPage extends StatefulWidget {
+  @override
+  State<TapsPage> createState() => _TapsPageState();
+}
+
+class _TapsPageState extends State<TapsPage> {
+  int active = 0;
+  List<Widget> pages = [PostsPage(), NewsPage()];
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: pages[active],
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: const Color(0xff004ABC),
+        onPressed: () {
+          Get.offAll(() => AddPost());
+        },
+        child: const Icon(
+          Icons.add,
+        ),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: active,
+        type: BottomNavigationBarType.fixed,
+        showSelectedLabels: false,
+        showUnselectedLabels: false,
+        selectedItemColor: Colors.black,
+        onTap: (value) {
+          setState(() {
+            active = value;
+          });
+        },
+        unselectedItemColor: Colors.grey,
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.house), label: 'HOME'),
+          BottomNavigationBarItem(
+              icon: Icon(
+                FontAwesomeIcons.newspaper,
+              ),
+              label: 'HOME'),
+        ],
+      ),
+    );
+  }
+}

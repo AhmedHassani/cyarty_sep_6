@@ -1,0 +1,345 @@
+import 'package:cyarty/config/constant.dart';
+import 'package:cyarty/config/functions.dart';
+import 'package:cyarty/controller/cars_for_rental_controller.dart';
+import 'package:cyarty/model/response/brand.dart';
+import 'package:cyarty/views/widgets/custom_drawer.dart';
+import 'package:cyarty/views/widgets/input.dart';
+import 'package:cyarty/views/widgets/top_bar.dart';
+import 'package:dropdown_search/dropdown_search.dart';
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
+
+class CarsOfRentalPost extends StatelessWidget {
+  final desc = TextEditingController();
+  final descNode = FocusNode();
+  final price = TextEditingController();
+  final priceNode = FocusNode();
+  final year = TextEditingController();
+  final yearNode = FocusNode();
+  final color = TextEditingController();
+  final colorNode = FocusNode();
+  final distance = TextEditingController();
+  final distanceNode = FocusNode();
+
+  @override
+  Widget build(BuildContext context) {
+    CarsForRentalController carsForRentalController =
+        Get.put<CarsForRentalController>(CarsForRentalController());
+    final size = MediaQuery.of(context).size;
+    return Scaffold(
+      backgroundColor: scaffoldBackgroundColor,
+      drawer: CustomDrawer(active: 'Home'),
+      body: SingleChildScrollView(
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                TopBar(),
+                const Gap(25),
+                CustomInput(
+                  maxLines: 4,
+                  iconData: Iconsax.info_circle,
+                  hint: 'Write a brief description',
+                  myFunction: (String? z) {},
+                  node: descNode,
+                  textEditingController: desc,
+                ),
+                const Gap(10),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: CustomInput(
+                        iconData: Iconsax.info_circle,
+                        hint: 'Price',
+                        textInputType: TextInputType.number,
+                        myFunction: (String? z) {},
+                        node: priceNode,
+                        textEditingController: price,
+                      ),
+                    ),
+                    const Gap(5),
+                    Expanded(
+                      child: DropdownSearch<String>(
+                        items: ["otp", "hour", "day", "week", "month", "year"],
+                        dropdownBuilder: (context, selectedItem) {
+                          return Text(
+                            selectedItem == null
+                                ? "Per"
+                                : selectedItem == "otp"
+                                    ? "once"
+                                    : selectedItem.toString(),
+                            style: const TextStyle(color: Colors.grey),
+                          );
+                        },
+                        itemAsString: (item) =>
+                            item == "otp" ? "once" : item.toString(),
+                        onChanged: carsForRentalController.setPer,
+                        dropdownDecoratorProps: DropDownDecoratorProps(
+                          baseStyle: const TextStyle(color: Colors.grey),
+                          dropdownSearchDecoration: InputDecoration(
+                            hintText: "Per",
+                            alignLabelWithHint: true,
+                            filled: true,
+                            fillColor: Colors.white,
+                            border: outline,
+                            enabledBorder: outline,
+                            errorBorder: outline,
+                            focusedBorder: outline,
+                            disabledBorder: outline,
+                          ),
+                        ),
+                        popupProps: const PopupProps.bottomSheet(
+                          showSearchBox: true,
+                          bottomSheetProps: BottomSheetProps(
+                            elevation: 16,
+                            backgroundColor: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const Gap(20),
+                const Text(
+                  "Details",
+                  style: TextStyle(fontSize: 14, color: secondaryColor),
+                ),
+                const Gap(10),
+                DropdownSearch<Brand>(
+                  items: carsForRentalController.brands,
+                  dropdownBuilder: (context, selectedItem) {
+                    return Text(
+                      selectedItem == null
+                          ? "Brand"
+                          : selectedItem.name.toString(),
+                      style: const TextStyle(color: Colors.grey),
+                    );
+                  },
+                  itemAsString: (item) => item.name.toString(),
+                  onChanged: carsForRentalController.setBrand,
+                  dropdownDecoratorProps: DropDownDecoratorProps(
+                    baseStyle: const TextStyle(color: Colors.grey),
+                    dropdownSearchDecoration: InputDecoration(
+                      hintText: "Brand",
+                      alignLabelWithHint: true,
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: outline,
+                      enabledBorder: outline,
+                      errorBorder: outline,
+                      focusedBorder: outline,
+                      disabledBorder: outline,
+                    ),
+                  ),
+                  popupProps: const PopupProps.bottomSheet(
+                    showSearchBox: true,
+                    bottomSheetProps: BottomSheetProps(
+                      elevation: 16,
+                      backgroundColor: Colors.white,
+                    ),
+                  ),
+                ),
+                const Gap(10),
+                DropdownSearch<Models>(
+                  items: carsForRentalController.models,
+                  dropdownBuilder: (context, selectedItem) {
+                    return Text(
+                      selectedItem == null
+                          ? "Model"
+                          : selectedItem.name.toString(),
+                      style: const TextStyle(color: Colors.grey),
+                    );
+                  },
+                  itemAsString: (item) => item.name.toString(),
+                  dropdownDecoratorProps: DropDownDecoratorProps(
+                    baseStyle: const TextStyle(color: Colors.grey),
+                    dropdownSearchDecoration: InputDecoration(
+                      hintText: "Field",
+                      alignLabelWithHint: true,
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: outline,
+                      enabledBorder: outline,
+                      errorBorder: outline,
+                      focusedBorder: outline,
+                      disabledBorder: outline,
+                    ),
+                  ),
+                  popupProps: const PopupProps.bottomSheet(
+                    showSearchBox: true,
+                    bottomSheetProps: BottomSheetProps(
+                      elevation: 16,
+                      backgroundColor: Colors.white,
+                    ),
+                  ),
+                  onChanged: carsForRentalController.setModels,
+                ),
+                const Gap(10),
+                CustomInput(
+                  iconData: Iconsax.calendar,
+                  hint: 'year',
+                  textInputType: TextInputType.number,
+                  myFunction: (String? z) {},
+                  node: yearNode,
+                  textEditingController: year,
+                ),
+                const Gap(10),
+                CustomInput(
+                  iconData: Iconsax.color_swatch,
+                  hint: 'Color',
+                  myFunction: (String? z) {},
+                  node: colorNode,
+                  textEditingController: color,
+                ),
+                const Gap(15),
+                Obx(
+                  () => carsForRentalController.files.isEmpty
+                      ? SizedBox(
+                          width: size.width,
+                          height: size.height * 0.050,
+                          child: ElevatedButton(
+                            style: btnStyle,
+                            onPressed: () {
+                              carsForRentalController.uploadImages();
+                            },
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              textBaseline: TextBaseline.ideographic,
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: const [
+                                Icon(
+                                  Iconsax.image,
+                                  color: secondaryColor,
+                                ),
+                                Gap(10),
+                                Text(
+                                  'Upload Image',
+                                  style: TextStyle(
+                                    color: Colors.black,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        )
+                      : Column(
+                          children: [
+                            Obx(
+                              () => GridView.builder(
+                                shrinkWrap: true,
+                                gridDelegate:
+                                    const SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 3,
+                                ),
+                                itemCount:
+                                    carsForRentalController.files.length + 1,
+                                itemBuilder: (BuildContext ctx, index) {
+                                  return index !=
+                                          carsForRentalController.files.length
+                                      ? Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 6, vertical: 4),
+                                          child: ClipRRect(
+                                            borderRadius:
+                                                BorderRadius.circular(5),
+                                            child: Image.file(
+                                              carsForRentalController
+                                                  .files[index],
+                                              fit: BoxFit.fill,
+                                            ),
+                                          ),
+                                        )
+                                      : Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 6, vertical: 4),
+                                          child: GestureDetector(
+                                            onTap: () {
+                                              carsForRentalController
+                                                  .uploadImages();
+                                            },
+                                            child: Container(
+                                              decoration: BoxDecoration(
+                                                  color: Colors.white,
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          15)),
+                                              child: const Center(
+                                                child: Icon(
+                                                  Iconsax.add,
+                                                  size: 46,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        );
+                                },
+                              ),
+                            ),
+                            const Gap(10),
+                            SizedBox(
+                              width: size.width,
+                              height: size.height * 0.050,
+                              child: ElevatedButton(
+                                style: btnStyle.copyWith(
+                                  backgroundColor: MaterialStateProperty.all(
+                                    const Color(0xff004ABC),
+                                  ),
+                                ),
+                                onPressed: () {
+                                  if (desc.text.isEmpty) {
+                                    showError('يرجى ادخال التفاصيل ');
+                                  } else if (price.text.isEmpty) {
+                                    showError('يرجى ادخال السعر ');
+                                  } else if (carsForRentalController
+                                          .activeBrand.value.id ==
+                                      null) {
+                                    showError('يرجى اختيار البراند');
+                                  } else if (carsForRentalController
+                                          .activeModel.value.id ==
+                                      null) {
+                                    showError('يرجى اختيار الموديل');
+                                  } else if (carsForRentalController
+                                      .per.value.isEmpty) {
+                                    showError('يرجى التئكد من البيانات');
+                                  } else {
+                                    carsForRentalController.postData(
+                                        desc.text,
+                                        int.parse(price.text),
+                                        int.parse(year.text),
+                                        color.text);
+                                  }
+                                },
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  textBaseline: TextBaseline.ideographic,
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: const [
+                                    Text(
+                                      'POST',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 18,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            )
+                          ],
+                        ),
+                )
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

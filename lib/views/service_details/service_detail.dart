@@ -161,25 +161,25 @@ class ServiceDetail extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(
-                width: size.width,
-                height: size.height * 0.04,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20)),
-                    backgroundColor: const Color(
-                      0xff004ABC,
-                    ),
-                  ),
-                  onPressed: () {
-                    Get.to(() => ItemsScreen(id: service.id));
-                  },
-                  child: const Text(
-                    "EXPLORE ITEMS",
-                  ),
-                ),
-              ),
+              // SizedBox(
+              //   width: size.width,
+              //   height: size.height * 0.04,
+              //   child: ElevatedButton(
+              //     style: ElevatedButton.styleFrom(
+              //       shape: RoundedRectangleBorder(
+              //           borderRadius: BorderRadius.circular(20)),
+              //       backgroundColor: const Color(
+              //         0xff004ABC,
+              //       ),
+              //     ),
+              //     onPressed: () {
+              //       Get.to(() => ItemsScreen(id: service.id));
+              //     },
+              //     child: const Text(
+              //       "EXPLORE ITEMS",
+              //     ),
+              //   ),
+              // ),
             ],
           ),
         ),

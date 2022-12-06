@@ -23,6 +23,7 @@ class RegisterRepository {
       var response = await Network.dio.post('auth/register', data: formData);
       return Right(response);
     } on DioError catch (e) {
+      print(e.error);
       print(e.response!.data);
       return Left(Failure(
           message: e.response!.data['user_message'],

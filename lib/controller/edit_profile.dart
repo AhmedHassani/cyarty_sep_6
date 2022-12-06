@@ -1,0 +1,225 @@
+import 'dart:io';
+
+import 'package:cyarty/config/constant.dart';
+import 'package:cyarty/config/functions.dart';
+import 'package:cyarty/controller/initialize_controller.dart';
+import 'package:cyarty/database/user.dart';
+import 'package:cyarty/model/request/profile_request.dart';
+import 'package:cyarty/model/response/city.dart';
+import 'package:cyarty/model/response/governante.dart';
+import 'package:cyarty/model/response/profile.dart' as Profile;
+import 'package:cyarty/model/response/service_type.dart';
+import 'package:cyarty/repository/profile_repository.dart';
+import 'package:cyarty/views/posts/posts.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+import 'package:hive/hive.dart';
+import 'package:image_picker/image_picker.dart';
+
+class EditProfileController extends GetxController {
+  RxInt index = 0.obs;
+
+  Rx<TextEditingController> fullNameController = TextEditingController().obs;
+  Rx<TextEditingController> phoneController = TextEditingController().obs;
+
+  InitializeController initializeController = Get.find<InitializeController>();
+  FocusNode fullNameNode = FocusNode();
+
+  Box users = Get.find<Box>(tag: USER);
+
+  Rx<Profile.Profile> profile = Profile.Profile().obs;
+
+  RxList<ServiceType> serviceTypes = <ServiceType>[].obs;
+  RxList<Governorate> governorates = <Governorate>[].obs;
+  RxList<City> city = <City>[].obs;
+
+  RxInt activeServiceType = 0.obs;
+  RxInt activeServiceGovernante = 0.obs;
+  RxInt activeServiceCity = 0.obs;
+  RxInt active = 0.obs;
+
+  RxBool loading = true.obs;
+
+  FocusNode service = FocusNode();
+  Rx<TextEditingController> serviceController = TextEditingController().obs;
+  FocusNode desc = FocusNode();
+  Rx<TextEditingController> descController = TextEditingController().obs;
+  FocusNode address = FocusNode();
+  Rx<TextEditingController> addressController = TextEditingController().obs;
+
+  RxList<File> files = <File>[].obs;
+  @override
+  void onInit() {
+    super.onInit();
+    UserResult userResult = users.get('user');
+
+    fullNameController.value.text = userResult.name;
+    phoneController.value.text =
+        userResult.phone.substring(4, userResult.phone.length);
+    fetchAllServiceTypes().then((value) {
+      fetchAllGovernantes().then((value) {
+        getUserProfile();
+      });
+    });
+
+    ever(activeServiceType, setItem);
+  }
+
+  setItem(int id) {
+    print(serviceTypes);
+  }
+
+  getUserProfile() async {
+    UserResult userResult = users.get('user');
+    final results = await profileRepository.fetchUser(userResult.id);
+
+    results.fold((l) {
+      loading.value = false;
+    }, (r) {
+      loading.value = false;
+
+      profile.value = Profile.Profile.fromJson(r.data['data']);
+      if (Profile.Profile.fromJson(r.data['data']).service != null) {
+        serviceController.value.text =
+            Profile.Profile.fromJson(r.data['data']).service!.name!;
+
+        activeServiceType.value =
+            Profile.Profile.fromJson(r.data['data']).service!.serviceTypeId!;
+
+        setItem(Profile.Profile.fromJson(r.data['data']).service!.id!);
+        activeServiceGovernante.value =
+            Profile.Profile.fromJson(r.data['data']).service!.governorateId!;
+
+        city.value = governorates
+            .where((p0) => p0.id == activeServiceGovernante.value)
+            .first
+            .cities;
+
+        activeServiceCity.value =
+            Profile.Profile.fromJson(r.data['data']).service!.cityId!;
+
+        addressController.value.text =
+            Profile.Profile.fromJson(r.data['data']).service!.address ?? '';
+        descController.value.text =
+            Profile.Profile.fromJson(r.data['data']).service!.description ?? '';
+      }
+    });
+  }
+
+  Future fetchAllServiceTypes() async {
+    final response = await profileRepository.fetchFields();
+    response.fold((l) {}, (r) {
+      final data = r.data;
+
+      for (var element in data['data']) {
+        serviceTypes.add(ServiceType.fromMap(element));
+      }
+    });
+  }
+
+  Future fetchAllGovernantes() async {
+    final response = await profileRepository.fetchGovernorates();
+    response.fold((l) {}, (r) {
+      final data = r.data;
+
+      for (var element in data['data']) {
+        governorates.add(Governorate.fromMap(element));
+      }
+    });
+  }
+
+  setServiceType(ServiceType? serviceType) {
+    activeServiceType.value = serviceType!.id;
+  }
+
+  setCity(Governorate? governorate) {
+    city.clear();
+    city.value = governorate!.cities;
+    activeServiceGovernante.value = governorate.id;
+  }
+
+  setServiceCity(City? city) {
+    activeServiceCity.value = city!.id;
+  }
+
+  updateActive(int index) {
+    if (index == 2) {
+      showError('شلونة الحجي');
+    }
+  }
+
+  Future uploadImages() async {
+    try {
+      List<XFile> images = await ImagePicker().pickMultiImage();
+      print(selectedFiles(images));
+    } on PlatformException catch (e) {
+      print('Failed to pick image: $e');
+    }
+  }
+
+  List<File> selectedFiles(List<XFile> images) {
+    for (var element in images) {
+      files.add(File(element.path));
+    }
+    return files;
+  }
+
+  updateProfile() async {
+    if (fullNameController.value.text.length < 5) {
+      showError('يرجى ادخال الاسم بصورة كاملة');
+    } else if (phoneController.value.text.length < 10) {
+      showError('يرجى التئكد من صحة رقم الهاتف ');
+    } else if (activeServiceType.value == 0) {
+      showError('يرجى اختيار نوع الخدمة');
+    } else if (serviceController.value.text.length < 5) {
+      showError('يرجى التئكد من صحة اسم الخدمة');
+    } else if (activeServiceGovernante.value == 0) {
+      showError('يرجى اختيار المحافظة');
+    } else if (activeServiceCity.value == 0) {
+      showError('يرجى اختيار المدينة ');
+    } else if (index.value == 0) {
+      index.value++;
+    }
+  }
+
+  updateCustomerProfileData() {}
+
+  updateProfileData() async {
+    UserResult userResult = users.get('user');
+    Get.defaultDialog(
+      title: '',
+      content: Center(child: const CircularProgressIndicator()),
+    );
+    String phone = phoneController.value.text;
+
+    phone =
+        phone.startsWith('0') ? phone.replaceFirst('0', '+964') : '+964$phone';
+    print(phone);
+    final result = await profileRepository.updateProfile(
+        ProfileRequest(
+            name: fullNameController.value.text,
+            service_name: serviceController.value.text,
+            service_governorate_id: activeServiceGovernante.value.toString(),
+            service_city_id: activeServiceCity.value.toString(),
+            service_address: addressController.value.text,
+            service_description: descController.value.text,
+            service_type_id: activeServiceType.value.toString(),
+            service_phone: phone,
+            service_images: files),
+        userResult.id.toString());
+    result.fold((l) {
+      Get.back();
+      print(l.message);
+    }, (r) {
+      Get.back();
+      if (r.data['success']) {
+        Get.offAll(() => PostsPage());
+      }
+
+      print(r.data);
+    });
+  }
+}
+
+// 964

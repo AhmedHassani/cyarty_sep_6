@@ -1,23 +1,37 @@
+import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/auth_controller.dart';
 import 'package:cyarty/controller/initialize_controller.dart';
+import 'package:cyarty/database/user.dart';
 import 'package:cyarty/views/about_us/about_us.dart';
 import 'package:cyarty/views/my_posts/my_posts.dart';
 import 'package:cyarty/views/posts/posts.dart';
+import 'package:cyarty/views/profile/edit_profile.dart';
 import 'package:cyarty/views/service/services.dart';
+import 'package:cyarty/views/tabs/tabs.dart';
+import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
+import 'package:isar/isar.dart';
 
 class CustomDrawer extends StatelessWidget {
   final String active;
 
   CustomDrawer({super.key, required this.active});
 
-  InitializeController initializeController = Get.find();
+  InitializeController initializeController = Get.find<InitializeController>();
   AuthController authController = Get.find<AuthController>();
+  Box users = Get.find<Box>(tag: USER);
+
+  fetchUser() async {}
+
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+
+    UserResult userResult = users.get('user');
+
     return Container(
       color: const Color(0xff252B32),
       child: Padding(
@@ -26,7 +40,6 @@ class CustomDrawer extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Gap(50),
-            Image.asset('assets/images/drawer.png'),
             const Gap(20),
             Row(
               children: [
@@ -53,33 +66,27 @@ class CustomDrawer extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Obx(
-                      () => Text(
-                        initializeController.user.value.name ?? '',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 14,
-                        ),
+                    Text(
+                      userResult.name ?? '',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
                       ),
                     ),
                     const Gap(3),
-                    Obx(
-                      () => Text(
-                        initializeController.user.value.phone ?? '',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 12,
-                        ),
+                    Text(
+                      userResult.phone ?? '',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
                       ),
                     ),
                     const Gap(3),
-                    Obx(
-                      () => Text(
-                        '@${initializeController.user.value.user_type ?? ''}',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 12,
-                        ),
+                    Text(
+                      '@${userResult.type}',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
                       ),
                     ),
                   ],
@@ -90,7 +97,7 @@ class CustomDrawer extends StatelessWidget {
             active != "Home"
                 ? ListTile(
                     onTap: () {
-                      Get.offAll(() => PostsPage());
+                      Get.offAll(() => TapsPage());
                     },
                     title: Text(
                       'Home',
@@ -99,7 +106,7 @@ class CustomDrawer extends StatelessWidget {
                   )
                 : GestureDetector(
                     onTap: () {
-                      Get.offAll(() => PostsPage());
+                      Get.offAll(() => TapsPage());
                     },
                     child: Container(
                       decoration: BoxDecoration(
@@ -148,14 +155,20 @@ class CustomDrawer extends StatelessWidget {
                   ),
             const Gap(10),
             active != "Profile"
-                ? const ListTile(
-                    title: Text(
+                ? ListTile(
+                    onTap: () {
+                      Get.offAll(() => EditProfile());
+                    },
+                    title: const Text(
                       'Profile',
                       style: TextStyle(color: Colors.white, fontSize: 18),
                     ),
                   )
                 : GestureDetector(
-                    onTap: () {},
+                    onTap: () {
+                      Get.offAll(() => EditProfile());
+                      // EditProfile
+                    },
                     child: Container(
                       decoration: BoxDecoration(
                           color: Colors.white,

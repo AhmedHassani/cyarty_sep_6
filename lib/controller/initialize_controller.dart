@@ -9,21 +9,45 @@ class InitializeController extends GetxController {
   Rx<LoggedUser> user = LoggedUser().obs;
   @override
   void onInit() {
-    fetchUserProfile();
+    print(user.value);
+
     super.onInit();
   }
 
   fetchUserProfile() async {
-    int id = tokenBox.get(ID, defaultValue: 0);
-    if (id != 0) {
-      final result = await profileRepository.fetchUser(id);
+    int id = tokenBox.get(ID, defaultValue: 0) ?? 0;
+    String token = tokenBox.get(TOKEN, defaultValue: '') ?? '';
+    if (token != '') {
+      if (id != 0) {
+        final result = await profileRepository.fetchUser(id);
 
-      result.fold((l) {
-        print(l);
-      }, (r) {
-        print(r);
-        user.value = LoggedUser.fromMap(r.data['data']);
-      });
+        result.fold((l) {
+          print(l);
+        }, (r) {
+          print(r);
+          user.value = LoggedUser.fromMap(r.data['data']);
+        });
+      }
+    }
+  }
+
+  setUser(LoggedUser myuser) {
+    user.value = myuser;
+  }
+
+  fetchUserProfileById(int id) async {
+    String token = tokenBox.get(TOKEN, defaultValue: '') ?? '';
+    if (token != '') {
+      if (id != 0) {
+        final result = await profileRepository.fetchUser(id);
+
+        result.fold((l) {
+          print(l);
+        }, (r) {
+          print(r);
+          user.value = LoggedUser.fromMap(r.data['data']);
+        });
+      }
     }
   }
 }

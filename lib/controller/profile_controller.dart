@@ -1,6 +1,8 @@
 import 'dart:io';
 
+import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/config/functions.dart';
+import 'package:cyarty/database/user.dart';
 import 'package:cyarty/model/request/profile_request.dart';
 import 'package:cyarty/model/response/city.dart';
 import 'package:cyarty/model/response/governante.dart';
@@ -11,10 +13,11 @@ import 'package:cyarty/views/posts/posts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
 import 'package:image_picker/image_picker.dart';
 
 class ProfileController extends GetxController {
-  final User user;
+
   Rx<TextEditingController> fullNameProfileController =
       TextEditingController().obs;
   Rx<TextEditingController> emailProfileController =
@@ -33,13 +36,16 @@ class ProfileController extends GetxController {
   RxInt activeServiceGovernante = 0.obs;
   RxInt activeServiceCity = 0.obs;
   RxInt active = 0.obs;
+    Box users = Get.find<Box>(tag: USER);
 
-  ProfileController(this.user);
+
 
   @override
   void onInit() {
-    fullNameProfileController.value.text = user.name!;
-    phoneController.value.text = user.phone!;
+        UserResult userResult = users.get('user');
+
+    fullNameProfileController.value.text = userResult.name;
+    phoneController.value.text = userResult.phone;
     fetchAllGovernantes();
     fetchAllServiceTypes();
     super.onInit();
@@ -112,6 +118,9 @@ class ProfileController extends GetxController {
   }
 
   updateProfile() async {
+            UserResult userResult = users.get('user');
+
+    
     Get.defaultDialog(
       title: '',
       content: Center(child: const CircularProgressIndicator()),
@@ -127,7 +136,7 @@ class ProfileController extends GetxController {
             service_type_id: activeServiceType.value.toString(),
             service_phone: phoneController.value.text,
             service_images: files),
-        user.id.toString());
+        userResult.id.toString());
     result.fold((l) {
       Get.back();
       print(l.message);
