@@ -1,4 +1,5 @@
 import 'package:cyarty/config/constant.dart';
+import 'package:cyarty/config/functions.dart';
 import 'package:cyarty/controller/road_assistant_controller.dart';
 import 'package:cyarty/views/widgets/custom_drawer.dart';
 import 'package:cyarty/views/widgets/input.dart';
@@ -135,38 +136,48 @@ class RoadAssistant extends StatelessWidget {
                               ),
                             ),
                             const Gap(10),
-                            SizedBox(
-                              width: size.width,
-                              height: size.height * 0.050,
-                              child: ElevatedButton(
-                                style: btnStyle.copyWith(
-                                  backgroundColor: MaterialStateProperty.all(
-                                    const Color(0xff004ABC),
-                                  ),
-                                ),
-                                onPressed: () {
-                                  roadAssistantController.postData(
-                                      _desc.text, int.parse(_price.text));
-                                },
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  textBaseline: TextBaseline.ideographic,
-                                  crossAxisAlignment: CrossAxisAlignment.end,
-                                  children: const [
-                                    Text(
-                                      'POST',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 18,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            )
                           ],
                         ),
                 ),
+                Gap(10),
+                SizedBox(
+                  width: size.width,
+                  height: size.height * 0.050,
+                  child: Obx(() => roadAssistantController.sending.value
+                      ? const Center(
+                          child:
+                              CircularProgressIndicator(color: secondaryColor),
+                        )
+                      : ElevatedButton(
+                          style: btnStyle.copyWith(
+                            backgroundColor: MaterialStateProperty.all(
+                              const Color(0xff004ABC),
+                            ),
+                          ),
+                          onPressed: () {
+                            if (roadAssistantController.files.isEmpty) {
+                              showError('يرجى رفع بعض الصور');
+                            } else {
+                              roadAssistantController.postData(
+                                  _desc.text, int.parse(_price.text));
+                            }
+                          },
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            textBaseline: TextBaseline.ideographic,
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: const [
+                              Text(
+                                'POST',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 18,
+                                ),
+                              ),
+                            ],
+                          ),
+                        )),
+                )
               ],
             ),
           ),

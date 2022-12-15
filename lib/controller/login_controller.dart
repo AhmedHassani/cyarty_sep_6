@@ -78,15 +78,34 @@ class LoginController extends GetxController {
         tokenBox.put(TOKEN, user.value.token);
         tokenBox.put(ID, user.value.id);
         tokenBox.put(TYPE, user.value.type);
-
-        users.put(
+        if (User.fromMap(r.data['data']).type == "vendor") {
+          users.put(
             'user',
             UserResult(
-                id: User.fromMap(r.data['data']).id!,
-                name: User.fromMap(r.data['data']).name!,
-                type: User.fromMap(r.data['data']).type!,
-                phone: User.fromMap(r.data['data']).phone!,
-                token: User.fromMap(r.data['data']).token!));
+              id: User.fromMap(r.data['data']).id!,
+              name: User.fromMap(r.data['data']).name!,
+              type: User.fromMap(r.data['data']).type!,
+              phone: User.fromMap(r.data['data']).phone!,
+              token: User.fromMap(r.data['data']).token!,
+              service_type: User.fromMap(r.data['data']).serviceType == null
+                  ? ''
+                  : User.fromMap(r.data['data']).serviceType!.name,
+              service_id: User.fromMap(r.data['data']).service!['id'],
+            ),
+          );
+        } else {
+          users.put(
+            'user',
+            UserResult(
+              id: User.fromMap(r.data['data']).id!,
+              name: User.fromMap(r.data['data']).name!,
+              type: User.fromMap(r.data['data']).type!,
+              phone: User.fromMap(r.data['data']).phone!,
+              token: User.fromMap(r.data['data']).token!,
+              service_type: '',
+            ),
+          );
+        }
 
         PostsController postsController = PostsController();
         Get.put<PostsController>(postsController);
@@ -142,7 +161,7 @@ class LoginController extends GetxController {
     );
     final result = await loginRepository.resetPassword(NewPasswordRequest(
         newPassowrd: newPasswordController.value.text,
-        phone: phone,
+        phone: '+964' + phone,
         otp: otpResetController.value.text));
 
     result.fold((l) {

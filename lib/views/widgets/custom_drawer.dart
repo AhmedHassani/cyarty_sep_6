@@ -214,36 +214,6 @@ class CustomDrawer extends StatelessWidget {
                       ),
                     ),
                   ),
-            const Gap(10),
-            active != "About us"
-                ? ListTile(
-                    onTap: () {
-                      Get.offAll(() => AboutUsPage());
-                    },
-                    title: Text(
-                      'About us',
-                      style: TextStyle(color: Colors.white, fontSize: 18),
-                    ),
-                  )
-                : GestureDetector(
-                    onTap: () {
-                      Get.offAll(() => AboutUsPage());
-                    },
-                    child: Container(
-                      decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(10)),
-                      child: const Padding(
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                        child: Text(
-                          'About us',
-                          style:
-                              TextStyle(color: Color(0xff004ABC), fontSize: 18),
-                        ),
-                      ),
-                    ),
-                  ),
             const Spacer(),
             GestureDetector(
               onTap: () {

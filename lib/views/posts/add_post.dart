@@ -1,4 +1,6 @@
 import 'package:cyarty/config/constant.dart';
+import 'package:cyarty/controller/edit_profile.dart';
+import 'package:cyarty/database/user.dart';
 import 'package:cyarty/views/posts/cars_for_rental.dart';
 import 'package:cyarty/views/posts/cars_for_sale_post.dart';
 import 'package:cyarty/views/posts/road_assistant_post.dart';
@@ -9,149 +11,203 @@ import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
 
 class AddPost extends StatelessWidget {
+  Box users = Get.find<Box>(tag: USER);
+
   @override
   Widget build(BuildContext context) {
+    EditProfileController editProfileController =
+        Get.put(EditProfileController());
+    UserResult userResult = users.get('user');
+    print(userResult.service_type);
     final size = MediaQuery.of(context).size;
+
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
       drawer: CustomDrawer(
         active: 'Home',
       ),
-      body: SafeArea(
-          child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            TopBar(),
-            const Gap(15),
-            const Text(
-              "WHAT DO YOU WANT TO POST?",
-              style: TextStyle(
-                fontSize: 14,
-                color: secondaryColor,
-              ),
-            ),
-            const Gap(20),
-            GestureDetector(
-              onTap: () {
-                Get.to(() => CarForSalePost());
-              },
-              child: Container(
-                width: size.width,
-                height: size.height * 0.06,
-                margin: const EdgeInsets.all(6),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(15),
-                  color: Colors.white,
+      body: Obx(
+        () => editProfileController.loading.value
+            ? const Center(
+                child: CircularProgressIndicator(color: secondaryColor),
+              )
+            : SafeArea(
+                child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    TopBar(),
+                    const Gap(15),
+                    const Text(
+                      "WHAT DO YOU WANT TO POST?",
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: secondaryColor,
+                      ),
+                    ),
+                    const Gap(20),
+                    Visibility(
+                      visible: editProfileController
+                                  .profile.value.service?.serviceTypeId ==
+                              null ||
+                          editProfileController
+                                  .profile.value.service?.serviceTypeId ==
+                              1,
+                      child: GestureDetector(
+                        onTap: () {
+                          Get.to(() => CarForSalePost());
+                        },
+                        child: Container(
+                          width: size.width,
+                          height: size.height * 0.06,
+                          margin: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(15),
+                            color: Colors.white,
+                          ),
+                          alignment: Alignment.center,
+                          child: const Text(
+                            "Car for sale",
+                            style: TextStyle(
+                              color: secondaryColor,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const Gap(5),
+                    Visibility(
+                      visible: editProfileController
+                                  .profile.value.service?.serviceTypeId ==
+                              null ||
+                          editProfileController
+                                  .profile.value.service?.serviceTypeId ==
+                              4,
+                      child: GestureDetector(
+                        onTap: () {
+                          Get.to(() => SpareParts());
+                        },
+                        child: Container(
+                          width: size.width,
+                          height: size.height * 0.06,
+                          margin: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(15),
+                            color: Colors.white,
+                          ),
+                          alignment: Alignment.center,
+                          child: const Text(
+                            "Spare parts",
+                            style: TextStyle(
+                              color: secondaryColor,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const Gap(5),
+                    Visibility(
+                      visible: editProfileController
+                                  .profile.value.service?.serviceTypeId ==
+                              null ||
+                          editProfileController
+                                  .profile.value.service?.serviceTypeId ==
+                              5,
+                      child: GestureDetector(
+                        onTap: () {
+                          Get.to(() => WorkshopPostScreen());
+                        },
+                        child: Container(
+                          width: size.width,
+                          height: size.height * 0.06,
+                          margin: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(15),
+                            color: Colors.white,
+                          ),
+                          alignment: Alignment.center,
+                          child: const Text(
+                            "Workshops",
+                            style: TextStyle(
+                              color: secondaryColor,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const Gap(5),
+                    Visibility(
+                      visible: editProfileController
+                                  .profile.value.service?.serviceTypeId ==
+                              null ||
+                          editProfileController
+                                  .profile.value.service?.serviceTypeId ==
+                              3,
+                      child: GestureDetector(
+                        onTap: () {
+                          Get.to(() => RoadAssistant());
+                        },
+                        child: Container(
+                          width: size.width,
+                          height: size.height * 0.06,
+                          margin: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(15),
+                            color: Colors.white,
+                          ),
+                          alignment: Alignment.center,
+                          child: const Text(
+                            "Road assistant",
+                            style: TextStyle(
+                              color: secondaryColor,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const Gap(5),
+                    Visibility(
+                      visible: editProfileController
+                                  .profile.value.service?.serviceTypeId ==
+                              null ||
+                          editProfileController
+                                  .profile.value.service?.serviceTypeId ==
+                              2,
+                      child: GestureDetector(
+                        onTap: () {
+                          Get.offAll(() => CarsOfRentalPost());
+                        },
+                        child: Container(
+                          width: size.width,
+                          height: size.height * 0.06,
+                          margin: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(15),
+                            color: Colors.white,
+                          ),
+                          alignment: Alignment.center,
+                          child: const Text(
+                            "Cars Rental",
+                            style: TextStyle(
+                              color: secondaryColor,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-                alignment: Alignment.center,
-                child: const Text(
-                  "Car for sale",
-                  style: TextStyle(
-                    color: secondaryColor,
-                    fontSize: 14,
-                  ),
-                ),
-              ),
-            ),
-            const Gap(5),
-            GestureDetector(
-              onTap: () {
-                Get.to(() => SpareParts());
-              },
-              child: Container(
-                width: size.width,
-                height: size.height * 0.06,
-                margin: const EdgeInsets.all(6),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(15),
-                  color: Colors.white,
-                ),
-                alignment: Alignment.center,
-                child: const Text(
-                  "Spare parts",
-                  style: TextStyle(
-                    color: secondaryColor,
-                    fontSize: 14,
-                  ),
-                ),
-              ),
-            ),
-            const Gap(5),
-            GestureDetector(
-              onTap: () {
-                Get.to(() => WorkshopPostScreen());
-              },
-              child: Container(
-                width: size.width,
-                height: size.height * 0.06,
-                margin: const EdgeInsets.all(6),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(15),
-                  color: Colors.white,
-                ),
-                alignment: Alignment.center,
-                child: const Text(
-                  "Workshops",
-                  style: TextStyle(
-                    color: secondaryColor,
-                    fontSize: 14,
-                  ),
-                ),
-              ),
-            ),
-            const Gap(5),
-            GestureDetector(
-              onTap: () {
-                Get.to(() => RoadAssistant());
-              },
-              child: Container(
-                width: size.width,
-                height: size.height * 0.06,
-                margin: const EdgeInsets.all(6),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(15),
-                  color: Colors.white,
-                ),
-                alignment: Alignment.center,
-                child: const Text(
-                  "Road assistant",
-                  style: TextStyle(
-                    color: secondaryColor,
-                    fontSize: 14,
-                  ),
-                ),
-              ),
-            ),
-            const Gap(5),
-            GestureDetector(
-              onTap: () {
-                Get.offAll(() => CarsOfRentalPost());
-              },
-              child: Container(
-                width: size.width,
-                height: size.height * 0.06,
-                margin: const EdgeInsets.all(6),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(15),
-                  color: Colors.white,
-                ),
-                alignment: Alignment.center,
-                child: const Text(
-                  "Cars Renal",
-                  style: TextStyle(
-                    color: secondaryColor,
-                    fontSize: 14,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      )),
+              )),
+      ),
     );
   }
 }

@@ -283,57 +283,66 @@ class CarsOfRentalPost extends StatelessWidget {
                               ),
                             ),
                             const Gap(10),
-                            SizedBox(
-                              width: size.width,
-                              height: size.height * 0.050,
-                              child: ElevatedButton(
-                                style: btnStyle.copyWith(
-                                  backgroundColor: MaterialStateProperty.all(
-                                    const Color(0xff004ABC),
-                                  ),
-                                ),
-                                onPressed: () {
-                                  if (desc.text.isEmpty) {
-                                    showError('يرجى ادخال التفاصيل ');
-                                  } else if (price.text.isEmpty) {
-                                    showError('يرجى ادخال السعر ');
-                                  } else if (carsForRentalController
-                                          .activeBrand.value.id ==
-                                      null) {
-                                    showError('يرجى اختيار البراند');
-                                  } else if (carsForRentalController
-                                          .activeModel.value.id ==
-                                      null) {
-                                    showError('يرجى اختيار الموديل');
-                                  } else if (carsForRentalController
-                                      .per.value.isEmpty) {
-                                    showError('يرجى التئكد من البيانات');
-                                  } else {
-                                    carsForRentalController.postData(
-                                        desc.text,
-                                        int.parse(price.text),
-                                        int.parse(year.text),
-                                        color.text);
-                                  }
-                                },
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  textBaseline: TextBaseline.ideographic,
-                                  crossAxisAlignment: CrossAxisAlignment.end,
-                                  children: const [
-                                    Text(
-                                      'POST',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 18,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            )
                           ],
                         ),
+                ),
+                Gap(10),
+                SizedBox(
+                  width: size.width,
+                  height: size.height * 0.050,
+                  child: Obx(() => carsForRentalController.sending.value
+                      ? Center(
+                          child: CircularProgressIndicator(
+                            color: secondaryColor,
+                          ),
+                        )
+                      : ElevatedButton(
+                          style: btnStyle.copyWith(
+                            backgroundColor: MaterialStateProperty.all(
+                              const Color(0xff004ABC),
+                            ),
+                          ),
+                          onPressed: () {
+                            if (desc.text.isEmpty) {
+                              showError('يرجى ادخال التفاصيل ');
+                            } else if (price.text.isEmpty) {
+                              showError('يرجى ادخال السعر ');
+                            } else if (carsForRentalController
+                                    .activeBrand.value.id ==
+                                null) {
+                              showError('يرجى اختيار البراند');
+                            } else if (carsForRentalController
+                                    .activeModel.value.id ==
+                                null) {
+                              showError('يرجى اختيار الموديل');
+                            } else if (carsForRentalController
+                                .per.value.isEmpty) {
+                              showError('يرجى التئكد من البيانات');
+                            } else if (carsForRentalController.files.isEmpty) {
+                              showError('يرجى رفع صور الحدمة');
+                            } else {
+                              carsForRentalController.postData(
+                                  desc.text,
+                                  int.parse(price.text),
+                                  int.parse(year.text),
+                                  color.text);
+                            }
+                          },
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            textBaseline: TextBaseline.ideographic,
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: const [
+                              Text(
+                                'POST',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 18,
+                                ),
+                              ),
+                            ],
+                          ),
+                        )),
                 )
               ],
             ),

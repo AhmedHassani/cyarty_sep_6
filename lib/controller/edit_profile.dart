@@ -49,6 +49,8 @@ class EditProfileController extends GetxController {
   Rx<TextEditingController> addressController = TextEditingController().obs;
 
   RxList<File> files = <File>[].obs;
+
+  RxList<Profile.Images> images = <Profile.Images>[].obs;
   @override
   void onInit() {
     super.onInit();
@@ -103,6 +105,10 @@ class EditProfileController extends GetxController {
             Profile.Profile.fromJson(r.data['data']).service!.address ?? '';
         descController.value.text =
             Profile.Profile.fromJson(r.data['data']).service!.description ?? '';
+        for (var element
+            in Profile.Profile.fromJson(r.data['data']).service!.images!) {
+          images.add(element);
+        }
       }
     });
   }
@@ -184,6 +190,17 @@ class EditProfileController extends GetxController {
   }
 
   updateCustomerProfileData() {}
+
+  removeImage(int id, int index) async {
+    final result = await profileRepository.deleteServiceImage(id);
+
+    result.fold((l) {}, (r) {
+      images.removeAt(index);
+
+      Get.back();
+      showSuccess('تم حذف الصورة بنجاح!');
+    });
+  }
 
   updateProfileData() async {
     UserResult userResult = users.get('user');

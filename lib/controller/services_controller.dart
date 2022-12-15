@@ -6,7 +6,14 @@ class ServicesController extends GetxController {
   RxList<Services> services = <Services>[].obs;
   RxList<Services> filteredservices = <Services>[].obs;
 
-  RxList<String> categories = ['All'].obs;
+  RxList<String> categories = [
+    'All',
+    'Cars For Sale',
+    'Cars Rental',
+    'Road Assistance',
+    'Spare parts',
+    'Workshops'
+  ].obs;
 
   RxString filter = 'All'.obs;
   @override
@@ -42,10 +49,6 @@ class ServicesController extends GetxController {
         for (var element in results) {
           services.add(Services.fromMap(element));
           filteredservices.add(Services.fromMap(element));
-          if (!categories
-              .contains(Services.fromMap(element).service_type.name)) {
-            categories.add(Services.fromMap(element).service_type.name);
-          }
         }
         services.value = services.toSet().toList();
       }

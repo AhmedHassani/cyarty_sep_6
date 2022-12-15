@@ -18,6 +18,7 @@ class SparePartController extends GetxController {
   Rx<Models> activeModel = Models().obs;
 
   RxString status = ''.obs;
+  RxBool sending = false.obs;
   @override
   void onInit() {
     fetchBrands();
@@ -71,15 +72,24 @@ class SparePartController extends GetxController {
   postData(
     String content,
     int price,
-  
     int yearFrom,
     int yearTo,
   ) async {
-    final result = await postRepository.postSparePart(content, price, status.value,
-        activeBrand.value.id!, activeModel.value.id!, yearFrom, yearTo, files);
+    sending.value = true;
+    final result = await postRepository.postSparePart(
+        content,
+        price,
+        status.value,
+        activeBrand.value.id!,
+        activeModel.value.id!,
+        yearFrom,
+        yearTo,
+        files);
     result.fold((l) {
+      sending.value = false;
       print(l);
     }, (r) {
+      sending.value = false;
       showSuccess('تم اضافة المنشور بنجاح ');
       Get.offAll(() => TapsPage());
     });

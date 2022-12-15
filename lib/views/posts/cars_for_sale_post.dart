@@ -244,62 +244,67 @@ class CarForSalePost extends StatelessWidget {
                               ),
                             ),
                             const Gap(10),
-                            SizedBox(
-                              width: size.width,
-                              height: size.height * 0.050,
-                              child: ElevatedButton(
-                                style: btnStyle.copyWith(
-                                  backgroundColor: MaterialStateProperty.all(
-                                    const Color(0xff004ABC),
-                                  ),
-                                ),
-                                onPressed: () {
-                                  if (desc.text.isEmpty) {
-                                    showError('يرجى ادخال التفاصيل ');
-                                  } else if (price.text.isEmpty) {
-                                    showError('يرجى ادخال السعر ');
-                                  } else if (carForSaleController
-                                          .activeBrand.value.id ==
-                                      null) {
-                                    showError('يرجى اختيار البراند');
-                                  } else if (carForSaleController
-                                          .activeModel.value.id ==
-                                      null) {
-                                    showError('يرجى اختيار الموديل');
-                                  } else if (year.text.isNotEmpty &&
-                                      int.parse(year.text) < 1900) {
-                                    showError('يرجى التئكد من بيانات السنة ');
-                                  } else {
-                                    carForSaleController.postData(
-                                        desc.text,
-                                        int.parse(price.text),
-                                        int.parse(year.text.isEmpty
-                                            ? '0'
-                                            : year.text),
-                                        color.text,
-                                        int.parse(distance.text.isEmpty
-                                            ? '0'
-                                            : distance.text));
-                                  }
-                                },
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  textBaseline: TextBaseline.ideographic,
-                                  crossAxisAlignment: CrossAxisAlignment.end,
-                                  children: const [
-                                    Text(
-                                      'POST',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 18,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            )
                           ],
                         ),
+                ),
+                Gap(10),
+                SizedBox(
+                  width: size.width,
+                  height: size.height * 0.050,
+                  child: Obx(() => carForSaleController.sending.value
+                      ? Center(
+                          child:
+                              CircularProgressIndicator(color: secondaryColor),
+                        )
+                      : ElevatedButton(
+                          style: btnStyle.copyWith(
+                            backgroundColor: MaterialStateProperty.all(
+                              const Color(0xff004ABC),
+                            ),
+                          ),
+                          onPressed: () {
+                            if (desc.text.isEmpty) {
+                              showError('يرجى ادخال التفاصيل ');
+                            } else if (price.text.isEmpty) {
+                              showError('يرجى ادخال السعر ');
+                            } else if (carForSaleController
+                                    .activeBrand.value.id ==
+                                null) {
+                              showError('يرجى اختيار البراند');
+                            } else if (carForSaleController
+                                    .activeModel.value.id ==
+                                null) {
+                              showError('يرجى اختيار الموديل');
+                            } else if (year.text.isNotEmpty &&
+                                int.parse(year.text) < 1900) {
+                              showError('يرجى التئكد من بيانات السنة ');
+                            } else {
+                              carForSaleController.postData(
+                                  desc.text,
+                                  int.parse(price.text),
+                                  int.parse(
+                                      year.text.isEmpty ? '0' : year.text),
+                                  color.text,
+                                  int.parse(distance.text.isEmpty
+                                      ? '0'
+                                      : distance.text));
+                            }
+                          },
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            textBaseline: TextBaseline.ideographic,
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: const [
+                              Text(
+                                'POST',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 18,
+                                ),
+                              ),
+                            ],
+                          ),
+                        )),
                 )
               ],
             ),

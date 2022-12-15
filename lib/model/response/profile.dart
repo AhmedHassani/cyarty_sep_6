@@ -195,12 +195,14 @@ class Service {
 }
 
 class Images {
+  int? id;
   String? imagePath;
   int? serviceId;
 
-  Images({this.imagePath, this.serviceId});
+  Images({this.id, this.imagePath, this.serviceId});
 
   Images.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
     imagePath = json['image_path'];
     serviceId = json['service_id'];
   }

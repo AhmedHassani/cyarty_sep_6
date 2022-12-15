@@ -16,6 +16,8 @@ class CarForSaleController extends GetxController {
   RxList<Models> models = <Models>[].obs;
   Rx<Brand> activeBrand = Brand().obs;
   Rx<Models> activeModel = Models().obs;
+
+  RxBool sending = false.obs;
   @override
   void onInit() {
     fetchBrands();
@@ -68,6 +70,7 @@ class CarForSaleController extends GetxController {
     String color,
     int distance,
   ) async {
+    sending.value = true;
     final result = await postRepository.postCarForSale(
         content,
         price,
@@ -78,8 +81,10 @@ class CarForSaleController extends GetxController {
         distance,
         files);
     result.fold((l) {
+      sending.value = false;
       print(l);
     }, (r) {
+      sending.value = false;
       print(r);
       showSuccess('تم اضافة المنشور بنجاح ');
       Get.offAll(() => TapsPage());

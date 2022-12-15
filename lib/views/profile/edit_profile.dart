@@ -12,6 +12,8 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
+import 'package:quickalert/models/quickalert_type.dart';
+import 'package:quickalert/widgets/quickalert_dialog.dart';
 
 class EditProfile extends StatelessWidget {
   @override
@@ -343,21 +345,90 @@ class EditProfile extends StatelessWidget {
                               ),
                             ),
                             const Gap(10),
-                            ListView.builder(
-                              itemCount: editProfileController
-                                  .profile.value.images?.length,
-                              shrinkWrap: true,
-                              itemBuilder: (context, index) {
-                                return Container(
-                                  decoration: BoxDecoration(
-                                      image: DecorationImage(
-                                          image: NetworkImage(getImage(
-                                              editProfileController.profile
-                                                      .value.images![index]
-                                                  ['image_path'])))),
-                                );
-                              },
+                            Visibility(
+                              visible:
+                                  editProfileController.profile.value.type ==
+                                      "vendor",
+                              child: Obx(() => editProfileController
+                                      .profile.value.service!.images!.isNotEmpty
+                                  ? SizedBox(
+                                      height: size.height * 0.2,
+                                      child: ListView.builder(
+                                        itemCount:
+                                            editProfileController.images.length,
+                                        shrinkWrap: true,
+                                        scrollDirection: Axis.horizontal,
+                                        itemBuilder: (context, index) {
+                                          return Container(
+                                            width: size.width * 0.45,
+                                            padding: const EdgeInsets.all(8),
+                                            child: Stack(
+                                              fit: StackFit.passthrough,
+                                              children: [
+                                                FittedBox(
+                                                  fit: BoxFit.fill,
+                                                  child: ClipRRect(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            25),
+                                                    child: Image.network(
+                                                      getImage(
+                                                        editProfileController
+                                                            .images[index]
+                                                            .imagePath!,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                                Container(
+                                                  color: Colors.black
+                                                      .withOpacity(0.3),
+                                                ),
+                                                Align(
+                                                  alignment: Alignment.topRight,
+                                                  child: Padding(
+                                                    padding:
+                                                        const EdgeInsets.all(
+                                                            8.0),
+                                                    child: GestureDetector(
+                                                      onTap: () {
+                                                        QuickAlert.show(
+                                                          context: context,
+                                                          type: QuickAlertType
+                                                              .confirm,
+                                                          text:
+                                                              'هل انت متئكد من حذف الصورة؟',
+                                                          confirmBtnText: 'نعم',
+                                                          cancelBtnText: 'كلا',
+                                                          confirmBtnColor:
+                                                              Colors.green,
+                                                          onConfirmBtnTap: () {
+                                                            editProfileController
+                                                                .removeImage(
+                                                                    editProfileController
+                                                                        .images[
+                                                                            index]
+                                                                        .id!,index);
+                                                          },
+                                                        );
+                                                      },
+                                                      child: Icon(
+                                                        Icons.delete,
+                                                        size: 24,
+                                                        color: Colors.redAccent,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                )
+                                              ],
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    )
+                                  : Container()),
                             ),
+                            Gap(10),
                             Visibility(
                               visible:
                                   editProfileController.profile.value.type ==

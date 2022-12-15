@@ -1,4 +1,6 @@
+import 'package:alice/alice.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_phone_direct_caller/flutter_phone_direct_caller.dart';
 import 'package:intl/intl.dart';
 
 const primaryColor = Color(0xff252B32);
@@ -30,3 +32,14 @@ const SETTINGS = 'settings';
 String getImage(String path) {
   return image_url + path;
 }
+
+callNumber(String number) async{
+  await FlutterPhoneDirectCaller.callNumber(number);
+}
+
+final alice = Alice(
+      showNotification: true,
+      showInspectorOnShake: true,
+      darkTheme: false,
+      maxCallsCount: 1000,
+    );

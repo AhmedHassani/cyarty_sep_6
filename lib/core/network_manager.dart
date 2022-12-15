@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:cyarty/config/constant.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_smart_retry/dio_smart_retry.dart';
@@ -13,6 +15,7 @@ class Network {
   );
 
   static Future<void> initializeInterceptors() async {
+    dio.interceptors.add(alice.getDioInterceptor());
     dio.interceptors.add(InterceptorsWrapper(
       onRequest: (request, handler) async {
         Box tokenBox = Get.find<Box>(tag: TOKEN);
@@ -40,6 +43,7 @@ class Network {
         print(error.requestOptions.baseUrl);
         print(error.requestOptions.path);
         print(error.response);
+        print(jsonEncode(error.requestOptions.data));
         return handler.next(error); //continue
       },
     ));

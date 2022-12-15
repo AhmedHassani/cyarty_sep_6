@@ -9,7 +9,7 @@ import 'package:image_picker/image_picker.dart';
 
 class RoadAssistantController extends GetxController {
   RxList<File> files = <File>[].obs;
-
+  RxBool sending = false.obs;
   Future uploadImages() async {
     try {
       List<XFile> images = await ImagePicker().pickMultiImage();
@@ -27,11 +27,15 @@ class RoadAssistantController extends GetxController {
   }
 
   postData(String content, int price) async {
+    sending.value = true;
     final result =
         await postRepository.postRoadAssistant(content, price, files);
 
-    result.fold((l) {}, (r) {
-         showSuccess('تم اضافة المنشور بنجاح ');
+    result.fold((l) {
+      sending.value = false;
+    }, (r) {
+      sending.value = false;
+      showSuccess('تم اضافة المنشور بنجاح ');
       Get.offAll(() => TapsPage());
     });
   }

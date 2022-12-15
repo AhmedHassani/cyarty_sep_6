@@ -277,64 +277,73 @@ class SpareParts extends StatelessWidget {
                               ),
                             ),
                             const Gap(10),
-                            SizedBox(
-                              width: size.width,
-                              height: size.height * 0.050,
-                              child: ElevatedButton(
-                                style: btnStyle.copyWith(
-                                  backgroundColor: MaterialStateProperty.all(
-                                    const Color(0xff004ABC),
-                                  ),
-                                ),
-                                onPressed: () {
-                                  if (_desc.text.isEmpty) {
-                                    showError('يرجى ادخال التفاصيل ');
-                                  } else if (_price.text.isEmpty) {
-                                    showError('يرجى ادخال السعر ');
-                                  } else if (sparePartController
-                                          .activeBrand.value.id ==
-                                      null) {
-                                    showError('يرجى اختيار البراند');
-                                  } else if (sparePartController
-                                          .activeModel.value.id ==
-                                      null) {
-                                    showError('يرجى اختيار الموديل');
-                                  } else if (_yearFrom.text.isNotEmpty &&
-                                      int.parse(_yearFrom.text) < 1900) {
-                                    showError('يرجى التئكد من بيانات السنة ');
-                                  } else if (_yearTo.text.isNotEmpty &&
-                                      int.parse(_yearTo.text) < 1900) {
-                                    showError('يرجى التئكد من بيانات السنة ');
-                                  } else {
-                                    sparePartController.postData(
-                                        _desc.text,
-                                        int.parse(_price.text),
-                                        int.parse(_yearFrom.text.isEmpty
-                                            ? '0'
-                                            : _yearFrom.text),
-                                        int.parse(_yearTo.text.isEmpty
-                                            ? '0'
-                                            : _yearTo.text));
-                                  }
-                                },
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  textBaseline: TextBaseline.ideographic,
-                                  crossAxisAlignment: CrossAxisAlignment.end,
-                                  children: const [
-                                    Text(
-                                      'POST',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 18,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            )
                           ],
                         ),
+                ),
+                Gap(10),
+                SizedBox(
+                  width: size.width,
+                  height: size.height * 0.050,
+                  child: Obx(() => sparePartController.sending.value
+                      ? const Center(
+                          child: CircularProgressIndicator(
+                            color: secondaryColor,
+                          ),
+                        )
+                      : ElevatedButton(
+                          style: btnStyle.copyWith(
+                            backgroundColor: MaterialStateProperty.all(
+                              const Color(0xff004ABC),
+                            ),
+                          ),
+                          onPressed: () {
+                            if (_desc.text.isEmpty) {
+                              showError('يرجى ادخال التفاصيل ');
+                            } else if (_price.text.isEmpty) {
+                              showError('يرجى ادخال السعر ');
+                            } else if (sparePartController
+                                    .activeBrand.value.id ==
+                                null) {
+                              showError('يرجى اختيار البراند');
+                            } else if (sparePartController
+                                    .activeModel.value.id ==
+                                null) {
+                              showError('يرجى اختيار الموديل');
+                            } else if (_yearFrom.text.isNotEmpty &&
+                                int.parse(_yearFrom.text) < 1900) {
+                              showError('يرجى التئكد من بيانات السنة ');
+                            } else if (_yearTo.text.isNotEmpty &&
+                                int.parse(_yearTo.text) < 1900) {
+                              showError('يرجى التئكد من بيانات السنة ');
+                            } else if (sparePartController.files.isEmpty) {
+                              showError('يرجى اختيار بعض الصور');
+                            } else {
+                              sparePartController.postData(
+                                  _desc.text,
+                                  int.parse(_price.text),
+                                  int.parse(_yearFrom.text.isEmpty
+                                      ? '0'
+                                      : _yearFrom.text),
+                                  int.parse(_yearTo.text.isEmpty
+                                      ? '0'
+                                      : _yearTo.text));
+                            }
+                          },
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            textBaseline: TextBaseline.ideographic,
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: const [
+                              Text(
+                                'POST',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 18,
+                                ),
+                              ),
+                            ],
+                          ),
+                        )),
                 )
               ],
             ),

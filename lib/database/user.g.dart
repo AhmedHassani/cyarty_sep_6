@@ -22,13 +22,14 @@ class UserResultAdapter extends TypeAdapter<UserResult> {
       type: fields[2] as String,
       phone: fields[4] as String,
       token: fields[3] as String,
+      service_type: fields[5] as String,
     );
   }
 
   @override
   void write(BinaryWriter writer, UserResult obj) {
     writer
-      ..writeByte(5)
+      ..writeByte(6)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -38,7 +39,9 @@ class UserResultAdapter extends TypeAdapter<UserResult> {
       ..writeByte(3)
       ..write(obj.token)
       ..writeByte(4)
-      ..write(obj.phone);
+      ..write(obj.phone)
+      ..writeByte(5)
+      ..write(obj.service_type);
   }
 
   @override

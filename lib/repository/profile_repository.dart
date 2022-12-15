@@ -19,6 +19,18 @@ class ProfileRepository {
     }
   }
 
+  Future<Either<Failure, Response>> deleteServiceImage(int id) async {
+    try {
+      final response = await Network.dio.delete('services/images/$id');
+      return Right(response);
+    } on DioError catch (e) {
+      return Left(Failure(
+          message: e.response!.data['user_message'],
+          errors: {'error': e.response!.data['message']},
+          statusCode: e.response!.statusCode.toString()));
+    }
+  }
+
   Future<Either<Failure, Response>> fetchUser(int id) async {
     try {
       final response = await Network.dio.get('users/$id');

@@ -3,6 +3,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/posts_controller.dart';
 import 'package:cyarty/model/response/post.dart';
+import 'package:cyarty/views/comment/comments.dart';
 import 'package:cyarty/views/comment/post_comment.dart';
 
 import 'package:cyarty/views/widgets/custom_drawer.dart';
@@ -17,6 +18,16 @@ class PostsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     PostsController postsController =
         Get.put<PostsController>(PostsController());
+
+    GlobalKey _formKey = GlobalKey<FormState>();
+    final _searchEditingController = TextEditingController();
+
+    final _border = OutlineInputBorder(
+      borderSide: const BorderSide(width: 0, color: Colors.transparent),
+      borderRadius: BorderRadius.circular(
+        15,
+      ),
+    );
     final size = MediaQuery.of(context).size;
     // TODO: implement build
     return Scaffold(
@@ -43,6 +54,140 @@ class PostsPage extends StatelessWidget {
                           children: [
                             TopBar(),
                             const Gap(25),
+                            SizedBox(
+                              width: size.width,
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    flex: 5,
+                                    child: Form(
+                                      key: _formKey,
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: SizedBox(
+                                          height: size.height * 0.05,
+                                          child: TextFormField(
+                                            controller:
+                                                _searchEditingController,
+                                            decoration: InputDecoration(
+                                              border: _border,
+                                              filled: true,
+                                              fillColor: Colors.white,
+                                              enabledBorder: _border,
+                                              errorBorder: _border,
+                                              focusedBorder: _border,
+                                              disabledBorder: _border,
+                                              hintText: 'Search',
+                                              prefixIcon: const Icon(
+                                                FontAwesomeIcons.search,
+                                                size: 18,
+                                              ),
+                                              suffixIcon: Obx(() =>
+                                                  postsController
+                                                          .searchClose.value
+                                                      ? Container(
+                                                          width: 0,
+                                                        )
+                                                      : IconButton(
+                                                          onPressed: () {
+                                                            postsController
+                                                                .clearSearch();
+                                                            _searchEditingController
+                                                                .text = '';
+                                                          },
+                                                          icon: Icon(
+                                                              FontAwesomeIcons
+                                                                  .close))),
+                                              labelStyle: const TextStyle(
+                                                color: Colors.grey,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: GestureDetector(
+                                      onTap: () {
+                                        postsController.searchPost(
+                                            _searchEditingController.text);
+                                        print(_searchEditingController.text);
+                                      },
+                                      child: Container(
+                                        height: size.height * 0.05,
+                                        width: size.width * 0.006,
+                                        decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            borderRadius:
+                                                BorderRadius.circular(12)),
+                                        child: const Icon(
+                                          FontAwesomeIcons.search,
+                                        ),
+                                      ),
+                                    ),
+                                  )
+                                ],
+                              ),
+                            ),
+                            Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 8),
+                              child: Text(
+                                'SERVICES',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ),
+                            const Gap(5),
+                            Obx(() => SizedBox(
+                                  height: size.height * 0.06,
+                                  child: ListView.builder(
+                                    scrollDirection: Axis.horizontal,
+                                    shrinkWrap: true,
+                                    itemCount:
+                                        postsController.categories.length,
+                                    itemBuilder: (context, index) {
+                                      return GestureDetector(
+                                          onTap: () {
+                                            postsController.setFilter(
+                                                postsController
+                                                    .categories[index]);
+                                          },
+                                          child: Obx(
+                                            () => Container(
+                                              margin: const EdgeInsets.all(8),
+                                              padding: const EdgeInsets.all(8),
+                                              alignment: Alignment.center,
+                                              decoration: BoxDecoration(
+                                                color: postsController
+                                                            .filter.value ==
+                                                        postsController
+                                                            .categories[index]
+                                                    ? const Color(0xff004ABC)
+                                                    : Colors.white,
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
+                                              ),
+                                              child: Text(
+                                                postsController
+                                                    .categories[index],
+                                                style: TextStyle(
+                                                    color: postsController
+                                                                .filter.value ==
+                                                            postsController
+                                                                    .categories[
+                                                                index]
+                                                        ? Colors.white
+                                                        : Colors.black),
+                                              ),
+                                            ),
+                                          ));
+                                    },
+                                  ),
+                                )),
+                            Gap(10),
                             ListView.separated(
                               physics: NeverScrollableScrollPhysics(),
                               shrinkWrap: true,
@@ -149,34 +294,39 @@ class PostsPage extends StatelessWidget {
                                                       CrossAxisAlignment.end,
                                                   children: [
                                                     Icon(Icons.adaptive.more),
-                                                    Gap(4),
-                                                    Container(
-                                                      height: 30,
-                                                      width: post.serviceType!
-                                                              .name!.length *
-                                                          9,
-                                                      padding:
-                                                          const EdgeInsets.only(
-                                                        right: 6,
-                                                        left: 6,
-                                                      ),
-                                                      decoration: BoxDecoration(
-                                                        color:
-                                                            Color(0xffEFF3F8),
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(
-                                                          15,
+                                                    const Gap(4),
+                                                    Expanded(
+                                                      child: Container(
+                                                        height: 30,
+                                                        width: post.serviceType!
+                                                                .name!.length *
+                                                            9,
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .only(
+                                                          right: 6,
+                                                          left: 6,
                                                         ),
-                                                      ),
-                                                      alignment:
-                                                          Alignment.center,
-                                                      child: Text(
-                                                        post.serviceType!.name!,
-                                                        style: const TextStyle(
-                                                            fontSize: 11,
-                                                            color: Color(
-                                                                0xff252B32)),
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          color:
+                                                              Color(0xffEFF3F8),
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(
+                                                            15,
+                                                          ),
+                                                        ),
+                                                        alignment:
+                                                            Alignment.center,
+                                                        child: Text(
+                                                          post.serviceType!
+                                                              .name!,
+                                                          style: const TextStyle(
+                                                              fontSize: 11,
+                                                              color: Color(
+                                                                  0xff252B32)),
+                                                        ),
                                                       ),
                                                     ),
                                                   ],
@@ -203,190 +353,375 @@ class PostsPage extends StatelessWidget {
                                         const Gap(5),
                                         Expanded(
                                           flex: 6,
-                                          child: CarouselSlider(
-                                            items: post.images!
-                                                .map(
-                                                  (e) =>
-                                                      e.imagePath == null ||
-                                                              e.imagePath!
-                                                                  .contains(
-                                                                      'png') ||
-                                                              e.imagePath!
-                                                                  .contains(
-                                                                      'jpg') ||
-                                                              e.imagePath!
-                                                                  .contains(
-                                                                      'jpeg')
-                                                          ? LayoutBuilder(
-                                                              builder: (context,
-                                                                  constraint) {
-                                                              return Container(
-                                                                color: Colors
-                                                                    .indigo,
-                                                                height: constraint
-                                                                    .maxHeight,
-                                                                child: Stack(
-                                                                  fit: StackFit
-                                                                      .expand,
-                                                                  children: [
-                                                                    Container(
-                                                                      color: Colors
-                                                                          .black,
-                                                                      width: double
-                                                                          .infinity,
-                                                                      child:
-                                                                          CachedNetworkImage(
-                                                                        imageUrl:
-                                                                            getImage(
-                                                                          e.imagePath!,
-                                                                        ),
-                                                                        height:
-                                                                            constraint.maxHeight,
-                                                                        fit: BoxFit
-                                                                            .cover,
-                                                                      ),
-                                                                    ),
-                                                                    Container(
-                                                                      color: Colors
-                                                                          .black
-                                                                          .withOpacity(
-                                                                        0.2,
-                                                                      ),
-                                                                    ),
-                                                                    Padding(
-                                                                      padding:
-                                                                          const EdgeInsets.all(
-                                                                              8.0),
-                                                                      child:
-                                                                          Align(
-                                                                        alignment:
-                                                                            Alignment.topRight,
-                                                                        child:
-                                                                            Container(
-                                                                          height:
-                                                                              30,
-                                                                          width:
-                                                                              post.price!.length * 9,
-                                                                          padding:
-                                                                              const EdgeInsets.all(6),
-                                                                          decoration:
-                                                                              BoxDecoration(
-                                                                            color:
-                                                                                Colors.white,
-                                                                            borderRadius:
-                                                                                BorderRadius.circular(
-                                                                              15,
-                                                                            ),
-                                                                          ),
-                                                                          alignment:
-                                                                              Alignment.center,
-                                                                          child:
-                                                                              Text(
-                                                                            '${oCcy.format(
-                                                                              double.parse(
-                                                                                post.price!,
-                                                                              ),
-                                                                            )} \$',
-                                                                            style:
-                                                                                const TextStyle(fontSize: 11, color: Colors.green),
-                                                                          ),
-                                                                        ),
-                                                                      ),
-                                                                    ),
-                                                                    Padding(
-                                                                      padding: const EdgeInsets
-                                                                              .all(
-                                                                          16.0),
-                                                                      child:
-                                                                          Align(
-                                                                        alignment:
-                                                                            Alignment.bottomCenter,
-                                                                        child:
-                                                                            Container(
-                                                                          height:
-                                                                              36,
-                                                                          width:
-                                                                              size.width * 0.8,
-                                                                          decoration:
-                                                                              const BoxDecoration(
-                                                                            color:
-                                                                                Colors.white,
-                                                                            borderRadius:
-                                                                                BorderRadius.only(
-                                                                              bottomLeft: Radius.circular(15),
-                                                                              bottomRight: Radius.circular(15),
-                                                                            ),
-                                                                          ),
-                                                                          alignment:
-                                                                              Alignment.center,
-                                                                          child:
-                                                                              Padding(
-                                                                            padding:
-                                                                                const EdgeInsets.symmetric(horizontal: 6),
-                                                                            child:
-                                                                                Row(
-                                                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                                                              children: [
-                                                                                Gap(5),
-                                                                                Icon(
-                                                                                  FontAwesomeIcons.solidMessage,
-                                                                                  color: Color(0xff252B32),
-                                                                                ),
-                                                                                Padding(
-                                                                                  padding: const EdgeInsets.all(6.0),
-                                                                                  child: VerticalDivider(
-                                                                                    color: Colors.black,
-                                                                                    thickness: 2,
-                                                                                  ),
-                                                                                ),
-                                                                                GestureDetector(
-                                                                                  onTap: () {},
-                                                                                  child: Icon(
-                                                                                    FontAwesomeIcons.phone,
-                                                                                  ),
-                                                                                ),
-                                                                                Padding(
-                                                                                  padding: const EdgeInsets.all(6.0),
-                                                                                  child: VerticalDivider(
-                                                                                    color: Colors.black,
-                                                                                    thickness: 2,
-                                                                                  ),
-                                                                                ),
-                                                                                Icon(
-                                                                                  FontAwesomeIcons.solidCommentDots,
-                                                                                  color: Color(0xff252B32),
-                                                                                ),
-                                                                                Gap(5),
-                                                                              ],
-                                                                            ),
-                                                                          ),
-                                                                        ),
-                                                                      ),
-                                                                    ),
-                                                                  ],
-                                                                ),
-                                                              );
-                                                            })
-                                                          : SizedBox(
-                                                              width: size.width,
-                                                              child:
-                                                                  Image.asset(
-                                                                'assets/images/car_parts.png',
-                                                                fit:
-                                                                    BoxFit.fill,
-                                                                width:
-                                                                    size.width,
+                                          child: post.images!.length == 1
+                                              ? LayoutBuilder(builder:
+                                                  (context, constraint) {
+                                                  return Stack(
+                                                    fit: StackFit.expand,
+                                                    children: [
+                                                      Container(
+                                                        color: Colors.black,
+                                                        width: double.infinity,
+                                                        child:
+                                                            CachedNetworkImage(
+                                                          imageUrl: getImage(
+                                                            post.images!.first
+                                                                .imagePath!,
+                                                          ),
+                                                          height: constraint
+                                                              .maxHeight,
+                                                          fit: BoxFit.cover,
+                                                        ),
+                                                      ),
+                                                      Container(
+                                                        color: Colors.black
+                                                            .withOpacity(
+                                                          0.2,
+                                                        ),
+                                                      ),
+                                                      Padding(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .all(8.0),
+                                                        child: Align(
+                                                          alignment: Alignment
+                                                              .topRight,
+                                                          child: Container(
+                                                            height: 30,
+                                                            width: post.price!
+                                                                    .length *
+                                                                11,
+                                                            padding:
+                                                                const EdgeInsets
+                                                                    .all(7),
+                                                            decoration:
+                                                                BoxDecoration(
+                                                              color:
+                                                                  Colors.white,
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                15,
                                                               ),
                                                             ),
-                                                )
-                                                .toList(),
-                                            options: CarouselOptions(
-                                              viewportFraction: 1.0,
-                                              enlargeCenterPage: false,
-                                              autoPlay: true,
-                                            ),
-                                          ),
+                                                            alignment: Alignment
+                                                                .center,
+                                                            child: Text(
+                                                              '${oCcy.format(
+                                                                double.parse(
+                                                                  post.price!,
+                                                                ),
+                                                              )} \$',
+                                                              style: const TextStyle(
+                                                                  fontSize: 11,
+                                                                  color: Colors
+                                                                      .green),
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      Padding(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .all(16.0),
+                                                        child: Align(
+                                                          alignment: Alignment
+                                                              .bottomCenter,
+                                                          child: Container(
+                                                            height: 36,
+                                                            width: size.width *
+                                                                0.8,
+                                                            decoration:
+                                                                const BoxDecoration(
+                                                              color:
+                                                                  Colors.white,
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .only(
+                                                                bottomLeft: Radius
+                                                                    .circular(
+                                                                        15),
+                                                                bottomRight:
+                                                                    Radius
+                                                                        .circular(
+                                                                            15),
+                                                              ),
+                                                            ),
+                                                            alignment: Alignment
+                                                                .center,
+                                                            child: Padding(
+                                                              padding: const EdgeInsets
+                                                                      .symmetric(
+                                                                  horizontal:
+                                                                      6),
+                                                              child: Row(
+                                                                mainAxisAlignment:
+                                                                    MainAxisAlignment
+                                                                        .spaceBetween,
+                                                                crossAxisAlignment:
+                                                                    CrossAxisAlignment
+                                                                        .center,
+                                                                children: [
+                                                                  Gap(5),
+                                                                  GestureDetector(
+                                                                    onTap: () {
+                                                                      Get.offAll(
+                                                                        () =>
+                                                                            CommentsPage(
+                                                                          id: post
+                                                                              .id!,
+                                                                        ),
+                                                                      );
+                                                                    },
+                                                                    child: Icon(
+                                                                      FontAwesomeIcons
+                                                                          .solidMessage,
+                                                                      color: Color(
+                                                                          0xff252B32),
+                                                                    ),
+                                                                  ),
+                                                                  Padding(
+                                                                    padding:
+                                                                        const EdgeInsets.all(
+                                                                            6.0),
+                                                                    child:
+                                                                        VerticalDivider(
+                                                                      color: Colors
+                                                                          .black,
+                                                                      thickness:
+                                                                          2,
+                                                                    ),
+                                                                  ),
+                                                                  GestureDetector(
+                                                                    onTap: () {
+                                                                      print(post
+                                                                          .user!
+                                                                          .phone);
+                                                                      callNumber(post
+                                                                          .user!
+                                                                          .phone!);
+                                                                    },
+                                                                    child: Icon(
+                                                                      FontAwesomeIcons
+                                                                          .phone,
+                                                                    ),
+                                                                  ),
+                                                                  Padding(
+                                                                    padding:
+                                                                        const EdgeInsets.all(
+                                                                            6.0),
+                                                                    child:
+                                                                        VerticalDivider(
+                                                                      color: Colors
+                                                                          .black,
+                                                                      thickness:
+                                                                          2,
+                                                                    ),
+                                                                  ),
+                                                                  Icon(
+                                                                    FontAwesomeIcons
+                                                                        .solidCommentDots,
+                                                                    color: Color(
+                                                                        0xff252B32),
+                                                                  ),
+                                                                  Gap(5),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  );
+                                                })
+                                              : CarouselSlider(
+                                                  items: post.images!
+                                                      .map(
+                                                        (e) => e.imagePath ==
+                                                                    null ||
+                                                                e.imagePath!
+                                                                    .contains(
+                                                                        'png') ||
+                                                                e.imagePath!
+                                                                    .contains(
+                                                                        'jpg') ||
+                                                                e.imagePath!
+                                                                    .contains(
+                                                                        'jpeg')
+                                                            ? LayoutBuilder(
+                                                                builder: (context,
+                                                                    constraint) {
+                                                                return Container(
+                                                                  color: Colors
+                                                                      .indigo,
+                                                                  height: constraint
+                                                                      .maxHeight,
+                                                                  child: Stack(
+                                                                    fit: StackFit
+                                                                        .expand,
+                                                                    children: [
+                                                                      Container(
+                                                                        color: Colors
+                                                                            .black,
+                                                                        width: double
+                                                                            .infinity,
+                                                                        child:
+                                                                            CachedNetworkImage(
+                                                                          imageUrl:
+                                                                              getImage(
+                                                                            e.imagePath!,
+                                                                          ),
+                                                                          height:
+                                                                              constraint.maxHeight,
+                                                                          fit: BoxFit
+                                                                              .cover,
+                                                                        ),
+                                                                      ),
+                                                                      Container(
+                                                                        color: Colors
+                                                                            .black
+                                                                            .withOpacity(
+                                                                          0.2,
+                                                                        ),
+                                                                      ),
+                                                                      Padding(
+                                                                        padding:
+                                                                            const EdgeInsets.all(8.0),
+                                                                        child:
+                                                                            Align(
+                                                                          alignment:
+                                                                              Alignment.topRight,
+                                                                          child:
+                                                                              Container(
+                                                                            height:
+                                                                                30,
+                                                                            width:
+                                                                                post.price!.length * 11,
+                                                                            padding:
+                                                                                const EdgeInsets.all(7),
+                                                                            decoration:
+                                                                                BoxDecoration(
+                                                                              color: Colors.white,
+                                                                              borderRadius: BorderRadius.circular(
+                                                                                15,
+                                                                              ),
+                                                                            ),
+                                                                            alignment:
+                                                                                Alignment.center,
+                                                                            child:
+                                                                                Text(
+                                                                              '${oCcy.format(
+                                                                                double.parse(
+                                                                                  post.price!,
+                                                                                ),
+                                                                              )} \$',
+                                                                              style: const TextStyle(fontSize: 11, color: Colors.green),
+                                                                            ),
+                                                                          ),
+                                                                        ),
+                                                                      ),
+                                                                      Padding(
+                                                                        padding:
+                                                                            const EdgeInsets.all(16.0),
+                                                                        child:
+                                                                            Align(
+                                                                          alignment:
+                                                                              Alignment.bottomCenter,
+                                                                          child:
+                                                                              Container(
+                                                                            height:
+                                                                                36,
+                                                                            width:
+                                                                                size.width * 0.8,
+                                                                            decoration:
+                                                                                const BoxDecoration(
+                                                                              color: Colors.white,
+                                                                              borderRadius: BorderRadius.only(
+                                                                                bottomLeft: Radius.circular(15),
+                                                                                bottomRight: Radius.circular(15),
+                                                                              ),
+                                                                            ),
+                                                                            alignment:
+                                                                                Alignment.center,
+                                                                            child:
+                                                                                Padding(
+                                                                              padding: const EdgeInsets.symmetric(horizontal: 6),
+                                                                              child: Row(
+                                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                                crossAxisAlignment: CrossAxisAlignment.center,
+                                                                                children: [
+                                                                                  Gap(5),
+                                                                                  GestureDetector(
+                                                                                    onTap: () {
+                                                                                      Get.offAll(
+                                                                                        () => CommentsPage(
+                                                                                          id: post.id!,
+                                                                                        ),
+                                                                                      );
+                                                                                    },
+                                                                                    child: Icon(
+                                                                                      FontAwesomeIcons.solidMessage,
+                                                                                      color: Color(0xff252B32),
+                                                                                    ),
+                                                                                  ),
+                                                                                  Padding(
+                                                                                    padding: const EdgeInsets.all(6.0),
+                                                                                    child: VerticalDivider(
+                                                                                      color: Colors.black,
+                                                                                      thickness: 2,
+                                                                                    ),
+                                                                                  ),
+                                                                                  GestureDetector(
+                                                                                    onTap: () {
+                                                                                      print(post.user!.phone);
+                                                                                      callNumber(post.user!.phone!);
+                                                                                    },
+                                                                                    child: Icon(
+                                                                                      FontAwesomeIcons.phone,
+                                                                                    ),
+                                                                                  ),
+                                                                                  Padding(
+                                                                                    padding: const EdgeInsets.all(6.0),
+                                                                                    child: VerticalDivider(
+                                                                                      color: Colors.black,
+                                                                                      thickness: 2,
+                                                                                    ),
+                                                                                  ),
+                                                                                  Icon(
+                                                                                    FontAwesomeIcons.solidCommentDots,
+                                                                                    color: Color(0xff252B32),
+                                                                                  ),
+                                                                                  Gap(5),
+                                                                                ],
+                                                                              ),
+                                                                            ),
+                                                                          ),
+                                                                        ),
+                                                                      ),
+                                                                    ],
+                                                                  ),
+                                                                );
+                                                              })
+                                                            : SizedBox(
+                                                                width:
+                                                                    size.width,
+                                                                child:
+                                                                    Image.asset(
+                                                                  'assets/images/car_parts.png',
+                                                                  fit: BoxFit
+                                                                      .fill,
+                                                                  width: size
+                                                                      .width,
+                                                                ),
+                                                              ),
+                                                      )
+                                                      .toList(),
+                                                  options: CarouselOptions(
+                                                    viewportFraction: 1.0,
+                                                    enlargeCenterPage: false,
+                                                    autoPlay: true,
+                                                  ),
+                                                ),
                                         ),
                                       ],
                                     ),

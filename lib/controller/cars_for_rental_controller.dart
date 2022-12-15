@@ -19,6 +19,8 @@ class CarsForRentalController extends GetxController {
 
   RxString per = ''.obs;
 
+  RxBool sending = false.obs;
+
   @override
   void onInit() {
     fetchBrands();
@@ -70,6 +72,7 @@ class CarsForRentalController extends GetxController {
   }
 
   postData(String content, int price, int year, String color) async {
+    sending.value = true;
     final result = await postRepository.postCarForRent(
         content,
         price,
@@ -81,8 +84,10 @@ class CarsForRentalController extends GetxController {
         files);
 
     result.fold((l) {
+      sending.value = false;
       print(l);
     }, (r) {
+      sending.value = false;
       showSuccess('تم اضافة المنشور بنجاح ');
       Get.offAll(() => TapsPage());
     });

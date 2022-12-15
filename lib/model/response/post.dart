@@ -91,13 +91,15 @@ class User {
   int? id;
   String? name;
   String? userType;
+  String? phone;
 
-  User({this.id, this.name, this.userType});
+  User({this.id, this.name, this.userType, this.phone});
 
   User.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
     userType = json['user_type'];
+    phone = json['phone'];
   }
 
   Map<String, dynamic> toJson() {
