@@ -40,6 +40,21 @@ class LoginRepository {
     }
   }
 
+  Future<Either<Failure, Response>> updateToken(String token) async {
+    try {
+      var formData = json.encode({"fcm_token": token});
+      final response =
+          await Network.dio.put('users/fcm/update', data: formData);
+
+      return Right(response);
+    } on DioError catch (e) {
+      return Left(Failure(
+          message: e.response!.data['user_message'],
+          errors: {'error': e.response!.data['message']},
+          statusCode: e.response!.statusCode.toString()));
+    }
+  }
+
   Future<Either<Failure, Response>> resetPassword(
       NewPasswordRequest newPasswordRequest) async {
     try {

@@ -43,7 +43,7 @@ class _TapsPageState extends State<TapsPage> {
           BottomNavigationBarItem(icon: Icon(Icons.house), label: 'HOME'),
           BottomNavigationBarItem(
               icon: Icon(
-                FontAwesomeIcons.newspaper,
+                FontAwesomeIcons.bell,
               ),
               label: 'HOME'),
         ],

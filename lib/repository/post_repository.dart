@@ -79,7 +79,8 @@ class PostRepository {
       final response = await Network.dio.post('posts', data: formData);
       return Right(response);
     } on DioError catch (e) {
-      return Left(Failure(message: '', errors: {'error': ''}, statusCode: ''));
+      return Left(Failure(
+          message: e.message, errors: {'error': e.message}, statusCode: ''));
     }
   }
 
@@ -101,7 +102,6 @@ class PostRepository {
       "year": year,
       "color": color,
       "service_type_id": 2,
-     
       'price': price,
       'brand_id': brand_id,
       'model_id': model_id,
@@ -118,7 +118,8 @@ class PostRepository {
       final response = await Network.dio.post('posts', data: formData);
       return Right(response);
     } on DioError catch (e) {
-      return Left(Failure(message: '', errors: {'error': ''}, statusCode: ''));
+      return Left(
+          Failure(message: e.message, errors: {'error': ''}, statusCode: ''));
     }
   }
 
@@ -157,7 +158,8 @@ class PostRepository {
       final response = await Network.dio.post('posts', data: formData);
       return Right(response);
     } on DioError catch (e) {
-      return Left(Failure(message: '', errors: {'error': ''}, statusCode: ''));
+      return Left(
+          Failure(message: e.message, errors: {'error': ''}, statusCode: ''));
     }
   }
 
@@ -184,7 +186,8 @@ class PostRepository {
       final response = await Network.dio.post('posts', data: formData);
       return Right(response);
     } on DioError catch (e) {
-      return Left(Failure(message: '', errors: {'error': ''}, statusCode: ''));
+      return Left(
+          Failure(message: e.message, errors: {'error': ''}, statusCode: ''));
     }
   }
 
@@ -197,7 +200,6 @@ class PostRepository {
       'content': content,
       "per": "otp",
       "service_type_id": 3,
-   
       "price": price,
       "images[]": files
           .map(
@@ -212,7 +214,8 @@ class PostRepository {
       final response = await Network.dio.post('posts', data: formData);
       return Right(response);
     } on DioError catch (e) {
-      return Left(Failure(message: '', errors: {'error': ''}, statusCode: ''));
+      return Left(
+          Failure(message: e.message, errors: {'error': ''}, statusCode: ''));
     }
   }
 

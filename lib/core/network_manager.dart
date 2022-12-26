@@ -15,7 +15,7 @@ class Network {
   );
 
   static Future<void> initializeInterceptors() async {
-    dio.interceptors.add(alice.getDioInterceptor());
+    // dio.interceptors.add(alice.getDioInterceptor());
     dio.interceptors.add(InterceptorsWrapper(
       onRequest: (request, handler) async {
         Box tokenBox = Get.find<Box>(tag: TOKEN);

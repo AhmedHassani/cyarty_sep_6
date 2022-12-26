@@ -73,23 +73,30 @@ class CarsForRentalController extends GetxController {
 
   postData(String content, int price, int year, String color) async {
     sending.value = true;
-    final result = await postRepository.postCarForRent(
-        content,
-        price,
-        activeBrand.value.id!,
-        activeModel.value.id!,
-        year,
-        color,
-        per.value,
-        files);
 
-    result.fold((l) {
+    if (files.isEmpty) {
+      showError('ارفق صورة واحدة على الاقل');
       sending.value = false;
-      print(l);
-    }, (r) {
-      sending.value = false;
-      showSuccess('تم اضافة المنشور بنجاح ');
-      Get.offAll(() => TapsPage());
-    });
+    } else {
+      final result = await postRepository.postCarForRent(
+          content,
+          price,
+          activeBrand.value.id!,
+          activeModel.value.id!,
+          year,
+          color,
+          per.value,
+          files);
+
+      result.fold((l) {
+        sending.value = false;
+        print(l);
+        showError(l.message);
+      }, (r) {
+        sending.value = false;
+        showSuccess('تم اضافة المنشور بنجاح ');
+        Get.offAll(() => TapsPage());
+      });
+    }
   }
 }

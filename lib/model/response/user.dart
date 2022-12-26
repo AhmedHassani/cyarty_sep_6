@@ -136,7 +136,7 @@ class User {
         map['email'],
         map['storage_prefix'],
         map['images'] != null ? map['images'] : [],
-        map['service'] != null ? map['service'] : {},
+        map['service'] != null ? map['service'] : null,
         map['service_type'] != null
             ? UserServiceType.fromMap(map['service_type'])
             : null);

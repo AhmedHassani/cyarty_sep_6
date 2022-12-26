@@ -28,15 +28,21 @@ class RoadAssistantController extends GetxController {
 
   postData(String content, int price) async {
     sending.value = true;
-    final result =
-        await postRepository.postRoadAssistant(content, price, files);
+    if (files.isEmpty) {
+      showError('ارفق صورة واحدة على الاقل');
+      sending.value = false;
+    } else {
+      final result =
+          await postRepository.postRoadAssistant(content, price, files);
 
-    result.fold((l) {
-      sending.value = false;
-    }, (r) {
-      sending.value = false;
-      showSuccess('تم اضافة المنشور بنجاح ');
-      Get.offAll(() => TapsPage());
-    });
+      result.fold((l) {
+        sending.value = false;
+        showError(l.message);
+      }, (r) {
+        sending.value = false;
+        showSuccess('تم اضافة المنشور بنجاح ');
+        Get.offAll(() => TapsPage());
+      });
+    }
   }
 }

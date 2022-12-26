@@ -1,3 +1,4 @@
+import 'package:cyarty/config/functions.dart';
 import 'package:cyarty/config/user_type.dart';
 import 'package:cyarty/model/request/register_request.dart';
 import 'package:cyarty/model/request/verify_request.dart';
@@ -25,7 +26,7 @@ class RegisterController extends GetxController {
   register() async {
     Get.defaultDialog(
       title: '',
-      content: Center(child: const CircularProgressIndicator()),
+      content: const Center(child: const CircularProgressIndicator()),
     );
 
     String phone = phoneController.value.text;
@@ -64,15 +65,15 @@ class RegisterController extends GetxController {
     });
   }
 
-  Future<bool> verify() async {
+  Future<bool> resendOtp() async {
     Get.defaultDialog(
       title: '',
-      content: Center(child: const CircularProgressIndicator()),
+      content: const Center(child: CircularProgressIndicator()),
     );
-    var response = await registerRepository.verify(
-      VerifyRequest(
-          otp: otpController.value.text, phone: registerResponse.value.phone),
-    );
+    var response =
+        await registerRepository.resendOtp(registerResponse.value.phone);
+
+    print(registerResponse.value.phone);
     response.fold((l) {
       Get.back();
       if (l.errors.isNotEmpty) {
@@ -87,7 +88,41 @@ class RegisterController extends GetxController {
       print(l.message);
     }, (r) {
       Get.back();
+      showSuccess('تم اعادة ارسال الرمز');
     });
     return response.isRight();
+  }
+
+  Future<bool> verify() async {
+    if (otpController.value.text.length < 6) {
+      showError('يجب ان يتكون رمز التفعيل من ٦ احرف او ارقام');
+
+      return false;
+    } else {
+      Get.defaultDialog(
+        title: '',
+        content: const Center(child: const CircularProgressIndicator()),
+      );
+      var response = await registerRepository.verify(
+        VerifyRequest(
+            otp: otpController.value.text, phone: registerResponse.value.phone),
+      );
+      response.fold((l) {
+        Get.back();
+        if (l.errors.isNotEmpty) {
+          l.errors.forEach((key, value) {
+            Get.snackbar(
+              'خطآ',
+              value.first,
+              snackPosition: SnackPosition.BOTTOM,
+            );
+          });
+        }
+        print(l.message);
+      }, (r) {
+        Get.back();
+      });
+      return response.isRight();
+    }
   }
 }

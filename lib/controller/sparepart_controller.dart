@@ -76,22 +76,29 @@ class SparePartController extends GetxController {
     int yearTo,
   ) async {
     sending.value = true;
-    final result = await postRepository.postSparePart(
-        content,
-        price,
-        status.value,
-        activeBrand.value.id!,
-        activeModel.value.id!,
-        yearFrom,
-        yearTo,
-        files);
-    result.fold((l) {
+
+    if (files.isEmpty) {
       sending.value = false;
-      print(l);
-    }, (r) {
-      sending.value = false;
-      showSuccess('تم اضافة المنشور بنجاح ');
-      Get.offAll(() => TapsPage());
-    });
+      showError('ارفق صورة واحدة على الاقل');
+    } else {
+      final result = await postRepository.postSparePart(
+          content,
+          price,
+          status.value,
+          activeBrand.value.id!,
+          activeModel.value.id!,
+          yearFrom,
+          yearTo,
+          files);
+      result.fold((l) {
+        sending.value = false;
+        print(l);
+        showError(l.message);
+      }, (r) {
+        sending.value = false;
+        showSuccess('تم اضافة المنشور بنجاح ');
+        Get.offAll(() => TapsPage());
+      });
+    }
   }
 }

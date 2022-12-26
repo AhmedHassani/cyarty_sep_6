@@ -10,16 +10,12 @@ import 'package:otp_text_field/otp_text_field.dart';
 import 'package:otp_text_field/style.dart';
 
 class VerifyPage extends StatefulWidget {
- 
-
   const VerifyPage({super.key});
   @override
   State<VerifyPage> createState() => _VerifyPageState();
 }
 
 class _VerifyPageState extends State<VerifyPage> {
-
-
   RegisterController registerController = Get.find<RegisterController>();
 
   FocusNode focusNode = FocusNode();
@@ -65,7 +61,7 @@ class _VerifyPageState extends State<VerifyPage> {
                   const Gap(50),
                   const Center(
                     child: Text(
-                      'We have sent a 4 digit OTP to your phone',
+                      'We have sent a 6 digit OTP to your phone',
                       style: TextStyle(fontSize: 14, color: Colors.white),
                     ),
                   ),
@@ -129,6 +125,43 @@ class _VerifyPageState extends State<VerifyPage> {
                       ),
                     ),
                   ),
+                  const Gap(25),
+                  Center(
+                    child: GestureDetector(
+                      onTap: () async {
+                        if (!enabled) {
+                          bool success = await registerController.resendOtp();
+                          if (success) {
+                            setState(() {
+                              enabled = true;
+                              myDuration = const Duration(minutes: 1);
+                              _timer = Timer.periodic(
+                                  const Duration(seconds: 1), (timer) {
+                                const reduceSecondsBy = 1;
+                                setState(() {
+                                  final seconds =
+                                      myDuration.inSeconds - reduceSecondsBy;
+                                  if (seconds < 0) {
+                                    enabled = false;
+                                    _timer.cancel();
+                                  } else {
+                                    myDuration = Duration(seconds: seconds);
+                                  }
+                                });
+                              });
+                            });
+                          }
+                        }
+                      },
+                      child: Text(
+                        'Resend',
+                        style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: enabled ? Colors.grey : Colors.white),
+                      ),
+                    ),
+                  )
                 ],
               ),
             ),

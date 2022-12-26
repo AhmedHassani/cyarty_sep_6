@@ -14,6 +14,7 @@ class LoginPage extends StatelessWidget {
   FocusNode phoneNode = FocusNode();
   FocusNode passNode = FocusNode();
   LoginController controller = Get.put<LoginController>(LoginController());
+  
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;

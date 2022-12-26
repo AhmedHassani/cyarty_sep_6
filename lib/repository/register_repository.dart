@@ -48,6 +48,22 @@ class RegisterRepository {
           statusCode: e.response!.statusCode.toString()));
     }
   }
+
+  Future<Either<Failure, Response>> resendOtp(String phone) async {
+    try {
+      var formData = jsonEncode({
+        "phone": phone,
+      });
+      print(formData);
+      var response = await Network.dio.post('auth/resend', data: formData);
+      return Right(response);
+    } on DioError catch (e) {
+      return Left(Failure(
+          message: e.response!.data['user_message'],
+          errors: {'erroe': e.response!.data['message']},
+          statusCode: e.response!.statusCode.toString()));
+    }
+  }
 }
 
 final registerRepository = RegisterRepository();

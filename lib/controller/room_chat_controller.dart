@@ -1,0 +1,98 @@
+import 'dart:io';
+
+import 'package:cyarty/config/functions.dart';
+import 'package:cyarty/model/response/message.dart';
+import 'package:cyarty/model/response/room.dart';
+import 'package:cyarty/repository/chat_repository.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+
+class RoomChatController extends GetxController {
+  final Room room;
+
+  RoomChatController(this.room);
+
+  RxList<Message> messages = <Message>[].obs;
+
+  Rx<File> image = File('').obs;
+  RxBool loading = true.obs;
+  ScrollController scrollController = ScrollController();
+  @override
+  void onInit() {
+    fetchMessages().then((value) {
+      print('aa');
+
+      if (scrollController.hasClients) {
+      } else {
+        print(scrollController.hasClients);
+      }
+    });
+    super.onInit();
+  }
+
+  Future<bool> sendMessage(String text) async {
+    final result = await chatRepository.sendTextMessage(room.user_id, text);
+
+    result.fold((l) {
+      print(l);
+    }, (r) {
+      print(r);
+
+      fetchMessages().then((value) {
+        if (scrollController.hasClients) {
+          scrollController.jumpTo(scrollController.position.maxScrollExtent);
+        }
+      });
+    });
+    return result.isRight();
+  }
+
+  Future<void> fetchMessages() async {
+    final result = await chatRepository.fetchChatMessages(room.user_id);
+
+    result.fold((l) {
+      loading.value = false;
+      print(l);
+    }, (r) {
+      loading.value = false;
+      messages.clear();
+      final resultData = r.data['data'];
+      for (var element in resultData) {
+        if (!messages.contains(Message.fromMap(element))) {
+          messages.add(Message.fromMap(element));
+        }
+      }
+      messages.value = messages.reversed.toList();
+    });
+  }
+
+  Future<bool> sendFileMessage() async {
+    final result =
+        await chatRepository.sendFileMessage(room.user_id, image.value);
+
+    result.fold((l) {
+      print(l);
+    }, (r) {
+      print(r);
+      fetchMessages().then((value) {
+        if (scrollController.hasClients) {
+          scrollController.jumpTo(scrollController.position.maxScrollExtent);
+        }
+      });
+    });
+    return result.isRight();
+  }
+
+  Future uploadImage() async {
+    try {
+      XFile? imageSource =
+          await ImagePicker().pickImage(source: ImageSource.gallery);
+      image.value = File(imageSource!.path);
+      showSuccess('تم اضافه الصورة ب امكانك ارسالها الان');
+    } on PlatformException catch (e) {
+      print('Failed to pick image: $e');
+    }
+  }
+}

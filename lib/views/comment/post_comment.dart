@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:cyarty/controller/posts_controller.dart';
+import 'package:cyarty/views/chat/chat.dart';
 import 'package:cyarty/views/comment/comments.dart';
 import 'package:cyarty/views/widgets/custom_drawer.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
@@ -8,6 +9,7 @@ import 'package:flutter/material.dart';
 
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/model/response/post.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
@@ -410,6 +412,24 @@ class PostComment extends StatelessWidget {
                 ),
                 onTap: () {
                   callNumber(post.user!.phone!);
+                },
+              ),
+            ),
+            const SizedBox(width: 10),
+            Container(
+              padding: const EdgeInsets.all(15.0),
+              decoration: const BoxDecoration(
+                  color: secondaryColor, shape: BoxShape.circle),
+              child: InkWell(
+                child: const Icon(
+                  FontAwesomeIcons.solidCommentDots,
+                  color: Colors.white,
+                ),
+                onTap: () {
+                  Get.to(
+                    () => ChatScreen(
+                        recipientId: post.userId!, name: post.user!.name!),
+                  );
                 },
               ),
             )

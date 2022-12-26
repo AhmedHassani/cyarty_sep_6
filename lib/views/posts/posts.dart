@@ -2,7 +2,9 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/posts_controller.dart';
+import 'package:cyarty/database/user.dart';
 import 'package:cyarty/model/response/post.dart';
+import 'package:cyarty/views/chat/chat.dart';
 import 'package:cyarty/views/comment/comments.dart';
 import 'package:cyarty/views/comment/post_comment.dart';
 
@@ -12,13 +14,14 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
 
 class PostsPage extends StatelessWidget {
+  PostsController postsController = Get.put<PostsController>(PostsController());
+  Box users = Get.find<Box>(tag: USER);
   @override
   Widget build(BuildContext context) {
-    PostsController postsController =
-        Get.put<PostsController>(PostsController());
-
+    UserResult userResult = users.get('user');
     GlobalKey _formKey = GlobalKey<FormState>();
     final _searchEditingController = TextEditingController();
 
@@ -82,22 +85,23 @@ class PostsPage extends StatelessWidget {
                                                 FontAwesomeIcons.search,
                                                 size: 18,
                                               ),
-                                              suffixIcon: Obx(() =>
-                                                  postsController
-                                                          .searchClose.value
-                                                      ? Container(
-                                                          width: 0,
-                                                        )
-                                                      : IconButton(
-                                                          onPressed: () {
-                                                            postsController
-                                                                .clearSearch();
-                                                            _searchEditingController
-                                                                .text = '';
-                                                          },
-                                                          icon: Icon(
-                                                              FontAwesomeIcons
-                                                                  .close))),
+                                              suffixIcon: Obx(
+                                                () => postsController
+                                                        .searchClose.value
+                                                    ? const SizedBox()
+                                                    : IconButton(
+                                                        onPressed: () {
+                                                          postsController
+                                                              .clearSearch();
+                                                          _searchEditingController
+                                                              .text = '';
+                                                        },
+                                                        icon: const Icon(
+                                                          FontAwesomeIcons
+                                                              .close,
+                                                        ),
+                                                      ),
+                                              ),
                                               labelStyle: const TextStyle(
                                                 color: Colors.grey,
                                               ),
@@ -428,7 +432,7 @@ class PostsPage extends StatelessWidget {
                                                           alignment: Alignment
                                                               .bottomCenter,
                                                           child: Container(
-                                                            height: 36,
+                                                            height: 45,
                                                             width: size.width *
                                                                 0.8,
                                                             decoration:
@@ -473,16 +477,17 @@ class PostsPage extends StatelessWidget {
                                                                         ),
                                                                       );
                                                                     },
-                                                                    child: Icon(
+                                                                    child:
+                                                                        const Icon(
                                                                       FontAwesomeIcons
                                                                           .solidMessage,
                                                                       color: Color(
                                                                           0xff252B32),
                                                                     ),
                                                                   ),
-                                                                  Padding(
+                                                                  const Padding(
                                                                     padding:
-                                                                        const EdgeInsets.all(
+                                                                        EdgeInsets.all(
                                                                             6.0),
                                                                     child:
                                                                         VerticalDivider(
@@ -493,22 +498,22 @@ class PostsPage extends StatelessWidget {
                                                                     ),
                                                                   ),
                                                                   GestureDetector(
-                                                                    onTap: () {
-                                                                      print(post
-                                                                          .user!
-                                                                          .phone);
-                                                                      callNumber(post
-                                                                          .user!
-                                                                          .phone!);
-                                                                    },
-                                                                    child: Icon(
+                                                                    onTap: post.user!.id ==
+                                                                            userResult.id
+                                                                        ? () {}
+                                                                        : () {
+                                                                            print(post.user!.phone);
+                                                                            callNumber(post.user!.phone!);
+                                                                          },
+                                                                    child:
+                                                                        const Icon(
                                                                       FontAwesomeIcons
                                                                           .phone,
                                                                     ),
                                                                   ),
-                                                                  Padding(
+                                                                  const Padding(
                                                                     padding:
-                                                                        const EdgeInsets.all(
+                                                                        EdgeInsets.all(
                                                                             6.0),
                                                                     child:
                                                                         VerticalDivider(
@@ -518,13 +523,26 @@ class PostsPage extends StatelessWidget {
                                                                           2,
                                                                     ),
                                                                   ),
-                                                                  Icon(
-                                                                    FontAwesomeIcons
-                                                                        .solidCommentDots,
-                                                                    color: Color(
-                                                                        0xff252B32),
+                                                                  GestureDetector(
+                                                                    onTap: post.user!.id ==
+                                                                            userResult.id
+                                                                        ? () {
+                                                                            print('object');
+                                                                          }
+                                                                        : () {
+                                                                            Get.to(
+                                                                              () => ChatScreen(recipientId: post.userId!, name: post.user!.name!),
+                                                                            );
+                                                                          },
+                                                                    child:
+                                                                        const Icon(
+                                                                      FontAwesomeIcons
+                                                                          .solidCommentDots,
+                                                                      color: Color(
+                                                                          0xff252B32),
+                                                                    ),
                                                                   ),
-                                                                  Gap(5),
+                                                                  const Gap(5),
                                                                 ],
                                                               ),
                                                             ),
@@ -687,11 +705,22 @@ class PostsPage extends StatelessWidget {
                                                                                       thickness: 2,
                                                                                     ),
                                                                                   ),
-                                                                                  Icon(
-                                                                                    FontAwesomeIcons.solidCommentDots,
-                                                                                    color: Color(0xff252B32),
+                                                                                  GestureDetector(
+                                                                                    onTap: post.user!.id == userResult.id
+                                                                                        ? () {
+                                                                                            print(post.user!.id);
+                                                                                          }
+                                                                                        : () {
+                                                                                            Get.to(
+                                                                                              () => ChatScreen(recipientId: post.userId!, name: post.user!.name!),
+                                                                                            );
+                                                                                          },
+                                                                                    child: const Icon(
+                                                                                      FontAwesomeIcons.solidCommentDots,
+                                                                                      color: Color(0xff252B32),
+                                                                                    ),
                                                                                   ),
-                                                                                  Gap(5),
+                                                                                  const Gap(5),
                                                                                 ],
                                                                               ),
                                                                             ),

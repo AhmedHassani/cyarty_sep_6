@@ -17,6 +17,9 @@ import 'package:cyarty/views/posts/posts.dart';
 import 'package:cyarty/views/profile/profile.dart';
 import 'package:cyarty/views/reset/reset.dart';
 import 'package:cyarty/views/tabs/tabs.dart';
+import 'package:cyarty/views/verify/reverify.dart';
+import 'package:cyarty/views/verify/verify.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
@@ -37,6 +40,8 @@ class LoginController extends GetxController {
   InitializeController initializeController = InitializeController();
 
   RxString phone = ''.obs;
+  FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+
   login() async {
     isLoading.value = true;
     print(phoneController.value.text);
@@ -52,6 +57,8 @@ class LoginController extends GetxController {
       content: Center(child: const CircularProgressIndicator()),
     );
 
+    print('cc $phone');
+    print('cc ' + passwordController.value.text);
     final result = await loginRepository.login(
       LoginRequest(
         phone: phone,
@@ -61,8 +68,22 @@ class LoginController extends GetxController {
 
     result.fold((l) {
       isLoading.value = false;
+
       Get.back();
+      phoneController.value.clear();
+      phoneResetController.value.clear();
+      passwordController.value.clear();
+      otpResetController.value.clear();
+
       l.errors.forEach((key, value) {
+        print(value.first['error']);
+        if (value.first['error'] == "Verify your account") {
+          Get.offAll(
+            () => RevirefyPage(
+              phone: phone,
+            ),
+          );
+        }
         Get.snackbar(
           'خطآ',
           value.first['error'],
@@ -70,6 +91,10 @@ class LoginController extends GetxController {
         );
       });
     }, (r) async {
+      phoneController.value.text = '';
+      phoneResetController.value.clear();
+      passwordController.value.clear();
+      otpResetController.value.clear();
       await Network.initializeInterceptors().then((value) async {
         isLoading.value = false;
         Get.back();
@@ -90,7 +115,7 @@ class LoginController extends GetxController {
               service_type: User.fromMap(r.data['data']).serviceType == null
                   ? ''
                   : User.fromMap(r.data['data']).serviceType!.name,
-              service_id: User.fromMap(r.data['data']).service!['id'],
+              service_id: User.fromMap(r.data['data']).service?['id'],
             ),
           );
         } else {
@@ -114,11 +139,23 @@ class LoginController extends GetxController {
 
         initializeController.fetchUserProfileById(user.value.id!);
 
+        print(user.value);
+
         if (user.value.type == "customer") {
+          await _firebaseMessaging.getToken().then((value) async {
+            await loginRepository.updateToken(value!);
+          });
           Get.offAll(() => TapsPage());
-        } else if (user.value.serviceType != null) {
+        } else if (user.value.service != null) {
+          await _firebaseMessaging.getToken().then((value) async {
+            await loginRepository.updateToken(value!);
+          });
+          print(user.value.service);
           Get.offAll(() => TapsPage());
         } else {
+          await _firebaseMessaging.getToken().then((value) async {
+            await loginRepository.updateToken(value!);
+          });
           // ProfilePage
           Get.offAll(
             () => ProfilePage(),

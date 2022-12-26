@@ -71,23 +71,28 @@ class CarForSaleController extends GetxController {
     int distance,
   ) async {
     sending.value = true;
-    final result = await postRepository.postCarForSale(
-        content,
-        price,
-        activeBrand.value.id!,
-        activeModel.value.id!,
-        year,
-        color,
-        distance,
-        files);
-    result.fold((l) {
+    if (files.isEmpty) {
+      showError('ارفق صورة واحدة على الاقل');
       sending.value = false;
-      print(l);
-    }, (r) {
-      sending.value = false;
-      print(r);
-      showSuccess('تم اضافة المنشور بنجاح ');
-      Get.offAll(() => TapsPage());
-    });
+    } else {
+      final result = await postRepository.postCarForSale(
+          content,
+          price,
+          activeBrand.value.id!,
+          activeModel.value.id!,
+          year,
+          color,
+          distance,
+          files);
+      result.fold((l) {
+        sending.value = false;
+        showError(l.message);
+      }, (r) {
+        sending.value = false;
+        print(r);
+        showSuccess('تم اضافة المنشور بنجاح ');
+        Get.offAll(() => TapsPage());
+      });
+    }
   }
 }
