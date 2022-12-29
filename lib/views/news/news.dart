@@ -1,7 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/news_controller.dart';
-import 'package:cyarty/views/news_detail/news_detail.dart';
+import 'package:cyarty/views/chat/chat.dart';
+import 'package:cyarty/views/comment/comments.dart';
 import 'package:cyarty/views/widgets/bottom.dart';
 import 'package:cyarty/views/widgets/custom_drawer.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
@@ -52,11 +53,24 @@ class NewsPage extends StatelessWidget {
                               itemBuilder: (context, index) {
                                 return GestureDetector(
                                   onTap: () {
-                                    Get.to(
-                                      () => NewsDetail(
-                                        newsItem: newsController.news[index],
-                                      ),
-                                    );
+                                    if (newsController.news[index].type ==
+                                        "comment") {
+                                      Get.offAll(
+                                        () => CommentsPage(
+                                          id: newsController
+                                              .news[index].post_id!,
+                                        ),
+                                      );
+                                    } else {
+                                      Get.to(
+                                        () => ChatScreen(
+                                          recipientId: newsController
+                                              .news[index].sender!.id!,
+                                          name: newsController
+                                              .news[index].sender!.name!,
+                                        ),
+                                      );
+                                    }
                                   },
                                   child: Container(
                                     margin: const EdgeInsets.symmetric(
@@ -69,12 +83,6 @@ class NewsPage extends StatelessWidget {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          CachedNetworkImage(
-                                            imageUrl: getImage(
-                                              newsController.news[index].images!
-                                                  .first.imagePath!,
-                                            ),
-                                          ),
                                           const Gap(6),
                                           Padding(
                                             padding: const EdgeInsets.all(8.0),
@@ -95,7 +103,7 @@ class NewsPage extends StatelessWidget {
                                                       DateTime.parse(
                                                           newsController
                                                               .news[index]
-                                                              .publishedAt!)),
+                                                              .created_at!)),
                                                   style: const TextStyle(
                                                     fontSize: 12,
                                                     color: Colors.grey,

@@ -14,7 +14,7 @@ class LoginPage extends StatelessWidget {
   FocusNode phoneNode = FocusNode();
   FocusNode passNode = FocusNode();
   LoginController controller = Get.put<LoginController>(LoginController());
-  
+
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -30,9 +30,9 @@ class LoginPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'SIGN IN',
-                      style: TextStyle(fontSize: 44, color: Colors.white),
+                    Text(
+                      'SIGN IN'.tr,
+                      style: const TextStyle(fontSize: 44, color: Colors.white),
                     ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -47,7 +47,7 @@ class LoginPage extends StatelessWidget {
                     IntlPhoneField(
                       controller: controller.phoneController.value,
                       decoration: InputDecoration(
-                        hintText: 'PHONE NUMBER',
+                        hintText: 'PHONE NUMBER'.tr,
                         hintStyle: const TextStyle(color: Colors.grey),
                         prefixIcon: const Icon(
                           Iconsax.mobile,
@@ -65,7 +65,7 @@ class LoginPage extends StatelessWidget {
                       ),
                       validator: (p0) {
                         if (p0!.number.length < 10) {
-                          return "phone number should be at least 10 number";
+                          return "phone number should be at least 10 number".tr;
                         }
                         return null;
                       },
@@ -82,7 +82,7 @@ class LoginPage extends StatelessWidget {
                         controller: controller.passwordController.value,
                         validator: (String? value) {
                           if (value!.length < 6) {
-                            return "password should be at least 6 character";
+                            return "password should be at least 6 digits".tr;
                           }
                           return null;
                         },
@@ -96,7 +96,7 @@ class LoginPage extends StatelessWidget {
                           ),
                           filled: true, //<
                           fillColor: Colors.white,
-                          hintText: 'PASSWORD',
+                          hintText: 'PASSWORD'.tr,
                           hintStyle: const TextStyle(color: Colors.grey),
                           border: outline,
                           enabledBorder: outline,
@@ -118,14 +118,15 @@ class LoginPage extends StatelessWidget {
                       onTap: () {
                         Get.to(() => RegisterPage());
                       },
-                      child: const Text.rich(
+                      child: Text.rich(
                         TextSpan(
-                          text: 'Don\'t have an account? ',
-                          style: TextStyle(fontSize: 14, color: Colors.white),
+                          text: 'Don\'t have an account?'.tr,
+                          style: const TextStyle(
+                              fontSize: 14, color: Colors.white),
                           children: <InlineSpan>[
                             TextSpan(
-                              text: 'Register Now',
-                              style: TextStyle(
+                              text: 'Register Now'.tr,
+                              style: const TextStyle(
                                   fontSize: 14, color: secondaryColor),
                             )
                           ],
@@ -137,8 +138,8 @@ class LoginPage extends StatelessWidget {
                       onTap: () {
                         Get.to(() => ForgetPassword());
                       },
-                      child: const Text(
-                        'Forget Password',
+                      child: Text(
+                        'Forget Password'.tr,
                         style: TextStyle(color: Colors.white),
                       ),
                     ),
@@ -153,8 +154,8 @@ class LoginPage extends StatelessWidget {
                             controller.login();
                           }
                         },
-                        child: const Text(
-                          'LOGIN',
+                        child: Text(
+                          'LOGIN'.tr,
                           style: TextStyle(fontSize: 16, color: Colors.black),
                         ),
                       ),

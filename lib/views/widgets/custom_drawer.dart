@@ -2,11 +2,11 @@ import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/auth_controller.dart';
 import 'package:cyarty/controller/initialize_controller.dart';
 import 'package:cyarty/database/user.dart';
-import 'package:cyarty/views/about_us/about_us.dart';
 import 'package:cyarty/views/my_posts/my_posts.dart';
 import 'package:cyarty/views/posts/posts.dart';
 import 'package:cyarty/views/profile/edit_profile.dart';
 import 'package:cyarty/views/service/services.dart';
+import 'package:cyarty/views/settings/settings.dart';
 import 'package:cyarty/views/tabs/tabs.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
@@ -100,8 +100,8 @@ class CustomDrawer extends StatelessWidget {
                       Get.offAll(() => TapsPage());
                     },
                     title: Text(
-                      'Home',
-                      style: TextStyle(color: Colors.white, fontSize: 18),
+                      'Home'.tr,
+                      style: const TextStyle(color: Colors.white, fontSize: 18),
                     ),
                   )
                 : GestureDetector(
@@ -112,13 +112,13 @@ class CustomDrawer extends StatelessWidget {
                       decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(10)),
-                      child: const Padding(
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 4),
                         child: Text(
-                          'Home',
-                          style:
-                              TextStyle(color: Color(0xff004ABC), fontSize: 18),
+                          'Home'.tr,
+                          style: const TextStyle(
+                              color: Color(0xff004ABC), fontSize: 18),
                         ),
                       ),
                     ),
@@ -130,7 +130,7 @@ class CustomDrawer extends StatelessWidget {
                       Get.offAll(() => ServicesPage());
                     },
                     title: Text(
-                      'Services',
+                      'Services'.tr,
                       style: TextStyle(color: Colors.white, fontSize: 18),
                     ),
                   )
@@ -142,11 +142,11 @@ class CustomDrawer extends StatelessWidget {
                       decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(10)),
-                      child: const Padding(
+                      child: Padding(
                         padding:
                             EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                         child: Text(
-                          'Services',
+                          'Services'.tr,
                           style:
                               TextStyle(color: Color(0xff004ABC), fontSize: 18),
                         ),
@@ -159,8 +159,8 @@ class CustomDrawer extends StatelessWidget {
                     onTap: () {
                       Get.offAll(() => EditProfile());
                     },
-                    title: const Text(
-                      'Profile',
+                    title: Text(
+                      'Profile'.tr,
                       style: TextStyle(color: Colors.white, fontSize: 18),
                     ),
                   )
@@ -173,11 +173,11 @@ class CustomDrawer extends StatelessWidget {
                       decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(10)),
-                      child: const Padding(
+                      child: Padding(
                         padding:
                             EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                         child: Text(
-                          'Profile',
+                          'Profile'.tr,
                           style:
                               TextStyle(color: Color(0xff004ABC), fontSize: 18),
                         ),
@@ -191,7 +191,7 @@ class CustomDrawer extends StatelessWidget {
                       Get.offAll(() => MyPosts());
                     },
                     title: Text(
-                      'My Posts',
+                      'My Posts'.tr,
                       style: TextStyle(color: Colors.white, fontSize: 18),
                     ),
                   )
@@ -203,11 +203,41 @@ class CustomDrawer extends StatelessWidget {
                       decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(10)),
-                      child: const Padding(
+                      child: Padding(
                         padding:
                             EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                         child: Text(
-                          'My Posts',
+                          'My Posts'.tr,
+                          style:
+                              TextStyle(color: Color(0xff004ABC), fontSize: 18),
+                        ),
+                      ),
+                    ),
+                  ),
+            const Gap(10),
+            active != "Settings"
+                ? ListTile(
+                    onTap: () {
+                      Get.offAll(() => SettingsPage());
+                    },
+                    title: Text(
+                      'Settings'.tr,
+                      style: TextStyle(color: Colors.white, fontSize: 18),
+                    ),
+                  )
+                : GestureDetector(
+                    onTap: () {
+                      Get.offAll(() => SettingsPage());
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(10)),
+                      child: Padding(
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                        child: Text(
+                          'Settings'.tr,
                           style:
                               TextStyle(color: Color(0xff004ABC), fontSize: 18),
                         ),
@@ -226,9 +256,9 @@ class CustomDrawer extends StatelessWidget {
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(25),
                 ),
-                child: const Center(
+                child: Center(
                   child: Text(
-                    'LOGOUT',
+                    'LOGOUT'.tr,
                     style: TextStyle(
                       color: Color(0xff004ABC),
                       fontSize: 18,

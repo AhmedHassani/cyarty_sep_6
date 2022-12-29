@@ -37,8 +37,8 @@ class ResetPasswordPage extends StatelessWidget {
                       color: Colors.white,
                     ),
                     const Gap(15),
-                    const Text(
-                      'FORGOT \nPASSWORD',
+                    Text(
+                      'FORGOT \nPASSWORD'.tr,
                       style: TextStyle(fontSize: 44, color: Colors.white),
                     ),
                     const Gap(35),
@@ -48,14 +48,14 @@ class ResetPasswordPage extends StatelessWidget {
                         keyboardType: TextInputType.text,
                         validator: (String? value) {
                           if (value!.length < 6) {
-                            return "password should be at least 6 digits";
+                            return "password should be at least 6 digits".tr;
                           }
                           return null;
                         },
                         style:
                             const TextStyle(color: Colors.grey, fontSize: 16),
                         decoration: InputDecoration(
-                          hintText: 'NEW PASSWORD',
+                          hintText: 'NEW PASSWORD'.tr,
                           hintStyle: const TextStyle(color: Colors.grey),
                           prefixIcon: const Icon(
                             Iconsax.mobile,
@@ -87,14 +87,14 @@ class ResetPasswordPage extends StatelessWidget {
                         keyboardType: TextInputType.text,
                         validator: (String? value) {
                           if (value!.length < 6 || value.length > 6) {
-                            return "otp should be 6 digits";
+                            return "otp should be 6 digits".tr;
                           }
                           return null;
                         },
                         style:
                             const TextStyle(color: Colors.grey, fontSize: 16),
                         decoration: InputDecoration(
-                          hintText: 'OTP',
+                          hintText: 'OTP'.tr,
                           hintStyle: const TextStyle(color: Colors.grey),
                           prefixIcon: const Icon(
                             Iconsax.mobile,
@@ -128,9 +128,9 @@ class ResetPasswordPage extends StatelessWidget {
                         onPressed: () {
                           loginController.forgetPassword(phone);
                         },
-                        child: const Text(
-                          'VERIFY',
-                          style: TextStyle(
+                        child: Text(
+                          'VERIFY'.tr,
+                          style: const TextStyle(
                             fontSize: 16,
                             color: Colors.black,
                           ),

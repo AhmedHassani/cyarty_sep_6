@@ -80,7 +80,8 @@ class PostsPage extends StatelessWidget {
                                               errorBorder: _border,
                                               focusedBorder: _border,
                                               disabledBorder: _border,
-                                              hintText: 'Search',
+                                              hintText: 'Search'.tr,
+                                              alignLabelWithHint: true,
                                               prefixIcon: const Icon(
                                                 FontAwesomeIcons.search,
                                                 size: 18,
@@ -88,7 +89,10 @@ class PostsPage extends StatelessWidget {
                                               suffixIcon: Obx(
                                                 () => postsController
                                                         .searchClose.value
-                                                    ? const SizedBox()
+                                                    ? const SizedBox(
+                                                        width: 0,
+                                                        height: 0,
+                                                      )
                                                     : IconButton(
                                                         onPressed: () {
                                                           postsController
@@ -138,7 +142,7 @@ class PostsPage extends StatelessWidget {
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 8),
                               child: Text(
-                                'SERVICES',
+                                'SERVICES'.tr,
                                 style: TextStyle(
                                   fontSize: 14,
                                 ),

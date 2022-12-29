@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/chat_controller.dart';
 import 'package:cyarty/model/response/message.dart';
-import 'package:cyarty/repository/chat_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
@@ -17,13 +16,13 @@ class ChatScreen extends StatelessWidget {
   ChatScreen({super.key, required this.recipientId, required this.name});
 
   TextEditingController messageTextEditingController = TextEditingController();
-final f = DateFormat('yyyy-MM-dd hh:mm a');
+  final f = DateFormat('yyyy-MM-dd hh:mm a');
   @override
   Widget build(BuildContext context) {
     ChatController chatController =
         Get.put<ChatController>(ChatController(recipientId));
     final size = MediaQuery.of(context).size;
-     return Scaffold(
+    return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
       resizeToAvoidBottomInset: false,
       body: Obx(() => chatController.loading.value
@@ -108,8 +107,7 @@ final f = DateFormat('yyyy-MM-dd hh:mm a');
                                 print(e);
                               }
 
-                              Message message =
-                                  chatController.messages[index];
+                              Message message = chatController.messages[index];
                               // return Container(
                               //   child: Text(
                               //       '${room.user_from_id} ${message.user_from_id}'),
@@ -380,10 +378,10 @@ final f = DateFormat('yyyy-MM-dd hh:mm a');
                     ),
                     child: TextFormField(
                       controller: messageTextEditingController,
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         border: InputBorder.none,
-                        hintText: 'Send a message',
-                        hintStyle: TextStyle(
+                        hintText: 'Send a message'.tr,
+                        hintStyle: const TextStyle(
                           fontSize: 13,
                           color: Colors.grey,
                         ),

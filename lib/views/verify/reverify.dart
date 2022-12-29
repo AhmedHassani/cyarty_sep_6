@@ -81,7 +81,7 @@ class _RevirefyPageState extends State<RevirefyPage> {
                       decoration: InputDecoration(
                         filled: true, //<
                         fillColor: Colors.white,
-                        hintText: 'OTP',
+                      hintText: 'OTP',
                         hintStyle: const TextStyle(color: Colors.grey),
                         border: outline,
                         enabledBorder: outline,

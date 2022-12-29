@@ -35,7 +35,7 @@ class WorkshopPostScreen extends StatelessWidget {
                 CustomInput(
                   maxLines: 4,
                   iconData: Iconsax.info_circle,
-                  hint: 'Write a brief description',
+                  hint: 'Write a brief description'.tr,
                   myFunction: (String? z) {},
                   node: descNode,
                   textEditingController: desc,
@@ -43,7 +43,7 @@ class WorkshopPostScreen extends StatelessWidget {
                 const Gap(10),
                 CustomInput(
                   iconData: Iconsax.info_circle,
-                  hint: 'Price',
+                  hint: 'Price'.tr,
                   textInputType: TextInputType.number,
                   myFunction: (String? z) {},
                   node: priceNode,
@@ -64,14 +64,14 @@ class WorkshopPostScreen extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.center,
                               textBaseline: TextBaseline.ideographic,
                               crossAxisAlignment: CrossAxisAlignment.end,
-                              children: const [
+                              children: [
                                 Icon(
                                   Iconsax.image,
                                   color: secondaryColor,
                                 ),
                                 Gap(10),
                                 Text(
-                                  'Upload Image',
+                                  'UPLOAD IMAGES'.tr,
                                   style: TextStyle(
                                     color: Colors.black,
                                     fontSize: 14,
@@ -154,7 +154,7 @@ class WorkshopPostScreen extends StatelessWidget {
                           ),
                           onPressed: () {
                             if (workshopController.files.isEmpty) {
-                              showError('يرجى اختيار بعض الصور');
+                              showError('image_upload_err'.tr);
                             } else {
                               workshopController.postData(
                                   desc.text, int.parse(price.text));
@@ -164,9 +164,9 @@ class WorkshopPostScreen extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             textBaseline: TextBaseline.ideographic,
                             crossAxisAlignment: CrossAxisAlignment.end,
-                            children: const [
+                            children: [
                               Text(
-                                'POST',
+                                'POST'.tr,
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 18,

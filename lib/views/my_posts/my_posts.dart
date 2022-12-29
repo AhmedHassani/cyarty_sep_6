@@ -41,7 +41,7 @@ class MyPosts extends StatelessWidget {
                             TopBar(),
                             const Gap(25),
                             ListView.separated(
-                                physics: NeverScrollableScrollPhysics(),
+                                physics: const NeverScrollableScrollPhysics(),
                                 shrinkWrap: true,
                                 itemBuilder: (context, int index) {
                                   Post post = postsController.posts[index];
@@ -147,12 +147,12 @@ class MyPosts extends StatelessWidget {
                                                             actions: <
                                                                 BottomSheetAction>[
                                                               BottomSheetAction(
-                                                                title:
-                                                                    const Center(
+                                                                title: Center(
                                                                   child: Text(
-                                                                    'حذف المنشور',
+                                                                    'DELETE POST'
+                                                                        .tr,
                                                                     style:
-                                                                        TextStyle(
+                                                                        const TextStyle(
                                                                       fontSize:
                                                                           14,
                                                                     ),

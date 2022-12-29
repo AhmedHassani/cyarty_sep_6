@@ -44,7 +44,7 @@ class CarForSalePost extends StatelessWidget {
                 CustomInput(
                   maxLines: 4,
                   iconData: Iconsax.info_circle,
-                  hint: 'Write a brief description',
+                  hint: 'Write a brief description'.tr,
                   myFunction: (String? z) {},
                   node: descNode,
                   textEditingController: desc,
@@ -52,15 +52,15 @@ class CarForSalePost extends StatelessWidget {
                 const Gap(10),
                 CustomInput(
                   iconData: Iconsax.info_circle,
-                  hint: 'Price',
+                  hint: 'Price'.tr,
                   textInputType: TextInputType.number,
                   myFunction: (String? z) {},
                   node: priceNode,
                   textEditingController: price,
                 ),
                 const Gap(20),
-                const Text(
-                  "Car Details",
+                Text(
+                  "Car Details".tr,
                   style: TextStyle(fontSize: 14, color: secondaryColor),
                 ),
                 const Gap(10),
@@ -69,7 +69,7 @@ class CarForSalePost extends StatelessWidget {
                   dropdownBuilder: (context, selectedItem) {
                     return Text(
                       selectedItem == null
-                          ? "Brand"
+                          ? "Brand".tr
                           : selectedItem.name.toString(),
                       style: const TextStyle(color: Colors.grey),
                     );
@@ -79,7 +79,7 @@ class CarForSalePost extends StatelessWidget {
                   dropdownDecoratorProps: DropDownDecoratorProps(
                     baseStyle: const TextStyle(color: Colors.grey),
                     dropdownSearchDecoration: InputDecoration(
-                      hintText: "Brand",
+                      hintText: "Brand".tr,
                       alignLabelWithHint: true,
                       filled: true,
                       fillColor: Colors.white,
@@ -104,7 +104,7 @@ class CarForSalePost extends StatelessWidget {
                   dropdownBuilder: (context, selectedItem) {
                     return Text(
                       selectedItem == null
-                          ? "Model"
+                          ? "Model".tr
                           : selectedItem.name.toString(),
                       style: const TextStyle(color: Colors.grey),
                     );
@@ -113,7 +113,7 @@ class CarForSalePost extends StatelessWidget {
                   dropdownDecoratorProps: DropDownDecoratorProps(
                     baseStyle: const TextStyle(color: Colors.grey),
                     dropdownSearchDecoration: InputDecoration(
-                      hintText: "Field",
+                      hintText: "Field".tr,
                       alignLabelWithHint: true,
                       filled: true,
                       fillColor: Colors.white,
@@ -136,7 +136,7 @@ class CarForSalePost extends StatelessWidget {
                 const Gap(10),
                 CustomInput(
                   iconData: Iconsax.calendar,
-                  hint: 'year',
+                  hint: 'year'.tr,
                   textInputType: TextInputType.number,
                   myFunction: (String? z) {},
                   node: yearNode,
@@ -145,7 +145,7 @@ class CarForSalePost extends StatelessWidget {
                 const Gap(10),
                 CustomInput(
                   iconData: Iconsax.color_swatch,
-                  hint: 'Color',
+                  hint: 'Color'.tr,
                   myFunction: (String? z) {},
                   node: colorNode,
                   textEditingController: color,
@@ -153,7 +153,7 @@ class CarForSalePost extends StatelessWidget {
                 const Gap(10),
                 CustomInput(
                   iconData: Icons.social_distance,
-                  hint: 'Distance (KM)',
+                  hint: 'Distance (KM)'.tr,
                   myFunction: (String? z) {},
                   node: distanceNode,
                   textEditingController: distance,
@@ -173,15 +173,15 @@ class CarForSalePost extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.center,
                               textBaseline: TextBaseline.ideographic,
                               crossAxisAlignment: CrossAxisAlignment.end,
-                              children: const [
-                                Icon(
+                              children: [
+                                const Icon(
                                   Iconsax.image,
                                   color: secondaryColor,
                                 ),
-                                Gap(10),
+                                const Gap(10),
                                 Text(
-                                  'Upload Image',
-                                  style: TextStyle(
+                                  'UPLOAD IMAGES'.tr,
+                                  style: const TextStyle(
                                     color: Colors.black,
                                     fontSize: 14,
                                     fontWeight: FontWeight.bold,
@@ -252,7 +252,7 @@ class CarForSalePost extends StatelessWidget {
                   width: size.width,
                   height: size.height * 0.050,
                   child: Obx(() => carForSaleController.sending.value
-                      ? Center(
+                      ? const Center(
                           child:
                               CircularProgressIndicator(color: secondaryColor),
                         )
@@ -264,20 +264,20 @@ class CarForSalePost extends StatelessWidget {
                           ),
                           onPressed: () {
                             if (desc.text.isEmpty) {
-                              showError('يرجى ادخال التفاصيل ');
+                              showError('err_description'.tr);
                             } else if (price.text.isEmpty) {
-                              showError('يرجى ادخال السعر ');
+                              showError('err_price'.tr);
                             } else if (carForSaleController
                                     .activeBrand.value.id ==
                                 null) {
-                              showError('يرجى اختيار البراند');
+                              showError('select brand'.tr);
                             } else if (carForSaleController
                                     .activeModel.value.id ==
                                 null) {
-                              showError('يرجى اختيار الموديل');
+                              showError('select model'.tr);
                             } else if (year.text.isNotEmpty &&
                                 int.parse(year.text) < 1900) {
-                              showError('يرجى التئكد من بيانات السنة ');
+                              showError('check input'.tr);
                             } else {
                               carForSaleController.postData(
                                   desc.text,
@@ -294,9 +294,9 @@ class CarForSalePost extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             textBaseline: TextBaseline.ideographic,
                             crossAxisAlignment: CrossAxisAlignment.end,
-                            children: const [
+                            children: [
                               Text(
-                                'POST',
+                                'POST'.tr,
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 18,

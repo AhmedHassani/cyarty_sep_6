@@ -19,12 +19,13 @@ class NewsController extends GetxController {
       isLoading.value = false;
       print('err');
     }, (r) {
+      print(r.data);
       isLoading.value = false;
       final results = r.data['data'];
       if ((results as List).isNotEmpty) {
         // ignore: avoid_function_literals_in_foreach_calls
         results.forEach((element) {
-          news.add(NewsItem.fromJson(element));
+          news.add(NewsItem.fromMap(element));
         });
       }
     });

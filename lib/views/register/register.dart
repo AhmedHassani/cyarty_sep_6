@@ -36,9 +36,9 @@ class RegisterPage extends StatelessWidget {
                       color: Colors.white,
                     ),
                     const Gap(20),
-                    const Text(
-                      'SIGN UP',
-                      style: TextStyle(fontSize: 44, color: Colors.white),
+                    Text(
+                      'SIGN UP'.tr,
+                      style: const TextStyle(fontSize: 44, color: Colors.white),
                     ),
                     const Gap(20),
                     TextFormField(
@@ -47,14 +47,14 @@ class RegisterPage extends StatelessWidget {
                         keyboardType: TextInputType.text,
                         validator: (String? value) {
                           if (value!.isEmpty) {
-                            return "full name should not be empty";
+                            return "full name should not be empty".tr;
                           }
                           return null;
                         },
                         style:
                             const TextStyle(color: Colors.grey, fontSize: 16),
                         decoration: InputDecoration(
-                          hintText: 'FULLNAME',
+                          hintText: 'FULLNAME'.tr,
                           hintStyle: const TextStyle(color: Colors.grey),
                           prefixIcon: const Icon(
                             Iconsax.user,
@@ -100,7 +100,7 @@ class RegisterPage extends StatelessWidget {
                       ),
                       validator: (p0) {
                         if (p0!.number.length < 10) {
-                          return "phone number should be at least 10 number";
+                          return "phone number should be at least 10 number".tr;
                         }
                         return null;
                       },
@@ -108,9 +108,7 @@ class RegisterPage extends StatelessWidget {
                       onChanged: (phone) {
                         print(phone.completeNumber);
                       },
-                      onCountryChanged: (country) {
-                        print('Country changed to: ' + country.name);
-                      },
+                      onCountryChanged: (country) {},
                     ),
                     TextFormField(
                         focusNode: passNode,
@@ -118,7 +116,7 @@ class RegisterPage extends StatelessWidget {
                         controller: registerController.passwordController.value,
                         validator: (String? value) {
                           if (value!.length < 6) {
-                            return "password should be at least 6 character";
+                            return "password should be at least 6 digits".tr;
                           }
                           return null;
                         },
@@ -132,7 +130,7 @@ class RegisterPage extends StatelessWidget {
                           ),
                           filled: true, //<
                           fillColor: Colors.white,
-                          hintText: 'PASSWORD',
+                          hintText: 'PASSWORD'.tr,
                           hintStyle: const TextStyle(color: Colors.grey),
                           border: outline,
                           enabledBorder: outline,
@@ -159,7 +157,7 @@ class RegisterPage extends StatelessWidget {
                           if (value! !=
                               registerController
                                   .passwordController.value.text) {
-                            return "Password must be same as above";
+                            return "Password must be same as above".tr;
                           }
                           return null;
                         },
@@ -173,7 +171,7 @@ class RegisterPage extends StatelessWidget {
                           ),
                           filled: true, //<
                           fillColor: Colors.white,
-                          hintText: 'Confirm PASSWORD',
+                          hintText: 'Confirm PASSWORD'.tr,
                           hintStyle: const TextStyle(color: Colors.grey),
                           border: outline,
                           enabledBorder: outline,
@@ -206,8 +204,8 @@ class RegisterPage extends StatelessWidget {
                                 },
                               );
                             }),
-                            const Text(
-                              'Customer',
+                             Text(
+                              'Customer'.tr,
                               style:
                                   TextStyle(fontSize: 14, color: Colors.white),
                             )
@@ -227,8 +225,8 @@ class RegisterPage extends StatelessWidget {
                                 },
                               );
                             }),
-                            const Text(
-                              'Service provider',
+                             Text(
+                              'Service provider'.tr,
                               style:
                                   TextStyle(fontSize: 14, color: Colors.grey),
                             )
@@ -247,8 +245,8 @@ class RegisterPage extends StatelessWidget {
                             registerController.register();
                           }
                         },
-                        child: const Text(
-                          'Sign Up',
+                        child: Text(
+                          'Sign Up'.tr,
                           style: TextStyle(fontSize: 16, color: Colors.black),
                         ),
                       ),

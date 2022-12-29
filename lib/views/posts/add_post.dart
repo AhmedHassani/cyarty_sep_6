@@ -42,9 +42,9 @@ class AddPost extends StatelessWidget {
                   children: [
                     TopBar(),
                     const Gap(15),
-                    const Text(
-                      "WHAT DO YOU WANT TO POST?",
-                      style: TextStyle(
+                    Text(
+                      "WHAT DO YOU WANT TO POST?".tr,
+                      style: const TextStyle(
                         fontSize: 14,
                         color: secondaryColor,
                       ),

@@ -44,7 +44,7 @@ class SpareParts extends StatelessWidget {
                 CustomInput(
                   maxLines: 4,
                   iconData: Iconsax.info_circle,
-                  hint: 'Write a brief description',
+                  hint: 'Write a brief description'.tr,
                   myFunction: (String? z) {},
                   node: _descNode,
                   textEditingController: _desc,
@@ -52,16 +52,16 @@ class SpareParts extends StatelessWidget {
                 const Gap(10),
                 CustomInput(
                   iconData: Iconsax.info_circle,
-                  hint: 'Price',
+                  hint: 'Price'.tr,
                   textInputType: TextInputType.number,
                   myFunction: (String? z) {},
                   node: _priceNode,
                   textEditingController: _price,
                 ),
                 const Gap(20),
-                const Text(
-                  "Spare Item Details",
-                  style: TextStyle(fontSize: 14, color: secondaryColor),
+                Text(
+                  "Spare Item Details".tr,
+                  style: const TextStyle(fontSize: 14, color: secondaryColor),
                 ),
                 const Gap(10),
                 DropdownSearch<String>(
@@ -69,8 +69,8 @@ class SpareParts extends StatelessWidget {
                   dropdownBuilder: (context, selectedItem) {
                     return Text(
                       selectedItem == null
-                          ? "Item Status"
-                          : selectedItem.toString(),
+                          ? "Item Status".tr
+                          : selectedItem.toString().tr,
                       style: const TextStyle(color: Colors.grey),
                     );
                   },
@@ -79,7 +79,7 @@ class SpareParts extends StatelessWidget {
                   dropdownDecoratorProps: DropDownDecoratorProps(
                     baseStyle: const TextStyle(color: Colors.grey),
                     dropdownSearchDecoration: InputDecoration(
-                      hintText: "Item Status",
+                      hintText: "Item Status".tr,
                       alignLabelWithHint: true,
                       filled: true,
                       fillColor: Colors.white,
@@ -104,7 +104,7 @@ class SpareParts extends StatelessWidget {
                   dropdownBuilder: (context, selectedItem) {
                     return Text(
                       selectedItem == null
-                          ? "Brand"
+                          ? "Brand".tr
                           : selectedItem.name.toString(),
                       style: const TextStyle(color: Colors.grey),
                     );
@@ -114,7 +114,7 @@ class SpareParts extends StatelessWidget {
                   dropdownDecoratorProps: DropDownDecoratorProps(
                     baseStyle: const TextStyle(color: Colors.grey),
                     dropdownSearchDecoration: InputDecoration(
-                      hintText: "Brand",
+                      hintText: "Brand".tr,
                       alignLabelWithHint: true,
                       filled: true,
                       fillColor: Colors.white,
@@ -139,7 +139,7 @@ class SpareParts extends StatelessWidget {
                   dropdownBuilder: (context, selectedItem) {
                     return Text(
                       selectedItem == null
-                          ? "Model"
+                          ? "Model".tr
                           : selectedItem.name.toString(),
                       style: const TextStyle(color: Colors.grey),
                     );
@@ -148,7 +148,7 @@ class SpareParts extends StatelessWidget {
                   dropdownDecoratorProps: DropDownDecoratorProps(
                     baseStyle: const TextStyle(color: Colors.grey),
                     dropdownSearchDecoration: InputDecoration(
-                      hintText: "Field",
+                      hintText: "Field".tr,
                       alignLabelWithHint: true,
                       filled: true,
                       fillColor: Colors.white,
@@ -207,15 +207,15 @@ class SpareParts extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.center,
                               textBaseline: TextBaseline.ideographic,
                               crossAxisAlignment: CrossAxisAlignment.end,
-                              children: const [
-                                Icon(
+                              children: [
+                                const Icon(
                                   Iconsax.image,
                                   color: secondaryColor,
                                 ),
-                                Gap(10),
+                                const Gap(10),
                                 Text(
-                                  'Upload Image',
-                                  style: TextStyle(
+                                  'UPLOAD IMAGES'.tr,
+                                  style: const TextStyle(
                                     color: Colors.black,
                                     fontSize: 14,
                                     fontWeight: FontWeight.bold,
@@ -298,25 +298,25 @@ class SpareParts extends StatelessWidget {
                           ),
                           onPressed: () {
                             if (_desc.text.isEmpty) {
-                              showError('يرجى ادخال التفاصيل ');
+                              showError('err_description'.tr);
                             } else if (_price.text.isEmpty) {
-                              showError('يرجى ادخال السعر ');
+                              showError('err_price'.tr);
                             } else if (sparePartController
                                     .activeBrand.value.id ==
                                 null) {
-                              showError('يرجى اختيار البراند');
+                              showError('select brand'.tr);
                             } else if (sparePartController
                                     .activeModel.value.id ==
                                 null) {
-                              showError('يرجى اختيار الموديل');
+                              showError('select model'.tr);
                             } else if (_yearFrom.text.isNotEmpty &&
                                 int.parse(_yearFrom.text) < 1900) {
-                              showError('يرجى التئكد من بيانات السنة ');
+                              showError('check input'.tr);
                             } else if (_yearTo.text.isNotEmpty &&
                                 int.parse(_yearTo.text) < 1900) {
-                              showError('يرجى التئكد من بيانات السنة ');
+                              showError('check input'.tr);
                             } else if (sparePartController.files.isEmpty) {
-                              showError('يرجى اختيار بعض الصور');
+                              showError('image_upload_err'.tr);
                             } else {
                               sparePartController.postData(
                                   _desc.text,
@@ -333,10 +333,10 @@ class SpareParts extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             textBaseline: TextBaseline.ideographic,
                             crossAxisAlignment: CrossAxisAlignment.end,
-                            children: const [
+                            children: [
                               Text(
-                                'POST',
-                                style: TextStyle(
+                                'POST'.tr,
+                                style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 18,
                                 ),

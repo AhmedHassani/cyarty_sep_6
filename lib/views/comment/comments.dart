@@ -119,7 +119,7 @@ class CommentsPage extends StatelessWidget {
                                       controller: _commentController,
                                       focusNode: _focusNode,
                                       decoration: InputDecoration(
-                                          hintText: "Leave a comment",
+                                          hintText: "Leave a comment".tr,
                                           hintStyle: const TextStyle(
                                               color: Colors.grey, fontSize: 13),
                                           border: InputBorder.none),
@@ -130,7 +130,7 @@ class CommentsPage extends StatelessWidget {
                                 Container(
                                   padding: const EdgeInsets.all(8.0),
                                   child: InkWell(
-                                    child: Icon(
+                                    child: const Icon(
                                       Icons.send,
                                       color: secondaryColor,
                                       size: 32,
@@ -143,7 +143,7 @@ class CommentsPage extends StatelessWidget {
                                             .then((value) =>
                                                 _commentController.text = '');
                                       } else {
-                                        showError('لا يمكن ارسال تعليق فارغ');
+                                        showError('comment_empty'.tr);
                                       }
                                     },
                                   ),

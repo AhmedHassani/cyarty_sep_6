@@ -35,7 +35,7 @@ class RoadAssistant extends StatelessWidget {
                 CustomInput(
                   maxLines: 4,
                   iconData: Iconsax.info_circle,
-                  hint: 'Write a brief description',
+                  hint: 'Write a brief description'.tr,
                   myFunction: (String? z) {},
                   node: _descNode,
                   textEditingController: _desc,
@@ -43,7 +43,7 @@ class RoadAssistant extends StatelessWidget {
                 const Gap(10),
                 CustomInput(
                   iconData: Iconsax.info_circle,
-                  hint: 'Price',
+                  hint: 'Price'.tr,
                   textInputType: TextInputType.number,
                   myFunction: (String? z) {},
                   node: _priceNode,
@@ -64,15 +64,15 @@ class RoadAssistant extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.center,
                               textBaseline: TextBaseline.ideographic,
                               crossAxisAlignment: CrossAxisAlignment.end,
-                              children: const [
-                                Icon(
+                              children: [
+                                const Icon(
                                   Iconsax.image,
                                   color: secondaryColor,
                                 ),
-                                Gap(10),
+                                const Gap(10),
                                 Text(
-                                  'Upload Image',
-                                  style: TextStyle(
+                                  'UPLOAD IMAGES'.tr,
+                                  style: const TextStyle(
                                     color: Colors.black,
                                     fontSize: 14,
                                     fontWeight: FontWeight.bold,
@@ -156,7 +156,7 @@ class RoadAssistant extends StatelessWidget {
                           ),
                           onPressed: () {
                             if (roadAssistantController.files.isEmpty) {
-                              showError('يرجى رفع بعض الصور');
+                              showError('image_upload_err'.tr);
                             } else {
                               roadAssistantController.postData(
                                   _desc.text, int.parse(_price.text));
@@ -166,10 +166,10 @@ class RoadAssistant extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             textBaseline: TextBaseline.ideographic,
                             crossAxisAlignment: CrossAxisAlignment.end,
-                            children: const [
+                            children: [
                               Text(
-                                'POST',
-                                style: TextStyle(
+                                'POST'.tr,
+                                style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 18,
                                 ),

@@ -365,8 +365,8 @@ class PostComment extends StatelessWidget {
                             onTap: () {
                               Get.offAll(CommentsPage(id: post.id!));
                             },
-                            decoration: const InputDecoration(
-                                hintText: "Leave a comment",
+                            decoration:  InputDecoration(
+                                hintText: "Leave a comment".tr,
                                 hintStyle:
                                     TextStyle(color: Colors.grey, fontSize: 13),
                                 border: InputBorder.none),

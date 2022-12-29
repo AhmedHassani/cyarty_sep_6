@@ -126,10 +126,9 @@ class RoomScreen extends StatelessWidget {
                                                     type:
                                                         QuickAlertType.confirm,
                                                     title: '',
-                                                    text:
-                                                        'هل انت متئكد من حذف الدردشة',
-                                                    confirmBtnText: 'نعم',
-                                                    cancelBtnText: 'كلا',
+                                                    text: 'delete_room'.tr,
+                                                    confirmBtnText: 'yes'.tr,
+                                                    cancelBtnText: 'no'.tr,
                                                     confirmBtnColor:
                                                         Colors.green,
                                                     onConfirmBtnTap: () {

@@ -381,10 +381,10 @@ class RoomChatScreen extends StatelessWidget {
                     ),
                     child: TextFormField(
                       controller: messageTextEditingController,
-                      decoration: const InputDecoration(
+                      decoration:  InputDecoration(
                         border: InputBorder.none,
-                        hintText: 'Send a message',
-                        hintStyle: TextStyle(
+                        hintText: 'Send a message'.tr,
+                        hintStyle: const TextStyle(
                           fontSize: 13,
                           color: Colors.grey,
                         ),

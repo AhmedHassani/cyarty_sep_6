@@ -43,7 +43,7 @@ class CarsOfRentalPost extends StatelessWidget {
                 CustomInput(
                   maxLines: 4,
                   iconData: Iconsax.info_circle,
-                  hint: 'Write a brief description',
+                  hint: 'Write a brief description'.tr,
                   myFunction: (String? z) {},
                   node: descNode,
                   textEditingController: desc,
@@ -55,7 +55,7 @@ class CarsOfRentalPost extends StatelessWidget {
                       flex: 2,
                       child: CustomInput(
                         iconData: Iconsax.info_circle,
-                        hint: 'Price',
+                        hint: 'Price'.tr,
                         textInputType: TextInputType.number,
                         myFunction: (String? z) {},
                         node: priceNode,
@@ -72,7 +72,7 @@ class CarsOfRentalPost extends StatelessWidget {
                                 ? "Per"
                                 : selectedItem == "otp"
                                     ? "once"
-                                    : selectedItem.toString(),
+                                    : selectedItem.toString().tr,
                             style: const TextStyle(color: Colors.grey),
                           );
                         },
@@ -105,8 +105,8 @@ class CarsOfRentalPost extends StatelessWidget {
                   ],
                 ),
                 const Gap(20),
-                const Text(
-                  "Details",
+                Text(
+                  "Details".tr,
                   style: TextStyle(fontSize: 14, color: secondaryColor),
                 ),
                 const Gap(10),
@@ -115,7 +115,7 @@ class CarsOfRentalPost extends StatelessWidget {
                   dropdownBuilder: (context, selectedItem) {
                     return Text(
                       selectedItem == null
-                          ? "Brand"
+                          ? "Brand".tr
                           : selectedItem.name.toString(),
                       style: const TextStyle(color: Colors.grey),
                     );
@@ -125,7 +125,7 @@ class CarsOfRentalPost extends StatelessWidget {
                   dropdownDecoratorProps: DropDownDecoratorProps(
                     baseStyle: const TextStyle(color: Colors.grey),
                     dropdownSearchDecoration: InputDecoration(
-                      hintText: "Brand",
+                      hintText: "Brand".tr,
                       alignLabelWithHint: true,
                       filled: true,
                       fillColor: Colors.white,
@@ -150,7 +150,7 @@ class CarsOfRentalPost extends StatelessWidget {
                   dropdownBuilder: (context, selectedItem) {
                     return Text(
                       selectedItem == null
-                          ? "Model"
+                          ? "Model".tr
                           : selectedItem.name.toString(),
                       style: const TextStyle(color: Colors.grey),
                     );
@@ -159,7 +159,7 @@ class CarsOfRentalPost extends StatelessWidget {
                   dropdownDecoratorProps: DropDownDecoratorProps(
                     baseStyle: const TextStyle(color: Colors.grey),
                     dropdownSearchDecoration: InputDecoration(
-                      hintText: "Field",
+                      hintText: "Field".tr,
                       alignLabelWithHint: true,
                       filled: true,
                       fillColor: Colors.white,
@@ -182,7 +182,7 @@ class CarsOfRentalPost extends StatelessWidget {
                 const Gap(10),
                 CustomInput(
                   iconData: Iconsax.calendar,
-                  hint: 'year',
+                  hint: 'year'.tr,
                   textInputType: TextInputType.number,
                   myFunction: (String? z) {},
                   node: yearNode,
@@ -191,7 +191,7 @@ class CarsOfRentalPost extends StatelessWidget {
                 const Gap(10),
                 CustomInput(
                   iconData: Iconsax.color_swatch,
-                  hint: 'Color',
+                  hint: 'Color'.tr,
                   myFunction: (String? z) {},
                   node: colorNode,
                   textEditingController: color,
@@ -211,15 +211,15 @@ class CarsOfRentalPost extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.center,
                               textBaseline: TextBaseline.ideographic,
                               crossAxisAlignment: CrossAxisAlignment.end,
-                              children: const [
-                                Icon(
+                              children: [
+                                const Icon(
                                   Iconsax.image,
                                   color: secondaryColor,
                                 ),
-                                Gap(10),
+                                const Gap(10),
                                 Text(
-                                  'Upload Image',
-                                  style: TextStyle(
+                                  'UPLOAD IMAGES'.tr,
+                                  style: const TextStyle(
                                     color: Colors.black,
                                     fontSize: 14,
                                     fontWeight: FontWeight.bold,
@@ -290,59 +290,64 @@ class CarsOfRentalPost extends StatelessWidget {
                 SizedBox(
                   width: size.width,
                   height: size.height * 0.050,
-                  child: Obx(() => carsForRentalController.sending.value
-                      ? Center(
-                          child: CircularProgressIndicator(
-                            color: secondaryColor,
-                          ),
-                        )
-                      : ElevatedButton(
-                          style: btnStyle.copyWith(
-                            backgroundColor: MaterialStateProperty.all(
-                              const Color(0xff004ABC),
+                  child: Obx(
+                    () => carsForRentalController.sending.value
+                        ? const Center(
+                            child: CircularProgressIndicator(
+                              color: secondaryColor,
+                            ),
+                          )
+                        : ElevatedButton(
+                            style: btnStyle.copyWith(
+                              backgroundColor: MaterialStateProperty.all(
+                                const Color(0xff004ABC),
+                              ),
+                            ),
+                            onPressed: () {
+                              if (desc.text.isEmpty) {
+                                // err_description
+                                showError('err_description'.tr);
+                              } else if (price.text.isEmpty) {
+                                // err_price
+                                showError('err_price'.tr);
+                              } else if (carsForRentalController
+                                      .activeBrand.value.id ==
+                                  null) {
+                                showError('select brand'.tr);
+                              } else if (carsForRentalController
+                                      .activeModel.value.id ==
+                                  null) {
+                                showError('select model'.tr);
+                              } else if (carsForRentalController
+                                  .per.value.isEmpty) {
+                                showError('check input'.tr);
+                              } else if (carsForRentalController
+                                  .files.isEmpty) {
+                                showError('image_upload_err'.tr);
+                              } else {
+                                carsForRentalController.postData(
+                                    desc.text,
+                                    int.parse(price.text),
+                                    int.parse(year.text),
+                                    color.text);
+                              }
+                            },
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              textBaseline: TextBaseline.ideographic,
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Text(
+                                  'POST'.tr,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 18,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                          onPressed: () {
-                            if (desc.text.isEmpty) {
-                              showError('يرجى ادخال التفاصيل ');
-                            } else if (price.text.isEmpty) {
-                              showError('يرجى ادخال السعر ');
-                            } else if (carsForRentalController
-                                    .activeBrand.value.id ==
-                                null) {
-                              showError('يرجى اختيار البراند');
-                            } else if (carsForRentalController
-                                    .activeModel.value.id ==
-                                null) {
-                              showError('يرجى اختيار الموديل');
-                            } else if (carsForRentalController
-                                .per.value.isEmpty) {
-                              showError('يرجى التئكد من البيانات');
-                            } else if (carsForRentalController.files.isEmpty) {
-                              showError('يرجى رفع صور الحدمة');
-                            } else {
-                              carsForRentalController.postData(
-                                  desc.text,
-                                  int.parse(price.text),
-                                  int.parse(year.text),
-                                  color.text);
-                            }
-                          },
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            textBaseline: TextBaseline.ideographic,
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: const [
-                              Text(
-                                'POST',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 18,
-                                ),
-                              ),
-                            ],
-                          ),
-                        )),
+                  ),
                 )
               ],
             ),

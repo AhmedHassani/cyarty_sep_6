@@ -15,8 +15,8 @@ class HomePage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Gap(30),
-              const Text(
-                'WELCOME \nTO',
+              Text(
+                'WELCOME \nTO'.tr,
                 style: TextStyle(fontSize: 44, color: Colors.white),
               ),
               const Gap(30),
@@ -50,9 +50,9 @@ class HomePage extends StatelessWidget {
                   onPressed: () {
                     Get.offAll(LoginPage());
                   },
-                  child: const Text(
-                    'GET STARTED',
-                    style: TextStyle(
+                  child: Text(
+                    'GET STARTED'.tr,
+                    style: const TextStyle(
                         fontSize: 18,
                         color: Colors.black,
                         fontWeight: FontWeight.normal),

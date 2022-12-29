@@ -60,6 +60,8 @@ dependencies:
   alice: ^0.3.2
   firebase_messaging: ^14.2.0
   firebase_core: ^2.4.0
+  select_form_field: ^2.2.0
+
   
 
 

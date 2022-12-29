@@ -46,9 +46,9 @@ class EditProfile extends StatelessWidget {
                           children: [
                             TopBar(),
                             const Gap(20),
-                            const Text(
-                              'WELCOME \nTO',
-                              style: TextStyle(
+                            Text(
+                              'WELCOME \nTO'.tr,
+                              style: const TextStyle(
                                 fontSize: 25,
                                 color: Color(0xff004ABC),
                               ),
@@ -67,7 +67,7 @@ class EditProfile extends StatelessWidget {
                             const Gap(10),
                             CustomInput(
                               iconData: Iconsax.user,
-                              hint: 'FullName',
+                              hint: 'FullName'.tr,
                               myFunction: (String? z) {
                                 if (z!.length < 4) {
                                   return "Full Name should be at least 3 char";
@@ -83,7 +83,7 @@ class EditProfile extends StatelessWidget {
                               controller:
                                   editProfileController.phoneController.value,
                               decoration: InputDecoration(
-                                hintText: 'PHONE NUMBER',
+                                hintText: 'PHONE NUMBER'.tr,
                                 hintStyle: const TextStyle(color: Colors.grey),
                                 prefixIcon: const Icon(
                                   Iconsax.mobile,
@@ -101,7 +101,8 @@ class EditProfile extends StatelessWidget {
                               ),
                               validator: (p0) {
                                 if (p0!.number.length < 10) {
-                                  return "phone number should be at least 10 number";
+                                  return "phone number should be at least 10 number"
+                                      .tr;
                                 }
                                 return null;
                               },
@@ -135,7 +136,7 @@ class EditProfile extends StatelessWidget {
                                     },
                                     child: Center(
                                       child: Text(
-                                        'Update profile'.toUpperCase(),
+                                        'Update profile'.toUpperCase().tr,
                                         style: const TextStyle(
                                           fontSize: 14,
                                           color: Colors.black,
@@ -154,7 +155,7 @@ class EditProfile extends StatelessWidget {
                                 items: editProfileController.serviceTypes,
                                 dropdownBuilder: (context, selectedItem) {
                                   return Text(
-                                    selectedItem?.name ?? 'Field',
+                                    selectedItem?.name ?? 'Field'.tr,
                                     style: TextStyle(color: Colors.grey),
                                   );
                                 },
@@ -175,7 +176,7 @@ class EditProfile extends StatelessWidget {
                                   baseStyle:
                                       const TextStyle(color: Colors.grey),
                                   dropdownSearchDecoration: InputDecoration(
-                                    hintText: "Field",
+                                    hintText: "Field".tr,
                                     alignLabelWithHint: true,
                                     filled: true,
                                     fillColor: Colors.white,
@@ -202,7 +203,7 @@ class EditProfile extends StatelessWidget {
                                       "vendor",
                               child: CustomInput(
                                 iconData: Iconsax.category_2,
-                                hint: 'Service Name',
+                                hint: 'Service Name'.tr,
                                 myFunction: (String? z) {
                                   if (GetUtils.isEmail(z!)) {
                                     return "incorrect email format";
@@ -223,7 +224,7 @@ class EditProfile extends StatelessWidget {
                                 items: editProfileController.governorates,
                                 dropdownBuilder: (context, selectedItem) {
                                   return Text(
-                                    selectedItem?.name ?? 'Governorate',
+                                    selectedItem?.name ?? 'Governorate'.tr,
                                     style: const TextStyle(color: Colors.grey),
                                   );
                                 },
@@ -246,7 +247,7 @@ class EditProfile extends StatelessWidget {
                                   baseStyle:
                                       const TextStyle(color: Colors.grey),
                                   dropdownSearchDecoration: InputDecoration(
-                                    hintText: "Governorate",
+                                    hintText: "Governorate".tr,
                                     alignLabelWithHint: true,
                                     filled: true,
                                     fillColor: Colors.white,
@@ -275,7 +276,7 @@ class EditProfile extends StatelessWidget {
                                 items: editProfileController.city,
                                 dropdownBuilder: (context, selectedItem) {
                                   return Text(
-                                    selectedItem?.name ?? 'City',
+                                    selectedItem?.name ?? 'City'.tr,
                                     style: const TextStyle(color: Colors.grey),
                                   );
                                 },
@@ -296,7 +297,7 @@ class EditProfile extends StatelessWidget {
                                   baseStyle:
                                       const TextStyle(color: Colors.grey),
                                   dropdownSearchDecoration: InputDecoration(
-                                    hintText: "Field",
+                                    hintText: "City".tr,
                                     alignLabelWithHint: true,
                                     filled: true,
                                     fillColor: Colors.white,
@@ -323,7 +324,7 @@ class EditProfile extends StatelessWidget {
                                       "vendor",
                               child: CustomInput(
                                 iconData: Iconsax.location,
-                                hint: 'Address',
+                                hint: 'Address'.tr,
                                 myFunction: (String? z) {},
                                 node: editProfileController.address,
                                 textEditingController: editProfileController
@@ -337,7 +338,7 @@ class EditProfile extends StatelessWidget {
                                       "vendor",
                               child: CustomInput(
                                 iconData: Iconsax.user_octagon,
-                                hint: 'Description',
+                                hint: 'Description'.tr,
                                 myFunction: (String? z) {},
                                 node: editProfileController.desc,
                                 textEditingController:
@@ -396,10 +397,11 @@ class EditProfile extends StatelessWidget {
                                                           context: context,
                                                           type: QuickAlertType
                                                               .confirm,
-                                                          text:
-                                                              'هل انت متئكد من حذف الصورة؟',
-                                                          confirmBtnText: 'نعم',
-                                                          cancelBtnText: 'كلا',
+                                                          text: 'delete_img'.tr,
+                                                          confirmBtnText:
+                                                              'yes'.tr,
+                                                          cancelBtnText:
+                                                              'no'.tr,
                                                           confirmBtnColor:
                                                               Colors.green,
                                                           onConfirmBtnTap: () {
@@ -408,11 +410,12 @@ class EditProfile extends StatelessWidget {
                                                                     editProfileController
                                                                         .images[
                                                                             index]
-                                                                        .id!,index);
+                                                                        .id!,
+                                                                    index);
                                                           },
                                                         );
                                                       },
-                                                      child: Icon(
+                                                      child: const Icon(
                                                         Icons.delete,
                                                         size: 24,
                                                         color: Colors.redAccent,
@@ -441,9 +444,9 @@ class EditProfile extends StatelessWidget {
                                   onPressed: () {
                                     editProfileController.updateProfile();
                                   },
-                                  child: const Text(
-                                    'Update',
-                                    style: TextStyle(
+                                  child: Text(
+                                    'Update'.tr,
+                                    style: const TextStyle(
                                         fontSize: 16, color: Colors.black),
                                   ),
                                 ),
@@ -482,7 +485,7 @@ class EditProfile extends StatelessWidget {
                                               ),
                                               const Gap(15),
                                               Text(
-                                                'Upload Images'.toUpperCase(),
+                                                'UPLOAD IMAGES'.tr,
                                                 style: const TextStyle(
                                                   fontSize: 14,
                                                   color: Colors.black,
@@ -544,7 +547,7 @@ class EditProfile extends StatelessWidget {
                                                                 BorderRadius
                                                                     .circular(
                                                                         15)),
-                                                        child: Center(
+                                                        child: const Center(
                                                           child: Icon(
                                                             Iconsax.add,
                                                             size: 46,
@@ -574,7 +577,7 @@ class EditProfile extends StatelessWidget {
                                           },
                                           child: Center(
                                             child: Text(
-                                              'Update profile'.toUpperCase(),
+                                              'UPDATE PROFILE'.tr,
                                               style: const TextStyle(
                                                 fontSize: 14,
                                                 color: Colors.black,

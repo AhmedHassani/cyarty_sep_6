@@ -54,9 +54,9 @@ class ProfilePage extends StatelessWidget {
                             children: [
                               Image.asset('assets/images/cyarty_logo.png'),
                               const Gap(20),
-                              const Text(
-                                'WELCOME \nTO',
-                                style: TextStyle(
+                              Text(
+                                'WELCOME \nTO'.tr,
+                                style: const TextStyle(
                                   fontSize: 25,
                                   color: Color(0xff004ABC),
                                 ),
@@ -74,10 +74,10 @@ class ProfilePage extends StatelessWidget {
                               const Gap(10),
                               CustomInput(
                                 iconData: Iconsax.user,
-                                hint: 'FullName',
+                                hint: 'FULLNAME'.tr,
                                 myFunction: (String? z) {
                                   if (z!.length < 4) {
-                                    return "Full Name should be at least 3 char";
+                                    return "full name should not be empty".tr;
                                   }
                                   return null;
                                 },
@@ -88,7 +88,7 @@ class ProfilePage extends StatelessWidget {
                               const Gap(10),
                               CustomInput(
                                 iconData: Iconsax.mobile,
-                                hint: 'Phone',
+                                hint: 'PHONE NUMBER'.tr,
                                 myFunction: (String? z) {
                                   if (GetUtils.isEmail(z!)) {
                                     return "incorrect email format";
@@ -104,7 +104,7 @@ class ProfilePage extends StatelessWidget {
                                 items: profileController.serviceTypes,
                                 dropdownBuilder: (context, selectedItem) {
                                   return Text(
-                                    selectedItem?.name ?? 'Field',
+                                    selectedItem?.name ?? 'Field'.tr,
                                     style: TextStyle(color: Colors.grey),
                                   );
                                 },
@@ -114,7 +114,7 @@ class ProfilePage extends StatelessWidget {
                                   baseStyle:
                                       const TextStyle(color: Colors.grey),
                                   dropdownSearchDecoration: InputDecoration(
-                                    hintText: "Field",
+                                    hintText: "Field".tr,
                                     alignLabelWithHint: true,
                                     filled: true,
                                     fillColor: Colors.white,
@@ -136,10 +136,10 @@ class ProfilePage extends StatelessWidget {
                               const Gap(10),
                               CustomInput(
                                 iconData: Iconsax.category_2,
-                                hint: 'Service Name',
+                                hint: 'Service Name'.tr,
                                 myFunction: (String? z) {
-                                  if (GetUtils.isEmail(z!)) {
-                                    return "incorrect email format";
+                                  if (z!.isEmpty) {
+                                    return "";
                                   }
                                   return null;
                                 },
@@ -152,7 +152,7 @@ class ProfilePage extends StatelessWidget {
                                 items: profileController.governorates,
                                 dropdownBuilder: (context, selectedItem) {
                                   return Text(
-                                    selectedItem?.name ?? 'Governorate',
+                                    selectedItem?.name ?? 'Governorate'.tr,
                                     style: TextStyle(color: Colors.grey),
                                   );
                                 },
@@ -162,7 +162,7 @@ class ProfilePage extends StatelessWidget {
                                   baseStyle:
                                       const TextStyle(color: Colors.grey),
                                   dropdownSearchDecoration: InputDecoration(
-                                    hintText: "Governorate",
+                                    hintText: "Governorate".tr,
                                     alignLabelWithHint: true,
                                     filled: true,
                                     fillColor: Colors.white,
@@ -186,7 +186,7 @@ class ProfilePage extends StatelessWidget {
                                 items: profileController.city,
                                 dropdownBuilder: (context, selectedItem) {
                                   return Text(
-                                    selectedItem?.name ?? 'City',
+                                    selectedItem?.name ?? 'City'.tr,
                                     style: TextStyle(color: Colors.grey),
                                   );
                                 },
@@ -196,7 +196,7 @@ class ProfilePage extends StatelessWidget {
                                   baseStyle:
                                       const TextStyle(color: Colors.grey),
                                   dropdownSearchDecoration: InputDecoration(
-                                    hintText: "Field",
+                                    hintText: "Field".tr,
                                     alignLabelWithHint: true,
                                     filled: true,
                                     fillColor: Colors.white,
@@ -218,10 +218,10 @@ class ProfilePage extends StatelessWidget {
                               const Gap(10),
                               CustomInput(
                                 iconData: Iconsax.location,
-                                hint: 'Address',
+                                hint: 'Address'.tr,
                                 myFunction: (String? z) {
                                   if (GetUtils.isEmail(z!)) {
-                                    return "incorrect email format";
+                                    return "";
                                   }
                                   return null;
                                 },
@@ -232,10 +232,10 @@ class ProfilePage extends StatelessWidget {
                               const Gap(10),
                               CustomInput(
                                 iconData: Iconsax.user_octagon,
-                                hint: 'Description',
+                                hint: 'Description'.tr,
                                 myFunction: (String? z) {
                                   if (GetUtils.isEmail(z!)) {
-                                    return "incorrect email format";
+                                    return "";
                                   }
                                   return null;
                                 },
@@ -257,40 +257,41 @@ class ProfilePage extends StatelessWidget {
                                             .length <
                                         5) {
                                       showError(
-                                          'يرجى ادخال الاسم بصورة كاملة !');
+                                          'full name should not be empty'.tr);
                                     } else if (profileController
                                             .phoneController.value.text.length <
                                         10) {
                                       showError(
-                                          'يرجى ادخال رقم الهاتف بلصيغة الاتية +9647700000000');
+                                          'phone number should be at least 10 number'
+                                              .tr);
                                     } else if (profileController
                                             .activeServiceType.value ==
                                         0) {
-                                      showError('يرجى اختيار نوع الخدمة');
+                                      showError('select service type'.tr);
                                     } else if (profileController
                                             .activeServiceGovernante.value ==
                                         0) {
-                                      showError('يرجى اختيار محافظة للخدمة');
+                                      showError('select Governante'.tr);
                                     } else if (profileController
                                             .activeServiceCity.value ==
                                         0) {
-                                      showError('يرجى اختيار مدينة للخدمة');
+                                      // City
+                                      showError('select City'.tr);
                                     } else if (profileController
                                             .serviceController
                                             .value
                                             .text
                                             .length <
                                         5) {
-                                      showError(
-                                          'يرجى ادخال اسم الخدمة بصورة كاملة ');
+                                      showError('service_name'.tr);
                                     } else {
                                       profileController.updateActive(
                                           profileController.active.value++);
                                     }
                                   },
-                                  child: const Text(
-                                    'Update',
-                                    style: TextStyle(
+                                  child: Text(
+                                    'UPDATE PROFILE'.tr,
+                                    style: const TextStyle(
                                         fontSize: 16, color: Colors.black),
                                   ),
                                 ),
@@ -329,7 +330,7 @@ class ProfilePage extends StatelessWidget {
                                                 ),
                                                 const Gap(15),
                                                 Text(
-                                                  'Upload Images'.toUpperCase(),
+                                                  'UPLOAD IMAGES'.tr,
                                                   style: const TextStyle(
                                                     fontSize: 14,
                                                     color: Colors.black,
@@ -421,7 +422,7 @@ class ProfilePage extends StatelessWidget {
                                             },
                                             child: Center(
                                               child: Text(
-                                                'Update profile'.toUpperCase(),
+                                                'UPDATE PROFILE'.tr,
                                                 style: const TextStyle(
                                                   fontSize: 14,
                                                   color: Colors.black,

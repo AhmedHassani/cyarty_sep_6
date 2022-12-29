@@ -30,15 +30,15 @@ class ForgetPassword extends StatelessWidget {
                       color: Colors.white,
                     ),
                     const Gap(15),
-                    const Text(
-                      'FORGOT \nPASSWORD',
+                     Text(
+                      'FORGOT \nPASSWORD'.tr,
                       style: TextStyle(fontSize: 44, color: Colors.white),
                     ),
                     const Gap(35),
                     IntlPhoneField(
                       controller: loginController.phoneResetController.value,
                       decoration: InputDecoration(
-                        hintText: 'PHONE NUMBER',
+                        hintText: 'PHONE NUMBER'.tr,
                         hintStyle: const TextStyle(color: Colors.grey),
                         prefixIcon: const Icon(
                           Iconsax.mobile,
@@ -56,7 +56,7 @@ class ForgetPassword extends StatelessWidget {
                       ),
                       validator: (p0) {
                         if (p0!.number.length < 10) {
-                          return "phone number should be at least 10 number";
+                          return "phone number should be at least 10 number".tr;
                         }
                         return null;
                       },
@@ -77,8 +77,8 @@ class ForgetPassword extends StatelessWidget {
                         onPressed: () {
                           loginController.resetPassword();
                         },
-                        child: const Text(
-                          'VERIFY',
+                        child:  Text(
+                          'VERIFY'.tr,
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.black,
