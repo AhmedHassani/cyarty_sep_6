@@ -278,6 +278,8 @@ class CarForSalePost extends StatelessWidget {
                             } else if (year.text.isNotEmpty &&
                                 int.parse(year.text) < 1900) {
                               showError('check input'.tr);
+                            } else if (distance.text.isEmpty) {
+                              showError('check input'.tr);
                             } else {
                               carForSaleController.postData(
                                   desc.text,
