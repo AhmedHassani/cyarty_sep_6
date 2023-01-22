@@ -22,16 +22,16 @@ class ServiceDetail extends StatelessWidget {
       ),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(8.0),
+          padding: EdgeInsets.all(size.height * 0.015),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               TopBar(),
-              const Gap(25),
+              Gap(size.height * 0.025),
               Text(
                 service.name,
-                style: const TextStyle(
-                  fontSize: 16,
+                style: TextStyle(
+                  fontSize: size.height * 0.018,
                   color: Color(0xff004ABC),
                 ),
               ),
@@ -91,8 +91,8 @@ class ServiceDetail extends StatelessWidget {
                         alignment: Alignment.center,
                         child: Text(
                           service.service_type.name,
-                          style: const TextStyle(
-                            fontSize: 11,
+                          style: TextStyle(
+                            fontSize: size.height * 0.012,
                             color: Color(0xff004ABC),
                           ),
                         ),
@@ -107,8 +107,8 @@ class ServiceDetail extends StatelessWidget {
                         alignment: Alignment.center,
                         child: Text(
                           service.governorate.name,
-                          style: const TextStyle(
-                            fontSize: 11,
+                          style: TextStyle(
+                            fontSize: size.height * 0.012,
                             color: Color(0xff004ABC),
                           ),
                         ),
@@ -123,8 +123,8 @@ class ServiceDetail extends StatelessWidget {
                         alignment: Alignment.center,
                         child: Text(
                           service.city.name,
-                          style: const TextStyle(
-                            fontSize: 11,
+                          style: TextStyle(
+                            fontSize: size.height * 0.012,
                             color: Color(0xff004ABC),
                           ),
                         ),
@@ -140,7 +140,7 @@ class ServiceDetail extends StatelessWidget {
                         child: Text(
                           service.phone,
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: size.height * 0.012,
                             color: Color(0xff004ABC),
                           ),
                         ),
@@ -155,7 +155,7 @@ class ServiceDetail extends StatelessWidget {
                   maxLines: 8,
                   overflow: TextOverflow.fade,
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: size.height * 0.016,
                     color: Colors.grey,
                   ),
                 ),

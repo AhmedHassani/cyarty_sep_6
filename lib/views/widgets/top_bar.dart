@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 class TopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
     // TODO: implement build
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -17,13 +18,22 @@ class TopBar extends StatelessWidget {
               onTap: () {
                 Scaffold.of(context).openDrawer();
               },
-              child: const Icon(
+              child: Icon(
                 Icons.menu,
-                size: 26,
+                size: size.height * 0.028,
               ),
             ),
             const Gap(20),
-            Image.asset('assets/images/cyarty_logo.png'),
+            SizedBox(
+              width: size.width * 0.2,
+              height: size.height * 0.04,
+              child: FittedBox(
+                fit: BoxFit.fill,
+                child: Image.asset(
+                  'assets/images/cyarty_logo.png',
+                ),
+              ),
+            ),
           ],
         ),
         Row(
@@ -32,9 +42,9 @@ class TopBar extends StatelessWidget {
               onTap: () {
                 Get.to(() => RoomScreen());
               },
-              child: const Icon(
+              child: Icon(
                 Icons.chat,
-                size: 26,
+                size: size.height * 0.028,
               ),
             ),
           ],

@@ -189,50 +189,64 @@ class RegisterPage extends StatelessWidget {
                           confirmpassNode.unfocus();
                         }),
                     const Gap(15),
-                    Row(
-                      children: [
-                        Row(
-                          children: [
-                            Obx(() {
-                              print(registerController.userType.value);
-                              return Radio(
-                                activeColor: Color(0xff004ABC),
-                                value: UserType.customer,
-                                groupValue: registerController.userType.value,
-                                onChanged: (UserType? value) {
-                                  registerController.userType.value = value!;
-                                },
-                              );
-                            }),
-                             Text(
-                              'Customer'.tr,
-                              style:
-                                  TextStyle(fontSize: 14, color: Colors.white),
-                            )
-                          ],
-                        ),
-                        const Gap(15),
-                        Row(
-                          children: [
-                            Obx(() {
-                              print(registerController.userType.value);
-                              return Radio(
-                                activeColor: Color(0xff004ABC),
-                                value: UserType.serviceprovider,
-                                groupValue: registerController.userType.value,
-                                onChanged: (UserType? value) {
-                                  registerController.userType.value = value!;
-                                },
-                              );
-                            }),
-                             Text(
-                              'Service provider'.tr,
-                              style:
-                                  TextStyle(fontSize: 14, color: Colors.grey),
-                            )
-                          ],
-                        ),
-                      ],
+                    Container(
+                      decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(10)),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Row(
+                            children: [
+                              Obx(() {
+                                print(registerController.userType.value);
+                                return Radio(
+                                  activeColor: Color(0xff004ABC),
+                                  value: UserType.customer,
+                                  groupValue: registerController.userType.value,
+                                  onChanged: (UserType? value) {
+                                    registerController.userType.value = value!;
+                                  },
+                                );
+                              }),
+                              Obx(() => Text(
+                                    'Customer'.tr,
+                                    style: TextStyle(
+                                        fontSize: 14,
+                                        color: registerController.userType ==
+                                                UserType.customer
+                                            ? primaryColor
+                                            : Colors.grey),
+                                  ))
+                            ],
+                          ),
+                          const Gap(15),
+                          Row(
+                            children: [
+                              Obx(() {
+                                print(registerController.userType.value);
+                                return Radio(
+                                  activeColor: Color(0xff004ABC),
+                                  value: UserType.serviceprovider,
+                                  groupValue: registerController.userType.value,
+                                  onChanged: (UserType? value) {
+                                    registerController.userType.value = value!;
+                                  },
+                                );
+                              }),
+                              Obx(() => Text(
+                                    'Service provider'.tr,
+                                    style: TextStyle(
+                                        fontSize: 14,
+                                        color: registerController.userType ==
+                                                UserType.serviceprovider
+                                            ? primaryColor
+                                            : Colors.grey),
+                                  ))
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                     const Gap(25),
                     SizedBox(

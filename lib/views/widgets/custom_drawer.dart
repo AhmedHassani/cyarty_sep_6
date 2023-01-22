@@ -34,66 +34,67 @@ class CustomDrawer extends StatelessWidget {
 
     return Container(
       color: const Color(0xff252B32),
+      width: size.width * 0.5,
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Gap(50),
-            const Gap(20),
+            Gap(size.height * 0.05),
+            Gap(size.height * 0.02),
             Row(
               children: [
                 Obx(
                   () => initializeController.user.value.image_path == null
                       ? SizedBox(
-                          width: 60,
-                          height: 60,
+                          width: size.height * 0.06,
+                          height: size.width * 0.12,
                           child: Image.asset(
                             'assets/images/user.png',
                             fit: BoxFit.cover,
                           ),
                         )
                       : SizedBox(
-                          width: 60,
-                          height: 60,
+                          width: size.height * 0.06,
+                          height: size.width * 0.12,
                           child: Image.network(
                             initializeController.user.value.image_path!,
                             fit: BoxFit.cover,
                           ),
                         ),
                 ),
-                const Gap(15),
+                Gap(size.height * 0.02),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      userResult.name ?? '',
-                      style: const TextStyle(
+                      userResult.name.toUpperCase(),
+                      style: TextStyle(
                         color: Colors.white,
-                        fontSize: 14,
+                        fontSize: size.height * 0.02,
                       ),
                     ),
                     const Gap(3),
                     Text(
-                      userResult.phone ?? '',
-                      style: const TextStyle(
+                      userResult.phone,
+                      style: TextStyle(
                         color: Colors.white,
-                        fontSize: 12,
+                        fontSize: size.height * 0.012,
                       ),
                     ),
                     const Gap(3),
                     Text(
                       '@${userResult.type}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: Colors.white,
-                        fontSize: 12,
+                        fontSize: size.height * 0.012,
                       ),
                     ),
                   ],
                 )
               ],
             ),
-            const Gap(20),
+            Gap(size.height * 0.02),
             active != "Home"
                 ? ListTile(
                     onTap: () {
@@ -101,7 +102,10 @@ class CustomDrawer extends StatelessWidget {
                     },
                     title: Text(
                       'Home'.tr,
-                      style: const TextStyle(color: Colors.white, fontSize: 18),
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: size.height * 0.016,
+                      ),
                     ),
                   )
                 : GestureDetector(
@@ -117,8 +121,10 @@ class CustomDrawer extends StatelessWidget {
                             horizontal: 14, vertical: 4),
                         child: Text(
                           'Home'.tr,
-                          style: const TextStyle(
-                              color: Color(0xff004ABC), fontSize: 18),
+                          style: TextStyle(
+                            color: Color(0xff004ABC),
+                            fontSize: size.height * 0.016,
+                          ),
                         ),
                       ),
                     ),
@@ -131,7 +137,10 @@ class CustomDrawer extends StatelessWidget {
                     },
                     title: Text(
                       'Services'.tr,
-                      style: TextStyle(color: Colors.white, fontSize: 18),
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: size.height * 0.016,
+                      ),
                     ),
                   )
                 : GestureDetector(
@@ -147,8 +156,10 @@ class CustomDrawer extends StatelessWidget {
                             EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                         child: Text(
                           'Services'.tr,
-                          style:
-                              TextStyle(color: Color(0xff004ABC), fontSize: 18),
+                          style: TextStyle(
+                            color: Color(0xff004ABC),
+                            fontSize: size.height * 0.016,
+                          ),
                         ),
                       ),
                     ),
@@ -161,7 +172,10 @@ class CustomDrawer extends StatelessWidget {
                     },
                     title: Text(
                       'Profile'.tr,
-                      style: TextStyle(color: Colors.white, fontSize: 18),
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: size.height * 0.016,
+                      ),
                     ),
                   )
                 : GestureDetector(
@@ -178,8 +192,10 @@ class CustomDrawer extends StatelessWidget {
                             EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                         child: Text(
                           'Profile'.tr,
-                          style:
-                              TextStyle(color: Color(0xff004ABC), fontSize: 18),
+                          style: TextStyle(
+                            color: Color(0xff004ABC),
+                            fontSize: size.height * 0.016,
+                          ),
                         ),
                       ),
                     ),
@@ -192,7 +208,10 @@ class CustomDrawer extends StatelessWidget {
                     },
                     title: Text(
                       'My Posts'.tr,
-                      style: TextStyle(color: Colors.white, fontSize: 18),
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: size.height * 0.016,
+                      ),
                     ),
                   )
                 : GestureDetector(
@@ -208,8 +227,10 @@ class CustomDrawer extends StatelessWidget {
                             EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                         child: Text(
                           'My Posts'.tr,
-                          style:
-                              TextStyle(color: Color(0xff004ABC), fontSize: 18),
+                          style: TextStyle(
+                            color: Color(0xff004ABC),
+                            fontSize: size.height * 0.016,
+                          ),
                         ),
                       ),
                     ),
@@ -222,7 +243,10 @@ class CustomDrawer extends StatelessWidget {
                     },
                     title: Text(
                       'Settings'.tr,
-                      style: TextStyle(color: Colors.white, fontSize: 18),
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: size.height * 0.016,
+                      ),
                     ),
                   )
                 : GestureDetector(
@@ -238,8 +262,10 @@ class CustomDrawer extends StatelessWidget {
                             EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                         child: Text(
                           'Settings'.tr,
-                          style:
-                              TextStyle(color: Color(0xff004ABC), fontSize: 18),
+                          style: TextStyle(
+                            color: Color(0xff004ABC),
+                            fontSize: size.height * 0.016,
+                          ),
                         ),
                       ),
                     ),
@@ -250,8 +276,8 @@ class CustomDrawer extends StatelessWidget {
                 authController.logout();
               },
               child: Container(
-                width: size.width * 0.6,
-                height: size.height * 0.05,
+                width: size.width * 0.5,
+                height: size.height * 0.045,
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(25),
@@ -261,7 +287,7 @@ class CustomDrawer extends StatelessWidget {
                     'LOGOUT'.tr,
                     style: TextStyle(
                       color: Color(0xff004ABC),
-                      fontSize: 18,
+                      fontSize: size.height * 0.016,
                     ),
                   ),
                 ),

@@ -4,6 +4,7 @@ import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/register_controller.dart';
 import 'package:cyarty/views/login/login.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:otp_text_field/otp_text_field.dart';
@@ -76,6 +77,9 @@ class _VerifyPageState extends State<VerifyPage> {
                         return null;
                       },
                       style: const TextStyle(color: Colors.grey, fontSize: 16),
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(RegExp('[a-zA-Z0-9]'))
+                      ],
                       decoration: InputDecoration(
                         filled: true, //<
                         fillColor: Colors.white,
@@ -112,10 +116,21 @@ class _VerifyPageState extends State<VerifyPage> {
                       style: btnStyle,
                       onPressed: enabled
                           ? () async {
-                              bool success = await registerController.verify();
-                              if (success) {
-                                _timer.cancel();
-                                Get.offAll(LoginPage());
+                              if (registerController
+                                      .otpController.value.text.length <
+                                  6) {
+                                Get.snackbar(
+                                  'خطآ',
+                                  'يجب ان يحتوي الرمز على ٦ احرف او ارقام',
+                                  snackPosition: SnackPosition.BOTTOM,
+                                );
+                              } else {
+                                bool success =
+                                    await registerController.verify();
+                                if (success) {
+                                  _timer.cancel();
+                                  Get.offAll(LoginPage());
+                                }
                               }
                             }
                           : null,

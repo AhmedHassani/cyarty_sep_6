@@ -1,5 +1,6 @@
 import 'package:cyarty/config/constant.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class CustomInput extends StatelessWidget {
   final FocusNode node;
@@ -7,13 +8,14 @@ class CustomInput extends StatelessWidget {
   final String? Function(String? z) myFunction;
   final String hint;
   final IconData iconData;
+  final List<TextInputFormatter>? inputFormatters;
   final int? maxLines;
   final TextInputType? textInputType;
-  const CustomInput(
-    {
+  const CustomInput({
     super.key,
     this.maxLines,
     this.textInputType,
+    this.inputFormatters,
     required this.node,
     required this.textEditingController,
     required this.myFunction,
@@ -27,6 +29,7 @@ class CustomInput extends StatelessWidget {
         controller: textEditingController,
         keyboardType: textInputType ?? TextInputType.text,
         validator: myFunction,
+        inputFormatters: inputFormatters,
         style: const TextStyle(color: Colors.grey, fontSize: 16),
         maxLines: maxLines,
         decoration: InputDecoration(

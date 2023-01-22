@@ -60,8 +60,8 @@ class ChatScreen extends StatelessWidget {
                                   ),
                                   Text(
                                     name,
-                                    style: const TextStyle(
-                                      fontSize: 12,
+                                    style: TextStyle(
+                                      fontSize: size.height * 0.015,
                                       color: Colors.white,
                                     ),
                                   )
@@ -72,10 +72,10 @@ class ChatScreen extends StatelessWidget {
                               onPressed: () {
                                 Get.back();
                               },
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.close,
                                 color: Colors.white,
-                                size: 26,
+                                size: size.height * 0.025,
                               ),
                             )
                           ],
@@ -149,9 +149,10 @@ class ChatScreen extends StatelessWidget {
                                                           Text(
                                                             message
                                                                 .from!['name'],
-                                                            style:
-                                                                const TextStyle(
-                                                              fontSize: 15,
+                                                            style: TextStyle(
+                                                              fontSize:
+                                                                  size.height *
+                                                                      0.02,
                                                               color:
                                                                   secondaryColor,
                                                             ),
@@ -260,9 +261,10 @@ class ChatScreen extends StatelessWidget {
                                                           Text(
                                                             message
                                                                 .from!['name'],
-                                                            style:
-                                                                const TextStyle(
-                                                              fontSize: 15,
+                                                            style: TextStyle(
+                                                              fontSize:
+                                                                  size.height *
+                                                                      0.018,
                                                               color:
                                                                   secondaryColor,
                                                             ),
@@ -406,8 +408,8 @@ class ChatScreen extends StatelessWidget {
                       }
                     }
                   },
-                  child: const Icon(
-                    size: 32,
+                  child: Icon(
+                    size: size.height * 0.04,
                     Icons.send,
                     color: Color(0xff004ABC),
                   ),

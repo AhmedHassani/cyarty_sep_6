@@ -49,12 +49,12 @@ class PostComment extends StatelessWidget {
                       height: size.height * 0.04,
                       child: Row(
                         children: [
-                          const CircleAvatar(
+                          CircleAvatar(
                             backgroundColor: secondaryColor,
-                            backgroundImage: AssetImage(
+                            backgroundImage: const AssetImage(
                               'assets/images/user.png',
                             ),
-                            radius: 18,
+                            radius: size.height * 0.02,
                           ),
                           const Gap(15),
                           Column(
@@ -64,8 +64,8 @@ class PostComment extends StatelessWidget {
                                 visible: post.user!.userType != "vendor",
                                 child: Text(
                                   post.user!.name!.toUpperCase(),
-                                  style: const TextStyle(
-                                    fontSize: 14,
+                                  style: TextStyle(
+                                    fontSize: size.height * 0.015,
                                     color: Colors.grey,
                                   ),
                                 ),
@@ -76,8 +76,8 @@ class PostComment extends StatelessWidget {
                                   post.service == null
                                       ? post.user!.name!
                                       : post.service!.name!.toUpperCase(),
-                                  style: const TextStyle(
-                                    fontSize: 14,
+                                  style: TextStyle(
+                                    fontSize: size.height * 0.015,
                                     color: Colors.grey,
                                   ),
                                 ),
@@ -85,7 +85,7 @@ class PostComment extends StatelessWidget {
                               Text(
                                 post.postedAgo!,
                                 style: TextStyle(
-                                  fontSize: 9,
+                                  fontSize: size.height * 0.01,
                                   color: Colors.grey.withOpacity(0.8),
                                 ),
                               ),
@@ -99,154 +99,105 @@ class PostComment extends StatelessWidget {
                   Flexible(
                     child: SizedBox(
                       height: size.height * 0.35,
-                      child: post.images!.length == 1
-                          ? LayoutBuilder(builder: (context, constraint) {
-                              return Container(
-                                color: Colors.indigo,
-                                height: constraint.maxHeight,
-                                width: double.infinity,
-                                child: Stack(
-                                  fit: StackFit.expand,
-                                  children: [
-                                    Container(
-                                      color: Colors.black,
-                                      child: CachedNetworkImage(
-                                        imageUrl: getImage(
-                                          post.images!.first.imagePath!,
-                                        ),
-                                        fit: BoxFit.fill,
-                                      ),
-                                    ),
-                                    Container(
-                                      color: Colors.black.withOpacity(
-                                        0.2,
-                                      ),
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Align(
-                                        alignment: Alignment.topRight,
-                                        child: Container(
-                                          height: 30,
-                                          width: post.price!.length * 11,
-                                          padding: const EdgeInsets.all(7),
-                                          decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            borderRadius: BorderRadius.circular(
-                                              15,
-                                            ),
+                      child: LayoutBuilder(
+                        builder: (context, constraint) {
+                          return Container(
+                            color: Colors.indigo,
+                            height: constraint.maxHeight,
+                            width: double.infinity,
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                Container(
+                                  color: Colors.black,
+                                  child: post.images!.length == 1
+                                      ? CachedNetworkImage(
+                                          imageUrl: getImage(
+                                            post.images!.first.imagePath!,
                                           ),
-                                          alignment: Alignment.center,
-                                          child: Text(
-                                            '${oCcy.format(
-                                              double.parse(
-                                                post.price!,
-                                              ),
-                                            )} \$',
-                                            style: const TextStyle(
-                                                fontSize: 11,
-                                                color: Colors.green),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              );
-                            })
-                          : CarouselSlider(
-                              items: post.images!
-                                  .map(
-                                    (e) => e.imagePath == null ||
-                                            e.imagePath!.contains('png') ||
-                                            e.imagePath!.contains('jpg') ||
-                                            e.imagePath!.contains('jpeg')
-                                        ? LayoutBuilder(
-                                            builder: (context, constraint) {
-                                            return Container(
-                                              color: Colors.indigo,
-                                              height: constraint.maxHeight,
-                                              width: double.infinity,
-                                              child: Stack(
-                                                fit: StackFit.expand,
-                                                children: [
-                                                  Container(
-                                                    color: Colors.black,
-                                                    child: CachedNetworkImage(
-                                                      imageUrl: getImage(
-                                                        e.imagePath!,
-                                                      ),
-                                                      fit: BoxFit.fill,
-                                                    ),
-                                                  ),
-                                                  Container(
-                                                    color: Colors.black
-                                                        .withOpacity(
-                                                      0.2,
-                                                    ),
-                                                  ),
-                                                  Padding(
-                                                    padding:
-                                                        const EdgeInsets.all(
-                                                            8.0),
-                                                    child: Align(
-                                                      alignment:
-                                                          Alignment.topRight,
+                                          fit: BoxFit.fill,
+                                        )
+                                      : CarouselSlider(
+                                          items: post.images!
+                                              .map((e) => e.imagePath == null ||
+                                                      e.imagePath!
+                                                          .contains('png') ||
+                                                      e.imagePath!
+                                                          .contains('jpg') ||
+                                                      e.imagePath!
+                                                          .contains('jpeg')
+                                                  ? Container(
+                                                      color: Colors.indigo,
+                                                      height:
+                                                          constraint.maxHeight,
+                                                      width: double.infinity,
                                                       child: Container(
-                                                        height: 30,
-                                                        width:
-                                                            post.price!.length *
-                                                                11,
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .all(6),
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          color: Colors.white,
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(
-                                                            15,
+                                                        color: Colors.black,
+                                                        child:
+                                                            CachedNetworkImage(
+                                                          imageUrl: getImage(
+                                                            e.imagePath!,
                                                           ),
+                                                          fit: BoxFit.fill,
                                                         ),
-                                                        alignment:
-                                                            Alignment.center,
-                                                        child: Text(
-                                                          '${oCcy.format(
-                                                            double.parse(
-                                                              post.price!,
-                                                            ),
-                                                          )} \$',
-                                                          style:
-                                                              const TextStyle(
-                                                                  fontSize: 11,
-                                                                  color: Colors
-                                                                      .green),
-                                                        ),
+                                                      ))
+                                                  : SizedBox(
+                                                      width: size.width,
+                                                      child: Image.asset(
+                                                        'assets/images/car_parts.png',
+                                                        fit: BoxFit.cover,
+                                                        width: size.width,
                                                       ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            );
-                                          })
-                                        : SizedBox(
-                                            width: size.width,
-                                            child: Image.asset(
-                                              'assets/images/car_parts.png',
-                                              fit: BoxFit.cover,
-                                              width: size.width,
-                                            ),
+                                                    ))
+                                              .toList(),
+                                          options: CarouselOptions(
+                                            viewportFraction: 1.0,
+                                            enlargeCenterPage: false,
+                                            autoPlay: true,
+                                            disableCenter: true,
                                           ),
-                                  )
-                                  .toList(),
-                              options: CarouselOptions(
-                                viewportFraction: 1.0,
-                                enlargeCenterPage: false,
-                                autoPlay: true,
-                                disableCenter: true,
-                              ),
+                                        ),
+                                ),
+                                Container(
+                                  color: Colors.black.withOpacity(
+                                    0.2,
+                                  ),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Align(
+                                    alignment: Alignment.topRight,
+                                    child: Container(
+                                      height: size.height * 0.03,
+                                      width: post.price!.length *
+                                          size.width *
+                                          0.024,
+                                      padding: const EdgeInsets.all(7),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(
+                                          15,
+                                        ),
+                                      ),
+                                      alignment: Alignment.center,
+                                      child: Text(
+                                        '${oCcy.format(
+                                          double.parse(
+                                            post.price!,
+                                          ),
+                                        )} \$',
+                                        style: TextStyle(
+                                            fontSize: size.height * 0.012,
+                                            color: Colors.green),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
+                          );
+                        },
+                      ),
                     ),
                   ),
                   Gap(10),
@@ -263,9 +214,25 @@ class PostComment extends StatelessWidget {
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          post.content!,
-                          style: const TextStyle(
-                            fontSize: 11,
+                          post.serviceType!.name ?? '',
+                          style: TextStyle(
+                            fontSize: size.height * 0.012,
+                            color: const Color(0xff004ABC),
+                          ),
+                        ),
+                      ),
+                      Container(
+                        width: size.width * 0.3,
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          color: const Color(0xffEFF3F8),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          post.service?.name ?? '',
+                          style: TextStyle(
+                            fontSize: size.height * 0.012,
                             color: Color(0xff004ABC),
                           ),
                         ),
@@ -279,25 +246,9 @@ class PostComment extends StatelessWidget {
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          post.content!,
-                          style: const TextStyle(
-                            fontSize: 11,
-                            color: Color(0xff004ABC),
-                          ),
-                        ),
-                      ),
-                      Container(
-                        width: size.width * 0.3,
-                        padding: EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          color: Color(0xffEFF3F8),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          post.content!,
-                          style: const TextStyle(
-                            fontSize: 11,
+                          post.serviceType?.name ?? '',
+                          style: TextStyle(
+                            fontSize: size.height * 0.012,
                             color: Color(0xff004ABC),
                           ),
                         ),
@@ -313,7 +264,7 @@ class PostComment extends StatelessWidget {
                         child: Text(
                           post.user!.phone!,
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: size.height * 0.012,
                             color: Color(0xff004ABC),
                           ),
                         ),
@@ -327,6 +278,7 @@ class PostComment extends StatelessWidget {
                     textAlign: TextAlign.justify,
                     style: TextStyle(
                       color: Colors.grey.withOpacity(0.7),
+                      fontSize: size.height * 0.018,
                     ),
                   ),
                   const Gap(5),
@@ -338,7 +290,7 @@ class PostComment extends StatelessWidget {
       ),
       bottomNavigationBar: Container(
         margin: EdgeInsets.all(15.0),
-        height: 61,
+        height: size.height * 0.14,
         child: Row(
           children: [
             Expanded(
@@ -365,10 +317,11 @@ class PostComment extends StatelessWidget {
                             onTap: () {
                               Get.offAll(CommentsPage(id: post.id!));
                             },
-                            decoration:  InputDecoration(
+                            decoration: InputDecoration(
                                 hintText: "Leave a comment".tr,
-                                hintStyle:
-                                    TextStyle(color: Colors.grey, fontSize: 13),
+                                hintStyle: TextStyle(
+                                    color: Colors.grey,
+                                    fontSize: size.height * 0.013),
                                 border: InputBorder.none),
                           ),
                         ),
@@ -406,9 +359,10 @@ class PostComment extends StatelessWidget {
               decoration: const BoxDecoration(
                   color: secondaryColor, shape: BoxShape.circle),
               child: InkWell(
-                child: const Icon(
+                child: Icon(
                   Iconsax.call,
                   color: Colors.white,
+                  size: size.height * 0.02,
                 ),
                 onTap: () {
                   callNumber(post.user!.phone!);
@@ -421,9 +375,10 @@ class PostComment extends StatelessWidget {
               decoration: const BoxDecoration(
                   color: secondaryColor, shape: BoxShape.circle),
               child: InkWell(
-                child: const Icon(
+                child: Icon(
                   FontAwesomeIcons.solidCommentDots,
                   color: Colors.white,
+                  size: size.height * 0.02,
                 ),
                 onTap: () {
                   Get.to(

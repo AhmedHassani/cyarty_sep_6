@@ -7,6 +7,7 @@ import 'package:cyarty/views/widgets/input.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
@@ -56,6 +57,9 @@ class CarsOfRentalPost extends StatelessWidget {
                       child: CustomInput(
                         iconData: Iconsax.info_circle,
                         hint: 'Price'.tr,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.allow(RegExp("[0-9]")),
+                        ],
                         textInputType: TextInputType.number,
                         myFunction: (String? z) {},
                         node: priceNode,
@@ -183,6 +187,9 @@ class CarsOfRentalPost extends StatelessWidget {
                 CustomInput(
                   iconData: Iconsax.calendar,
                   hint: 'year'.tr,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp("[0-9]")),
+                  ],
                   textInputType: TextInputType.number,
                   myFunction: (String? z) {},
                   node: yearNode,

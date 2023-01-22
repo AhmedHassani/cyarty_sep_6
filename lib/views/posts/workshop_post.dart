@@ -5,6 +5,7 @@ import 'package:cyarty/views/widgets/custom_drawer.dart';
 import 'package:cyarty/views/widgets/input.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
@@ -44,6 +45,9 @@ class WorkshopPostScreen extends StatelessWidget {
                 CustomInput(
                   iconData: Iconsax.info_circle,
                   hint: 'Price'.tr,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp("[0-9]")),
+                  ],
                   textInputType: TextInputType.number,
                   myFunction: (String? z) {},
                   node: priceNode,

@@ -49,7 +49,7 @@ class ServicesPage extends StatelessWidget {
                                 child: Obx(
                                   () => Container(
                                     margin: const EdgeInsets.all(8),
-                                    padding: const EdgeInsets.all(8),
+                                    padding: EdgeInsets.all(size.height * 0.01),
                                     alignment: Alignment.center,
                                     decoration: BoxDecoration(
                                       color: servicesController.filter.value ==
@@ -62,6 +62,7 @@ class ServicesPage extends StatelessWidget {
                                     child: Text(
                                       servicesController.categories[index],
                                       style: TextStyle(
+                                          fontSize: size.height * 0.012,
                                           color:
                                               servicesController.filter.value ==
                                                       servicesController
@@ -94,18 +95,19 @@ class ServicesPage extends StatelessWidget {
                                               crossAxisAlignment:
                                                   CrossAxisAlignment.start,
                                               children: [
-                                                const Gap(20),
+                                                Gap(size.height * 0.02),
                                                 Text(
                                                   servicesController
                                                       .services[index].name,
                                                   maxLines: 1,
                                                   overflow: TextOverflow.fade,
-                                                  style: const TextStyle(
-                                                    fontSize: 14,
+                                                  style: TextStyle(
+                                                    fontSize:
+                                                        size.height * 0.015,
                                                     fontWeight: FontWeight.bold,
                                                   ),
                                                 ),
-                                                const Gap(20),
+                                                Gap(size.height * 0.02),
                                                 Text(
                                                   servicesController
                                                           .services[index]
@@ -113,13 +115,14 @@ class ServicesPage extends StatelessWidget {
                                                       '',
                                                   maxLines: 3,
                                                   overflow: TextOverflow.fade,
-                                                  style: const TextStyle(
+                                                  style: TextStyle(
                                                     color: Colors.grey,
-                                                    fontSize: 11,
+                                                    fontSize:
+                                                        size.height * 0.012,
                                                     fontWeight: FontWeight.bold,
                                                   ),
                                                 ),
-                                                const Gap(20),
+                                                Gap(size.height * 0.02),
                                                 Row(
                                                   children: [
                                                     Container(
@@ -141,10 +144,15 @@ class ServicesPage extends StatelessWidget {
                                                               .services[index]
                                                               .service_type
                                                               .name,
+                                                          style: TextStyle(
+                                                            fontSize:
+                                                                size.height *
+                                                                    0.012,
+                                                          ),
                                                         ),
                                                       ),
                                                     ),
-                                                    const Gap(5),
+                                                    Gap(size.height * 0.012),
                                                     Container(
                                                       padding:
                                                           const EdgeInsets.all(
@@ -163,12 +171,17 @@ class ServicesPage extends StatelessWidget {
                                                           servicesController
                                                               .services[index]
                                                               .phone,
+                                                          style: TextStyle(
+                                                            fontSize:
+                                                                size.height *
+                                                                    0.012,
+                                                          ),
                                                         ),
                                                       ),
                                                     ),
                                                   ],
                                                 ),
-                                                const Gap(30),
+                                                Gap(size.height * 0.03),
                                                 Center(
                                                   child: SizedBox(
                                                     height: size.height * 0.04,
@@ -196,8 +209,13 @@ class ServicesPage extends StatelessWidget {
                                                           ),
                                                         );
                                                       },
-                                                      child: const Text(
+                                                      child: Text(
                                                         "Read More",
+                                                        style: TextStyle(
+                                                          fontSize:
+                                                              size.height *
+                                                                  0.014,
+                                                        ),
                                                       ),
                                                     ),
                                                   ),
@@ -277,7 +295,8 @@ class ServicesPage extends StatelessWidget {
                                                       .services[index].name,
                                                   style: TextStyle(
                                                     color: Colors.white,
-                                                    fontSize: 11,
+                                                    fontSize:
+                                                        size.height * 0.013,
                                                   ),
                                                 ),
                                               ),

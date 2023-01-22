@@ -140,7 +140,7 @@ class LoginPage extends StatelessWidget {
                       },
                       child: Text(
                         'Forget Password'.tr,
-                        style: TextStyle(color: Colors.white),
+                        style: TextStyle(color: secondaryColor),
                       ),
                     ),
                     const Gap(25),
