@@ -36,7 +36,7 @@ class PostCard extends StatelessWidget {
         Post post = postsController.posts[index];
         return GestureDetector(
           onTap: () {
-            Get.offAll(() => PostComment(post: post));
+            Get.to(() => PostComment(post: post));
           },
           child: Container(
             width: size.width,
@@ -49,7 +49,7 @@ class PostCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Gap(size.height * 0.013),
-                PostUserHeader(size: size, post: post),
+                PostUserHeader(size: size, post: post, myPost: false,),
                 const Gap(10),
                 PostDetail(post: post, size: size),
                 const Gap(5),

@@ -88,7 +88,7 @@ class ProfileController extends GetxController {
   setCity(Governorate? governorate) {
     city.clear();
     city.value = governorate!.cities;
-    activeServiceGovernante.value = governorate!.id;
+    activeServiceGovernante.value = governorate.id;
   }
 
   setServiceCity(City? city) {

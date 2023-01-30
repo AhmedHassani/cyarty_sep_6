@@ -37,12 +37,7 @@ callNumber(String number) async{
   await FlutterPhoneDirectCaller.callNumber(number);
 }
 
-final alice = Alice(
-      showNotification: true,
-      showInspectorOnShake: true,
-      darkTheme: false,
-      maxCallsCount: 1000,
-    );
+
   final border = OutlineInputBorder(
       borderSide: const BorderSide(width: 0, color: Colors.transparent),
       borderRadius: BorderRadius.circular(

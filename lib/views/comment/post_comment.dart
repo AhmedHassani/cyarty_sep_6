@@ -43,6 +43,8 @@ class PostComment extends StatelessWidget {
                 children: [
                   TopBar(),
                   const Gap(15),
+                  BackButton(),
+                  const Gap(15),
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: SizedBox(
@@ -262,7 +264,7 @@ class PostComment extends StatelessWidget {
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          post.user!.phone!,
+                          post.user?.phone ?? '',
                           style: TextStyle(
                             fontSize: size.height * 0.012,
                             color: Color(0xff004ABC),

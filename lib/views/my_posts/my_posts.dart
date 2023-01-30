@@ -48,94 +48,98 @@ class MyPosts extends StatelessWidget {
                                 shrinkWrap: true,
                                 itemBuilder: (context, int index) {
                                   Post post = postsController.posts[index];
-                                  return GestureDetector(
-                                    onTap: () {
-                                      Get.offAll(() => PostComment(post: post));
-                                    },
-                                    child: Container(
-                                      width: size.width,
-                                      height: size.height * 0.42,
-                                      decoration: BoxDecoration(
-                                        color: Colors.white,
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Gap(size.height * 0.013),
-                                          PostUserHeader(
-                                              size: size, post: post),
-                                          const Gap(10),
-                                          PostDetail(post: post, size: size),
-                                          const Gap(5),
-                                          Expanded(
-                                              flex: 6,
-                                              child: SizedBox(
-                                                width: size.width,
-                                                child: LayoutBuilder(builder:
-                                                    (context, constraint) {
-                                                  return Stack(
+                                  return Container(
+                                    width: size.width,
+                                    height: size.height * 0.42,
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Gap(size.height * 0.013),
+                                        PostUserHeader(
+                                          size: size,
+                                          post: post,
+                                          myPost: true,
+                                        ),
+                                        const Gap(10),
+                                        PostDetail(post: post, size: size),
+                                        const Gap(5),
+                                        Expanded(
+                                            flex: 6,
+                                            child: SizedBox(
+                                              width: size.width,
+                                              child: LayoutBuilder(builder:
+                                                  (context, constraint) {
+                                                return GestureDetector(
+                                                  onTap: () {
+                                                    Get.to(() => PostComment(
+                                                        post: postsController
+                                                            .posts[index]));
+                                                  },
+                                                  child: Stack(
                                                     fit: StackFit.expand,
                                                     children: [
-                                                      SizedBox(
-                                                        width: double.infinity,
-                                                        child: post.images!
-                                                                    .length ==
-                                                                1
-                                                            ? CachedNetworkImage(
-                                                                imageUrl:
-                                                                    getImage(
-                                                                  post
+                                                      GestureDetector(
+                                                        child: SizedBox(
+                                                          width:
+                                                              double.infinity,
+                                                          child: post.images!
+                                                                      .length ==
+                                                                  1
+                                                              ? CachedNetworkImage(
+                                                                  imageUrl:
+                                                                      getImage(
+                                                                    post
+                                                                        .images!
+                                                                        .first
+                                                                        .imagePath!,
+                                                                  ),
+                                                                  height: constraint
+                                                                      .maxHeight,
+                                                                  fit: BoxFit
+                                                                      .cover,
+                                                                )
+                                                              : CarouselSlider(
+                                                                  items: post
                                                                       .images!
-                                                                      .first
-                                                                      .imagePath!,
-                                                                ),
-                                                                height: constraint
-                                                                    .maxHeight,
-                                                                fit: BoxFit
-                                                                    .cover,
-                                                              )
-                                                            : CarouselSlider(
-                                                                items: post
-                                                                    .images!
-                                                                    .map((e) => e.imagePath ==
-                                                                                null ||
-                                                                            e.imagePath!.contains('png') ||
-                                                                            e.imagePath!.contains('jpg') ||
-                                                                            e.imagePath!.contains('jpeg')
-                                                                        ? Container(
-                                                                            color:
-                                                                                Colors.indigo,
-                                                                            height:
-                                                                                constraint.maxHeight,
-                                                                            child:
-                                                                                Container(
-                                                                              color: Colors.black,
-                                                                              width: double.infinity,
-                                                                              child: CachedNetworkImage(
-                                                                                imageUrl: getImage(
-                                                                                  e.imagePath!,
+                                                                      .map((e) => e.imagePath == null ||
+                                                                              e.imagePath!.contains('png') ||
+                                                                              e.imagePath!.contains('jpg') ||
+                                                                              e.imagePath!.contains('jpeg')
+                                                                          ? Container(
+                                                                              color: Colors.indigo,
+                                                                              height: constraint.maxHeight,
+                                                                              child: Container(
+                                                                                color: Colors.black,
+                                                                                width: double.infinity,
+                                                                                child: CachedNetworkImage(
+                                                                                  imageUrl: getImage(
+                                                                                    e.imagePath!,
+                                                                                  ),
+                                                                                  height: constraint.maxHeight,
+                                                                                  fit: BoxFit.cover,
                                                                                 ),
-                                                                                height: constraint.maxHeight,
-                                                                                fit: BoxFit.cover,
                                                                               ),
-                                                                            ),
-                                                                          )
-                                                                        : Container())
-                                                                    .toList(),
-                                                                options: CarouselOptions(
-                                                                    viewportFraction:
-                                                                        1.0,
-                                                                    enlargeCenterPage:
-                                                                        false,
-                                                                    disableCenter:
-                                                                        true,
-                                                                    autoPlay:
-                                                                        true,
-                                                                    padEnds:
-                                                                        false),
-                                                              ),
+                                                                            )
+                                                                          : Container())
+                                                                      .toList(),
+                                                                  options: CarouselOptions(
+                                                                      viewportFraction:
+                                                                          1.0,
+                                                                      enlargeCenterPage:
+                                                                          false,
+                                                                      disableCenter:
+                                                                          true,
+                                                                      autoPlay:
+                                                                          true,
+                                                                      padEnds:
+                                                                          false),
+                                                                ),
+                                                        ),
                                                       ),
                                                       Container(
                                                         color: Colors.black
@@ -257,8 +261,6 @@ class MyPosts extends StatelessWidget {
                                                                     ),
                                                                   ),
                                                                   GestureDetector(
-                                                                    onTap:
-                                                                        () {},
                                                                     child: Icon(
                                                                       FontAwesomeIcons
                                                                           .phone,
@@ -302,11 +304,11 @@ class MyPosts extends StatelessWidget {
                                                         ),
                                                       ),
                                                     ],
-                                                  );
-                                                }),
-                                              )),
-                                        ],
-                                      ),
+                                                  ),
+                                                );
+                                              }),
+                                            )),
+                                      ],
                                     ),
                                   );
                                 },

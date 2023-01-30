@@ -1,3 +1,4 @@
+import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/config/functions.dart';
 import 'package:cyarty/config/user_type.dart';
 import 'package:cyarty/model/request/register_request.dart';
@@ -8,6 +9,7 @@ import 'package:cyarty/views/login/login.dart';
 import 'package:cyarty/views/verify/verify.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
 import 'package:otp_text_field/otp_text_field.dart';
 
 class RegisterController extends GetxController {
@@ -22,7 +24,7 @@ class RegisterController extends GetxController {
   Rx<RegisterResponse> registerResponse =
       RegisterResponse(name: '', otp: '', phone: '').obs;
   Rx<OtpFieldController> otpFieldController = OtpFieldController().obs;
-
+  Box tokenBox = Get.find<Box>(tag: TOKEN);
   register() async {
     Get.defaultDialog(
       title: '',
@@ -59,6 +61,10 @@ class RegisterController extends GetxController {
       print(r.data);
       var data = r.data;
       registerResponse.value = RegisterResponse.fromMap(data['data']);
+
+      tokenBox.put('register', true);
+      tokenBox.put('phone', phoneController.value.text);
+      tokenBox.put('password', passwordController.value.text);
       Get.offAll(
         () => const VerifyPage(),
       );
@@ -121,6 +127,7 @@ class RegisterController extends GetxController {
         print(l.message);
       }, (r) {
         Get.back();
+        
       });
       return response.isRight();
     }

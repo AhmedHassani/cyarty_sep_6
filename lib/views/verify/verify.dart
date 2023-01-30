@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cyarty/config/constant.dart';
+import 'package:cyarty/controller/login_controller.dart';
 import 'package:cyarty/controller/register_controller.dart';
 import 'package:cyarty/views/login/login.dart';
 import 'package:flutter/material.dart';
@@ -129,7 +130,22 @@ class _VerifyPageState extends State<VerifyPage> {
                                     await registerController.verify();
                                 if (success) {
                                   _timer.cancel();
-                                  Get.offAll(LoginPage());
+                                  //                                   tokenBox.put('register', true);
+                                  // tokenBox.put('phone', phoneController.value.text);
+                                  // tokenBox.put('password', passwordController.value.text);
+                                  if (registerController.tokenBox
+                                      .get('register')) {
+                                    LoginController controller =
+                                        Get.put<LoginController>(
+                                            LoginController());
+                                    controller.login2(
+                                        registerController.tokenBox
+                                            .get('phone'),
+                                        registerController.tokenBox
+                                            .get('password'));
+                                  } else {
+                                    Get.offAll(LoginPage());
+                                  }
                                 }
                               }
                             }

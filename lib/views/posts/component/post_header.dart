@@ -1,15 +1,19 @@
+import 'package:adaptive_action_sheet/adaptive_action_sheet.dart';
 import 'package:cyarty/config/constant.dart';
+import 'package:cyarty/controller/my_post_controller.dart';
 import 'package:cyarty/model/response/post.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
 
 class PostUserHeader extends StatelessWidget {
   const PostUserHeader({
     Key? key,
+    required this.myPost,
     required this.size,
     required this.post,
   }) : super(key: key);
-
+  final bool myPost;
   final Size size;
   final Post post;
 
@@ -62,9 +66,36 @@ class PostUserHeader extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Icon(
-                  Icons.adaptive.more,
-                  size: size.height * 0.025,
+                GestureDetector(
+                  onTap: () {
+                    if (myPost) {
+                      showAdaptiveActionSheet(
+                        context: context,
+                        title: const Text('منشوراتي'),
+                        androidBorderRadius: 30,
+                        actions: <BottomSheetAction>[
+                          BottomSheetAction(
+                              title: const Text(
+                                'حذف المنشور',
+                                style: TextStyle(fontSize: 14),
+                              ),
+                              onPressed: (context) {
+                                MyPostsController postsController =
+                                    Get.put<MyPostsController>(
+                                        MyPostsController());
+                                postsController.deletePost(post.id!);
+                              }),
+                        ],
+                        cancelAction: CancelAction(
+                            title: const Text(
+                                'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                      );
+                    }
+                  },
+                  child: Icon(
+                    Icons.adaptive.more,
+                    size: size.height * 0.025,
+                  ),
                 ),
                 Gap(
                   size.height * 0.002,

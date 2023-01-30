@@ -42,58 +42,63 @@ class CustomDrawer extends StatelessWidget {
           children: [
             Gap(size.height * 0.05),
             Gap(size.height * 0.02),
-            Row(
-              children: [
-                Obx(
-                  () => initializeController.user.value.image_path == null
-                      ? SizedBox(
-                          width: size.height * 0.06,
-                          height: size.width * 0.12,
-                          child: Image.asset(
-                            'assets/images/user.png',
-                            fit: BoxFit.cover,
-                          ),
-                        )
-                      : SizedBox(
-                          width: size.height * 0.06,
-                          height: size.width * 0.12,
-                          child: Image.network(
-                            initializeController.user.value.image_path!,
-                            fit: BoxFit.cover,
+            LayoutBuilder(builder: (context, constraint) {
+              return SizedBox(
+                width: constraint.maxWidth,
+                child: Row(
+                  children: [
+                    Obx(
+                      () => initializeController.user.value.image_path == null
+                          ? SizedBox(
+                              width: size.height * 0.06,
+                              height: size.width * 0.12,
+                              child: Image.asset(
+                                'assets/images/user.png',
+                                fit: BoxFit.cover,
+                              ),
+                            )
+                          : SizedBox(
+                              width: size.height * 0.06,
+                              height: size.width * 0.12,
+                              child: Image.network(
+                                initializeController.user.value.image_path!,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                    ),
+                    Gap(size.height * 0.02),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          userResult.name.toUpperCase(),
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: size.height * 0.018,
                           ),
                         ),
-                ),
-                Gap(size.height * 0.02),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      userResult.name.toUpperCase(),
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: size.height * 0.02,
-                      ),
-                    ),
-                    const Gap(3),
-                    Text(
-                      userResult.phone,
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: size.height * 0.012,
-                      ),
-                    ),
-                    const Gap(3),
-                    Text(
-                      '@${userResult.type}',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: size.height * 0.012,
-                      ),
-                    ),
+                        const Gap(3),
+                        Text(
+                          userResult.phone,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: size.height * 0.012,
+                          ),
+                        ),
+                        const Gap(3),
+                        Text(
+                          '@${userResult.type}',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: size.height * 0.012,
+                          ),
+                        ),
+                      ],
+                    )
                   ],
-                )
-              ],
-            ),
+                ),
+              );
+            }),
             Gap(size.height * 0.02),
             active != "Home"
                 ? ListTile(

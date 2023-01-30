@@ -165,6 +165,105 @@ class LoginController extends GetxController {
     });
   }
 
+  login2(String phone, String pass) async {
+    phone =
+        phone.startsWith('0') ? phone.replaceFirst('0', '+964') : '+964$phone';
+
+    final result = await loginRepository.login(
+      LoginRequest(
+        phone: phone,
+        password: pass,
+      ),
+    );
+
+    result.fold((l) {
+      l.errors.forEach((key, value) {
+        print(value.first['error']);
+        if (value.first['error'] == "Verify your account") {
+          Get.offAll(
+            () => RevirefyPage(
+              phone: phone,
+            ),
+          );
+        }
+        Get.snackbar(
+          'خطآ',
+          value.first['error'],
+          snackPosition: SnackPosition.BOTTOM,
+        );
+      });
+    }, (r) async {
+      tokenBox.delete('register');
+      tokenBox.delete('password');
+      await Network.initializeInterceptors().then((value) async {
+      
+        Box users = Get.find<Box>(tag: USER);
+        user.value = User.fromMap(r.data['data']);
+        tokenBox.put(TOKEN, user.value.token);
+        tokenBox.put(ID, user.value.id);
+        tokenBox.put(TYPE, user.value.type);
+        if (User.fromMap(r.data['data']).type == "vendor") {
+          users.put(
+            'user',
+            UserResult(
+              id: User.fromMap(r.data['data']).id!,
+              name: User.fromMap(r.data['data']).name!,
+              type: User.fromMap(r.data['data']).type!,
+              phone: User.fromMap(r.data['data']).phone!,
+              token: User.fromMap(r.data['data']).token!,
+              service_type: User.fromMap(r.data['data']).serviceType == null
+                  ? ''
+                  : User.fromMap(r.data['data']).serviceType!.name,
+              service_id: User.fromMap(r.data['data']).service?['id'],
+            ),
+          );
+        } else {
+          users.put(
+            'user',
+            UserResult(
+              id: User.fromMap(r.data['data']).id!,
+              name: User.fromMap(r.data['data']).name!,
+              type: User.fromMap(r.data['data']).type!,
+              phone: User.fromMap(r.data['data']).phone!,
+              token: User.fromMap(r.data['data']).token!,
+              service_type: '',
+            ),
+          );
+        }
+
+        PostsController postsController = PostsController();
+        Get.put<PostsController>(postsController);
+        NewsController newsController = NewsController();
+        Get.put<NewsController>(newsController);
+
+        initializeController.fetchUserProfileById(user.value.id!);
+
+        print(user.value);
+
+        if (user.value.type == "customer") {
+          await _firebaseMessaging.getToken().then((value) async {
+            await loginRepository.updateToken(value!);
+          });
+          Get.offAll(() => TapsPage());
+        } else if (user.value.service != null) {
+          await _firebaseMessaging.getToken().then((value) async {
+            await loginRepository.updateToken(value!);
+          });
+          print(user.value.service);
+          Get.offAll(() => TapsPage());
+        } else {
+          await _firebaseMessaging.getToken().then((value) async {
+            await loginRepository.updateToken(value!);
+          });
+          // ProfilePage
+          Get.offAll(
+            () => ProfilePage(),
+          );
+        }
+      });
+    });
+  }
+
   resetPassword() async {
     Get.defaultDialog(
       title: '',

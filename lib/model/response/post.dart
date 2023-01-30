@@ -30,7 +30,9 @@ class Post {
       this.user,
       this.service,
       this.serviceType,
-      this.images});
+      this.images
+      
+      });
 
   Post.fromJson(Map<String, dynamic> json) {
     id = json['id'];
