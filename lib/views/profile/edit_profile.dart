@@ -1,3 +1,4 @@
+import 'package:adaptive_action_sheet/adaptive_action_sheet.dart';
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/edit_profile.dart';
 import 'package:cyarty/model/response/city.dart';
@@ -472,7 +473,36 @@ class EditProfile extends StatelessWidget {
                                           ),
                                         ),
                                         onPressed: () {
-                                          editProfileController.uploadImages();
+                                          showAdaptiveActionSheet(
+                                            context: context,
+                                            title: const Text('share Image'),
+                                            androidBorderRadius: 30,
+                                            actions: <BottomSheetAction>[
+                                              BottomSheetAction(
+                                                  title: const Text(
+                                                    'Gallery',
+                                                    style:
+                                                        TextStyle(fontSize: 14),
+                                                  ),
+                                                  onPressed: (context) {
+                                                    editProfileController
+                                                        .uploadImages();
+                                                  }),
+                                              BottomSheetAction(
+                                                  title: const Text(
+                                                    'Take Picture',
+                                                    style:
+                                                        TextStyle(fontSize: 14),
+                                                  ),
+                                                  onPressed: (context) {
+                                                    editProfileController
+                                                        .uploadImages2();
+                                                  }),
+                                            ],
+                                            cancelAction: CancelAction(
+                                                title: const Text(
+                                                    'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                                          );
                                         },
                                         child: Center(
                                           child: Row(
@@ -537,8 +567,45 @@ class EditProfile extends StatelessWidget {
                                                         vertical: 4),
                                                     child: GestureDetector(
                                                       onTap: () {
-                                                        editProfileController
-                                                            .uploadImages();
+                                                        showAdaptiveActionSheet(
+                                                          context: context,
+                                                          title: const Text(
+                                                              'share Image'),
+                                                          androidBorderRadius:
+                                                              30,
+                                                          actions: <
+                                                              BottomSheetAction>[
+                                                            BottomSheetAction(
+                                                                title:
+                                                                    const Text(
+                                                                  'Gallery',
+                                                                  style: TextStyle(
+                                                                      fontSize:
+                                                                          14),
+                                                                ),
+                                                                onPressed:
+                                                                    (context) {
+                                                                  editProfileController
+                                                                      .uploadImages();
+                                                                }),
+                                                            BottomSheetAction(
+                                                                title:
+                                                                    const Text(
+                                                                  'Take Picture',
+                                                                  style: TextStyle(
+                                                                      fontSize:
+                                                                          14),
+                                                                ),
+                                                                onPressed:
+                                                                    (context) {
+                                                                  editProfileController
+                                                                      .uploadImages2();
+                                                                }),
+                                                          ],
+                                                          cancelAction: CancelAction(
+                                                              title: const Text(
+                                                                  'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                                                        );
                                                       },
                                                       child: Container(
                                                         decoration: BoxDecoration(

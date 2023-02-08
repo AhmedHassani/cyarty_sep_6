@@ -24,7 +24,7 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.blue,
         fontFamily: 'MONTSERRAT',
       ),
-      locale: Locale(settingBox.get('lang', defaultValue: 'en')),
+      locale: Locale(settingBox.get('lang', defaultValue: 'ar')),
       home: authController.getFirst(),
     );
   }

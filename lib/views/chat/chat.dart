@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:adaptive_action_sheet/adaptive_action_sheet.dart';
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/chat_controller.dart';
 import 'package:cyarty/model/response/message.dart';
@@ -359,7 +360,32 @@ class ChatScreen extends StatelessWidget {
               Expanded(
                 child: GestureDetector(
                   onTap: () {
-                    chatController.uploadImage();
+                    showAdaptiveActionSheet(
+                      context: context,
+                      title: const Text('Share Image'),
+                      androidBorderRadius: 30,
+                      actions: <BottomSheetAction>[
+                        BottomSheetAction(
+                            title: const Text(
+                              'Gallery',
+                              style: TextStyle(fontSize: 14),
+                            ),
+                            onPressed: (context) {
+                              chatController.uploadImage();
+                            }),
+                        BottomSheetAction(
+                            title: const Text(
+                              'Take Picture',
+                              style: TextStyle(fontSize: 14),
+                            ),
+                            onPressed: (context) {
+                              chatController.uploadImage2();
+                            }),
+                      ],
+                      cancelAction: CancelAction(
+                          title: const Text(
+                              'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                    );
                   },
                   child: const Icon(
                     FontAwesomeIcons.newspaper,

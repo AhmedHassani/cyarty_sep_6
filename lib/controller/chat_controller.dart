@@ -95,6 +95,18 @@ class ChatController extends GetxController {
       XFile? imageSource =
           await ImagePicker().pickImage(source: ImageSource.gallery);
       image.value = File(imageSource!.path);
+      Get.back();
+    } on PlatformException catch (e) {
+      print('Failed to pick image: $e');
+    }
+  }
+
+  Future uploadImage2() async {
+    try {
+      XFile? imageSource =
+          await ImagePicker().pickImage(source: ImageSource.camera);
+      image.value = File(imageSource!.path);
+      Get.back();
     } on PlatformException catch (e) {
       print('Failed to pick image: $e');
     }

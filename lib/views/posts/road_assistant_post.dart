@@ -1,3 +1,4 @@
+import 'package:adaptive_action_sheet/adaptive_action_sheet.dart';
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/config/functions.dart';
 import 'package:cyarty/controller/road_assistant_controller.dart';
@@ -62,7 +63,33 @@ class RoadAssistant extends StatelessWidget {
                           child: ElevatedButton(
                             style: btnStyle,
                             onPressed: () {
-                              roadAssistantController.uploadImages();
+                              showAdaptiveActionSheet(
+                                context: context,
+                                title: const Text('Share Image'),
+                                androidBorderRadius: 30,
+                                actions: <BottomSheetAction>[
+                                  BottomSheetAction(
+                                      title: const Text(
+                                        'Gallery',
+                                        style: TextStyle(fontSize: 14),
+                                      ),
+                                      onPressed: (context) {
+                                        roadAssistantController.uploadImages();
+                                      }),
+                                  BottomSheetAction(
+                                      title: const Text(
+                                        'Take Picture',
+                                        style: TextStyle(fontSize: 14),
+                                      ),
+                                      onPressed: (context) {
+                                        roadAssistantController.uploadImages2();
+                                      }),
+                                ],
+                                cancelAction: CancelAction(
+                                    title: const Text(
+                                        'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                              );
+                            
                             },
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -118,8 +145,32 @@ class RoadAssistant extends StatelessWidget {
                                               horizontal: 6, vertical: 4),
                                           child: GestureDetector(
                                             onTap: () {
-                                              roadAssistantController
-                                                  .uploadImages();
+                                                showAdaptiveActionSheet(
+                                context: context,
+                                title: const Text('Share Image'),
+                                androidBorderRadius: 30,
+                                actions: <BottomSheetAction>[
+                                  BottomSheetAction(
+                                      title: const Text(
+                                        'Gallery',
+                                        style: TextStyle(fontSize: 14),
+                                      ),
+                                      onPressed: (context) {
+                                        roadAssistantController.uploadImages();
+                                      }),
+                                  BottomSheetAction(
+                                      title: const Text(
+                                        'Take Picture',
+                                        style: TextStyle(fontSize: 14),
+                                      ),
+                                      onPressed: (context) {
+                                        roadAssistantController.uploadImages2();
+                                      }),
+                                ],
+                                cancelAction: CancelAction(
+                                    title: const Text(
+                                        'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                              );
                                             },
                                             child: Container(
                                               decoration: BoxDecoration(

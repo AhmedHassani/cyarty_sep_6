@@ -158,7 +158,18 @@ class EditProfileController extends GetxController {
   Future uploadImages() async {
     try {
       List<XFile> images = await ImagePicker().pickMultiImage();
-      print(selectedFiles(images));
+      selectedFiles(images);
+      Get.back();
+    } on PlatformException catch (e) {
+      print('Failed to pick image: $e');
+    }
+  }
+
+  Future uploadImages2() async {
+    try {
+      XFile? image = await ImagePicker().pickImage(source: ImageSource.camera);
+      files.add(File(image!.path));
+      Get.back();
     } on PlatformException catch (e) {
       print('Failed to pick image: $e');
     }

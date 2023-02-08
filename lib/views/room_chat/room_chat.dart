@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:adaptive_action_sheet/adaptive_action_sheet.dart';
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/chat_controller.dart';
 import 'package:cyarty/controller/room_chat_controller.dart';
@@ -360,7 +361,36 @@ class RoomChatScreen extends StatelessWidget {
               Expanded(
                 child: GestureDetector(
                   onTap: () {
-                    roomChatController.uploadImage();
+                    showAdaptiveActionSheet(
+                      context: context,
+                      title: const Text('share Image'),
+                      androidBorderRadius: 30,
+                      actions: <BottomSheetAction>[
+                        BottomSheetAction(
+                            title: const Text(
+                              'Gallery',
+                              style: TextStyle(fontSize: 14),
+                            ),
+                            onPressed: (context) {
+                              roomChatController.uploadImage().then((value) {
+                                Get.back();
+                              });
+                            }),
+                        BottomSheetAction(
+                            title: const Text(
+                              'Take Picture',
+                              style: TextStyle(fontSize: 14),
+                            ),
+                            onPressed: (context) {
+                              roomChatController.uploadImage2().then((value) {
+                                Get.back();
+                              });
+                            }),
+                      ],
+                      cancelAction: CancelAction(
+                          title: const Text(
+                              'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                    );
                   },
                   child: const Icon(
                     FontAwesomeIcons.newspaper,
@@ -381,7 +411,7 @@ class RoomChatScreen extends StatelessWidget {
                     ),
                     child: TextFormField(
                       controller: messageTextEditingController,
-                      decoration:  InputDecoration(
+                      decoration: InputDecoration(
                         border: InputBorder.none,
                         hintText: 'Send a message'.tr,
                         hintStyle: const TextStyle(

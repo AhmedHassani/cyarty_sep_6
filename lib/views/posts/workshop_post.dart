@@ -1,3 +1,4 @@
+import 'package:adaptive_action_sheet/adaptive_action_sheet.dart';
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/config/functions.dart';
 import 'package:cyarty/controller/workshop_controller.dart';
@@ -62,7 +63,57 @@ class WorkshopPostScreen extends StatelessWidget {
                           child: ElevatedButton(
                             style: btnStyle,
                             onPressed: () {
-                              workshopController.uploadImages();
+                               showAdaptiveActionSheet(
+                                context: context,
+                                title: const Text('Share Image'),
+                                androidBorderRadius: 30,
+                                actions: <BottomSheetAction>[
+                                  BottomSheetAction(
+                                      title: const Text(
+                                        'Gallery',
+                                        style: TextStyle(fontSize: 14),
+                                      ),
+                                      onPressed: (context) {
+                                         showAdaptiveActionSheet(
+                                context: context,
+                                title: const Text('Share Image'),
+                                androidBorderRadius: 30,
+                                actions: <BottomSheetAction>[
+                                  BottomSheetAction(
+                                      title: const Text(
+                                        'Gallery',
+                                        style: TextStyle(fontSize: 14),
+                                      ),
+                                      onPressed: (context) {
+                                        workshopController.uploadImages();
+                                      }),
+                                  BottomSheetAction(
+                                      title: const Text(
+                                        'Take Picture',
+                                        style: TextStyle(fontSize: 14),
+                                      ),
+                                      onPressed: (context) {
+                                        workshopController.uploadImages2();
+                                      }),
+                                ],
+                                cancelAction: CancelAction(
+                                    title: const Text(
+                                        'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                              );
+                                      }),
+                                  BottomSheetAction(
+                                      title: const Text(
+                                        'Take Picture',
+                                        style: TextStyle(fontSize: 14),
+                                      ),
+                                      onPressed: (context) {
+                                        workshopController.uploadImages2();
+                                      }),
+                                ],
+                                cancelAction: CancelAction(
+                                    title: const Text(
+                                        'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                              );
                             },
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,

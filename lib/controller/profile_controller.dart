@@ -17,7 +17,6 @@ import 'package:hive/hive.dart';
 import 'package:image_picker/image_picker.dart';
 
 class ProfileController extends GetxController {
-
   Rx<TextEditingController> fullNameProfileController =
       TextEditingController().obs;
   Rx<TextEditingController> emailProfileController =
@@ -36,13 +35,11 @@ class ProfileController extends GetxController {
   RxInt activeServiceGovernante = 0.obs;
   RxInt activeServiceCity = 0.obs;
   RxInt active = 0.obs;
-    Box users = Get.find<Box>(tag: USER);
-
-
+  Box users = Get.find<Box>(tag: USER);
 
   @override
   void onInit() {
-        UserResult userResult = users.get('user');
+    UserResult userResult = users.get('user');
 
     fullNameProfileController.value.text = userResult.name;
     phoneController.value.text = userResult.phone;
@@ -104,7 +101,18 @@ class ProfileController extends GetxController {
   Future uploadImages() async {
     try {
       List<XFile> images = await ImagePicker().pickMultiImage();
-      print(selectedFiles(images));
+      selectedFiles(images);
+      Get.back();
+    } on PlatformException catch (e) {
+      print('Failed to pick image: $e');
+    }
+  }
+
+  Future uploadImages2() async {
+    try {
+      XFile? images = await ImagePicker().pickImage(source: ImageSource.camera);
+      files.add(File(images!.path));
+      Get.back();
     } on PlatformException catch (e) {
       print('Failed to pick image: $e');
     }
@@ -118,9 +126,8 @@ class ProfileController extends GetxController {
   }
 
   updateProfile() async {
-            UserResult userResult = users.get('user');
+    UserResult userResult = users.get('user');
 
-    
     Get.defaultDialog(
       title: '',
       content: Center(child: const CircularProgressIndicator()),
