@@ -3,27 +3,22 @@ import 'package:cyarty/config/functions.dart';
 import 'package:cyarty/controller/initialize_controller.dart';
 import 'package:cyarty/controller/news_controller.dart';
 import 'package:cyarty/controller/posts_controller.dart';
+
 import 'package:cyarty/core/network_manager.dart';
 import 'package:cyarty/database/user.dart';
 import 'package:cyarty/model/request/login_request.dart';
 import 'package:cyarty/model/request/new_password_request.dart';
-import 'package:cyarty/model/request/verify_request.dart';
-import 'package:cyarty/model/response/logged_user.dart';
 import 'package:cyarty/model/response/user.dart';
 import 'package:cyarty/repository/login_repository.dart';
-import 'package:cyarty/repository/register_repository.dart';
 import 'package:cyarty/views/login/login.dart';
-import 'package:cyarty/views/posts/posts.dart';
 import 'package:cyarty/views/profile/profile.dart';
 import 'package:cyarty/views/reset/reset.dart';
 import 'package:cyarty/views/tabs/tabs.dart';
 import 'package:cyarty/views/verify/reverify.dart';
-import 'package:cyarty/views/verify/verify.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
-import 'package:isar/isar.dart';
 
 class LoginController extends GetxController {
   Rx<TextEditingController> phoneController = TextEditingController().obs;
@@ -40,7 +35,7 @@ class LoginController extends GetxController {
   InitializeController initializeController = InitializeController();
 
   RxString phone = ''.obs;
-  FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
 
   login() async {
     isLoading.value = true;
@@ -54,11 +49,11 @@ class LoginController extends GetxController {
     print(phone);
     Get.defaultDialog(
       title: '',
-      content: Center(child: const CircularProgressIndicator()),
+      content: const Center(child: CircularProgressIndicator()),
     );
 
     print('cc $phone');
-    print('cc ' + passwordController.value.text);
+    print('cc ${passwordController.value.text}');
     final result = await loginRepository.login(
       LoginRequest(
         phone: phone,
@@ -150,6 +145,7 @@ class LoginController extends GetxController {
           await _firebaseMessaging.getToken().then((value) async {
             await loginRepository.updateToken(value!);
           });
+
           print(user.value.service);
           Get.offAll(() => TapsPage());
         } else {
@@ -196,7 +192,6 @@ class LoginController extends GetxController {
       tokenBox.delete('register');
       tokenBox.delete('password');
       await Network.initializeInterceptors().then((value) async {
-      
         Box users = Get.find<Box>(tag: USER);
         user.value = User.fromMap(r.data['data']);
         tokenBox.put(TOKEN, user.value.token);
@@ -267,7 +262,7 @@ class LoginController extends GetxController {
   resetPassword() async {
     Get.defaultDialog(
       title: '',
-      content: Center(child: const CircularProgressIndicator()),
+      content: const Center(child: CircularProgressIndicator()),
     );
     String phone = phoneResetController.value.text;
 
@@ -293,11 +288,11 @@ class LoginController extends GetxController {
   forgetPassword(String phone) async {
     Get.defaultDialog(
       title: '',
-      content: Center(child: const CircularProgressIndicator()),
+      content: const Center(child: CircularProgressIndicator()),
     );
     final result = await loginRepository.resetPassword(NewPasswordRequest(
         newPassowrd: newPasswordController.value.text,
-        phone: '+964' + phone,
+        phone: '+964$phone',
         otp: otpResetController.value.text));
 
     result.fold((l) {

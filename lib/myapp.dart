@@ -1,11 +1,12 @@
+import 'package:cyarty/controller/binding.dart';
 import 'package:cyarty/config/translate.dart';
 import 'package:cyarty/controller/auth_controller.dart';
-import 'package:cyarty/views/home/home.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 
 import 'config/constant.dart';
+import 'views/tabs/tabs.dart';
 
 class MyApp extends StatelessWidget {
   MyApp({super.key});
@@ -17,6 +18,7 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       // navigatorKey: alice.getNavigatorKey(),
       translations: Languages(),
+      initialBinding: MyBinding(),
       debugShowCheckedModeBanner: false,
       title: 'Cyerty',
       theme: ThemeData(
@@ -24,8 +26,10 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.blue,
         fontFamily: 'MONTSERRAT',
       ),
-      locale: Locale(settingBox.get('lang', defaultValue: 'ar')),
-      home: authController.getFirst(),
+      locale: Locale(
+        settingBox.get('lang', defaultValue: 'ar'),
+      ),
+      home: TapsPage(),
     );
   }
 }

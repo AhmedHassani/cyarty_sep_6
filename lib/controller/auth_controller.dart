@@ -1,12 +1,8 @@
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/initialize_controller.dart';
 import 'package:cyarty/model/response/logged_user.dart';
-import 'package:cyarty/model/response/user.dart';
 import 'package:cyarty/views/home/home.dart';
-import 'package:cyarty/views/posts/posts.dart';
-import 'package:cyarty/views/profile/profile.dart';
 import 'package:cyarty/views/splash/splash_screen.dart';
-import 'package:cyarty/views/tabs/tabs.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';

@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:cyarty/config/constant.dart';
 import 'package:dio/dio.dart';
-import 'package:dio_smart_retry/dio_smart_retry.dart';
 import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
@@ -30,6 +29,7 @@ class Network {
         var headers = {
           'Accept': 'application/json',
           'Accept-Language': settingBox.get('lang', defaultValue: 'en'),
+          'CY-API-Key': 'zO7bIz1PJeqqq74W6XPSDzuADQZtLU3X',
         };
 
         request.headers.addAll(headers);

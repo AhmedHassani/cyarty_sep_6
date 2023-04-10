@@ -10,7 +10,9 @@ import 'package:image_picker/image_picker.dart';
 class ChatController extends GetxController {
   final receptientId;
 
-  ChatController(this.receptientId);
+  ChatController(
+    {this.receptientId}
+    );
 
   RxList<Message> messages = <Message>[].obs;
 

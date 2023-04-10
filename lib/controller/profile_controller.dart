@@ -130,7 +130,7 @@ class ProfileController extends GetxController {
 
     Get.defaultDialog(
       title: '',
-      content: Center(child: const CircularProgressIndicator()),
+      content: const Center(child: CircularProgressIndicator()),
     );
     final result = await profileRepository.updateProfile(
         ProfileRequest(

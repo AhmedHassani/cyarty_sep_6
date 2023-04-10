@@ -64,7 +64,7 @@ class ProfilePage extends StatelessWidget {
                               ),
                               const Gap(10),
                               Text(
-                                userResult.name!,
+                                userResult.name,
                                 style: const TextStyle(
                                     fontSize: 16, color: Color(0xff999999)),
                               ),
@@ -106,7 +106,7 @@ class ProfilePage extends StatelessWidget {
                                 dropdownBuilder: (context, selectedItem) {
                                   return Text(
                                     selectedItem?.name ?? 'Field'.tr,
-                                    style: TextStyle(color: Colors.grey),
+                                    style: const TextStyle(color: Colors.grey),
                                   );
                                 },
                                 itemAsString: (item) => item.name,
@@ -154,7 +154,7 @@ class ProfilePage extends StatelessWidget {
                                 dropdownBuilder: (context, selectedItem) {
                                   return Text(
                                     selectedItem?.name ?? 'Governorate'.tr,
-                                    style: TextStyle(color: Colors.grey),
+                                    style: const TextStyle(color: Colors.grey),
                                   );
                                 },
                                 itemAsString: (item) => item.name,
@@ -188,7 +188,7 @@ class ProfilePage extends StatelessWidget {
                                 dropdownBuilder: (context, selectedItem) {
                                   return Text(
                                     selectedItem?.name ?? 'City'.tr,
-                                    style: TextStyle(color: Colors.grey),
+                                    style: const TextStyle(color: Colors.grey),
                                   );
                                 },
                                 itemAsString: (item) => item.name,
@@ -460,7 +460,7 @@ class ProfilePage extends StatelessWidget {
                                                                   BorderRadius
                                                                       .circular(
                                                                           15)),
-                                                          child: Center(
+                                                          child: const Center(
                                                             child: Icon(
                                                               Iconsax.add,
                                                               size: 46,

@@ -154,7 +154,7 @@ class RoomScreen extends StatelessWidget {
                                   );
                                 },
                                 separatorBuilder: (context, index) {
-                                  return Gap(10);
+                                  return const Gap(10);
                                 },
                                 itemCount: roomController.rooms.length),
                           )

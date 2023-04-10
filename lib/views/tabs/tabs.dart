@@ -4,6 +4,11 @@ import 'package:cyarty/views/posts/posts.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
+
+import '../../config/constant.dart';
+import '../../config/functions.dart';
+import '../home/home.dart';
 
 class TapsPage extends StatefulWidget {
   @override
@@ -11,16 +16,23 @@ class TapsPage extends StatefulWidget {
 }
 
 class _TapsPageState extends State<TapsPage> {
+  Box tokenBox = Get.find<Box>(tag: TOKEN);
+
+  Box users = Get.find<Box>(tag: USER);
   int active = 0;
   List<Widget> pages = [PostsPage(), NewsPage()];
+
   @override
   Widget build(BuildContext context) {
+   
     return Scaffold(
       body: pages[active],
       floatingActionButton: FloatingActionButton(
         backgroundColor: const Color(0xff004ABC),
         onPressed: () {
-          Get.offAll(() => AddPost());
+          tokenBox.get(TOKEN, defaultValue: null) == null
+              ? showDialogUser()
+              : Get.offAll(() => AddPost());
         },
         child: const Icon(
           Icons.add,

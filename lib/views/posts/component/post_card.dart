@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/posts_controller.dart';
-import 'package:cyarty/database/user.dart';
 import 'package:cyarty/model/response/post.dart';
 import 'package:cyarty/views/chat/chat.dart';
 import 'package:cyarty/views/comment/comments.dart';
@@ -13,18 +12,22 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
+
+import '../../../config/functions.dart';
 
 class PostCard extends StatelessWidget {
-  const PostCard({
+  PostCard({
     Key? key,
     required this.postsController,
     required this.size,
-    required this.userResult,
+    //required this.userResult,
   }) : super(key: key);
 
   final PostsController postsController;
   final Size size;
-  final UserResult userResult;
+  //final UserResult userResult;
+  final Box tokenBox = Get.find<Box>(tag: TOKEN);
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +52,11 @@ class PostCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Gap(size.height * 0.013),
-                PostUserHeader(size: size, post: post, myPost: false,),
+                PostUserHeader(
+                  size: size,
+                  post: post,
+                  myPost: false,
+                ),
                 const Gap(10),
                 PostDetail(post: post, size: size),
                 const Gap(5),
@@ -173,7 +180,7 @@ class PostCard extends StatelessWidget {
                                           },
                                           child: Icon(
                                             FontAwesomeIcons.solidMessage,
-                                            color: Color(0xff252B32),
+                                            color: const Color(0xff252B32),
                                             size: size.height * 0.025,
                                           ),
                                         ),
@@ -185,12 +192,19 @@ class PostCard extends StatelessWidget {
                                           ),
                                         ),
                                         GestureDetector(
-                                          onTap: post.user!.id == userResult.id
-                                              ? () {}
-                                              : () {
-                                                  print(post.user!.phone);
-                                                  callNumber(post.user!.phone!);
-                                                },
+                                          onTap:
+                                              //  post.user!.id == userResult.id
+                                              //     ? () {}
+                                              //     :
+                                              () {
+                                            print(post.user!.phone);
+
+                                            tokenBox.get(TOKEN,
+                                                        defaultValue: null) ==
+                                                    null
+                                                ? showDialogUser()
+                                                : callNumber(post.user!.phone!);
+                                          },
                                           child: Icon(
                                             FontAwesomeIcons.phone,
                                             size: size.height * 0.025,
@@ -204,21 +218,27 @@ class PostCard extends StatelessWidget {
                                           ),
                                         ),
                                         GestureDetector(
-                                          onTap: post.user!.id == userResult.id
-                                              ? () {
-                                                  print('object');
-                                                }
-                                              : () {
-                                                  Get.to(
+                                          onTap:
+                                              // post.user!.id == userResult.id
+                                              //     ? () {
+                                              //         print('object');
+                                              //       }
+                                              //     :
+                                              () {
+                                            tokenBox.get(TOKEN,
+                                                        defaultValue: null) ==
+                                                    null
+                                                ? showDialogUser()
+                                                : Get.to(
                                                     () => ChatScreen(
                                                         recipientId:
                                                             post.userId!,
                                                         name: post.user!.name!),
                                                   );
-                                                },
+                                          },
                                           child: Icon(
                                             FontAwesomeIcons.solidCommentDots,
-                                            color: Color(0xff252B32),
+                                            color: const Color(0xff252B32),
                                             size: size.height * 0.025,
                                           ),
                                         ),

@@ -17,7 +17,7 @@ class HomePage extends StatelessWidget {
               const Gap(30),
               Text(
                 'WELCOME \nTO'.tr,
-                style: TextStyle(fontSize: 44, color: Colors.white),
+                style: const TextStyle(fontSize: 44, color: Colors.white),
               ),
               const Gap(30),
               Row(

@@ -12,7 +12,11 @@ import 'package:cyarty/model/response/post.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
 import 'package:iconsax/iconsax.dart';
+
+import '../../config/functions.dart';
+import '../home/home.dart';
 
 class PostComment extends StatelessWidget {
   TextEditingController commentController = TextEditingController();
@@ -24,6 +28,7 @@ class PostComment extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Box tokenBox = Get.find<Box>(tag: TOKEN);
     PostsController postsController =
         Get.put<PostsController>(PostsController());
     final size = MediaQuery.of(context).size;
@@ -43,7 +48,7 @@ class PostComment extends StatelessWidget {
                 children: [
                   TopBar(),
                   const Gap(15),
-                  BackButton(),
+                  const BackButton(),
                   const Gap(15),
                   Padding(
                     padding: const EdgeInsets.all(8.0),
@@ -202,7 +207,7 @@ class PostComment extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Gap(10),
+                  const Gap(10),
                   Wrap(
                     runSpacing: 5,
                     spacing: 5,
@@ -235,45 +240,45 @@ class PostComment extends StatelessWidget {
                           post.service?.name ?? '',
                           style: TextStyle(
                             fontSize: size.height * 0.012,
-                            color: Color(0xff004ABC),
+                            color: const Color(0xff004ABC),
                           ),
                         ),
                       ),
                       Container(
                         width: size.width * 0.3,
-                        padding: EdgeInsets.all(8),
+                        padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(10),
-                          color: Color(0xffEFF3F8),
+                          color: const Color(0xffEFF3F8),
                         ),
                         alignment: Alignment.center,
                         child: Text(
                           post.serviceType?.name ?? '',
                           style: TextStyle(
                             fontSize: size.height * 0.012,
-                            color: Color(0xff004ABC),
+                            color: const Color(0xff004ABC),
                           ),
                         ),
                       ),
                       Container(
                         width: size.width * 0.3,
-                        padding: EdgeInsets.all(8),
+                        padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(10),
-                          color: Color(0xffEFF3F8),
+                          color: const Color(0xffEFF3F8),
                         ),
                         alignment: Alignment.center,
                         child: Text(
                           post.user?.phone ?? '',
                           style: TextStyle(
                             fontSize: size.height * 0.012,
-                            color: Color(0xff004ABC),
+                            color: const Color(0xff004ABC),
                           ),
                         ),
                       ),
                     ],
                   ),
-                  Gap(10),
+                  const Gap(10),
                   Text(
                     post.content!,
                     maxLines: 6,
@@ -291,7 +296,7 @@ class PostComment extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: Container(
-        margin: EdgeInsets.all(15.0),
+        margin: const EdgeInsets.all(15.0),
         height: size.height * 0.14,
         child: Row(
           children: [
@@ -309,9 +314,9 @@ class PostComment extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Container(
-                          padding: EdgeInsets.symmetric(horizontal: 6),
+                          padding: const EdgeInsets.symmetric(horizontal: 6),
                           decoration: BoxDecoration(
-                            color: Color(0xffEFF3F8),
+                            color: const Color(0xffEFF3F8),
                             borderRadius: BorderRadius.circular(6.0),
                           ),
                           child: TextField(
@@ -367,7 +372,9 @@ class PostComment extends StatelessWidget {
                   size: size.height * 0.02,
                 ),
                 onTap: () {
-                  callNumber(post.user!.phone!);
+                  tokenBox.get(TOKEN, defaultValue: null) == null
+                      ? showDialogUser()
+                      : callNumber(post.user!.phone!);
                 },
               ),
             ),
@@ -383,10 +390,28 @@ class PostComment extends StatelessWidget {
                   size: size.height * 0.02,
                 ),
                 onTap: () {
-                  Get.to(
-                    () => ChatScreen(
-                        recipientId: post.userId!, name: post.user!.name!),
-                  );
+                  tokenBox.get(TOKEN, defaultValue: null) == null
+                      ? Get.defaultDialog(
+                          content:
+                              const Text('You must be logged in to continue'),
+                          confirm: InkWell(
+                            child: const Text('confirm'),
+                            onTap: () {
+                              Get.to(HomePage());
+                            },
+                          ),
+                          cancel: InkWell(
+                            child: const Text('cancel'),
+                            onTap: () {
+                              Get.back();
+                            },
+                          ),
+                        )
+                      : Get.to(
+                          () => ChatScreen(
+                              recipientId: post.userId!,
+                              name: post.user!.name!),
+                        );
                 },
               ),
             )

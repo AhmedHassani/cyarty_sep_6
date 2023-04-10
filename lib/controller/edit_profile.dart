@@ -54,11 +54,11 @@ class EditProfileController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    UserResult userResult = users.get('user');
+    //UserResult userResult = users.get('user');
 
-    fullNameController.value.text = userResult.name;
-    phoneController.value.text =
-        userResult.phone.substring(4, userResult.phone.length);
+    //  fullNameController.value.text = userResult.name;
+    // phoneController.value.text =
+    //     userResult.phone.substring(4, userResult.phone.length);
     fetchAllServiceTypes().then((value) {
       fetchAllGovernantes().then((value) {
         getUserProfile();
@@ -217,7 +217,7 @@ class EditProfileController extends GetxController {
     UserResult userResult = users.get('user');
     Get.defaultDialog(
       title: '',
-      content: Center(child: const CircularProgressIndicator()),
+      content: const Center(child: CircularProgressIndicator()),
     );
     String phone = phoneController.value.text;
 

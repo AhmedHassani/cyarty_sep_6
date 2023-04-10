@@ -1,14 +1,19 @@
 import 'package:cyarty/views/rooms/rooms.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
+
+import '../../config/constant.dart';
+import '../../config/functions.dart';
+import '../home/home.dart';
 
 class TopBar extends StatelessWidget {
+  Box tokenBox = Get.find<Box>(tag: TOKEN);
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-    // TODO: implement build
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -40,7 +45,11 @@ class TopBar extends StatelessWidget {
           children: [
             InkWell(
               onTap: () {
-                Get.to(() => RoomScreen());
+                if (tokenBox.get(TOKEN, defaultValue: null) == null) {
+                  showDialogUser();
+                } else {
+                  Get.to(() => RoomScreen());
+                }
               },
               child: Icon(
                 Icons.chat,

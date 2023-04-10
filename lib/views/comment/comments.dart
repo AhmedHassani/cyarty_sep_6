@@ -6,12 +6,13 @@ import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
+import 'package:hive/hive.dart';
 
 class CommentsPage extends StatelessWidget {
   final int id;
-  TextEditingController _commentController = TextEditingController();
-  FocusNode _focusNode = FocusNode();
+  Box tokenBox = Get.find<Box>(tag: TOKEN);
+  final TextEditingController _commentController = TextEditingController();
+  final FocusNode _focusNode = FocusNode();
 
   CommentsPage({super.key, required this.id});
   @override
@@ -37,7 +38,7 @@ class CommentsPage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         TopBar(),
-                        Gap(20),
+                        const Gap(20),
                         Expanded(
                           child: SizedBox(
                             width: size.width * 0.95,
@@ -59,7 +60,7 @@ class CommentsPage extends StatelessWidget {
                                         fit: BoxFit.cover,
                                       ),
                                     ),
-                                    Gap(10),
+                                    const Gap(10),
                                     Expanded(
                                       flex: 2,
                                       child: Column(
@@ -77,19 +78,21 @@ class CommentsPage extends StatelessWidget {
                                                     BorderRadius.circular(5)),
                                             child: Text(
                                               comment.content!,
-                                              style: TextStyle(fontSize: 12),
+                                              style:
+                                                  const TextStyle(fontSize: 12),
                                             ),
                                           ),
-                                          Gap(2),
+                                          const Gap(2),
                                           Row(
                                             children: [
-                                              Spacer(),
+                                              const Spacer(),
                                               Text(
                                                 outputFormat.format(
                                                   DateTime.parse(
                                                       comment.commentedAt!),
                                                 ),
-                                                style: TextStyle(fontSize: 11),
+                                                style: const TextStyle(
+                                                    fontSize: 11),
                                               ),
                                             ],
                                           )
@@ -104,15 +107,15 @@ class CommentsPage extends StatelessWidget {
                         ),
                         Form(
                           child: Container(
-                            margin: EdgeInsets.all(22.0),
+                            margin: const EdgeInsets.all(22.0),
                             child: Row(
                               children: [
                                 Expanded(
                                   child: Container(
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 6),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 6),
                                     decoration: BoxDecoration(
-                                      color: Color(0xffEFF3F8),
+                                      color: const Color(0xffEFF3F8),
                                       borderRadius: BorderRadius.circular(6.0),
                                     ),
                                     child: TextField(
@@ -136,15 +139,17 @@ class CommentsPage extends StatelessWidget {
                                       size: 32,
                                     ),
                                     onTap: () async {
-                                      if (_commentController.text.isNotEmpty) {
-                                        commentsController
-                                            .postComment(
-                                                _commentController.text)
-                                            .then((value) =>
-                                                _commentController.text = '');
-                                      } else {
-                                        showError('comment_empty'.tr);
-                                      }
+                                      tokenBox.get(TOKEN, defaultValue: null) ==
+                                              null
+                                          ? showDialogUser()
+                                          : _commentController.text.isNotEmpty
+                                              ? commentsController
+                                                  .postComment(
+                                                      _commentController.text)
+                                                  .then((value) =>
+                                                      _commentController.text =
+                                                          '')
+                                              : showError('comment_empty'.tr);
                                     },
                                   ),
                                 ),

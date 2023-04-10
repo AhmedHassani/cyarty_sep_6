@@ -19,14 +19,12 @@ class PostsCategory extends StatelessWidget {
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             shrinkWrap: true,
-            itemCount:
-                postsController.categories.length,
+            itemCount: postsController.categories.length,
             itemBuilder: (context, index) {
               return GestureDetector(
                   onTap: () {
-                    postsController.setFilter(
-                        postsController
-                            .categories[index]);
+                    postsController
+                        .setFilter(postsController.categories[index]);
                   },
                   child: Obx(
                     () => Container(
@@ -38,26 +36,18 @@ class PostsCategory extends StatelessWidget {
                       ),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: postsController
-                                    .filter.value ==
-                                postsController
-                                    .categories[index]
+                        color: postsController.filter.value ==
+                                postsController.categories[index]
                             ? const Color(0xff004ABC)
                             : Colors.white,
-                        borderRadius:
-                            BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
-                        postsController
-                            .categories[index],
+                        postsController.categories[index],
                         style: TextStyle(
-                            fontSize:
-                                size.height * 0.013,
-                            color: postsController
-                                        .filter.value ==
-                                    postsController
-                                            .categories[
-                                        index]
+                            fontSize: size.height * 0.013,
+                            color: postsController.filter.value ==
+                                    postsController.categories[index]
                                 ? Colors.white
                                 : Colors.black),
                       ),

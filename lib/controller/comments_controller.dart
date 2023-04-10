@@ -8,7 +8,7 @@ import 'package:get/state_manager.dart';
 class CommentsController extends GetxController {
   int postId;
   CommentsController({
-    required this.postId,
+   required this.postId,
   });
 
   RxList<Comment> comments = <Comment>[].obs;

@@ -8,7 +8,11 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
 import 'package:intl/intl.dart';
+
+import '../../config/functions.dart';
+import '../home/home.dart';
 
 class ChatScreen extends StatelessWidget {
   final int recipientId;
@@ -18,10 +22,12 @@ class ChatScreen extends StatelessWidget {
 
   TextEditingController messageTextEditingController = TextEditingController();
   final f = DateFormat('yyyy-MM-dd hh:mm a');
+  Box tokenBox = Get.find<Box>(tag: TOKEN);
+
   @override
   Widget build(BuildContext context) {
     ChatController chatController =
-        Get.put<ChatController>(ChatController(recipientId));
+        Get.put<ChatController>(ChatController(receptientId: recipientId));
     final size = MediaQuery.of(context).size;
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
@@ -93,7 +99,8 @@ class ChatScreen extends StatelessWidget {
                             physics: const NeverScrollableScrollPhysics(),
                             itemCount: chatController.messages.length,
                             itemBuilder: (BuildContext context, index) {
-                              Future.delayed(Duration(milliseconds: 500), () {
+                              Future.delayed(const Duration(milliseconds: 500),
+                                  () {
                                 Scrollable.ensureVisible(context,
                                     alignment: 1,
                                     duration:
@@ -360,32 +367,36 @@ class ChatScreen extends StatelessWidget {
               Expanded(
                 child: GestureDetector(
                   onTap: () {
-                    showAdaptiveActionSheet(
-                      context: context,
-                      title: const Text('Share Image'),
-                      androidBorderRadius: 30,
-                      actions: <BottomSheetAction>[
-                        BottomSheetAction(
+                    if (tokenBox.get(TOKEN, defaultValue: null) == null) {
+                      showDialogUser();
+                    } else {
+                      showAdaptiveActionSheet(
+                        context: context,
+                        title: const Text('Share Image'),
+                        androidBorderRadius: 30,
+                        actions: <BottomSheetAction>[
+                          BottomSheetAction(
+                              title: const Text(
+                                'Gallery',
+                                style: TextStyle(fontSize: 14),
+                              ),
+                              onPressed: (context) {
+                                chatController.uploadImage();
+                              }),
+                          BottomSheetAction(
+                              title: const Text(
+                                'Take Picture',
+                                style: TextStyle(fontSize: 14),
+                              ),
+                              onPressed: (context) {
+                                chatController.uploadImage2();
+                              }),
+                        ],
+                        cancelAction: CancelAction(
                             title: const Text(
-                              'Gallery',
-                              style: TextStyle(fontSize: 14),
-                            ),
-                            onPressed: (context) {
-                              chatController.uploadImage();
-                            }),
-                        BottomSheetAction(
-                            title: const Text(
-                              'Take Picture',
-                              style: TextStyle(fontSize: 14),
-                            ),
-                            onPressed: (context) {
-                              chatController.uploadImage2();
-                            }),
-                      ],
-                      cancelAction: CancelAction(
-                          title: const Text(
-                              'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
-                    );
+                                'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                      );
+                    }
                   },
                   child: const Icon(
                     FontAwesomeIcons.newspaper,
@@ -421,23 +432,27 @@ class ChatScreen extends StatelessWidget {
               Expanded(
                 child: GestureDetector(
                   onTap: () async {
-                    if (messageTextEditingController.text.isNotEmpty) {
-                      bool success = await chatController
-                          .sendMessage(messageTextEditingController.text);
-                      if (success) {
-                        messageTextEditingController.clear();
-                      }
-                    } else if (chatController.image.value.path.isNotEmpty) {
-                      bool success = await chatController.sendFileMessage();
-                      if (success) {
-                        chatController.image.value = File('');
+                    if (tokenBox.get(TOKEN, defaultValue: null) == null) {
+                      showDialogUser();
+                    } else {
+                      if (messageTextEditingController.text.isNotEmpty) {
+                        bool success = await chatController
+                            .sendMessage(messageTextEditingController.text);
+                        if (success) {
+                          messageTextEditingController.clear();
+                        }
+                      } else if (chatController.image.value.path.isNotEmpty) {
+                        bool success = await chatController.sendFileMessage();
+                        if (success) {
+                          chatController.image.value = File('');
+                        }
                       }
                     }
                   },
                   child: Icon(
                     size: size.height * 0.04,
                     Icons.send,
-                    color: Color(0xff004ABC),
+                    color: const Color(0xff004ABC),
                   ),
                 ),
               ),

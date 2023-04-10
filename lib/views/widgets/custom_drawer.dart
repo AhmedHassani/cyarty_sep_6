@@ -1,19 +1,17 @@
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/auth_controller.dart';
 import 'package:cyarty/controller/initialize_controller.dart';
-import 'package:cyarty/database/user.dart';
 import 'package:cyarty/views/my_posts/my_posts.dart';
-import 'package:cyarty/views/posts/posts.dart';
 import 'package:cyarty/views/profile/edit_profile.dart';
 import 'package:cyarty/views/service/services.dart';
 import 'package:cyarty/views/settings/settings.dart';
 import 'package:cyarty/views/tabs/tabs.dart';
-import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
-import 'package:isar/isar.dart';
+
+import '../../database/user.dart';
 
 class CustomDrawer extends StatelessWidget {
   final String active;
@@ -23,6 +21,7 @@ class CustomDrawer extends StatelessWidget {
   InitializeController initializeController = Get.find<InitializeController>();
   AuthController authController = Get.find<AuthController>();
   Box users = Get.find<Box>(tag: USER);
+  final Box tokenBox = Get.find<Box>(tag: TOKEN);
 
   fetchUser() async {}
 
@@ -30,8 +29,7 @@ class CustomDrawer extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
 
-    UserResult userResult = users.get('user');
-
+    UserResult? userResult = users.get('user');
     return Container(
       color: const Color(0xff252B32),
       width: size.width * 0.5,
@@ -70,29 +68,55 @@ class CustomDrawer extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          userResult.name.toUpperCase(),
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: size.height * 0.018,
-                          ),
-                        ),
+                        tokenBox.get(TOKEN, defaultValue: null) == null
+                            ? Text(
+                                'Guest'.tr,
+                                // userResult.name.toUpperCase(),
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: size.height * 0.018,
+                                ),
+                              )
+                            : Text(
+                                userResult!.name.toUpperCase(),
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: size.height * 0.018,
+                                ),
+                              ),
                         const Gap(3),
-                        Text(
-                          userResult.phone,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: size.height * 0.012,
-                          ),
-                        ),
+                        tokenBox.get(TOKEN, defaultValue: null) == null
+                            ? Text(
+                                'Guest'.tr,
+                                // userResult.phone,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: size.height * 0.012,
+                                ),
+                              )
+                            : Text(
+                                userResult!.phone,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: size.height * 0.012,
+                                ),
+                              ),
                         const Gap(3),
-                        Text(
-                          '@${userResult.type}',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: size.height * 0.012,
-                          ),
-                        ),
+                        tokenBox.get(TOKEN, defaultValue: null) == null
+                            ? Text(
+                                'Guest'.tr,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: size.height * 0.012,
+                                ),
+                              )
+                            : Text(
+                                '@${userResult!.type}',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: size.height * 0.012,
+                                ),
+                              ),
                       ],
                     )
                   ],
@@ -127,7 +151,7 @@ class CustomDrawer extends StatelessWidget {
                         child: Text(
                           'Home'.tr,
                           style: TextStyle(
-                            color: Color(0xff004ABC),
+                            color: const Color(0xff004ABC),
                             fontSize: size.height * 0.016,
                           ),
                         ),
@@ -157,12 +181,12 @@ class CustomDrawer extends StatelessWidget {
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(10)),
                       child: Padding(
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 4),
                         child: Text(
                           'Services'.tr,
                           style: TextStyle(
-                            color: Color(0xff004ABC),
+                            color: const Color(0xff004ABC),
                             fontSize: size.height * 0.016,
                           ),
                         ),
@@ -193,12 +217,12 @@ class CustomDrawer extends StatelessWidget {
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(10)),
                       child: Padding(
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 4),
                         child: Text(
                           'Profile'.tr,
                           style: TextStyle(
-                            color: Color(0xff004ABC),
+                            color: const Color(0xff004ABC),
                             fontSize: size.height * 0.016,
                           ),
                         ),
@@ -228,12 +252,12 @@ class CustomDrawer extends StatelessWidget {
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(10)),
                       child: Padding(
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 4),
                         child: Text(
                           'My Posts'.tr,
                           style: TextStyle(
-                            color: Color(0xff004ABC),
+                            color: const Color(0xff004ABC),
                             fontSize: size.height * 0.016,
                           ),
                         ),
@@ -263,12 +287,12 @@ class CustomDrawer extends StatelessWidget {
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(10)),
                       child: Padding(
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 4),
                         child: Text(
                           'Settings'.tr,
                           style: TextStyle(
-                            color: Color(0xff004ABC),
+                            color: const Color(0xff004ABC),
                             fontSize: size.height * 0.016,
                           ),
                         ),
@@ -288,13 +312,21 @@ class CustomDrawer extends StatelessWidget {
                   borderRadius: BorderRadius.circular(25),
                 ),
                 child: Center(
-                  child: Text(
-                    'LOGOUT'.tr,
-                    style: TextStyle(
-                      color: Color(0xff004ABC),
-                      fontSize: size.height * 0.016,
-                    ),
-                  ),
+                  child: tokenBox.get(TOKEN, defaultValue: null) == null
+                      ? Text(
+                          'SIGN IN'.tr,
+                          style: TextStyle(
+                            color: const Color(0xff004ABC),
+                            fontSize: size.height * 0.016,
+                          ),
+                        )
+                      : Text(
+                          'LOGOUT'.tr,
+                          style: TextStyle(
+                            color: const Color(0xff004ABC),
+                            fontSize: size.height * 0.016,
+                          ),
+                        ),
                 ),
               ),
             ),

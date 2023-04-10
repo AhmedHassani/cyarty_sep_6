@@ -90,7 +90,12 @@ class Languages extends Translations {
           'Year From': 'من سنة',
           'Year To': 'الى سنة',
           'Settings': 'الاعدادات',
-          'language_select': 'اختر اللغة'
+          'language_select': 'اختر اللغة',
+          'Guest': 'ضيف',
+          'Alert': 'تنبيه',
+          'You must be logged in to continue': 'يجب تسجيل دخول للاستمرار',
+          'Confirm': 'موافق',
+          'Cancel': 'رجوع',
         },
         'en': {
           'Home': 'Home',
@@ -179,7 +184,13 @@ class Languages extends Translations {
           'Year To': 'Year To',
           'SERVICES': 'SERVICES',
           'Settings': 'Settings',
-          'language_select': 'Change Language'
+          'language_select': 'Change Language',
+          'Guest': 'Guest',
+          'Alert': 'Alert',
+          'You must be logged in to continue':
+              'You must be logged in to continue',
+          'Confirm': 'Confirm',
+          'Cancel': 'Cancel',
         },
       };
 }

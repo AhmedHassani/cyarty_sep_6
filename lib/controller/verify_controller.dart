@@ -1,4 +1,5 @@
 import 'package:cyarty/config/functions.dart';
+
 import 'package:cyarty/model/request/verify_request.dart';
 import 'package:cyarty/repository/register_repository.dart';
 import 'package:flutter/material.dart';
@@ -41,7 +42,7 @@ class VerifyController extends GetxController {
     } else {
       Get.defaultDialog(
         title: '',
-        content: const Center(child: const CircularProgressIndicator()),
+        content: const Center(child: CircularProgressIndicator()),
       );
       var response = await registerRepository.verify(
         VerifyRequest(otp: otpController.value.text, phone: phone),
@@ -59,6 +60,8 @@ class VerifyController extends GetxController {
         }
         print(l.message);
       }, (r) {
+        //Here =========
+
         Get.back();
       });
       return response.isRight();
