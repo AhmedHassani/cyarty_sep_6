@@ -6,7 +6,6 @@ import 'package:cyarty/views/widgets/custom_drawer.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:get/get.dart';
 
 class ServiceDetail extends StatelessWidget {
   final Services service;
@@ -32,7 +31,7 @@ class ServiceDetail extends StatelessWidget {
                 service.name,
                 style: TextStyle(
                   fontSize: size.height * 0.018,
-                  color: Color(0xff004ABC),
+                  color: const Color(0xff004ABC),
                 ),
               ),
               Expanded(
@@ -93,55 +92,55 @@ class ServiceDetail extends StatelessWidget {
                           service.service_type.name,
                           style: TextStyle(
                             fontSize: size.height * 0.012,
-                            color: Color(0xff004ABC),
+                            color: const Color(0xff004ABC),
                           ),
                         ),
                       ),
                       Container(
                         width: size.width * 0.3,
-                        padding: EdgeInsets.all(8),
+                        padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(10),
-                          color: Color(0xffEFF3F8),
+                          color: const Color(0xffEFF3F8),
                         ),
                         alignment: Alignment.center,
                         child: Text(
                           service.governorate.name,
                           style: TextStyle(
                             fontSize: size.height * 0.012,
-                            color: Color(0xff004ABC),
+                            color: const Color(0xff004ABC),
                           ),
                         ),
                       ),
                       Container(
                         width: size.width * 0.3,
-                        padding: EdgeInsets.all(8),
+                        padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(10),
-                          color: Color(0xffEFF3F8),
+                          color: const Color(0xffEFF3F8),
                         ),
                         alignment: Alignment.center,
                         child: Text(
                           service.city.name,
                           style: TextStyle(
                             fontSize: size.height * 0.012,
-                            color: Color(0xff004ABC),
+                            color: const Color(0xff004ABC),
                           ),
                         ),
                       ),
                       Container(
                         width: size.width * 0.3,
-                        padding: EdgeInsets.all(8),
+                        padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(10),
-                          color: Color(0xffEFF3F8),
+                          color: const Color(0xffEFF3F8),
                         ),
                         alignment: Alignment.center,
                         child: Text(
                           service.phone,
                           style: TextStyle(
                             fontSize: size.height * 0.012,
-                            color: Color(0xff004ABC),
+                            color: const Color(0xff004ABC),
                           ),
                         ),
                       ),

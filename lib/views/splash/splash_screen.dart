@@ -5,6 +5,8 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
 class SplashScreen extends StatelessWidget {
+  const SplashScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     SplashController splashController =
@@ -23,7 +25,7 @@ class SplashScreen extends StatelessWidget {
             ),
             const Gap(10),
             const Padding(
-              padding: const EdgeInsets.all(8.0),
+              padding: EdgeInsets.all(8.0),
               child: Center(
                 child: CircularProgressIndicator(
                   color: secondaryColor,

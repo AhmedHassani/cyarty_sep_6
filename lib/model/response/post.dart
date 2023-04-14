@@ -46,44 +46,44 @@ class Post {
     modelToLoad = json['model_to_load'];
     createdAt = json['created_at'];
     postedAgo = json['posted_ago'];
-    user = json['user'] != null ? new User.fromJson(json['user']) : null;
+    user = json['user'] != null ? User.fromJson(json['user']) : null;
     service =
-        json['service'] != null ? new Service.fromJson(json['service']) : null;
+        json['service'] != null ? Service.fromJson(json['service']) : null;
     serviceType = json['service_type'] != null
-        ? new Service.fromJson(json['service_type'])
+        ? Service.fromJson(json['service_type'])
         : null;
     if (json['images'] != null) {
       images = <Images>[];
       json['images'].forEach((v) {
-        images!.add(new Images.fromJson(v));
+        images!.add(Images.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['content'] = this.content;
-    data['user_id'] = this.userId;
-    data['status'] = this.status;
-    data['price'] = this.price;
-    data['per'] = this.per;
-    data['service_type_id'] = this.serviceTypeId;
-    data['service_id'] = this.serviceId;
-    data['model_to_load'] = this.modelToLoad;
-    data['created_at'] = this.createdAt;
-    data['posted_ago'] = this.postedAgo;
-    if (this.user != null) {
-      data['user'] = this.user!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['content'] = content;
+    data['user_id'] = userId;
+    data['status'] = status;
+    data['price'] = price;
+    data['per'] = per;
+    data['service_type_id'] = serviceTypeId;
+    data['service_id'] = serviceId;
+    data['model_to_load'] = modelToLoad;
+    data['created_at'] = createdAt;
+    data['posted_ago'] = postedAgo;
+    if (user != null) {
+      data['user'] = user!.toJson();
     }
-    if (this.service != null) {
-      data['service'] = this.service!.toJson();
+    if (service != null) {
+      data['service'] = service!.toJson();
     }
-    if (this.serviceType != null) {
-      data['service_type'] = this.serviceType!.toJson();
+    if (serviceType != null) {
+      data['service_type'] = serviceType!.toJson();
     }
-    if (this.images != null) {
-      data['images'] = this.images!.map((v) => v.toJson()).toList();
+    if (images != null) {
+      data['images'] = images!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -105,10 +105,10 @@ class User {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
-    data['user_type'] = this.userType;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
+    data['user_type'] = userType;
     return data;
   }
 }
@@ -125,9 +125,9 @@ class Service {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
     return data;
   }
 }
@@ -146,10 +146,10 @@ class Images {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['image_path'] = this.imagePath;
-    data['post_id'] = this.postId;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['image_path'] = imagePath;
+    data['post_id'] = postId;
     return data;
   }
 }

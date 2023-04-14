@@ -1,7 +1,6 @@
 import 'package:adaptive_action_sheet/adaptive_action_sheet.dart';
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/config/functions.dart';
-import 'package:cyarty/controller/car_for_sale_controller.dart';
 import 'package:cyarty/controller/sparepart_controller.dart';
 import 'package:cyarty/model/response/brand.dart';
 import 'package:cyarty/views/widgets/custom_drawer.dart';
@@ -27,6 +26,8 @@ class SpareParts extends StatelessWidget {
   final _yearTo = TextEditingController();
   final _yearToNode = FocusNode();
 
+  SpareParts({super.key});
+
   @override
   Widget build(BuildContext context) {
     SparePartController sparePartController =
@@ -50,7 +51,9 @@ class SpareParts extends StatelessWidget {
                     maxLines: 4,
                     iconData: Iconsax.info_circle,
                     hint: 'Write a brief description'.tr,
-                    myFunction: (String? z) {},
+                    myFunction: (String? z) {
+                      return null;
+                    },
                     node: _descNode,
                     textEditingController: _desc,
                   ),
@@ -62,7 +65,9 @@ class SpareParts extends StatelessWidget {
                       FilteringTextInputFormatter.allow(RegExp("[0-9]")),
                     ],
                     textInputType: TextInputType.number,
-                    myFunction: (String? z) {},
+                    myFunction: (String? z) {
+                      return null;
+                    },
                     node: _priceNode,
                     textEditingController: _price,
                   ),
@@ -73,7 +78,7 @@ class SpareParts extends StatelessWidget {
                   ),
                   const Gap(10),
                   DropdownSearch<String>(
-                    items: ["old", "new"],
+                    items: const ["old", "new"],
                     dropdownBuilder: (context, selectedItem) {
                       return Text(
                         selectedItem == null
@@ -186,7 +191,9 @@ class SpareParts extends StatelessWidget {
                           inputFormatters: [
                             FilteringTextInputFormatter.allow(RegExp("[0-9]")),
                           ],
-                          myFunction: (String? z) {},
+                          myFunction: (String? z) {
+                            return null;
+                          },
                           node: _yearFromNode,
                           textEditingController: _yearFrom,
                         ),
@@ -199,7 +206,9 @@ class SpareParts extends StatelessWidget {
                             FilteringTextInputFormatter.allow(RegExp("[0-9]")),
                           ],
                           hint: 'Year To',
-                          myFunction: (String? z) {},
+                          myFunction: (String? z) {
+                            return null;
+                          },
                           node: _yearToNode,
                           textEditingController: _yearTo,
                         ),
@@ -350,7 +359,7 @@ class SpareParts extends StatelessWidget {
                             ],
                           ),
                   ),
-                  Gap(10),
+                  const Gap(10),
                   SizedBox(
                     width: size.width,
                     height: size.height * 0.050,

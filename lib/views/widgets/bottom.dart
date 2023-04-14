@@ -20,7 +20,7 @@ class CustomBottom extends StatelessWidget {
         if (value == 0) {
           Get.offAll(() => PostsPage());
         } else {
-          Get.offAll(() => NewsPage());
+          Get.offAll(() => const NewsPage());
         }
       },
       unselectedItemColor: Colors.grey,

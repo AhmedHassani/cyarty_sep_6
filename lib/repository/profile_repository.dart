@@ -1,4 +1,3 @@
-import 'dart:convert';
 
 import 'package:cyarty/core/network_manager.dart';
 import 'package:cyarty/model/request/profile_request.dart';
@@ -35,7 +34,7 @@ class ProfileRepository {
     try {
       final response = await Network.dio.get('users/$id');
       return Right(response);
-    } on DioError catch (e) {
+    } on DioError {
       return Left(Failure(message: '', errors: {'error': ''}, statusCode: ''));
     }
   }

@@ -8,9 +8,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:hive/hive.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:isar/isar.dart';
 import 'package:path_provider/path_provider.dart';
 
 class InitApp {
@@ -20,17 +18,17 @@ class InitApp {
     final dir = await getApplicationSupportDirectory();
 
     await Hive.initFlutter();
-    FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+    FirebaseMessaging firebaseMessaging = FirebaseMessaging.instance;
 
-    NotificationSettings settings = await _firebaseMessaging.requestPermission(
+    NotificationSettings settings = await firebaseMessaging.requestPermission(
       alert: true,
       badge: true,
       provisional: false,
       sound: true,
     );
 
-    _firebaseMessaging.subscribeToTopic('all');
-    _firebaseMessaging.requestPermission(
+    firebaseMessaging.subscribeToTopic('all');
+    firebaseMessaging.requestPermission(
       alert: true,
       announcement: false,
       badge: true,
@@ -39,7 +37,7 @@ class InitApp {
       provisional: false,
       sound: true,
     );
-    _firebaseMessaging.getToken().then((token) {
+    firebaseMessaging.getToken().then((token) {
       print(token); // Print the Token in Console
     });
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {

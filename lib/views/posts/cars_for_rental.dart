@@ -25,6 +25,8 @@ class CarsOfRentalPost extends StatelessWidget {
   final distance = TextEditingController();
   final distanceNode = FocusNode();
 
+  CarsOfRentalPost({super.key});
+
   @override
   Widget build(BuildContext context) {
     CarsForRentalController carsForRentalController =
@@ -46,7 +48,9 @@ class CarsOfRentalPost extends StatelessWidget {
                   maxLines: 4,
                   iconData: Iconsax.info_circle,
                   hint: 'Write a brief description'.tr,
-                  myFunction: (String? z) {},
+                  myFunction: (String? z) {
+                    return null;
+                  },
                   node: descNode,
                   textEditingController: desc,
                 ),
@@ -62,7 +66,9 @@ class CarsOfRentalPost extends StatelessWidget {
                           FilteringTextInputFormatter.allow(RegExp("[0-9]")),
                         ],
                         textInputType: TextInputType.number,
-                        myFunction: (String? z) {},
+                        myFunction: (String? z) {
+                          return null;
+                        },
                         node: priceNode,
                         textEditingController: price,
                       ),
@@ -70,7 +76,7 @@ class CarsOfRentalPost extends StatelessWidget {
                     const Gap(5),
                     Expanded(
                       child: DropdownSearch<String>(
-                        items: ["otp", "hour", "day", "week", "month", "year"],
+                        items: const ["otp", "hour", "day", "week", "month", "year"],
                         dropdownBuilder: (context, selectedItem) {
                           return Text(
                             selectedItem == null
@@ -112,7 +118,7 @@ class CarsOfRentalPost extends StatelessWidget {
                 const Gap(20),
                 Text(
                   "Details".tr,
-                  style: TextStyle(fontSize: 14, color: secondaryColor),
+                  style: const TextStyle(fontSize: 14, color: secondaryColor),
                 ),
                 const Gap(10),
                 DropdownSearch<Brand>(
@@ -192,7 +198,9 @@ class CarsOfRentalPost extends StatelessWidget {
                     FilteringTextInputFormatter.allow(RegExp("[0-9]")),
                   ],
                   textInputType: TextInputType.number,
-                  myFunction: (String? z) {},
+                  myFunction: (String? z) {
+                    return null;
+                  },
                   node: yearNode,
                   textEditingController: year,
                 ),
@@ -200,7 +208,9 @@ class CarsOfRentalPost extends StatelessWidget {
                 CustomInput(
                   iconData: Iconsax.color_swatch,
                   hint: 'Color'.tr,
-                  myFunction: (String? z) {},
+                  myFunction: (String? z) {
+                    return null;
+                  },
                   node: colorNode,
                   textEditingController: color,
                 ),
@@ -348,7 +358,7 @@ class CarsOfRentalPost extends StatelessWidget {
                           ],
                         ),
                 ),
-                Gap(10),
+                const Gap(10),
                 SizedBox(
                   width: size.width,
                   height: size.height * 0.050,

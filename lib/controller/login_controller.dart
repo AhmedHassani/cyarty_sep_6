@@ -140,14 +140,14 @@ class LoginController extends GetxController {
           await _firebaseMessaging.getToken().then((value) async {
             await loginRepository.updateToken(value!);
           });
-          Get.offAll(() => TapsPage());
+          Get.offAll(() => const TapsPage());
         } else if (user.value.service != null) {
           await _firebaseMessaging.getToken().then((value) async {
             await loginRepository.updateToken(value!);
           });
 
           print(user.value.service);
-          Get.offAll(() => TapsPage());
+          Get.offAll(() => const TapsPage());
         } else {
           await _firebaseMessaging.getToken().then((value) async {
             await loginRepository.updateToken(value!);
@@ -239,13 +239,13 @@ class LoginController extends GetxController {
           await _firebaseMessaging.getToken().then((value) async {
             await loginRepository.updateToken(value!);
           });
-          Get.offAll(() => TapsPage());
+          Get.offAll(() => const TapsPage());
         } else if (user.value.service != null) {
           await _firebaseMessaging.getToken().then((value) async {
             await loginRepository.updateToken(value!);
           });
           print(user.value.service);
-          Get.offAll(() => TapsPage());
+          Get.offAll(() => const TapsPage());
         } else {
           await _firebaseMessaging.getToken().then((value) async {
             await loginRepository.updateToken(value!);

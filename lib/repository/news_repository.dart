@@ -9,7 +9,7 @@ class NewsRepository {
       final response =
           await Network.dio.get('news?offset=$offset&limit=$limit');
       return Right(response);
-    } on DioError catch (e) {
+    } on DioError {
       return Left(Failure(message: '', errors: {'error': ''}, statusCode: ''));
     }
   }

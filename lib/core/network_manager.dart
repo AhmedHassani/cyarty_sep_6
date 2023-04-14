@@ -51,5 +51,4 @@ class Network {
       },
     ));
   } // end of initializeInterceptor
-
 }

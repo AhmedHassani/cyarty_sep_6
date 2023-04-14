@@ -12,7 +12,6 @@ import 'package:hive/hive.dart';
 import 'package:intl/intl.dart';
 
 import '../../config/functions.dart';
-import '../home/home.dart';
 
 class ChatScreen extends StatelessWidget {
   final int recipientId;

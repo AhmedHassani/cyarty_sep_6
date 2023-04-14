@@ -36,29 +36,29 @@ class Profile {
       });
     }
     serviceType = json['service_type'] != null
-        ? new ServiceType.fromJson(json['service_type'])
+        ? ServiceType.fromJson(json['service_type'])
         : null;
     service =
-        json['service'] != null ? new Service.fromJson(json['service']) : null;
+        json['service'] != null ? Service.fromJson(json['service']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['token'] = this.token;
-    data['name'] = this.name;
-    data['type'] = this.type;
-    data['phone'] = this.phone;
-    data['email'] = this.email;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['token'] = token;
+    data['name'] = name;
+    data['type'] = type;
+    data['phone'] = phone;
+    data['email'] = email;
 
-    if (this.images != null) {
-      data['images'] = this.images!.map((v) => v.toJson()).toList();
+    if (images != null) {
+      data['images'] = images!.map((v) => v.toJson()).toList();
     }
-    if (this.serviceType != null) {
-      data['service_type'] = this.serviceType!.toJson();
+    if (serviceType != null) {
+      data['service_type'] = serviceType!.toJson();
     }
-    if (this.service != null) {
-      data['service'] = this.service!.toJson();
+    if (service != null) {
+      data['service'] = service!.toJson();
     }
     return data;
   }
@@ -69,39 +69,29 @@ class ServiceType {
   String? name;
   String? description;
   String? imagePath;
-  Null? createdAt;
-  Null? updatedAt;
   Pivot? pivot;
 
   ServiceType(
-      {this.id,
-      this.name,
-      this.description,
-      this.imagePath,
-      this.createdAt,
-      this.updatedAt,
-      this.pivot});
+      {this.id, this.name, this.description, this.imagePath, this.pivot});
 
   ServiceType.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
     description = json['description'];
     imagePath = json['image_path'];
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
-    pivot = json['pivot'] != null ? new Pivot.fromJson(json['pivot']) : null;
+
+    pivot = json['pivot'] != null ? Pivot.fromJson(json['pivot']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
-    data['description'] = this.description;
-    data['image_path'] = this.imagePath;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
-    if (this.pivot != null) {
-      data['pivot'] = this.pivot!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
+    data['description'] = description;
+    data['image_path'] = imagePath;
+
+    if (pivot != null) {
+      data['pivot'] = pivot!.toJson();
     }
     return data;
   }
@@ -119,9 +109,9 @@ class Pivot {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['user_id'] = this.userId;
-    data['service_id'] = this.serviceId;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['user_id'] = userId;
+    data['service_id'] = serviceId;
     return data;
   }
 }
@@ -169,26 +159,26 @@ class Service {
     if (json['images'] != null) {
       images = <Images>[];
       json['images'].forEach((v) {
-        images!.add(new Images.fromJson(v));
+        images!.add(Images.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
-    data['address'] = this.address;
-    data['phone'] = this.phone;
-    data['governorate_id'] = this.governorateId;
-    data['city_id'] = this.cityId;
-    data['user_id'] = this.userId;
-    data['service_type_id'] = this.serviceTypeId;
-    data['description'] = this.description;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
-    if (this.images != null) {
-      data['images'] = this.images!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
+    data['address'] = address;
+    data['phone'] = phone;
+    data['governorate_id'] = governorateId;
+    data['city_id'] = cityId;
+    data['user_id'] = userId;
+    data['service_type_id'] = serviceTypeId;
+    data['description'] = description;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
+    if (images != null) {
+      data['images'] = images!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -208,9 +198,9 @@ class Images {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['image_path'] = this.imagePath;
-    data['service_id'] = this.serviceId;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['image_path'] = imagePath;
+    data['service_id'] = serviceId;
     return data;
   }
 }

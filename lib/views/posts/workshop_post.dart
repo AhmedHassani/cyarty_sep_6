@@ -17,6 +17,8 @@ class WorkshopPostScreen extends StatelessWidget {
   FocusNode priceNode = FocusNode();
   TextEditingController price = TextEditingController();
 
+  WorkshopPostScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     WorkshopController workshopController =
@@ -38,7 +40,9 @@ class WorkshopPostScreen extends StatelessWidget {
                   maxLines: 4,
                   iconData: Iconsax.info_circle,
                   hint: 'Write a brief description'.tr,
-                  myFunction: (String? z) {},
+                  myFunction: (String? z) {
+                    return null;
+                  },
                   node: descNode,
                   textEditingController: desc,
                 ),
@@ -50,7 +54,9 @@ class WorkshopPostScreen extends StatelessWidget {
                     FilteringTextInputFormatter.allow(RegExp("[0-9]")),
                   ],
                   textInputType: TextInputType.number,
-                  myFunction: (String? z) {},
+                  myFunction: (String? z) {
+                    return null;
+                  },
                   node: priceNode,
                   textEditingController: price,
                 ),
@@ -120,14 +126,14 @@ class WorkshopPostScreen extends StatelessWidget {
                               textBaseline: TextBaseline.ideographic,
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
-                                Icon(
+                                const Icon(
                                   Iconsax.image,
                                   color: secondaryColor,
                                 ),
-                                Gap(10),
+                                const Gap(10),
                                 Text(
                                   'UPLOAD IMAGES'.tr,
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     color: Colors.black,
                                     fontSize: 14,
                                     fontWeight: FontWeight.bold,
@@ -191,7 +197,7 @@ class WorkshopPostScreen extends StatelessWidget {
                           ],
                         ),
                 ),
-                Gap(10),
+                const Gap(10),
                 SizedBox(
                   width: size.width,
                   height: size.height * 0.050,
@@ -222,7 +228,7 @@ class WorkshopPostScreen extends StatelessWidget {
                             children: [
                               Text(
                                 'POST'.tr,
-                                style: TextStyle(
+                                style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 18,
                                 ),

@@ -46,7 +46,9 @@ class CarForSalePost extends StatelessWidget {
                   maxLines: 4,
                   iconData: Iconsax.info_circle,
                   hint: 'Write a brief description'.tr,
-                  myFunction: (String? z) {},
+                  myFunction: (String? z) {
+                    return null;
+                  },
                   node: descNode,
                   textEditingController: desc,
                 ),
@@ -55,14 +57,16 @@ class CarForSalePost extends StatelessWidget {
                   iconData: Iconsax.info_circle,
                   hint: 'Price'.tr,
                   textInputType: TextInputType.number,
-                  myFunction: (String? z) {},
+                  myFunction: (String? z) {
+                    return null;
+                  },
                   node: priceNode,
                   textEditingController: price,
                 ),
                 const Gap(20),
                 Text(
                   "Car Details".tr,
-                  style: TextStyle(fontSize: 14, color: secondaryColor),
+                  style: const TextStyle(fontSize: 14, color: secondaryColor),
                 ),
                 const Gap(10),
                 DropdownSearch<Brand>(
@@ -139,7 +143,9 @@ class CarForSalePost extends StatelessWidget {
                   iconData: Iconsax.calendar,
                   hint: 'year'.tr,
                   textInputType: TextInputType.number,
-                  myFunction: (String? z) {},
+                  myFunction: (String? z) {
+                    return null;
+                  },
                   node: yearNode,
                   textEditingController: year,
                 ),
@@ -147,7 +153,9 @@ class CarForSalePost extends StatelessWidget {
                 CustomInput(
                   iconData: Iconsax.color_swatch,
                   hint: 'Color'.tr,
-                  myFunction: (String? z) {},
+                  myFunction: (String? z) {
+                    return null;
+                  },
                   node: colorNode,
                   textEditingController: color,
                 ),
@@ -155,7 +163,9 @@ class CarForSalePost extends StatelessWidget {
                 CustomInput(
                   iconData: Icons.social_distance,
                   hint: 'Distance (KM)'.tr,
-                  myFunction: (String? z) {},
+                  myFunction: (String? z) {
+                    return null;
+                  },
                   node: distanceNode,
                   textEditingController: distance,
                 ),
@@ -302,7 +312,7 @@ class CarForSalePost extends StatelessWidget {
                           ],
                         ),
                 ),
-                Gap(10),
+                const Gap(10),
                 SizedBox(
                   width: size.width,
                   height: size.height * 0.050,
@@ -354,7 +364,7 @@ class CarForSalePost extends StatelessWidget {
                             children: [
                               Text(
                                 'POST'.tr,
-                                style: TextStyle(
+                                style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 18,
                                 ),

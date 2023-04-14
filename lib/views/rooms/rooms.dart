@@ -11,6 +11,8 @@ import 'package:quickalert/quickalert.dart';
 
 class RoomScreen extends StatelessWidget {
   RoomController roomController = Get.put<RoomController>(RoomController());
+
+  RoomScreen({super.key});
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;

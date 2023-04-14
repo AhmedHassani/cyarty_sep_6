@@ -1,4 +1,3 @@
-import 'package:adaptive_action_sheet/adaptive_action_sheet.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:cyarty/config/constant.dart';
@@ -15,6 +14,8 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
 class MyPosts extends StatelessWidget {
+  const MyPosts({super.key});
+
   @override
   Widget build(BuildContext context) {
     MyPostsController postsController =
@@ -22,7 +23,7 @@ class MyPosts extends StatelessWidget {
     final size = MediaQuery.of(context).size;
     // TODO: implement build
     return Scaffold(
-      backgroundColor: Color(0xffE8ECF0),
+      backgroundColor: const Color(0xffE8ECF0),
       drawer: Drawer(
           child: CustomDrawer(
               active: "My Posts") // Populate the Drawer in the next step.
@@ -241,7 +242,7 @@ class MyPosts extends StatelessWidget {
                                                                     child: Icon(
                                                                       FontAwesomeIcons
                                                                           .solidMessage,
-                                                                      color: Color(
+                                                                      color: const Color(
                                                                           0xff252B32),
                                                                       size: size
                                                                               .height *
@@ -289,7 +290,7 @@ class MyPosts extends StatelessWidget {
                                                                     child: Icon(
                                                                       FontAwesomeIcons
                                                                           .solidCommentDots,
-                                                                      color: Color(
+                                                                      color: const Color(
                                                                           0xff252B32),
                                                                       size: size
                                                                               .height *
@@ -313,7 +314,7 @@ class MyPosts extends StatelessWidget {
                                   );
                                 },
                                 separatorBuilder: (context, int index) {
-                                  return Gap(15);
+                                  return const Gap(15);
                                 },
                                 itemCount: postsController.posts.length)
                           ]),

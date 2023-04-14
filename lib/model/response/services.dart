@@ -5,7 +5,6 @@ import 'package:flutter/foundation.dart';
 import 'package:cyarty/model/response/city_model.dart';
 import 'package:cyarty/model/response/governate.dart';
 import 'package:cyarty/model/response/image.dart';
-import 'package:cyarty/model/response/images.dart';
 import 'package:cyarty/model/response/service_type.dart';
 
 class Services {

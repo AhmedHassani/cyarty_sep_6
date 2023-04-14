@@ -9,7 +9,7 @@ class ItemModel {
 		success = json['success'];
 		if (json['data'] != null) {
 			data = <Data>[];
-			json['data'].forEach((v) { data!.add(new Data.fromJson(v)); });
+			json['data'].forEach((v) { data!.add(Data.fromJson(v)); });
 		}
 		message = json['message'];
 	}
@@ -52,12 +52,12 @@ class Data {
 		serviceTypeId = json['service_type_id'];
 		description = json['description'];
 		status = json['status'];
-		brand = json['brand'] != null ? new Brand.fromJson(json['brand']) : null;
-		model = json['model'] != null ? new Brand.fromJson(json['model']) : null;
-		user = json['user'] != null ? new Brand.fromJson(json['user']) : null;
+		brand = json['brand'] != null ? Brand.fromJson(json['brand']) : null;
+		model = json['model'] != null ? Brand.fromJson(json['model']) : null;
+		user = json['user'] != null ? Brand.fromJson(json['user']) : null;
 		if (json['images'] != null) {
 			images = <Images>[];
-			json['images'].forEach((v) { images!.add(new Images.fromJson(v)); });
+			json['images'].forEach((v) { images!.add(Images.fromJson(v)); });
 		}
 	}
 
@@ -76,9 +76,9 @@ class Brand {
 	}
 
 	Map<String, dynamic> toJson() {
-		final Map<String, dynamic> data = new Map<String, dynamic>();
-		data['id'] = this.id;
-		data['name'] = this.name;
+		final Map<String, dynamic> data = <String, dynamic>{};
+		data['id'] = id;
+		data['name'] = name;
 		return data;
 	}
 }
@@ -97,10 +97,10 @@ class Images {
 	}
 
 	Map<String, dynamic> toJson() {
-		final Map<String, dynamic> data = new Map<String, dynamic>();
-		data['id'] = this.id;
-		data['image_path'] = this.imagePath;
-		data['vehicle_id'] = this.vehicleId;
+		final Map<String, dynamic> data = <String, dynamic>{};
+		data['id'] = id;
+		data['image_path'] = imagePath;
+		data['vehicle_id'] = vehicleId;
 		return data;
 	}
 }

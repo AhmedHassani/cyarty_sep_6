@@ -17,6 +17,8 @@ import 'package:quickalert/models/quickalert_type.dart';
 import 'package:quickalert/widgets/quickalert_dialog.dart';
 
 class EditProfile extends StatelessWidget {
+  const EditProfile({super.key});
+
   @override
   Widget build(BuildContext context) {
     EditProfileController editProfileController =
@@ -112,7 +114,7 @@ class EditProfile extends StatelessWidget {
                                 print(phone.completeNumber);
                               },
                               onCountryChanged: (country) {
-                                print('Country changed to: ' + country.name);
+                                print('Country changed to: ${country.name}');
                               },
                             ),
                             const Gap(10),
@@ -157,7 +159,7 @@ class EditProfile extends StatelessWidget {
                                 dropdownBuilder: (context, selectedItem) {
                                   return Text(
                                     selectedItem?.name ?? 'Field'.tr,
-                                    style: TextStyle(color: Colors.grey),
+                                    style: const TextStyle(color: Colors.grey),
                                   );
                                 },
                                 selectedItem: editProfileController
@@ -326,7 +328,9 @@ class EditProfile extends StatelessWidget {
                               child: CustomInput(
                                 iconData: Iconsax.location,
                                 hint: 'Address'.tr,
-                                myFunction: (String? z) {},
+                                myFunction: (String? z) {
+                                  return null;
+                                },
                                 node: editProfileController.address,
                                 textEditingController: editProfileController
                                     .addressController.value,
@@ -340,7 +344,9 @@ class EditProfile extends StatelessWidget {
                               child: CustomInput(
                                 iconData: Iconsax.user_octagon,
                                 hint: 'Description'.tr,
-                                myFunction: (String? z) {},
+                                myFunction: (String? z) {
+                                  return null;
+                                },
                                 node: editProfileController.desc,
                                 textEditingController:
                                     editProfileController.descController.value,
@@ -432,7 +438,7 @@ class EditProfile extends StatelessWidget {
                                     )
                                   : Container()),
                             ),
-                            Gap(10),
+                            const Gap(10),
                             Visibility(
                               visible:
                                   editProfileController.profile.value.type ==

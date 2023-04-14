@@ -7,7 +7,6 @@ import 'package:cyarty/model/request/profile_request.dart';
 import 'package:cyarty/model/response/city.dart';
 import 'package:cyarty/model/response/governante.dart';
 import 'package:cyarty/model/response/service_type.dart';
-import 'package:cyarty/model/response/user.dart';
 import 'package:cyarty/repository/profile_repository.dart';
 import 'package:cyarty/views/posts/posts.dart';
 import 'package:flutter/material.dart';

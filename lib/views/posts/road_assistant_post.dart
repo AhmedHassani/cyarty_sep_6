@@ -12,10 +12,12 @@ import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
 class RoadAssistant extends StatelessWidget {
-  FocusNode _descNode = FocusNode();
-  TextEditingController _desc = TextEditingController();
-  FocusNode _priceNode = FocusNode();
-  TextEditingController _price = TextEditingController();
+  final FocusNode _descNode = FocusNode();
+  final TextEditingController _desc = TextEditingController();
+  final FocusNode _priceNode = FocusNode();
+  final TextEditingController _price = TextEditingController();
+
+  RoadAssistant({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +40,9 @@ class RoadAssistant extends StatelessWidget {
                   maxLines: 4,
                   iconData: Iconsax.info_circle,
                   hint: 'Write a brief description'.tr,
-                  myFunction: (String? z) {},
+                  myFunction: (String? z) {
+                    return null;
+                  },
                   node: _descNode,
                   textEditingController: _desc,
                 ),
@@ -50,7 +54,9 @@ class RoadAssistant extends StatelessWidget {
                     FilteringTextInputFormatter.allow(RegExp("[0-9]")),
                   ],
                   textInputType: TextInputType.number,
-                  myFunction: (String? z) {},
+                  myFunction: (String? z) {
+                    return null;
+                  },
                   node: _priceNode,
                   textEditingController: _price,
                 ),
@@ -194,7 +200,7 @@ class RoadAssistant extends StatelessWidget {
                           ],
                         ),
                 ),
-                Gap(10),
+                const Gap(10),
                 SizedBox(
                   width: size.width,
                   height: size.height * 0.050,

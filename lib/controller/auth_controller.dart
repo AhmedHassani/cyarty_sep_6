@@ -15,8 +15,8 @@ class AuthController extends GetxController {
   Widget getFirst() {
     String type = tokenBox.get(TYPE, defaultValue: '') ?? '';
     return tokenBox.get(TOKEN, defaultValue: null) == null
-        ? HomePage()
-        : SplashScreen();
+        ? const HomePage()
+        : const SplashScreen();
   }
 
   logout() {
@@ -24,6 +24,6 @@ class AuthController extends GetxController {
     tokenBox.put(ID, null);
     tokenBox.put(TOKEN, null);
     initializeController.user.value = LoggedUser();
-    Get.offAll(() => HomePage());
+    Get.offAll(() => const HomePage());
   }
 }

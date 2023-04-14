@@ -1,6 +1,5 @@
 import 'package:cyarty/model/response/comments.dart';
 import 'package:cyarty/repository/post_repository.dart';
-import 'package:get/get_state_manager/get_state_manager.dart';
 
 import 'package:cyarty/repository/comments_repository.dart';
 import 'package:get/state_manager.dart';

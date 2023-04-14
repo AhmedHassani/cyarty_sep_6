@@ -29,7 +29,7 @@ class MyApp extends StatelessWidget {
       locale: Locale(
         settingBox.get('lang', defaultValue: 'ar'),
       ),
-      home: TapsPage(),
+      home: const TapsPage(),
     );
   }
 }

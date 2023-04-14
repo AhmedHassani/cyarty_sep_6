@@ -11,17 +11,17 @@ class Brand {
     if (json['models'] != null) {
       models = <Models>[];
       json['models'].forEach((v) {
-        models!.add(new Models.fromJson(v));
+        models!.add(Models.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
-    if (this.models != null) {
-      data['models'] = this.models!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
+    if (models != null) {
+      data['models'] = models!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -41,10 +41,10 @@ class Models {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
-    data['brand_id'] = this.brandId;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
+    data['brand_id'] = brandId;
     return data;
   }
 }

@@ -37,10 +37,10 @@ class SplashController extends GetxController {
         if (profile.value.service == null) {
           Get.offAll(() => ProfilePage());
         } else {
-          Get.offAll(() => TapsPage());
+          Get.offAll(() => const TapsPage());
         }
       } else {
-        Get.offAll(() => TapsPage());
+        Get.offAll(() => const TapsPage());
       }
     });
   }

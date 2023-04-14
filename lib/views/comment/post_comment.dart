@@ -16,7 +16,6 @@ import 'package:hive/hive.dart';
 import 'package:iconsax/iconsax.dart';
 
 import '../../config/functions.dart';
-import '../home/home.dart';
 
 class PostComment extends StatelessWidget {
   TextEditingController commentController = TextEditingController();
@@ -391,22 +390,7 @@ class PostComment extends StatelessWidget {
                 ),
                 onTap: () {
                   tokenBox.get(TOKEN, defaultValue: null) == null
-                      ? Get.defaultDialog(
-                          content:
-                              const Text('You must be logged in to continue'),
-                          confirm: InkWell(
-                            child: const Text('confirm'),
-                            onTap: () {
-                              Get.to(HomePage());
-                            },
-                          ),
-                          cancel: InkWell(
-                            child: const Text('cancel'),
-                            onTap: () {
-                              Get.back();
-                            },
-                          ),
-                        )
+                      ? showDialogUser()
                       : Get.to(
                           () => ChatScreen(
                               recipientId: post.userId!,

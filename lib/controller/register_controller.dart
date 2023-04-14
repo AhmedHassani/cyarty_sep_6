@@ -5,7 +5,6 @@ import 'package:cyarty/model/request/register_request.dart';
 import 'package:cyarty/model/request/verify_request.dart';
 import 'package:cyarty/model/response/register_response.dart';
 import 'package:cyarty/repository/register_repository.dart';
-import 'package:cyarty/views/login/login.dart';
 import 'package:cyarty/views/verify/verify.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -28,7 +27,7 @@ class RegisterController extends GetxController {
   register() async {
     Get.defaultDialog(
       title: '',
-      content: const Center(child: const CircularProgressIndicator()),
+      content: const Center(child: CircularProgressIndicator()),
     );
 
     String phone = phoneController.value.text;
@@ -107,7 +106,7 @@ class RegisterController extends GetxController {
     } else {
       Get.defaultDialog(
         title: '',
-        content: const Center(child: const CircularProgressIndicator()),
+        content: const Center(child: CircularProgressIndicator()),
       );
       var response = await registerRepository.verify(
         VerifyRequest(

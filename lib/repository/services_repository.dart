@@ -8,7 +8,7 @@ class ServicesRepository {
     try {
       final response = await Network.dio.get('services');
       return Right(response);
-    } on DioError catch (e) {
+    } on DioError {
       return Left(Failure(message: '', errors: {'error': ''}, statusCode: ''));
     }
   }

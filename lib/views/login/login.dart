@@ -15,6 +15,8 @@ class LoginPage extends StatelessWidget {
   FocusNode passNode = FocusNode();
   LoginController controller = Get.put<LoginController>(LoginController());
 
+  LoginPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -74,7 +76,7 @@ class LoginPage extends StatelessWidget {
                         print(phone.completeNumber);
                       },
                       onCountryChanged: (country) {
-                        print('Country changed to: ' + country.name);
+                        print('Country changed to: ${country.name}');
                       },
                     ),
                     TextFormField(
@@ -140,7 +142,7 @@ class LoginPage extends StatelessWidget {
                       },
                       child: Text(
                         'Forget Password'.tr,
-                        style: TextStyle(color: secondaryColor),
+                        style: const TextStyle(color: secondaryColor),
                       ),
                     ),
                     const Gap(25),
@@ -156,7 +158,7 @@ class LoginPage extends StatelessWidget {
                         },
                         child: Text(
                           'LOGIN'.tr,
-                          style: TextStyle(fontSize: 16, color: Colors.black),
+                          style: const TextStyle(fontSize: 16, color: Colors.black),
                         ),
                       ),
                     ),

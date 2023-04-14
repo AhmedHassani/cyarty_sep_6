@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
 
 // "service_type": {
 //     "id": 2,
@@ -135,8 +134,8 @@ class User {
         map['phone'],
         map['email'],
         map['storage_prefix'],
-        map['images'] != null ? map['images'] : [],
-        map['service'] != null ? map['service'] : null,
+        map['images'] ?? [],
+        map['service'],
         map['service_type'] != null
             ? UserServiceType.fromMap(map['service_type'])
             : null);

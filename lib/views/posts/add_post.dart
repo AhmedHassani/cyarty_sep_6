@@ -16,6 +16,8 @@ import 'package:hive/hive.dart';
 class AddPost extends StatelessWidget {
   Box users = Get.find<Box>(tag: USER);
 
+  AddPost({super.key});
+
   @override
   Widget build(BuildContext context) {
     EditProfileController editProfileController =

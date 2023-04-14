@@ -105,7 +105,7 @@ class CarForSaleController extends GetxController {
         sending.value = false;
         print(r);
         showSuccess('تم اضافة المنشور بنجاح ');
-        Get.offAll(() => TapsPage());
+        Get.offAll(() => const TapsPage());
       });
     }
   }

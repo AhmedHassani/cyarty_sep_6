@@ -8,9 +8,10 @@ import 'package:hive/hive.dart';
 
 import '../../config/constant.dart';
 import '../../config/functions.dart';
-import '../home/home.dart';
 
 class TapsPage extends StatefulWidget {
+  const TapsPage({super.key});
+
   @override
   State<TapsPage> createState() => _TapsPageState();
 }
@@ -20,7 +21,7 @@ class _TapsPageState extends State<TapsPage> {
 
   Box users = Get.find<Box>(tag: USER);
   int active = 0;
-  List<Widget> pages = [PostsPage(), NewsPage()];
+  List<Widget> pages = [PostsPage(), const NewsPage()];
 
   @override
   Widget build(BuildContext context) {

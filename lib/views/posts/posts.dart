@@ -15,6 +15,8 @@ import 'component/post_card.dart';
 class PostsPage extends StatelessWidget {
   PostsController postsController = Get.put<PostsController>(PostsController());
   Box users = Get.find<Box>(tag: USER);
+
+  PostsPage({super.key});
   @override
   Widget build(BuildContext context) {
     //UserResult userResult = users.get('user');

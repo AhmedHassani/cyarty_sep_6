@@ -9,11 +9,13 @@ class SettingsPage extends StatelessWidget {
   final lang = ['ar', 'en'];
   SettingsController settingsController =
       Get.put<SettingsController>(SettingsController());
+
+  SettingsPage({super.key});
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return Scaffold(
-        backgroundColor: Color(0xffE8ECF0),
+        backgroundColor: const Color(0xffE8ECF0),
         drawer: Drawer(
             child: CustomDrawer(
                 active: "Settings") // Populate the Drawer in the next step.

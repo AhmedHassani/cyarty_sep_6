@@ -5,19 +5,26 @@ import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/core/network_manager.dart';
 import 'package:cyarty/database/user.dart';
 import 'package:cyarty/model/response/failure.dart';
-import 'package:cyarty/model/response/logged_user.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:get/get.dart' as Get;
 import 'package:hive/hive.dart';
 
+import '../config/functions.dart';
+
 class PostRepository {
   Box users = Get.Get.find<Box>(tag: USER);
+
   Future<Either<Failure, Response>> fetchPosts(int offset, int limit) async {
     try {
       print(offset);
-      final response =
-          await Network.dio.get('posts?offset=$offset&limit=$limit');
+      final response = await Network.dio.get(
+        'posts?offset=$offset&limit=$limit',
+        options: Options(headers: {
+          'Device-UID': idOfDevice,
+        }),
+      );
+
       return Right(response);
     } on DioError catch (e) {
       print(e.response);
@@ -45,8 +52,8 @@ class PostRepository {
   Future<Either<Failure, Response>> postCarForSale(
       String content,
       int price,
-      int brand_id,
-      int model_id,
+      int brandId,
+      int modelId,
       int year,
       String color,
       int distance,
@@ -61,8 +68,8 @@ class PostRepository {
       "service_type_id": 1,
       "unit": "km",
       "price": price,
-      "brand_id": brand_id,
-      "model_id": model_id,
+      "brand_id": brandId,
+      "model_id": modelId,
       "year": year == 0 ? null : year,
       "color": color.isEmpty ? null : color,
       "distance_value": distance == 0 ? null : distance,
@@ -87,8 +94,8 @@ class PostRepository {
   Future<Either<Failure, Response>> postCarForRent(
       String content,
       int price,
-      int brand_id,
-      int model_id,
+      int brandId,
+      int modelId,
       int year,
       String color,
       String per,
@@ -103,8 +110,8 @@ class PostRepository {
       "color": color,
       "service_type_id": 2,
       'price': price,
-      'brand_id': brand_id,
-      'model_id': model_id,
+      'brand_id': brandId,
+      'model_id': modelId,
       'images[]': files
           .map(
             (item) => MultipartFile.fromFileSync(
@@ -127,8 +134,8 @@ class PostRepository {
       String content,
       int price,
       String status,
-      int brand_id,
-      int model_id,
+      int brandId,
+      int modelId,
       int yearForm,
       int yearTo,
       List<File> files) async {
@@ -140,8 +147,8 @@ class PostRepository {
       "per": "otp",
       "service_type_id": 4,
       'price': price,
-      'brand_id': brand_id,
-      'model_id': model_id,
+      'brand_id': brandId,
+      'model_id': modelId,
       'from_year': yearForm == 0 ? null : yearForm,
       'to_year': yearTo == 0 ? null : yearTo,
       'status': status,
@@ -224,30 +231,29 @@ class PostRepository {
       final response =
           await Network.dio.get('users/posts/myPosts?offset:0&limit=10');
       return Right(response);
-    } on DioError catch (e) {
+    } on DioError {
       return Left(Failure(message: '', errors: {'error': ''}, statusCode: ''));
     }
   }
 
   Future<Either<Failure, Response>> deleteMyPosts(
-      int user_id, int post_id) async {
+      int userId, int postId) async {
     try {
-      final response =
-          await Network.dio.delete('users/$user_id/posts/$post_id');
+      final response = await Network.dio.delete('users/$userId/posts/$postId');
       return Right(response);
-    } on DioError catch (e) {
+    } on DioError {
       return Left(Failure(message: '', errors: {'error': ''}, statusCode: ''));
     }
   }
 
   Future<Either<Failure, Response>> postComment(
-      String content, int post_id) async {
+      String content, int postId) async {
     try {
       final data = jsonEncode({'content': content});
       final response =
-          await Network.dio.post('posts/$post_id/comments', data: data);
+          await Network.dio.post('posts/$postId/comments', data: data);
       return Right(response);
-    } on DioError catch (e) {
+    } on DioError {
       return Left(Failure(message: '', errors: {'error': ''}, statusCode: ''));
     }
   }

@@ -7,9 +7,7 @@ import 'package:cyarty/database/user.dart';
 import 'package:cyarty/model/response/city.dart';
 import 'package:cyarty/model/response/governante.dart';
 import 'package:cyarty/model/response/service_type.dart';
-import 'package:cyarty/model/response/user.dart';
 import 'package:cyarty/views/widgets/input.dart';
-import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -26,6 +24,8 @@ class ProfilePage extends StatelessWidget {
   FocusNode descriptionNode = FocusNode();
 
   Box users = Get.find<Box>(tag: USER);
+
+  ProfilePage({super.key});
 
   @override
   Widget build(BuildContext context) {

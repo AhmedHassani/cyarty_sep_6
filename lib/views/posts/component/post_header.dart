@@ -108,7 +108,7 @@ class PostUserHeader extends StatelessWidget {
                     left: 6,
                   ),
                   decoration: BoxDecoration(
-                    color: Color(0xffEFF3F8),
+                    color: const Color(0xffEFF3F8),
                     borderRadius: BorderRadius.circular(
                       15,
                     ),
@@ -117,7 +117,7 @@ class PostUserHeader extends StatelessWidget {
                   child: Text(
                     post.serviceType!.name!,
                     style: TextStyle(
-                        fontSize: size.height * 0.01, color: Color(0xff252B32)),
+                        fontSize: size.height * 0.01, color: const Color(0xff252B32)),
                   ),
                 ),
               ],

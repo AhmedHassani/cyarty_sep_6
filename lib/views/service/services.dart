@@ -1,24 +1,25 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:carousel_slider/carousel_slider.dart';
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/services_controller.dart';
-import 'package:cyarty/views/service_details/service_detail.dart';
 import 'package:cyarty/views/widgets/custom_drawer.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+
+import '../service_details/service_detail.dart';
 
 class ServicesPage extends StatelessWidget {
   ServicesController servicesController =
       Get.put<ServicesController>(ServicesController());
+
+  ServicesPage({super.key});
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     // TODO: implement build
     return Scaffold(
-      backgroundColor: Color(0xffE8ECF0),
+      backgroundColor: const Color(0xffE8ECF0),
       drawer: Drawer(
           child: CustomDrawer(
               active: "Services") // Populate the Drawer in the next step.
@@ -85,11 +86,13 @@ class ServicesPage extends StatelessWidget {
                             itemBuilder: (context, int index) {
                               return GestureDetector(
                                 onTap: () {
-                                  showBarModalBottomSheet(
+                                  //Here
+
+                                  showModalBottomSheet(
                                       builder: (BuildContext context) {
                                         return SafeArea(
                                           child: Container(
-                                            padding: EdgeInsets.all(8),
+                                            padding: const EdgeInsets.all(8),
                                             height: size.height * 0.3,
                                             child: Column(
                                               crossAxisAlignment:

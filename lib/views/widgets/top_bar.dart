@@ -6,10 +6,11 @@ import 'package:hive/hive.dart';
 
 import '../../config/constant.dart';
 import '../../config/functions.dart';
-import '../home/home.dart';
 
 class TopBar extends StatelessWidget {
   Box tokenBox = Get.find<Box>(tag: TOKEN);
+
+  TopBar({super.key});
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;

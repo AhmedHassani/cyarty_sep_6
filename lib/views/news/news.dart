@@ -1,19 +1,17 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/news_controller.dart';
 import 'package:cyarty/views/chat/chat.dart';
 import 'package:cyarty/views/comment/comments.dart';
-import 'package:cyarty/views/widgets/bottom.dart';
 import 'package:cyarty/views/widgets/custom_drawer.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
 
 class NewsPage extends StatelessWidget {
+  const NewsPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     NewsController newsController = Get.put<NewsController>(NewsController());
@@ -22,7 +20,7 @@ class NewsPage extends StatelessWidget {
     var outputFormat = DateFormat(DateFormat.YEAR_MONTH_DAY);
     // TODO: implement build
     return Scaffold(
-      backgroundColor: Color(0xffE8ECF0),
+      backgroundColor: const Color(0xffE8ECF0),
       drawer: Drawer(
           child: CustomDrawer(
               active: "Home") // Populate the Drawer in the next step.

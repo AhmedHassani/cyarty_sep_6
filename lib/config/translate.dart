@@ -95,7 +95,10 @@ class Languages extends Translations {
           'Alert': 'تنبيه',
           'You must be logged in to continue': 'يجب تسجيل دخول للاستمرار',
           'Confirm': 'موافق',
-          'Cancel': 'رجوع',
+          'Cancel': 'الغاء',
+          'Warning': 'تنبيه',
+          'Please sign in to continue using this feature.':
+              'الرجاء تسجيل الدخول اولا للاستمرار',
         },
         'en': {
           'Home': 'Home',
@@ -155,7 +158,7 @@ class Languages extends Translations {
           'Don\'t have an account?': 'Don\'t have an account?',
           'Register Now': 'Register Now',
           'Forget Password': 'Forget Password',
-          'LOGIN': 'LOGIN',
+          'LOGIN': 'Login',
           'DELETE POST': 'DELETE POST',
           'WHAT DO YOU WANT TO POST?': 'WHAT DO YOU WANT TO POST?',
           'Write a brief description': 'Write a brief description',
@@ -191,6 +194,9 @@ class Languages extends Translations {
               'You must be logged in to continue',
           'Confirm': 'Confirm',
           'Cancel': 'Cancel',
+          'Warning': 'Warning',
+          'Please sign in to continue using this feature.':
+              'Please sign in to continue using this feature.'
         },
       };
 }

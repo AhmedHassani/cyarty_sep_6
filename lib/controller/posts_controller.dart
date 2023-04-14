@@ -79,7 +79,7 @@ class PostsController extends GetxController {
       }
 
       if (!stopFetch.value) {
-        if ((res as List).isNotEmpty) {
+        if ((res).isNotEmpty) {
           for (var element in res) {
             posts.add(Post.fromJson(element));
             filteredposts.add(Post.fromJson(element));
@@ -191,7 +191,7 @@ class PostsController extends GetxController {
       }
 
       if (!stopFetch.value) {
-        if ((res as List).isNotEmpty) {
+        if ((res).isNotEmpty) {
           for (var element in res) {
             posts.add(Post.fromJson(element));
             filteredposts.add(Post.fromJson(element));

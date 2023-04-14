@@ -10,6 +10,8 @@ class ForgetPassword extends StatelessWidget {
   final mykey = GlobalKey<FormState>();
   FocusNode phoneNode = FocusNode();
   LoginController loginController = Get.find<LoginController>();
+
+  ForgetPassword({super.key});
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -32,7 +34,7 @@ class ForgetPassword extends StatelessWidget {
                     const Gap(15),
                      Text(
                       'FORGOT \nPASSWORD'.tr,
-                      style: TextStyle(fontSize: 44, color: Colors.white),
+                      style: const TextStyle(fontSize: 44, color: Colors.white),
                     ),
                     const Gap(35),
                     IntlPhoneField(
@@ -65,7 +67,7 @@ class ForgetPassword extends StatelessWidget {
                         print(phone.completeNumber);
                       },
                       onCountryChanged: (country) {
-                        print('Country changed to: ' + country.name);
+                        print('Country changed to: ${country.name}');
                       },
                     ),
                     const Spacer(),
@@ -79,7 +81,7 @@ class ForgetPassword extends StatelessWidget {
                         },
                         child:  Text(
                           'VERIFY'.tr,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 16,
                             color: Colors.black,
                           ),

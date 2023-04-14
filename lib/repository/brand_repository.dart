@@ -8,7 +8,7 @@ class BrandRepository {
     try {
       final response = await Network.dio.get('brands');
       return Right(response);
-    } on DioError catch (e) {
+    } on DioError {
       return Left(Failure(message: '', errors: {'error': ''}, statusCode: ''));
     }
   }

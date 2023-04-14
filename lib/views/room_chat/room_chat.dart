@@ -2,11 +2,9 @@ import 'dart:io';
 
 import 'package:adaptive_action_sheet/adaptive_action_sheet.dart';
 import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/controller/chat_controller.dart';
 import 'package:cyarty/controller/room_chat_controller.dart';
 import 'package:cyarty/model/response/message.dart';
 import 'package:cyarty/model/response/room.dart';
-import 'package:cyarty/repository/chat_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
@@ -95,7 +93,7 @@ class RoomChatScreen extends StatelessWidget {
                             physics: const NeverScrollableScrollPhysics(),
                             itemCount: roomChatController.messages.length,
                             itemBuilder: (BuildContext context, index) {
-                              Future.delayed(Duration(milliseconds: 500), () {
+                              Future.delayed(const Duration(milliseconds: 500), () {
                                 Scrollable.ensureVisible(context,
                                     alignment: 1,
                                     duration:

@@ -17,6 +17,8 @@ class RegisterPage extends StatelessWidget {
   FocusNode confirmpassNode = FocusNode();
   RegisterController registerController =
       Get.put<RegisterController>(RegisterController());
+
+  RegisterPage({super.key});
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -201,7 +203,7 @@ class RegisterPage extends StatelessWidget {
                               Obx(() {
                                 print(registerController.userType.value);
                                 return Radio(
-                                  activeColor: Color(0xff004ABC),
+                                  activeColor: const Color(0xff004ABC),
                                   value: UserType.customer,
                                   groupValue: registerController.userType.value,
                                   onChanged: (UserType? value) {
@@ -226,7 +228,7 @@ class RegisterPage extends StatelessWidget {
                               Obx(() {
                                 print(registerController.userType.value);
                                 return Radio(
-                                  activeColor: Color(0xff004ABC),
+                                  activeColor: const Color(0xff004ABC),
                                   value: UserType.serviceprovider,
                                   groupValue: registerController.userType.value,
                                   onChanged: (UserType? value) {
@@ -261,7 +263,7 @@ class RegisterPage extends StatelessWidget {
                         },
                         child: Text(
                           'Sign Up'.tr,
-                          style: TextStyle(fontSize: 16, color: Colors.black),
+                          style: const TextStyle(fontSize: 16, color: Colors.black),
                         ),
                       ),
                     ),
