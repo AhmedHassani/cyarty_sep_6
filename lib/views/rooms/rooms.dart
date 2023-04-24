@@ -51,6 +51,7 @@ class RoomScreen extends StatelessWidget {
                                   fillColor: Colors.white,
                                   hintText: 'Search',
                                   prefixIcon: Icon(
+                                    // ignore: deprecated_member_use
                                     FontAwesomeIcons.search,
                                     size: 18,
                                     color: Colors.grey,

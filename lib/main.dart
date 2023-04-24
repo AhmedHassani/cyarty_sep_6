@@ -9,7 +9,7 @@ import 'config/functions.dart';
 const kReleaseMode = true;
 main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  getInfoDevice();
+  initUniqueIdentifierState();
   await InitApp.init_db();
 
   runApp(

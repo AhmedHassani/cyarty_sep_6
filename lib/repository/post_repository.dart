@@ -21,10 +21,10 @@ class PostRepository {
       final response = await Network.dio.get(
         'posts?offset=$offset&limit=$limit',
         options: Options(headers: {
-          'Device-UID': idOfDevice,
+          'Device-UID': identifier,
         }),
       );
-
+      print('ios haider===============${response.data}');
       return Right(response);
     } on DioError catch (e) {
       print(e.response);
@@ -38,8 +38,12 @@ class PostRepository {
       String word, int offset, int limit) async {
     try {
       print(offset);
-      final response = await Network.dio
-          .get('posts?offset=$offset&limit=$limit&keyword=$word');
+      final response = await Network.dio.get(
+        'posts?offset=$offset&limit=$limit&keyword=$word',
+        options: Options(headers: {
+          'Device-UID': identifier,
+        }),
+      );
       return Right(response);
     } on DioError catch (e) {
       print(e.response);

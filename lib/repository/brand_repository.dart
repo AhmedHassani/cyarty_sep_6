@@ -14,4 +14,4 @@ class BrandRepository {
   }
 }
 
-final brandRepository =  BrandRepository();
+final brandRepository = BrandRepository();

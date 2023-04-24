@@ -1,11 +1,11 @@
 import 'package:cyarty/controller/binding.dart';
-import 'package:cyarty/config/translate.dart';
 import 'package:cyarty/controller/auth_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 
 import 'config/constant.dart';
+import 'config/translate.dart';
 import 'views/tabs/tabs.dart';
 
 class MyApp extends StatelessWidget {

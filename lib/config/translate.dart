@@ -72,6 +72,9 @@ class Languages extends Translations {
           'month': 'شهر',
           'Details': 'تفاصيل',
           'Brand': 'ماركة',
+          'year': 'سنة',
+          'Year From': 'من سنة',
+          'Year To': 'الى سنة',
           'Model': 'موديل',
           'Color': 'الون',
           'POST': 'نشر',
@@ -99,6 +102,7 @@ class Languages extends Translations {
           'Warning': 'تنبيه',
           'Please sign in to continue using this feature.':
               'الرجاء تسجيل الدخول اولا للاستمرار',
+
         },
         'en': {
           'Home': 'Home',
@@ -196,7 +200,8 @@ class Languages extends Translations {
           'Cancel': 'Cancel',
           'Warning': 'Warning',
           'Please sign in to continue using this feature.':
-              'Please sign in to continue using this feature.'
+              'Please sign in to continue using this feature.',
+
         },
       };
 }

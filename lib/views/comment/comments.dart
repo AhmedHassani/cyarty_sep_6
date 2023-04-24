@@ -1,12 +1,13 @@
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/config/functions.dart';
 import 'package:cyarty/controller/comments_controller.dart';
-import 'package:cyarty/views/widgets/custom_drawer.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
+
+import '../widgets/custom_drawer.dart';
 
 class CommentsPage extends StatelessWidget {
   final int id;

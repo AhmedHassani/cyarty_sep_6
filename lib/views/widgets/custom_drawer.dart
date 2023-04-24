@@ -11,6 +11,7 @@ import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 
 import '../../config/functions.dart';
+import '../../controller/settings_controller.dart';
 import '../../database/user.dart';
 import '../service/services.dart';
 
@@ -22,6 +23,9 @@ class CustomDrawer extends StatelessWidget {
   InitializeController initializeController = Get.find<InitializeController>();
   AuthController authController = Get.find<AuthController>();
   Box users = Get.find<Box>(tag: USER);
+
+  SettingsController langController =
+  Get.put(SettingsController());
   final Box tokenBox = Get.find<Box>(tag: TOKEN);
 
   fetchUser() async {}
@@ -88,7 +92,17 @@ class CustomDrawer extends StatelessWidget {
                                   fontSize: size.height * 0.018,
                                 ),
                               )
-                            : Text(
+                            :
+                        // ignore: unrelated_type_equality_checks
+                        langController.active_lang == 'ar' ? Text(
+                          '${userResult!.phone}+'.substring(1) ??
+                              '',
+                          style: TextStyle(
+
+                            fontSize: size.height * 0.012,
+                            color: Colors.white,
+                          ),
+                        ) : Text(
                                 userResult!.phone,
                                 style: TextStyle(
                                   color: Colors.white,
@@ -306,6 +320,7 @@ class CustomDrawer extends StatelessWidget {
                       ? Text(
                           'SIGN IN'.tr,
                           style: TextStyle(
+                            
                             color: const Color(0xff004ABC),
                             fontSize: size.height * 0.016,
                           ),

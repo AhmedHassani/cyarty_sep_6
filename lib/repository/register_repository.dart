@@ -19,14 +19,11 @@ class RegisterRepository {
         "c_password": registerRequest.c_password,
         "phone": registerRequest.phone,
         "user_type": registerRequest.user_type,
+        'device_id': identifier,
       });
 
-      var response = await Network.dio.post('auth/register',
-          options: Options(headers: {
-            'device-id': idOfDevice,
-          }),
-          data: formData);
-      //print('uuid register ================= ${uuid.v1()}');
+      var response = await Network.dio.post('auth/register', data: formData);
+
       return Right(response);
     } on DioError catch (e) {
       print(e.error);

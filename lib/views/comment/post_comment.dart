@@ -16,6 +16,7 @@ import 'package:hive/hive.dart';
 import 'package:iconsax/iconsax.dart';
 
 import '../../config/functions.dart';
+import '../../controller/settings_controller.dart';
 
 class PostComment extends StatelessWidget {
   TextEditingController commentController = TextEditingController();
@@ -30,6 +31,10 @@ class PostComment extends StatelessWidget {
     final Box tokenBox = Get.find<Box>(tag: TOKEN);
     PostsController postsController =
         Get.put<PostsController>(PostsController());
+    SettingsController langController =
+    Get.put(SettingsController());
+
+
     final size = MediaQuery.of(context).size;
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
@@ -267,9 +272,20 @@ class PostComment extends StatelessWidget {
                           color: const Color(0xffEFF3F8),
                         ),
                         alignment: Alignment.center,
-                        child: Text(
-                          post.user?.phone ?? '',
+                        // ignore: unrelated_type_equality_checks
+                        child:langController.active_lang == 'ar' ? Text(
+                          '${post.user?.phone} +'.substring(1) ??
+                              '',
                           style: TextStyle(
+
+                            fontSize: size.height * 0.012,
+                            color: const Color(0xff004ABC),
+                          ),
+                        ) : Text(
+                          post.user?.phone ??
+                              '',
+                          style: TextStyle(
+
                             fontSize: size.height * 0.012,
                             color: const Color(0xff004ABC),
                           ),

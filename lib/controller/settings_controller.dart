@@ -6,12 +6,12 @@ import 'package:hive/hive.dart';
 import '../core/network_manager.dart';
 
 class SettingsController extends GetxController {
-  RxString active_lang = ''.obs;
+  RxString active_lang = 'ar'.obs;
   Box settingBox = Get.find<Box>(tag: SETTINGS);
 
   @override
   void onInit() {
-    active_lang.value = settingBox.get('lang', defaultValue: 'en');
+    active_lang.value = settingBox.get('lang', defaultValue: 'ar');
     super.onInit();
   }
 

@@ -1,11 +1,10 @@
-import 'dart:io';
-
 import 'package:cyarty/config/constant.dart';
-import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:unique_identifier/unique_identifier.dart';
 
-import '../views/home/home.dart';
+import '../views/login/login.dart';
 
 showError(String message) {
   Get.snackbar(
@@ -15,21 +14,13 @@ showError(String message) {
   );
 }
 
-var idOfDevice;
-void getInfoDevice() async {
-  Map? info;
-
-  final devoceInfoPlugin = DeviceInfoPlugin();
-  final result = await devoceInfoPlugin.deviceInfo;
-  // ignore: deprecated_member_use
-  info = result.toMap();
-
-  if (Platform.isAndroid) {
-    idOfDevice = info['id'];
-    print('android id = ${info['id']}');
-  } else if (Platform.isIOS) {
-    idOfDevice = info['identifierForVendor'];
-    print('ios id = ${info['identifierForVendor']}');
+String? identifier;
+Future<void> initUniqueIdentifierState() async {
+  try {
+    identifier = await UniqueIdentifier.serial;
+    print('=========id ===$identifier');
+  } on PlatformException {
+    identifier = 'Failed to get Unique Identifier';
   }
 }
 
@@ -47,8 +38,8 @@ showDialogUser() {
   Get.defaultDialog(
     radius: 10,
     content: SizedBox(
-      width: 380,
-      height: 86,
+      width: 300,
+      height: 98,
       child: Padding(
         padding: const EdgeInsets.only(left: 10, right: 10),
         child: Column(
@@ -56,9 +47,9 @@ showDialogUser() {
           children: [
             Text(
               'Please sign in to continue using this feature.'.tr,
-              style: TextStyle(fontSize: 15, color: Colors.grey[700]),
+              style: TextStyle(fontSize: 17, color: Colors.grey[700]),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 24),
             Row(
               children: [
                 InkWell(
@@ -80,7 +71,7 @@ showDialogUser() {
                     ),
                   ),
                   onTap: () {
-                    Get.to(const HomePage());
+                    Get.to(LoginPage());
                   },
                 ),
                 const SizedBox(width: 10),

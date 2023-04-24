@@ -49,6 +49,7 @@ class PostSearchComponent extends StatelessWidget {
                       hintText: 'Search'.tr,
                       alignLabelWithHint: true,
                       prefixIcon: Icon(
+                        // ignore: deprecated_member_use
                         FontAwesomeIcons.search,
                         size: size.height * 0.02,
                       ),
@@ -64,6 +65,7 @@ class PostSearchComponent extends StatelessWidget {
                                   _searchEditingController.text = '';
                                 },
                                 icon: Icon(
+                                  // ignore: deprecated_member_use
                                   FontAwesomeIcons.close,
                                   size: size.height * 0.02,
                                 ),
@@ -83,6 +85,7 @@ class PostSearchComponent extends StatelessWidget {
             child: GestureDetector(
               onTap: () {
                 postsController.searchPost(_searchEditingController.text);
+
                 print(_searchEditingController.text);
               },
               child: Container(

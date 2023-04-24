@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import 'package:intl_phone_field/intl_phone_field.dart';
+
+import '../../controller/settings_controller.dart';
 
 class RegisterPage extends StatelessWidget {
   final formKey = GlobalKey<FormState>();
@@ -15,6 +16,7 @@ class RegisterPage extends StatelessWidget {
   FocusNode phoneNode = FocusNode();
   FocusNode passNode = FocusNode();
   FocusNode confirmpassNode = FocusNode();
+  SettingsController langController = Get.put(SettingsController());
   RegisterController registerController =
       Get.put<RegisterController>(RegisterController());
 
@@ -44,53 +46,62 @@ class RegisterPage extends StatelessWidget {
                     ),
                     const Gap(20),
                     TextFormField(
-                        focusNode: fullnameNode,
-                        controller: registerController.fullNameController.value,
-                        keyboardType: TextInputType.text,
-                        validator: (String? value) {
-                          if (value!.isEmpty) {
-                            return "full name should not be empty".tr;
-                          }
-                          return null;
-                        },
-                        style:
-                            const TextStyle(color: Colors.grey, fontSize: 16),
-                        decoration: InputDecoration(
-                          hintText: 'FULLNAME'.tr,
-                          hintStyle: const TextStyle(color: Colors.grey),
-                          prefixIcon: const Icon(
-                            Iconsax.user,
-                            color: Colors.grey,
-                            size: 24,
-                          ),
-                          border: outline,
-                          filled: true, //<
-                          fillColor: Colors.white,
-                          enabledBorder: outline,
-                          errorBorder: outline,
-                          focusedBorder: outline,
-                          disabledBorder: outline,
-                        ),
-                        onEditingComplete: () {
-                          phoneNode.unfocus();
-                        },
-                        onFieldSubmitted: (value) {
-                          phoneNode.unfocus();
-                        },
-                        onSaved: (newValue) {
-                          phoneNode.unfocus();
-                        }),
-                    const Gap(20),
-                    IntlPhoneField(
-                      controller: registerController.phoneController.value,
+                      focusNode: fullnameNode,
+                      controller: registerController.fullNameController.value,
+                      keyboardType: TextInputType.text,
+                      validator: (String? value) {
+                        if (value!.isEmpty) {
+                          return "full name should not be empty".tr;
+                        }
+                        return null;
+                      },
+                      style: const TextStyle(color: Colors.grey, fontSize: 16),
                       decoration: InputDecoration(
-                        hintText: 'PHONE NUMBER',
+                        hintText: 'FULLNAME'.tr,
                         hintStyle: const TextStyle(color: Colors.grey),
                         prefixIcon: const Icon(
-                          Iconsax.mobile,
+                          Iconsax.user,
                           color: Colors.grey,
                           size: 24,
                         ),
+                        border: outline,
+                        filled: true, //<
+                        fillColor: Colors.white,
+                        enabledBorder: outline,
+                        errorBorder: outline,
+                        focusedBorder: outline,
+                        disabledBorder: outline,
+                      ),
+                    ),
+                    const Gap(20),
+                    TextFormField(
+                      controller: registerController.phoneController.value,
+                      style: const TextStyle(color: Colors.grey, fontSize: 16),
+                      decoration: InputDecoration(
+                        hintText: 'PHONE NUMBER'.tr,
+                        hintStyle: const TextStyle(
+                          color: Colors.grey,
+                        ),
+                        prefixIcon: Padding(
+                          padding: const EdgeInsets.only(left: 10, right: 10),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Image.asset(
+                                'assets/images/iraq.png',
+                                width: 30,
+                              ),
+                              const Gap(10),
+                              // ignore: unrelated_type_equality_checks
+                              langController.active_lang == 'ar'
+                                  ? const Text(
+                                      '964+',
+                                    )
+                                  : const Text('+964'),
+                            ],
+                          ),
+                        ),
+
                         filled: true, //<
                         fillColor: Colors.white,
                         focusColor: Colors.white,
@@ -100,18 +111,46 @@ class RegisterPage extends StatelessWidget {
                         focusedBorder: outline,
                         disabledBorder: outline,
                       ),
+                      onChanged: (value) {},
                       validator: (p0) {
-                        if (p0!.number.length < 10) {
+                        if (p0!.length < 10) {
                           return "phone number should be at least 10 number".tr;
                         }
                         return null;
                       },
-                      initialCountryCode: 'IQ',
-                      onChanged: (phone) {
-                        print(phone.completeNumber);
-                      },
-                      onCountryChanged: (country) {},
                     ),
+                    const Gap(20),
+                    // IntlPhoneField(
+                    //   controller: registerController.phoneController.value,
+                    //   decoration: InputDecoration(
+                    //     hintText: 'PHONE NUMBER',
+                    //     hintStyle: const TextStyle(color: Colors.grey),
+                    //     prefixIcon: const Icon(
+                    //       Iconsax.mobile,
+                    //       color: Colors.grey,
+                    //       size: 24,
+                    //     ),
+                    //     filled: true, //<
+                    //     fillColor: Colors.white,
+                    //     focusColor: Colors.white,
+                    //     border: outline,
+                    //     enabledBorder: outline,
+                    //     errorBorder: outline,
+                    //     focusedBorder: outline,
+                    //     disabledBorder: outline,
+                    //   ),
+                    //   validator: (p0) {
+                    //     if (p0!.number.length < 10) {
+                    //       return "phone number should be at least 10 number".tr;
+                    //     }
+                    //     return null;
+                    //   },
+                    //   initialCountryCode: 'IQ',
+                    //   onChanged: (phone) {
+                    //     print(phone.completeNumber);
+                    //   },
+                    //   onCountryChanged: (country) {},
+                    // ),
                     TextFormField(
                         focusNode: passNode,
                         obscureText: true,
@@ -263,7 +302,8 @@ class RegisterPage extends StatelessWidget {
                         },
                         child: Text(
                           'Sign Up'.tr,
-                          style: const TextStyle(fontSize: 16, color: Colors.black),
+                          style: const TextStyle(
+                              fontSize: 16, color: Colors.black),
                         ),
                       ),
                     ),

@@ -2,6 +2,7 @@ import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/initialize_controller.dart';
 import 'package:cyarty/model/response/logged_user.dart';
 import 'package:cyarty/views/home/home.dart';
+import 'package:cyarty/views/login/login.dart';
 import 'package:cyarty/views/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -24,6 +25,6 @@ class AuthController extends GetxController {
     tokenBox.put(ID, null);
     tokenBox.put(TOKEN, null);
     initializeController.user.value = LoggedUser();
-    Get.offAll(() => const HomePage());
+    Get.offAll(() => LoginPage());
   }
 }

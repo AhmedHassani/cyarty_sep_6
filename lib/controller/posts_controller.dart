@@ -2,7 +2,9 @@ import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/model/response/post.dart';
 import 'package:cyarty/repository/post_repository.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:unique_identifier/unique_identifier.dart';
 
 class PostsController extends GetxController {
   RxList<Post> posts = <Post>[].obs;
@@ -30,6 +32,8 @@ class PostsController extends GetxController {
   ScrollController scrollController = ScrollController();
 
   RxBool searchClose = true.obs;
+
+  
 
   @override
   void onInit() {
@@ -69,7 +73,8 @@ class PostsController extends GetxController {
       print(l);
       loading.value = false;
       loadeMore.value = false;
-    }, (r) {
+    },
+     (r) {
       loading.value = false;
       loadeMore.value = false;
       final res = r.data['data'];

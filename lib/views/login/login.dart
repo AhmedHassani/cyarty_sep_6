@@ -6,7 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import 'package:intl_phone_field/intl_phone_field.dart';
+
+import '../../controller/settings_controller.dart';
 
 class LoginPage extends StatelessWidget {
   final formKey = GlobalKey<FormState>();
@@ -15,150 +16,237 @@ class LoginPage extends StatelessWidget {
   FocusNode passNode = FocusNode();
   LoginController controller = Get.put<LoginController>(LoginController());
 
+  SettingsController langController = Get.put(SettingsController());
+
   LoginPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return Scaffold(
+      backgroundColor: Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
           child: SizedBox(
             width: size.width,
             child: Padding(
-              padding: const EdgeInsets.all(14.0),
+              padding: const EdgeInsets.only(top: 14, bottom: 14),
               child: Form(
                 key: formKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'SIGN IN'.tr,
-                      style: const TextStyle(fontSize: 44, color: Colors.white),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 14, left: 14),
+                      child: Text(
+                        'SIGN IN'.tr,
+                        style:
+                            const TextStyle(fontSize: 44, color: primaryColor),
+                      ),
                     ),
+                    const Gap(70),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const Spacer(),
-                        Image.asset(
-                          'assets/images/spare-parts.png',
-                          height: size.height * 0.4,
-                        )
+                        // ignore: unrelated_type_equality_checks
+                        langController.active_lang == 'ar'
+                            ? Image.asset(
+                                'assets/images/editnew2.jpg',
+                                height: size.height * 0.22,
+                              )
+                            : Image.asset(
+                                'assets/images/editnew.png',
+                                height: size.height * 0.22,
+                              )
                       ],
                     ),
-                    IntlPhoneField(
-                      controller: controller.phoneController.value,
-                      decoration: InputDecoration(
-                        hintText: 'PHONE NUMBER'.tr,
-                        hintStyle: const TextStyle(color: Colors.grey),
-                        prefixIcon: const Icon(
-                          Iconsax.mobile,
-                          color: Colors.grey,
-                          size: 24,
-                        ),
-                        filled: true, //<
-                        fillColor: Colors.white,
-                        focusColor: Colors.white,
-                        border: outline,
-                        enabledBorder: outline,
-                        errorBorder: outline,
-                        focusedBorder: outline,
-                        disabledBorder: outline,
-                      ),
-                      validator: (p0) {
-                        if (p0!.number.length < 10) {
-                          return "phone number should be at least 10 number".tr;
-                        }
-                        return null;
-                      },
-                      initialCountryCode: 'IQ',
-                      onChanged: (phone) {
-                        print(phone.completeNumber);
-                      },
-                      onCountryChanged: (country) {
-                        print('Country changed to: ${country.name}');
-                      },
-                    ),
-                    TextFormField(
-                        obscureText: true,
-                        controller: controller.passwordController.value,
-                        validator: (String? value) {
-                          if (value!.length < 6) {
-                            return "password should be at least 6 digits".tr;
-                          }
-                          return null;
-                        },
+
+                    Padding(
+                      padding: const EdgeInsets.only(right: 14, left: 14),
+                      child: TextFormField(
+                        controller: controller.phoneController.value,
                         style:
                             const TextStyle(color: Colors.grey, fontSize: 16),
                         decoration: InputDecoration(
-                          prefixIcon: const Icon(
-                            Iconsax.password_check,
+                          hintText: 'PHONE NUMBER'.tr,
+                          hintStyle: const TextStyle(
                             color: Colors.grey,
-                            size: 24,
                           ),
+                          prefixIcon: Padding(
+                            padding: const EdgeInsets.only(left: 10, right: 10),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Image.asset(
+                                  'assets/images/iraq.png',
+                                  width: 30,
+                                ),
+                                const Gap(10),
+                                // ignore: unrelated_type_equality_checks
+                                langController.active_lang == 'ar'
+                                    ? const Text(
+                                        '964+',
+                                      )
+                                    : const Text('+964'),
+                              ],
+                            ),
+                          ),
+
                           filled: true, //<
                           fillColor: Colors.white,
-                          hintText: 'PASSWORD'.tr,
-                          hintStyle: const TextStyle(color: Colors.grey),
+                          focusColor: Colors.white,
                           border: outline,
                           enabledBorder: outline,
                           errorBorder: outline,
                           focusedBorder: outline,
                           disabledBorder: outline,
                         ),
-                        onEditingComplete: () {
-                          passNode.unfocus();
+                        onChanged: (value) {},
+                        validator: (p0) {
+                          if (p0!.length < 10) {
+                            return "phone number should be at least 10 number"
+                                .tr;
+                          }
+                          return null;
                         },
-                        onFieldSubmitted: (value) {
-                          passNode.unfocus();
-                        },
-                        onSaved: (newValue) {
-                          passNode.unfocus();
-                        }),
+                      ),
+                    ),
+                    // IntlPhoneField(
+                    //   //countries: const ['IQ'],
+                    //   controller: controller.phoneController.value,
+                    //   decoration: InputDecoration(
+                    //     hintText: 'PHONE NUMBER'.tr,
+                    //     hintStyle: const TextStyle(color: Colors.grey),
+                    //     prefixIcon: const Icon(
+                    //       Iconsax.mobile,
+                    //       color: Colors.grey,
+                    //       size: 24,
+                    //     ),
+
+                    //     filled: true, //<
+                    //     fillColor: Colors.white,
+                    //     focusColor: Colors.white,
+                    //     border: outline,
+                    //     enabledBorder: outline,
+                    //     errorBorder: outline,
+                    //     focusedBorder: outline,
+                    //     disabledBorder: outline,
+                    //   ),
+                    //   validator: (p0) {
+                    //     if (p0!.number.length < 10) {
+                    //       return "phone number should be at least 10 number".tr;
+                    //     }
+                    //     return null;
+                    //   },
+                    //   initialCountryCode: 'IQ',
+
+                    //   onChanged: (phone) {
+                    //     print(phone.completeNumber);
+                    //   },
+                    //   onCountryChanged: (country) {
+                    //     print(
+                    //         '===========Country changed to: ${country.dialCode}');
+                    //   },
+                    // ),
                     const Gap(15),
-                    GestureDetector(
-                      onTap: () {
-                        Get.to(() => RegisterPage());
-                      },
-                      child: Text.rich(
-                        TextSpan(
-                          text: 'Don\'t have an account?'.tr,
-                          style: const TextStyle(
-                              fontSize: 14, color: Colors.white),
-                          children: <InlineSpan>[
-                            TextSpan(
-                              text: 'Register Now'.tr,
-                              style: const TextStyle(
-                                  fontSize: 14, color: secondaryColor),
-                            )
-                          ],
+                    Padding(
+                      padding: const EdgeInsets.only(right: 14, left: 14),
+                      child: TextFormField(
+                          obscureText: true,
+                          controller: controller.passwordController.value,
+                          validator: (String? value) {
+                            if (value!.length < 6) {
+                              return "password should be at least 6 digits".tr;
+                            }
+                            return null;
+                          },
+                          style:
+                              const TextStyle(color: Colors.grey, fontSize: 16),
+                          decoration: InputDecoration(
+                            prefixIcon: const Icon(
+                              Iconsax.password_check,
+                              color: Colors.grey,
+                              size: 24,
+                            ),
+                            filled: true, //<
+                            fillColor: Colors.white,
+                            hintText: 'PASSWORD'.tr,
+                            hintStyle: const TextStyle(color: Colors.grey),
+                            border: outline,
+                            enabledBorder: outline,
+                            errorBorder: outline,
+                            focusedBorder: outline,
+                            disabledBorder: outline,
+                          ),
+                          onEditingComplete: () {
+                            passNode.unfocus();
+                          },
+                          onFieldSubmitted: (value) {
+                            passNode.unfocus();
+                          },
+                          onSaved: (newValue) {
+                            passNode.unfocus();
+                          }),
+                    ),
+                    const Gap(15),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 14, left: 14),
+                      child: GestureDetector(
+                        onTap: () {
+                          Get.to(() => RegisterPage());
+                        },
+                        child: Text.rich(
+                          TextSpan(
+                            text: 'Don\'t have an account?'.tr,
+                            style: const TextStyle(
+                                fontSize: 14, color: primaryColor),
+                            children: <InlineSpan>[
+                              TextSpan(
+                                text: 'Register Now'.tr,
+                                style: const TextStyle(
+                                    fontSize: 14, color: secondaryColor),
+                              )
+                            ],
+                          ),
                         ),
                       ),
                     ),
                     const Gap(5),
-                    GestureDetector(
-                      onTap: () {
-                        Get.to(() => ForgetPassword());
-                      },
-                      child: Text(
-                        'Forget Password'.tr,
-                        style: const TextStyle(color: secondaryColor),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 14, left: 14),
+                      child: GestureDetector(
+                        onTap: () {
+                          Get.to(() => ForgetPassword());
+                        },
+                        child: Text(
+                          'Forget Password'.tr,
+                          style: const TextStyle(color: secondaryColor),
+                        ),
                       ),
                     ),
                     const Gap(25),
-                    SizedBox(
-                      width: size.width,
-                      height: size.height * 0.055,
-                      child: ElevatedButton(
-                        style: btnStyle,
-                        onPressed: () {
-                          if (formKey.currentState!.validate()) {
-                            controller.login();
-                          }
-                        },
-                        child: Text(
-                          'LOGIN'.tr,
-                          style: const TextStyle(fontSize: 16, color: Colors.black),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 14, left: 14),
+                      child: SizedBox(
+                        width: size.width,
+                        height: size.height * 0.055,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(15)),
+                            backgroundColor: primaryColor,
+                          ),
+                          onPressed: () {
+                            if (formKey.currentState!.validate()) {
+                              controller.login();
+                            }
+                          },
+                          child: Text(
+                            'LOGIN'.tr,
+                            style: const TextStyle(
+                                fontSize: 16, color: Colors.white),
+                          ),
                         ),
                       ),
                     ),

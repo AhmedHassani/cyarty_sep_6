@@ -187,7 +187,7 @@ class SpareParts extends StatelessWidget {
                       Expanded(
                         child: CustomInput(
                           iconData: Icons.calendar_month,
-                          hint: 'Year From',
+                          hint: 'Year From'.tr,
                           inputFormatters: [
                             FilteringTextInputFormatter.allow(RegExp("[0-9]")),
                           ],
@@ -205,7 +205,7 @@ class SpareParts extends StatelessWidget {
                           inputFormatters: [
                             FilteringTextInputFormatter.allow(RegExp("[0-9]")),
                           ],
-                          hint: 'Year To',
+                          hint: 'Year To'.tr,
                           myFunction: (String? z) {
                             return null;
                           },
