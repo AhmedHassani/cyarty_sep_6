@@ -91,7 +91,9 @@ class PostRepository {
       return Right(response);
     } on DioError catch (e) {
       return Left(Failure(
-          message: e.message, errors: {'error': e.message}, statusCode: ''));
+          message: e.message ?? '',
+          errors: {'error': e.message},
+          statusCode: ''));
     }
   }
 
@@ -129,8 +131,8 @@ class PostRepository {
       final response = await Network.dio.post('posts', data: formData);
       return Right(response);
     } on DioError catch (e) {
-      return Left(
-          Failure(message: e.message, errors: {'error': ''}, statusCode: ''));
+      return Left(Failure(
+          message: e.message ?? '', errors: {'error': ''}, statusCode: ''));
     }
   }
 
@@ -169,13 +171,13 @@ class PostRepository {
       final response = await Network.dio.post('posts', data: formData);
       return Right(response);
     } on DioError catch (e) {
-      return Left(
-          Failure(message: e.message, errors: {'error': ''}, statusCode: ''));
+      return Left(Failure(
+          message: e.message ?? '', errors: {'error': ''}, statusCode: ''));
     }
   }
 
   Future<Either<Failure, Response>> postWorkshops(
-      String content, int price, List<File> files) async {
+      String content, List<File> files) async {
     final UserResult loggedUser = users.get('user');
 
     var formData = FormData.fromMap({
@@ -183,7 +185,6 @@ class PostRepository {
       'content': content,
       "per": "otp",
       "service_type_id": 5,
-      'price': price,
       'images[]': files
           .map(
             (item) => MultipartFile.fromFileSync(
@@ -197,8 +198,8 @@ class PostRepository {
       final response = await Network.dio.post('posts', data: formData);
       return Right(response);
     } on DioError catch (e) {
-      return Left(
-          Failure(message: e.message, errors: {'error': ''}, statusCode: ''));
+      return Left(Failure(
+          message: e.message ?? '', errors: {'error': ''}, statusCode: ''));
     }
   }
 
@@ -225,8 +226,8 @@ class PostRepository {
       final response = await Network.dio.post('posts', data: formData);
       return Right(response);
     } on DioError catch (e) {
-      return Left(
-          Failure(message: e.message, errors: {'error': ''}, statusCode: ''));
+      return Left(Failure(
+          message: e.message ?? '', errors: {'error': ''}, statusCode: ''));
     }
   }
 

@@ -17,6 +17,9 @@ class CarForSaleController extends GetxController {
   Rx<Brand> activeBrand = Brand().obs;
   Rx<Models> activeModel = Models().obs;
 
+  Rx<DateTime> selectedYear = DateTime.now().obs;
+  RxString selectedYearString = ''.obs;
+
   RxBool sending = false.obs;
   @override
   void onInit() {
@@ -62,8 +65,14 @@ class CarForSaleController extends GetxController {
     try {
       XFile? element =
           await ImagePicker().pickImage(source: ImageSource.camera);
-      files.add(File(element!.path));
-      Get.back();
+
+      if (files.length > 4) {
+        showError('لا يمكنك اختيار اكثر من 4 صور');
+        Get.back();
+      } else {
+        files.add(File(element!.path));
+        Get.back();
+      }
     } on PlatformException catch (e) {
       print('Failed to pick image: $e');
       Get.back();
@@ -72,7 +81,11 @@ class CarForSaleController extends GetxController {
 
   List<File> selectedFiles(List<XFile> images) {
     for (var element in images) {
-      files.add(File(element.path));
+      if (images.length > 4 || files.length > 4) {
+        showError('لا يمكنك اختيار اكثر من 4 صور');
+      } else {
+        files.add(File(element.path));
+      }
     }
     return files;
   }
@@ -109,4 +122,14 @@ class CarForSaleController extends GetxController {
       });
     }
   }
+
+  selectToYear(DateTime dateTime) {
+    selectedYear.value = dateTime;
+    selectedYearString.value = dateTime.year.toString();
+  }
+    removeImage(int index) {
+    files.removeAt(index);
+    Get.back();
+  }
+
 }

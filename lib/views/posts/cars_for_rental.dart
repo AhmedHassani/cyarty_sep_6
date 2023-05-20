@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:quickalert/quickalert.dart';
 
 class CarsOfRentalPost extends StatelessWidget {
   final desc = TextEditingController();
@@ -76,7 +77,14 @@ class CarsOfRentalPost extends StatelessWidget {
                     const Gap(5),
                     Expanded(
                       child: DropdownSearch<String>(
-                        items: const ["otp", "hour", "day", "week", "month", "year"],
+                        items: const [
+                          "otp",
+                          "hour",
+                          "day",
+                          "week",
+                          "month",
+                          "year"
+                        ],
                         dropdownBuilder: (context, selectedItem) {
                           return Text(
                             selectedItem == null
@@ -191,18 +199,68 @@ class CarsOfRentalPost extends StatelessWidget {
                   onChanged: carsForRentalController.setModels,
                 ),
                 const Gap(10),
-                CustomInput(
-                  iconData: Iconsax.calendar,
-                  hint: 'year'.tr,
-                  inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp("[0-9]")),
-                  ],
-                  textInputType: TextInputType.number,
-                  myFunction: (String? z) {
-                    return null;
+                GestureDetector(
+                  onTap: () {
+                    showDialog(
+                      context: context,
+                      builder: (BuildContext context) {
+                        return AlertDialog(
+                          title: Text("Select Year".tr),
+                          content: SizedBox(
+                            width: 300,
+                            height: 300,
+                            child: YearPicker(
+                              firstDate: DateTime(DateTime.now().year - 13, 1),
+                              // lastDate: DateTime.now(),
+                              lastDate: DateTime(2100),
+                              initialDate: DateTime.now(),
+                              selectedDate:
+                                  carsForRentalController.selectedYear.value,
+                              onChanged: (DateTime dateTime) {
+                                carsForRentalController.selectToYear(dateTime);
+
+                                Navigator.pop(context);
+                              },
+                            ),
+                          ),
+                        );
+                      },
+                    );
                   },
-                  node: yearNode,
-                  textEditingController: year,
+                  child: Container(
+                    height: context.height * 0.07,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      color: Colors.white,
+                      border: Border.all(color: Colors.grey),
+                    ),
+                    padding: const EdgeInsets.all(8),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.calendar_month,
+                          color: Colors.grey,
+                          size: 24,
+                        ),
+                        const Gap(10),
+                        Obx(() => Visibility(
+                              visible: carsForRentalController
+                                  .selectedYearString.value.isNotEmpty,
+                              replacement: Text(
+                                'year'.tr,
+                                style: const TextStyle(
+                                    color: Colors.grey, fontSize: 16),
+                              ),
+                              child: Text(
+                                carsForRentalController
+                                    .selectedYearString.value,
+                                style: const TextStyle(
+                                    color: Colors.grey, fontSize: 16),
+                              ),
+                            ))
+                      ],
+                    ),
+                  ),
                 ),
                 const Gap(10),
                 CustomInput(
@@ -289,14 +347,50 @@ class CarsOfRentalPost extends StatelessWidget {
                                       ? Padding(
                                           padding: const EdgeInsets.symmetric(
                                               horizontal: 6, vertical: 4),
-                                          child: ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(5),
-                                            child: Image.file(
-                                              carsForRentalController
-                                                  .files[index],
-                                              fit: BoxFit.fill,
-                                            ),
+                                          child: Stack(
+                                            children: [
+                                              ClipRRect(
+                                                borderRadius:
+                                                    BorderRadius.circular(5),
+                                                child: Image.file(
+                                                  carsForRentalController
+                                                      .files[index],
+                                                  fit: BoxFit.fill,
+                                                ),
+                                              ),
+                                              Align(
+                                                alignment: Alignment.topRight,
+                                                child: Padding(
+                                                  padding:
+                                                      const EdgeInsets.all(8.0),
+                                                  child: GestureDetector(
+                                                    onTap: () {
+                                                      QuickAlert.show(
+                                                        context: context,
+                                                        type: QuickAlertType
+                                                            .confirm,
+                                                        text: 'delete_img'.tr,
+                                                        confirmBtnText:
+                                                            'yes'.tr,
+                                                        cancelBtnText: 'no'.tr,
+                                                        confirmBtnColor:
+                                                            Colors.green,
+                                                        onConfirmBtnTap: () {
+                                                          carsForRentalController
+                                                              .removeImage(
+                                                                  index);
+                                                        },
+                                                      );
+                                                    },
+                                                    child: const Icon(
+                                                      Icons.delete,
+                                                      size: 24,
+                                                      color: Colors.redAccent,
+                                                    ),
+                                                  ),
+                                                ),
+                                              )
+                                            ],
                                           ),
                                         )
                                       : Padding(
@@ -400,7 +494,8 @@ class CarsOfRentalPost extends StatelessWidget {
                                 carsForRentalController.postData(
                                     desc.text,
                                     int.parse(price.text),
-                                    int.parse(year.text),
+                                    int.parse(carsForRentalController
+                                        .selectedYearString.value),
                                     color.text);
                               }
                             },

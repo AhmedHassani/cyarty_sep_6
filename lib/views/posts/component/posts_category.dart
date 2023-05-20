@@ -32,7 +32,7 @@ class PostsCategory extends StatelessWidget {
                         size.height * 0.01,
                       ),
                       padding: EdgeInsets.all(
-                        size.height * 0.013,
+                        size.height * 0.008,
                       ),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
@@ -43,9 +43,9 @@ class PostsCategory extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
-                        postsController.categories[index],
+                        postsController.categories[index].tr,
                         style: TextStyle(
-                            fontSize: size.height * 0.013,
+                            fontSize: size.height * 0.012,
                             color: postsController.filter.value ==
                                     postsController.categories[index]
                                 ? Colors.white

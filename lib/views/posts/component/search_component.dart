@@ -37,6 +37,7 @@ class PostSearchComponent extends StatelessWidget {
                 child: SizedBox(
                   height: size.height * 0.05,
                   child: TextFormField(
+                    textAlignVertical: TextAlignVertical.center,
                     controller: _searchEditingController,
                     decoration: InputDecoration(
                       border: _border,
@@ -73,7 +74,7 @@ class PostSearchComponent extends StatelessWidget {
                       ),
                       hintStyle: TextStyle(
                         color: Colors.grey,
-                        fontSize: size.height * 0.02,
+                        fontSize: size.height * 0.015,
                       ),
                     ),
                   ),

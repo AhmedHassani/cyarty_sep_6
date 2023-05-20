@@ -59,4 +59,9 @@ class RoadAssistantController extends GetxController {
       });
     }
   }
+    removeImage(int index) {
+    files.removeAt(index);
+    Get.back();
+  }
+
 }

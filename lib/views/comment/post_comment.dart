@@ -31,9 +31,7 @@ class PostComment extends StatelessWidget {
     final Box tokenBox = Get.find<Box>(tag: TOKEN);
     PostsController postsController =
         Get.put<PostsController>(PostsController());
-    SettingsController langController =
-    Get.put(SettingsController());
-
+    SettingsController langController = Get.put(SettingsController());
 
     final size = MediaQuery.of(context).size;
     return Scaffold(
@@ -232,35 +230,41 @@ class PostComment extends StatelessWidget {
                           ),
                         ),
                       ),
-                      Container(
-                        width: size.width * 0.3,
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          color: const Color(0xffEFF3F8),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          post.service?.name ?? '',
-                          style: TextStyle(
-                            fontSize: size.height * 0.012,
-                            color: const Color(0xff004ABC),
+                      Visibility(
+                        visible: post.service?.name != null,
+                        child: Container(
+                          width: size.width * 0.3,
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            color: const Color(0xffEFF3F8),
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            post.service?.name ?? '',
+                            style: TextStyle(
+                              fontSize: size.height * 0.012,
+                              color: const Color(0xff004ABC),
+                            ),
                           ),
                         ),
                       ),
-                      Container(
-                        width: size.width * 0.3,
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          color: const Color(0xffEFF3F8),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          post.serviceType?.name ?? '',
-                          style: TextStyle(
-                            fontSize: size.height * 0.012,
-                            color: const Color(0xff004ABC),
+                      Visibility(
+                        visible: post.service?.address != null,
+                        child: Container(
+                          width: size.width * 0.3,
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            color: const Color(0xffEFF3F8),
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            post.service?.address ?? '',
+                            style: TextStyle(
+                              fontSize: size.height * 0.012,
+                              color: const Color(0xff004ABC),
+                            ),
                           ),
                         ),
                       ),
@@ -273,23 +277,21 @@ class PostComment extends StatelessWidget {
                         ),
                         alignment: Alignment.center,
                         // ignore: unrelated_type_equality_checks
-                        child:langController.active_lang == 'ar' ? Text(
-                          '${post.user?.phone} +'.substring(1) ??
-                              '',
-                          style: TextStyle(
-
-                            fontSize: size.height * 0.012,
-                            color: const Color(0xff004ABC),
-                          ),
-                        ) : Text(
-                          post.user?.phone ??
-                              '',
-                          style: TextStyle(
-
-                            fontSize: size.height * 0.012,
-                            color: const Color(0xff004ABC),
-                          ),
-                        ),
+                        child: langController.active_lang == 'ar'
+                            ? Text(
+                                '${post.user?.phone} +'.substring(1) ?? '',
+                                style: TextStyle(
+                                  fontSize: size.height * 0.012,
+                                  color: const Color(0xff004ABC),
+                                ),
+                              )
+                            : Text(
+                                post.user?.phone ?? '',
+                                style: TextStyle(
+                                  fontSize: size.height * 0.012,
+                                  color: const Color(0xff004ABC),
+                                ),
+                              ),
                       ),
                     ],
                   ),

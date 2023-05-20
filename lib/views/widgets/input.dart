@@ -30,6 +30,7 @@ class CustomInput extends StatelessWidget {
         keyboardType: textInputType ?? TextInputType.text,
         validator: myFunction,
         inputFormatters: inputFormatters,
+        
         style: const TextStyle(color: Colors.grey, fontSize: 16),
         maxLines: maxLines,
         decoration: InputDecoration(

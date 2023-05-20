@@ -1,4 +1,5 @@
 import 'package:cyarty/config/constant.dart';
+import 'package:cyarty/config/functions.dart';
 import 'package:cyarty/controller/auth_controller.dart';
 import 'package:cyarty/controller/initialize_controller.dart';
 import 'package:cyarty/controller/login_controller.dart';
@@ -15,17 +16,9 @@ class InitApp {
   static init_db() async {
     WidgetsFlutterBinding.ensureInitialized();
     await Firebase.initializeApp();
-    final dir = await getApplicationSupportDirectory();
-
+    initUniqueIdentifierState();
     await Hive.initFlutter();
     FirebaseMessaging firebaseMessaging = FirebaseMessaging.instance;
-
-    NotificationSettings settings = await firebaseMessaging.requestPermission(
-      alert: true,
-      badge: true,
-      provisional: false,
-      sound: true,
-    );
 
     firebaseMessaging.subscribeToTopic('all');
     firebaseMessaging.requestPermission(
@@ -38,15 +31,10 @@ class InitApp {
       sound: true,
     );
     firebaseMessaging.getToken().then((token) {
-      print(token); // Print the Token in Console
+// Print the Token in Console
     });
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      print('Got a message whilst in the foreground!');
-      print('Message data: ${message.data}');
-
-      if (message.notification != null) {
-        print('Message also contained a notification: ${message.notification}');
-      }
+      if (message.notification != null) {}
     });
 
     Hive.registerAdapter(UserResultAdapter());
@@ -69,7 +57,5 @@ class InitApp {
     Get.put<LoginController>(loginController);
   }
 
-  Future firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-    print("Handling a background message: ${message.messageId}");
-  }
+  Future firebaseMessagingBackgroundHandler(RemoteMessage message) async {}
 }

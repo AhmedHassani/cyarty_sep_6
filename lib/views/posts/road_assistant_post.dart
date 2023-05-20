@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:quickalert/quickalert.dart';
 
 class RoadAssistant extends StatelessWidget {
   final FocusNode _descNode = FocusNode();
@@ -136,14 +137,50 @@ class RoadAssistant extends StatelessWidget {
                                       ? Padding(
                                           padding: const EdgeInsets.symmetric(
                                               horizontal: 6, vertical: 4),
-                                          child: ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(5),
-                                            child: Image.file(
-                                              roadAssistantController
-                                                  .files[index],
-                                              fit: BoxFit.fill,
-                                            ),
+                                          child: Stack(
+                                            children: [
+                                              ClipRRect(
+                                                borderRadius:
+                                                    BorderRadius.circular(5),
+                                                child: Image.file(
+                                                  roadAssistantController
+                                                      .files[index],
+                                                  fit: BoxFit.fill,
+                                                ),
+                                              ),
+                                              Align(
+                                                alignment: Alignment.topRight,
+                                                child: Padding(
+                                                  padding:
+                                                      const EdgeInsets.all(8.0),
+                                                  child: GestureDetector(
+                                                    onTap: () {
+                                                      QuickAlert.show(
+                                                        context: context,
+                                                        type: QuickAlertType
+                                                            .confirm,
+                                                        text: 'delete_img'.tr,
+                                                        confirmBtnText:
+                                                            'yes'.tr,
+                                                        cancelBtnText: 'no'.tr,
+                                                        confirmBtnColor:
+                                                            Colors.green,
+                                                        onConfirmBtnTap: () {
+                                                          roadAssistantController
+                                                              .removeImage(
+                                                                  index);
+                                                        },
+                                                      );
+                                                    },
+                                                    child: const Icon(
+                                                      Icons.delete,
+                                                      size: 24,
+                                                      color: Colors.redAccent,
+                                                    ),
+                                                  ),
+                                                ),
+                                              )
+                                            ],
                                           ),
                                         )
                                       : Padding(

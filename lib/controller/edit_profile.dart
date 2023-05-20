@@ -168,7 +168,11 @@ class EditProfileController extends GetxController {
   Future uploadImages2() async {
     try {
       XFile? image = await ImagePicker().pickImage(source: ImageSource.camera);
-      files.add(File(image!.path));
+      if (files.length < 4) {
+        files.add(File(image!.path));
+      } else {
+        showError('لا يمكنك اختيار اكثر من 4 صور');
+      }
       Get.back();
     } on PlatformException catch (e) {
       print('Failed to pick image: $e');
@@ -177,7 +181,11 @@ class EditProfileController extends GetxController {
 
   List<File> selectedFiles(List<XFile> images) {
     for (var element in images) {
-      files.add(File(element.path));
+      if (files.length < 4) {
+        files.add(File(element.path));
+      } else {
+        showError('لا يمكنك اختيار اكثر من 4 صور');
+      }
     }
     return files;
   }

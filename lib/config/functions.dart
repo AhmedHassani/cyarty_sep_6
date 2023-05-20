@@ -1,8 +1,12 @@
+import 'dart:io';
+
 import 'package:cyarty/config/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
 import 'package:unique_identifier/unique_identifier.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../views/login/login.dart';
 
@@ -103,4 +107,15 @@ showDialogUser() {
     title: 'Warning'.tr,
     titleStyle: const TextStyle(color: Colors.black, fontSize: 17),
   );
+}
+
+Future<File> compressImage(File file) async {
+  final compressedFile = await FlutterImageCompress.compressWithFile(
+      file.absolute.path,
+      minHeight: 1920,
+      minWidth: 1080,
+      quality: 80,
+      format: CompressFormat.png);
+
+  return File.fromRawPath(compressedFile!);
 }

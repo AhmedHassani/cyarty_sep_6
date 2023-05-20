@@ -30,9 +30,7 @@ class Post {
       this.user,
       this.service,
       this.serviceType,
-      this.images
-      
-      });
+      this.images});
 
   Post.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -116,12 +114,14 @@ class User {
 class Service {
   int? id;
   String? name;
+  String? address;
 
-  Service({this.id, this.name});
+  Service({this.id, this.name, this.address});
 
   Service.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
+    address = json['address'];
   }
 
   Map<String, dynamic> toJson() {

@@ -1,11 +1,24 @@
+import 'dart:ui';
+
+import 'package:cached_network_image/cached_network_image.dart';
+
 import 'package:cyarty/config/constant.dart';
+import 'package:cyarty/config/functions.dart';
 import 'package:cyarty/controller/posts_controller.dart';
+import 'package:cyarty/model/response/post.dart';
+import 'package:cyarty/views/chat/chat.dart';
+import 'package:cyarty/views/comment/comments.dart';
+import 'package:cyarty/views/comment/post_comment.dart';
+import 'package:cyarty/views/posts/component/post_detail.dart';
+import 'package:cyarty/views/posts/component/post_header.dart';
 import 'package:cyarty/views/posts/component/posts_category.dart';
 import 'package:cyarty/views/posts/component/search_component.dart';
 
 import 'package:cyarty/views/widgets/custom_drawer.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_swiper_plus/flutter_swiper_plus.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
@@ -15,7 +28,7 @@ import 'component/post_card.dart';
 class PostsPage extends StatelessWidget {
   PostsController postsController = Get.put<PostsController>(PostsController());
   Box users = Get.find<Box>(tag: USER);
-
+  final Box tokenBox = Get.find<Box>(tag: TOKEN);
   PostsPage({super.key});
   @override
   Widget build(BuildContext context) {
@@ -68,10 +81,349 @@ class PostsPage extends StatelessWidget {
                             PostsCategory(
                                 size: size, postsController: postsController),
                             Gap(size.height * 0.01),
-                            PostCard(
-                              postsController: postsController,
-                              size: size,
-                              // userResult: userResult,
+                            Obx(
+                              () => ListView.separated(
+                                physics: const NeverScrollableScrollPhysics(),
+                                shrinkWrap: true,
+                                primary: true,
+                                itemBuilder: (BuildContext context, int z) {
+                                  return GestureDetector(
+                                    onTap: () {
+                                      Get.to(() => PostComment(
+                                          post: postsController.posts[z]));
+                                    },
+                                    child: Container(
+                                      width: size.width,
+                                      height: size.height * 0.58,
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Gap(size.height * 0.013),
+                                          PostUserHeader(
+                                            size: size,
+                                            post: postsController.posts[z],
+                                            myPost: false,
+                                          ),
+                                          const Gap(10),
+                                          PostDetail(
+                                              post: postsController.posts[z],
+                                              size: size),
+                                          const Gap(5),
+                                          Expanded(
+                                              flex: 7,
+                                              child: SizedBox(
+                                                width: size.width,
+                                                child: Stack(
+                                                  children: [
+                                                    SizedBox(
+                                                      width: double.infinity,
+                                                      child: Visibility(
+                                                        visible: postsController
+                                                                .posts[z]
+                                                                .images!
+                                                                .length >
+                                                            1,
+                                                        replacement: Container(
+                                                          decoration:
+                                                              BoxDecoration(
+                                                            image:
+                                                                DecorationImage(
+                                                              image:
+                                                                  CachedNetworkImageProvider(
+                                                                getImage(
+                                                                  postsController
+                                                                      .posts[z]
+                                                                      .images!
+                                                                      .first
+                                                                      .imagePath!,
+                                                                ),
+                                                              ),
+                                                              colorFilter: ColorFilter.mode(
+                                                                  Colors.black
+                                                                      .withOpacity(
+                                                                          0.2),
+                                                                  BlendMode
+                                                                      .darken),
+                                                              fit: BoxFit.cover,
+                                                            ),
+                                                          ),
+                                                        ),
+                                                        child: Swiper(
+                                                          layout: SwiperLayout
+                                                              .DEFAULT,
+                                                          itemWidth:
+                                                              context.width,
+                                                          itemCount:
+                                                              postsController
+                                                                  .posts[z]
+                                                                  .images!
+                                                                  .length,
+                                                          physics:
+                                                              const BouncingScrollPhysics(),
+                                                          itemBuilder:
+                                                              (BuildContext
+                                                                      context,
+                                                                  int a) {
+                                                            return Container(
+                                                              decoration:
+                                                                  BoxDecoration(
+                                                                image:
+                                                                    DecorationImage(
+                                                                  image:
+                                                                      CachedNetworkImageProvider(
+                                                                    getImage(
+                                                                      postsController
+                                                                          .posts[
+                                                                              z]
+                                                                          .images![
+                                                                              a]
+                                                                          .imagePath!,
+                                                                    ),
+                                                                  ),
+                                                                  colorFilter: ColorFilter.mode(
+                                                                      Colors
+                                                                          .black
+                                                                          .withOpacity(
+                                                                              0.2),
+                                                                      BlendMode
+                                                                          .darken),
+                                                                  fit: BoxFit
+                                                                      .cover,
+                                                                ),
+                                                              ),
+                                                            );
+                                                            // return CachedNetworkImage(
+                                                            //     imageUrl:
+                                                            //   getImage(
+                                                            // postsController
+                                                            //     .posts[z]
+                                                            //     .images![a]
+                                                            //     .imagePath!,
+                                                            //     ),
+                                                            //     fit: BoxFit.cover,
+                                                            //   );
+                                                          },
+                                                          autoplay: false,
+                                                          onIndexChanged:
+                                                              (value) {
+                                                            print(value);
+                                                          },
+                                                          loop: true,
+                                                          pagination:
+                                                              const SwiperPagination(
+                                                                  builder:
+                                                                      SwiperPagination
+                                                                          .rect),
+                                                          index: 2,
+                                                          control:
+                                                              SwiperControl(
+                                                            key: Key(
+                                                                postsController
+                                                                    .posts[z]
+                                                                    .id!
+                                                                    .toString()),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    Padding(
+                                                      padding:
+                                                          const EdgeInsets.all(
+                                                              8.0),
+                                                      child: Align(
+                                                        alignment:
+                                                            Alignment.topRight,
+                                                        child: Container(
+                                                          height: size.height *
+                                                              0.035,
+                                                          width: postsController
+                                                                  .posts[z]
+                                                                  .price!
+                                                                  .length *
+                                                              size.width *
+                                                              0.022,
+                                                          decoration:
+                                                              BoxDecoration(
+                                                            color: Colors.white,
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                              15,
+                                                            ),
+                                                          ),
+                                                          alignment:
+                                                              Alignment.center,
+                                                          child: Text(
+                                                            '${oCcy.format(
+                                                              double.parse(
+                                                                postsController
+                                                                    .posts[z]
+                                                                    .price!,
+                                                              ),
+                                                            )} \$',
+                                                            style: TextStyle(
+                                                                fontSize:
+                                                                    size.height *
+                                                                        0.012,
+                                                                color: Colors
+                                                                    .green),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    Padding(
+                                                      padding:
+                                                          const EdgeInsets.all(
+                                                              16.0),
+                                                      child: Align(
+                                                        alignment: Alignment
+                                                            .bottomCenter,
+                                                        child: Container(
+                                                          height: size.height *
+                                                              0.04,
+                                                          width:
+                                                              size.width * 0.8,
+                                                          decoration:
+                                                              const BoxDecoration(
+                                                            color: Colors.white,
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .only(
+                                                              bottomLeft: Radius
+                                                                  .circular(15),
+                                                              bottomRight:
+                                                                  Radius
+                                                                      .circular(
+                                                                          15),
+                                                            ),
+                                                          ),
+                                                          alignment:
+                                                              Alignment.center,
+                                                          child: Padding(
+                                                            padding:
+                                                                const EdgeInsets
+                                                                        .symmetric(
+                                                                    horizontal:
+                                                                        6),
+                                                            child: Row(
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .spaceBetween,
+                                                              crossAxisAlignment:
+                                                                  CrossAxisAlignment
+                                                                      .center,
+                                                              children: [
+                                                                const Gap(5),
+                                                                GestureDetector(
+                                                                  onTap: () {
+                                                                    Get.offAll(
+                                                                      () =>
+                                                                          CommentsPage(
+                                                                        id: postsController
+                                                                            .posts[z]
+                                                                            .id!,
+                                                                      ),
+                                                                    );
+                                                                  },
+                                                                  child: Icon(
+                                                                    FontAwesomeIcons
+                                                                        .solidMessage,
+                                                                    color: const Color(
+                                                                        0xff252B32),
+                                                                    size: size
+                                                                            .height *
+                                                                        0.025,
+                                                                  ),
+                                                                ),
+                                                                const Padding(
+                                                                  padding:
+                                                                      EdgeInsets
+                                                                          .all(
+                                                                              6.0),
+                                                                  child:
+                                                                      VerticalDivider(
+                                                                    color: Colors
+                                                                        .black,
+                                                                    thickness:
+                                                                        2,
+                                                                  ),
+                                                                ),
+                                                                GestureDetector(
+                                                                  onTap: () {
+                                                                    tokenBox.get(TOKEN, defaultValue: null) ==
+                                                                            null
+                                                                        ? showDialogUser()
+                                                                        : callNumber(postsController
+                                                                            .posts[z]
+                                                                            .user!
+                                                                            .phone!);
+                                                                  },
+                                                                  child: Icon(
+                                                                    FontAwesomeIcons
+                                                                        .phone,
+                                                                    size: size
+                                                                            .height *
+                                                                        0.025,
+                                                                  ),
+                                                                ),
+                                                                const Padding(
+                                                                  padding:
+                                                                      EdgeInsets
+                                                                          .all(
+                                                                              6.0),
+                                                                  child:
+                                                                      VerticalDivider(
+                                                                    color: Colors
+                                                                        .black,
+                                                                    thickness:
+                                                                        2,
+                                                                  ),
+                                                                ),
+                                                                GestureDetector(
+                                                                  onTap: () {
+                                                                    tokenBox.get(TOKEN,
+                                                                                defaultValue: null) ==
+                                                                            null
+                                                                        ? showDialogUser()
+                                                                        : Get.to(
+                                                                            () =>
+                                                                                ChatScreen(recipientId: postsController.posts[z].userId!, name: postsController.posts[z].user!.name!),
+                                                                          );
+                                                                  },
+                                                                  child: Icon(
+                                                                    FontAwesomeIcons
+                                                                        .solidCommentDots,
+                                                                    color: const Color(
+                                                                        0xff252B32),
+                                                                    size: size
+                                                                            .height *
+                                                                        0.025,
+                                                                  ),
+                                                                ),
+                                                              ],
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              )),
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                },
+                                separatorBuilder: (context, int index) {
+                                  return const Gap(15);
+                                },
+                                itemCount: postsController.posts.length,
+                              ),
                             ),
                             postsController.loadeMore.value == true
                                 ? const Center(

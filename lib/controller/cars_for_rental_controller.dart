@@ -21,6 +21,9 @@ class CarsForRentalController extends GetxController {
 
   RxBool sending = false.obs;
 
+  Rx<DateTime> selectedYear = DateTime.now().obs;
+  RxString selectedYearString = ''.obs;
+
   @override
   void onInit() {
     fetchBrands();
@@ -58,8 +61,14 @@ class CarsForRentalController extends GetxController {
   Future uploadImages() async {
     try {
       List<XFile> images = await ImagePicker().pickMultiImage();
-      selectedFiles(images);
-      Get.back();
+
+      if (images.length > 4) {
+        Get.back();
+        showError('لا يمكنك اختيار اكثر من 4 صور');
+      } else {
+        Get.back();
+        selectedFiles(images);
+      }
     } on PlatformException catch (e) {
       print('Failed to pick image: $e');
       Get.back();
@@ -69,7 +78,13 @@ class CarsForRentalController extends GetxController {
   Future uploadImages2() async {
     try {
       XFile? images = await ImagePicker().pickImage(source: ImageSource.camera);
-      files.add(File(images!.path));
+
+      if (files.length > 4) {
+        showError('لا يمكنك اختيار اكثر من 4 صور');
+      } else {
+        files.add(File(images!.path));
+      }
+
       Get.back();
     } on PlatformException catch (e) {
       print('Failed to pick image: $e');
@@ -79,7 +94,11 @@ class CarsForRentalController extends GetxController {
 
   List<File> selectedFiles(List<XFile> images) {
     for (var element in images) {
-      files.add(File(element.path));
+      if (files.length > 4 && images.length > 4) {
+        showError('لا يمكنك اختيار اكثر من 4 صور');
+      } else {
+        files.add(File(element.path));
+      }
     }
     return files;
   }
@@ -111,5 +130,15 @@ class CarsForRentalController extends GetxController {
         Get.offAll(() => const TapsPage());
       });
     }
+  }
+
+  removeImage(int index) {
+    files.removeAt(index);
+    Get.back();
+  }
+
+  selectToYear(DateTime dateTime) {
+    selectedYear.value = dateTime;
+    selectedYearString.value = dateTime.year.toString();
   }
 }

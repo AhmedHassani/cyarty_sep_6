@@ -18,7 +18,7 @@ class ChatRepository {
       return Right(result);
     } on DioError catch (e) {
       return Left(Failure(
-          message: e.message,
+          message: e.message ?? '',
           errors: e.response!.data['messages'],
           statusCode: e.response!.statusCode.toString()));
     }
@@ -31,7 +31,7 @@ class ChatRepository {
       return Right(result);
     } on DioError catch (e) {
       return Left(Failure(
-          message: e.message,
+          message: e.message ?? '',
           errors: e.response!.data['messages'],
           statusCode: e.response!.statusCode.toString()));
     }
@@ -44,7 +44,7 @@ class ChatRepository {
       return Right(result);
     } on DioError catch (e) {
       return Left(Failure(
-          message: e.message,
+          message: e.message ?? '',
           errors: e.response!.data['messages'],
           statusCode: e.response!.statusCode.toString()));
     }
@@ -57,7 +57,7 @@ class ChatRepository {
       return Right(result);
     } on DioError catch (e) {
       return Left(Failure(
-          message: e.message,
+          message: e.message ?? '',
           errors: e.response!.data['messages'],
           statusCode: e.response!.statusCode.toString()));
     }
@@ -80,7 +80,7 @@ class ChatRepository {
       return Right(result);
     } on DioError catch (e) {
       return Left(Failure(
-          message: e.message,
+          message: e.message ?? '',
           errors: e.response!.data['messages'],
           statusCode: e.response!.statusCode.toString()));
     }

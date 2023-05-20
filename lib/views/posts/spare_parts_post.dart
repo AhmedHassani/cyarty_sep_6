@@ -11,7 +11,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:quickalert/quickalert.dart';
 
 class SpareParts extends StatelessWidget {
   final _sparePartKey = GlobalKey<FormState>();
@@ -87,7 +89,7 @@ class SpareParts extends StatelessWidget {
                         style: const TextStyle(color: Colors.grey),
                       );
                     },
-                    itemAsString: (item) => item.toString(),
+                    itemAsString: (item) => item.toString().tr,
                     onChanged: sparePartController.setStatus,
                     dropdownDecoratorProps: DropDownDecoratorProps(
                       baseStyle: const TextStyle(color: Colors.grey),
@@ -185,32 +187,139 @@ class SpareParts extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: CustomInput(
-                          iconData: Icons.calendar_month,
-                          hint: 'Year From'.tr,
-                          inputFormatters: [
-                            FilteringTextInputFormatter.allow(RegExp("[0-9]")),
-                          ],
-                          myFunction: (String? z) {
-                            return null;
-                          },
-                          node: _yearFromNode,
-                          textEditingController: _yearFrom,
+                          child: GestureDetector(
+                        onTap: () {
+                          showDialog(
+                            context: context,
+                            builder: (BuildContext context) {
+                              return AlertDialog(
+                                title: Text("Select Year".tr),
+                                content: SizedBox(
+                                  width: 300,
+                                  height: 300,
+                                  child: YearPicker(
+                                    firstDate:
+                                        DateTime(DateTime.now().year - 13, 1),
+                                    // lastDate: DateTime.now(),
+                                    lastDate: DateTime(2100),
+                                    initialDate: DateTime.now(),
+                                    selectedDate:
+                                        sparePartController.selectedYear.value,
+                                    onChanged: (DateTime dateTime) {
+                                      sparePartController
+                                          .selectFromYear(dateTime);
+
+                                      Navigator.pop(context);
+                                    },
+                                  ),
+                                ),
+                              );
+                            },
+                          );
+                        },
+                        child: Container(
+                          height: context.height * 0.07,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            color: Colors.white,
+                            border: Border.all(color: Colors.grey),
+                          ),
+                          padding: const EdgeInsets.all(8),
+                          child: Row(
+                            children: [
+                              const Icon(
+                                Icons.calendar_month,
+                                color: Colors.grey,
+                                size: 24,
+                              ),
+                              const Gap(10),
+                              Obx(() => Visibility(
+                                    visible: sparePartController
+                                        .selectedYearString.value.isNotEmpty,
+                                    replacement: Text(
+                                      'Year From'.tr,
+                                      style: const TextStyle(
+                                          color: Colors.grey, fontSize: 16),
+                                    ),
+                                    child: Text(
+                                      sparePartController
+                                          .selectedYearString.value,
+                                      style: const TextStyle(
+                                          color: Colors.grey, fontSize: 16),
+                                    ),
+                                  ))
+                            ],
+                          ),
                         ),
-                      ),
+                      )),
                       const Gap(10),
                       Expanded(
-                        child: CustomInput(
-                          iconData: Icons.calendar_month,
-                          inputFormatters: [
-                            FilteringTextInputFormatter.allow(RegExp("[0-9]")),
-                          ],
-                          hint: 'Year To'.tr,
-                          myFunction: (String? z) {
-                            return null;
+                        child: GestureDetector(
+                          onTap: () {
+                            showDialog(
+                              context: context,
+                              builder: (BuildContext context) {
+                                return AlertDialog(
+                                  title: Text("Select Year".tr),
+                                  content: SizedBox(
+                                    width: 300,
+                                    height: 300,
+                                    child: YearPicker(
+                                      firstDate:
+                                          DateTime(DateTime.now().year - 13, 1),
+                                      // lastDate: DateTime.now(),
+                                      lastDate: DateTime(2100),
+                                      initialDate: DateTime.now(),
+                                      selectedDate: sparePartController
+                                          .selectedToYear.value,
+                                      onChanged: (DateTime dateTime) {
+                                        sparePartController
+                                            .selectToYear(dateTime);
+
+                                        Navigator.pop(context);
+                                      },
+                                    ),
+                                  ),
+                                );
+                              },
+                            );
                           },
-                          node: _yearToNode,
-                          textEditingController: _yearTo,
+                          child: Container(
+                            height: context.height * 0.07,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              color: Colors.white,
+                              border: Border.all(color: Colors.grey),
+                            ),
+                            padding: const EdgeInsets.all(8),
+                            child: Row(
+                              children: [
+                                const Icon(
+                                  Icons.calendar_month,
+                                  color: Colors.grey,
+                                  size: 24,
+                                ),
+                                const Gap(10),
+                                Obx(() => Visibility(
+                                      visible: sparePartController
+                                          .selectedToYearString
+                                          .value
+                                          .isNotEmpty,
+                                      replacement: Text(
+                                        'Year To'.tr,
+                                        style: const TextStyle(
+                                            color: Colors.grey, fontSize: 16),
+                                      ),
+                                      child: Text(
+                                        sparePartController
+                                            .selectedToYearString.value,
+                                        style: const TextStyle(
+                                            color: Colors.grey, fontSize: 16),
+                                      ),
+                                    ))
+                              ],
+                            ),
+                          ),
                         ),
                       ),
                     ],
@@ -290,14 +399,50 @@ class SpareParts extends StatelessWidget {
                                         ? Padding(
                                             padding: const EdgeInsets.symmetric(
                                                 horizontal: 6, vertical: 4),
-                                            child: ClipRRect(
-                                              borderRadius:
-                                                  BorderRadius.circular(5),
-                                              child: Image.file(
-                                                sparePartController
-                                                    .files[index],
-                                                fit: BoxFit.fill,
-                                              ),
+                                            child: Stack(
+                                              children: [
+                                                ClipRRect(
+                                                  borderRadius:
+                                                      BorderRadius.circular(5),
+                                                  child: Image.file(
+                                                    sparePartController
+                                                        .files[index],
+                                                    fit: BoxFit.fill,
+                                                  ),
+                                                ),
+                                                Align(
+                                                alignment: Alignment.topRight,
+                                                child: Padding(
+                                                  padding:
+                                                      const EdgeInsets.all(8.0),
+                                                  child: GestureDetector(
+                                                    onTap: () {
+                                                      QuickAlert.show(
+                                                        context: context,
+                                                        type: QuickAlertType
+                                                            .confirm,
+                                                        text: 'delete_img'.tr,
+                                                        confirmBtnText:
+                                                            'yes'.tr,
+                                                        cancelBtnText: 'no'.tr,
+                                                        confirmBtnColor:
+                                                            Colors.green,
+                                                        onConfirmBtnTap: () {
+                                                          sparePartController
+                                                              .removeImage(
+                                                                  index);
+                                                        },
+                                                      );
+                                                    },
+                                                    child: const Icon(
+                                                      Icons.delete,
+                                                      size: 24,
+                                                      color: Colors.redAccent,
+                                                    ),
+                                                  ),
+                                                ),
+                                              )
+                                              ],
                                             ),
                                           )
                                         : Padding(
@@ -389,24 +534,23 @@ class SpareParts extends StatelessWidget {
                                         .activeModel.value.id ==
                                     null) {
                                   showError('select model'.tr);
-                                } else if (_yearFrom.text.isNotEmpty &&
-                                    int.parse(_yearFrom.text) < 1900) {
+                                } else if (sparePartController
+                                    .selectedYearString.isEmpty) {
                                   showError('check input'.tr);
-                                } else if (_yearTo.text.isNotEmpty &&
-                                    int.parse(_yearTo.text) < 1900) {
+                                } else if (sparePartController
+                                    .selectedToYearString.isEmpty) {
                                   showError('check input'.tr);
                                 } else if (sparePartController.files.isEmpty) {
                                   showError('image_upload_err'.tr);
                                 } else {
                                   sparePartController.postData(
-                                      _desc.text,
-                                      int.parse(_price.text),
-                                      int.parse(_yearFrom.text.isEmpty
-                                          ? '0'
-                                          : _yearFrom.text),
-                                      int.parse(_yearTo.text.isEmpty
-                                          ? '0'
-                                          : _yearTo.text));
+                                    _desc.text,
+                                    int.parse(_price.text),
+                                    int.parse(sparePartController
+                                        .selectedYearString.value),
+                                    int.parse(sparePartController
+                                        .selectedToYearString.value),
+                                  );
                                 }
                               }
                             },

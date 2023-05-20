@@ -102,7 +102,14 @@ class Languages extends Translations {
           'Warning': 'تنبيه',
           'Please sign in to continue using this feature.':
               'الرجاء تسجيل الدخول اولا للاستمرار',
-
+          'All': 'الكل',
+          'Cars For Sale': 'سيارات للبيع',
+          'Cars Rental': 'سيارات للايجار',
+          'Road Assistance': 'مساعدة الطريق',
+          'Spare parts': 'قطع الغيار',
+          'Workshops': 'ورش العمل',
+          'Select Year': 'اختر السنة',
+          'network_error': 'خطأ في الاتصال',
         },
         'en': {
           'Home': 'Home',
@@ -201,7 +208,14 @@ class Languages extends Translations {
           'Warning': 'Warning',
           'Please sign in to continue using this feature.':
               'Please sign in to continue using this feature.',
-
+          'All': 'All',
+          'Cars For Sale': 'Cars For Sale',
+          'Cars Rental': 'Cars Rental',
+          'Road Assistance': 'Road Assistance',
+          'Spare parts': 'Spare parts',
+          'Workshops': 'Workshops',
+          'Select Year': 'Select Year',
+          'network_error': 'Something went wrong',
         },
       };
 }

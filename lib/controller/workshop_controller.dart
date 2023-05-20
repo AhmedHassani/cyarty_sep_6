@@ -25,7 +25,13 @@ class WorkshopController extends GetxController {
     try {
       XFile? element =
           await ImagePicker().pickImage(source: ImageSource.camera);
-      files.add(File(element!.path));
+
+      if (files.length < 4) {
+        files.add(await compressImage(File(element!.path)));
+      } else {
+        showError('لا يمكنك اختيار اكثر من 4 صور');
+      }
+
       Get.back();
     } on PlatformException catch (e) {
       print('Failed to pick image: $e');
@@ -33,20 +39,24 @@ class WorkshopController extends GetxController {
     }
   }
 
-  List<File> selectedFiles(List<XFile> images) {
+  Future<List<File>> selectedFiles(List<XFile> images) async {
     for (var element in images) {
-      files.add(File(element.path));
+      if (files.length < 4) {
+        files.add(await compressImage(File(element.path)));
+      } else {
+        showError('لا يمكنك اختيار اكثر من 4 صور');
+      }
     }
     return files;
   }
 
-  postData(String content, int price) async {
+  postData(String content) async {
     sending.value = true;
     if (files.isEmpty) {
       sending.value = false;
       showError('ارفق صورة واحدة على الاقل');
     } else {
-      final result = await postRepository.postWorkshops(content, price, files);
+      final result = await postRepository.postWorkshops(content, files);
 
       result.fold((l) {
         sending.value = false;
@@ -58,5 +68,10 @@ class WorkshopController extends GetxController {
         Get.offAll(() => const TapsPage());
       });
     }
+  }
+
+  removeImage(int index) {
+    files.removeAt(index);
+    Get.back();
   }
 }

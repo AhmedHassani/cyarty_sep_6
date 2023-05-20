@@ -61,7 +61,7 @@ class ServicesPage extends StatelessWidget {
                                       borderRadius: BorderRadius.circular(10),
                                     ),
                                     child: Text(
-                                      servicesController.categories[index],
+                                      servicesController.categories[index].tr,
                                       style: TextStyle(
                                           fontSize: size.height * 0.012,
                                           color:

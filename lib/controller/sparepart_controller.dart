@@ -17,6 +17,12 @@ class SparePartController extends GetxController {
   Rx<Brand> activeBrand = Brand().obs;
   Rx<Models> activeModel = Models().obs;
 
+  Rx<DateTime> selectedYear = DateTime.now().obs;
+  RxString selectedYearString = ''.obs;
+  // to year
+  Rx<DateTime> selectedToYear = DateTime.now().obs;
+  RxString selectedToYearString = ''.obs;
+
   RxString status = ''.obs;
   RxBool sending = false.obs;
   @override
@@ -68,7 +74,12 @@ class SparePartController extends GetxController {
     try {
       XFile? element =
           await ImagePicker().pickImage(source: ImageSource.camera);
-      files.add(File(element!.path));
+      if (files.length < 4) {
+        files.add(File(element!.path));
+      } else {
+        showError('لا يمكنك اختيار اكثر من 4 صور');
+      }
+      
       Get.back();
     } on PlatformException catch (e) {
       print('Failed to pick image: $e');
@@ -78,7 +89,11 @@ class SparePartController extends GetxController {
 
   List<File> selectedFiles(List<XFile> images) {
     for (var element in images) {
-      files.add(File(element.path));
+      if (files.length < 4) {
+        files.add(File(element.path));
+      } else {
+        showError('لا يمكنك اختيار اكثر من 4 صور');
+      }
     }
     return files;
   }
@@ -115,4 +130,19 @@ class SparePartController extends GetxController {
       });
     }
   }
+
+  selectFromYear(DateTime dateTime) {
+    selectedYear.value = dateTime;
+    selectedYearString.value = dateTime.year.toString();
+  }
+
+  selectToYear(DateTime dateTime) {
+    selectedToYear.value = dateTime;
+    selectedToYearString.value = dateTime.year.toString();
+  }
+    removeImage(int index) {
+    files.removeAt(index);
+    Get.back();
+  }
+
 }

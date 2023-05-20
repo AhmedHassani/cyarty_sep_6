@@ -33,8 +33,6 @@ class PostsController extends GetxController {
 
   RxBool searchClose = true.obs;
 
-  
-
   @override
   void onInit() {
     fetchPost();
@@ -73,8 +71,8 @@ class PostsController extends GetxController {
       print(l);
       loading.value = false;
       loadeMore.value = false;
-    },
-     (r) {
+    }, (r) {
+      print(r);
       loading.value = false;
       loadeMore.value = false;
       final res = r.data['data'];

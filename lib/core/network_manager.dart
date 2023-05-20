@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:cyarty/config/constant.dart';
+import 'package:cyarty/config/functions.dart';
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -8,7 +9,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 class Network {
   static final dio = Dio(
     BaseOptions(
-      baseUrl: 'https://cyarty.com/api/v1/',
+      baseUrl: 'http://cyarty.com/api/v1/',
       receiveDataWhenStatusError: true,
     ),
   );
@@ -42,11 +43,8 @@ class Network {
         return handler.next(response); // continue
       },
       onError: (error, handler) {
-        print(error.requestOptions.headers);
-        print(error.requestOptions.baseUrl);
-        print(error.requestOptions.path);
-        print(error.response);
-        print(jsonEncode(error.requestOptions.data));
+
+        showError('network_error'.tr);
         return handler.next(error); //continue
       },
     ));

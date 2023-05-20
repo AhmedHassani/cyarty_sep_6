@@ -72,9 +72,9 @@ class AddPost extends StatelessWidget {
                             color: Colors.white,
                           ),
                           alignment: Alignment.center,
-                          child: const Text(
-                            "Car for sale",
-                            style: TextStyle(
+                          child: Text(
+                            "Cars For Sale".tr,
+                            style: const TextStyle(
                               color: secondaryColor,
                               fontSize: 14,
                             ),
@@ -103,9 +103,9 @@ class AddPost extends StatelessWidget {
                             color: Colors.white,
                           ),
                           alignment: Alignment.center,
-                          child: const Text(
-                            "Spare parts",
-                            style: TextStyle(
+                          child: Text(
+                            "Spare parts".tr,
+                            style: const TextStyle(
                               color: secondaryColor,
                               fontSize: 14,
                             ),
@@ -134,9 +134,9 @@ class AddPost extends StatelessWidget {
                             color: Colors.white,
                           ),
                           alignment: Alignment.center,
-                          child: const Text(
-                            "Workshops",
-                            style: TextStyle(
+                          child: Text(
+                            "Workshops".tr,
+                            style: const TextStyle(
                               color: secondaryColor,
                               fontSize: 14,
                             ),
@@ -165,9 +165,9 @@ class AddPost extends StatelessWidget {
                             color: Colors.white,
                           ),
                           alignment: Alignment.center,
-                          child: const Text(
-                            "Road assistant",
-                            style: TextStyle(
+                          child: Text(
+                            "Road Assistance".tr,
+                            style: const TextStyle(
                               color: secondaryColor,
                               fontSize: 14,
                             ),
@@ -196,9 +196,9 @@ class AddPost extends StatelessWidget {
                             color: Colors.white,
                           ),
                           alignment: Alignment.center,
-                          child: const Text(
-                            "Cars Rental",
-                            style: TextStyle(
+                          child: Text(
+                            "Cars Rental".tr,
+                            style: const TextStyle(
                               color: secondaryColor,
                               fontSize: 14,
                             ),
