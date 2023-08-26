@@ -28,10 +28,13 @@ class RegisterRepository {
     } on DioError catch (e) {
       print(e.error);
       print(e.response!.data);
-      return Left(Failure(
+      return Left(
+        Failure(
           message: e.response!.data['user_message'],
           errors: e.response!.data['message'],
-          statusCode: e.response!.statusCode.toString()));
+          statusCode: e.response!.statusCode.toString(),
+        ),
+      );
     }
   }
 

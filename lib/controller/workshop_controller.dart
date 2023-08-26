@@ -4,17 +4,20 @@ import 'package:cyarty/config/functions.dart';
 import 'package:cyarty/repository/post_repository.dart';
 import 'package:cyarty/views/tabs/tabs.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
+import 'package:flutter_native_image/flutter_native_image.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
 class WorkshopController extends GetxController {
   RxList<File> files = <File>[].obs;
   RxBool sending = false.obs;
+
   Future uploadImages() async {
     try {
       List<XFile> images = await ImagePicker().pickMultiImage();
-      selectedFiles(images);
       Get.back();
+      selectedFiles(images);
     } on PlatformException catch (e) {
       print('Failed to pick image: $e');
       Get.back();
@@ -26,13 +29,25 @@ class WorkshopController extends GetxController {
       XFile? element =
           await ImagePicker().pickImage(source: ImageSource.camera);
 
-      if (files.length < 4) {
-        files.add(await compressImage(File(element!.path)));
-      } else {
-        showError('لا يمكنك اختيار اكثر من 4 صور');
-      }
+      if (files.length > 4) {
+        Get.back();
 
-      Get.back();
+        showError('لا يمكنك اختيار اكثر من 4 صور');
+      } else {
+        File image = File(element!.path);
+        final filePath = image.absolute.path;
+        // Create output file path
+        // eg:- "Volume/VM/abcd_out.jpeg"
+
+        ImageProperties properties =
+            await FlutterNativeImage.getImageProperties(filePath);
+        File compressedFile = await FlutterNativeImage.compressImage(
+          filePath,
+          quality: 80,
+        );
+        files.add(compressedFile);
+        Get.back();
+      }
     } on PlatformException catch (e) {
       print('Failed to pick image: $e');
       Get.back();
@@ -40,11 +55,32 @@ class WorkshopController extends GetxController {
   }
 
   Future<List<File>> selectedFiles(List<XFile> images) async {
-    for (var element in images) {
-      if (files.length < 4) {
-        files.add(await compressImage(File(element.path)));
-      } else {
-        showError('لا يمكنك اختيار اكثر من 4 صور');
+    if (images.length > 4 ||
+        files.length > 4 ||
+        files.length + images.length > 4) {
+      showError('لا يمكنك اختيار اكثر من 4 صور');
+    } else {
+      for (var element in images) {
+        File image = File(element.path);
+        final filePath = image.absolute.path;
+        // Create output file path
+        // eg:- "Volume/VM/abcd_out.jpeg"
+        // final lastIndex = filePath.lastIndexOf(new RegExp(r'.jp'));
+        // final splitted = filePath.substring(0, (lastIndex));
+        // final outPath = "${splitted}_out${filePath.substring(lastIndex)}";
+        // var result = await FlutterImageCompress.compressAndGetFile(
+        //   image.path,
+        //   outPath,
+        // ).then((value) {
+        //   files.add(File(value!.path));
+        // });
+        ImageProperties properties =
+            await FlutterNativeImage.getImageProperties(filePath);
+        File compressedFile = await FlutterNativeImage.compressImage(
+          filePath,
+          quality: 80,
+        );
+        files.add(compressedFile);
       }
     }
     return files;

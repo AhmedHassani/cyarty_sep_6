@@ -1,6 +1,7 @@
 import 'package:cyarty/controller/binding.dart';
 import 'package:cyarty/controller/auth_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 
@@ -16,13 +17,13 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      // navigatorKey: alice.getNavigatorKey(),
+      navigatorKey: alice.getNavigatorKey(),
       translations: Languages(),
       initialBinding: MyBinding(),
       debugShowCheckedModeBanner: false,
       title: 'Cyerty',
       theme: ThemeData(
-        scaffoldBackgroundColor: primaryColor,
+        scaffoldBackgroundColor: Colors.white,
         primarySwatch: Colors.blue,
         fontFamily: 'MONTSERRAT',
       ),
@@ -30,6 +31,7 @@ class MyApp extends StatelessWidget {
         settingBox.get('lang', defaultValue: 'ar'),
       ),
       home: const TapsPage(),
+      builder: EasyLoading.init(),
     );
   }
 }

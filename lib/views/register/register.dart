@@ -42,7 +42,7 @@ class RegisterPage extends StatelessWidget {
                     const Gap(20),
                     Text(
                       'SIGN UP'.tr,
-                      style: const TextStyle(fontSize: 44, color: Colors.white),
+                      style: const TextStyle(fontSize: 44, color: Colors.black),
                     ),
                     const Gap(20),
                     TextFormField(
@@ -303,7 +303,7 @@ class RegisterPage extends StatelessWidget {
                         child: Text(
                           'Sign Up'.tr,
                           style: const TextStyle(
-                              fontSize: 16, color: Colors.black),
+                              fontSize: 16, color: Colors.white),
                         ),
                       ),
                     ),

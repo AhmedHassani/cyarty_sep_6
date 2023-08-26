@@ -35,7 +35,7 @@ class ForgetPassword extends StatelessWidget {
                     const Gap(15),
                     Text(
                       'FORGOT \nPASSWORD'.tr,
-                      style: const TextStyle(fontSize: 44, color: Colors.white),
+                      style: const TextStyle(fontSize: 44, color: Colors.black),
                     ),
                     const Gap(35),
                     TextFormField(
@@ -128,10 +128,10 @@ class ForgetPassword extends StatelessWidget {
                           }
                         },
                         child: Text(
-                          'VERIFY'.tr,
+                          'Verify'.tr,
                           style: const TextStyle(
                             fontSize: 16,
-                            color: Colors.black,
+                            color: Colors.white,
                           ),
                         ),
                       ),

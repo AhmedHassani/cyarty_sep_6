@@ -145,7 +145,17 @@ class ProfileController extends GetxController {
         userResult.id.toString());
     result.fold((l) {
       Get.back();
-      print(l.message);
+
+      showError(l.message);
+      if (l.errors.isNotEmpty) {
+        l.errors.forEach((key, value) {
+          Get.snackbar(
+            'خطآ',
+            value.first,
+            snackPosition: SnackPosition.BOTTOM,
+          );
+        });
+      }
     }, (r) {
       Get.back();
       if (r.data['success']) {

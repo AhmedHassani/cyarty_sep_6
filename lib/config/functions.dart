@@ -3,16 +3,14 @@ import 'dart:io';
 import 'package:cyarty/config/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
 import 'package:unique_identifier/unique_identifier.dart';
-import 'package:path_provider/path_provider.dart';
 
 import '../views/login/login.dart';
 
 showError(String message) {
   Get.snackbar(
-    'error',
+    'error'.tr,
     message,
     snackPosition: SnackPosition.BOTTOM,
   );
@@ -30,7 +28,7 @@ Future<void> initUniqueIdentifierState() async {
 
 showSuccess(String message) {
   Get.snackbar(
-    'info',
+    'info'.tr,
     message,
     backgroundColor: Colors.green,
     colorText: Colors.white,
@@ -75,7 +73,7 @@ showDialogUser() {
                     ),
                   ),
                   onTap: () {
-                    Get.to(LoginPage());
+                    Get.to(() => LoginPage());
                   },
                 ),
                 const SizedBox(width: 10),
@@ -109,13 +107,11 @@ showDialogUser() {
   );
 }
 
-Future<File> compressImage(File file) async {
-  final compressedFile = await FlutterImageCompress.compressWithFile(
-      file.absolute.path,
-      minHeight: 1920,
-      minWidth: 1080,
-      quality: 80,
-      format: CompressFormat.png);
 
-  return File.fromRawPath(compressedFile!);
+
+bool validateImage(File image) {
+  final bytes = image.readAsBytesSync().lengthInBytes;
+  final kb = bytes / 1024;
+  final mb = kb / 1024;
+  return mb > 2 ? false : true;
 }

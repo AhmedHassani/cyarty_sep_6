@@ -68,7 +68,11 @@ class RoadAssistant extends StatelessWidget {
                           width: size.width,
                           height: size.height * 0.050,
                           child: ElevatedButton(
-                            style: btnStyle,
+                            style: btnStyle.copyWith(
+                              backgroundColor: MaterialStateProperty.all(
+                                const Color(0xffffffff),
+                              ),
+                            ),
                             onPressed: () {
                               showAdaptiveActionSheet(
                                 context: context,
@@ -96,7 +100,6 @@ class RoadAssistant extends StatelessWidget {
                                     title: const Text(
                                         'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
                               );
-                            
                             },
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -188,32 +191,37 @@ class RoadAssistant extends StatelessWidget {
                                               horizontal: 6, vertical: 4),
                                           child: GestureDetector(
                                             onTap: () {
-                                                showAdaptiveActionSheet(
-                                context: context,
-                                title: const Text('Share Image'),
-                                androidBorderRadius: 30,
-                                actions: <BottomSheetAction>[
-                                  BottomSheetAction(
-                                      title: const Text(
-                                        'Gallery',
-                                        style: TextStyle(fontSize: 14),
-                                      ),
-                                      onPressed: (context) {
-                                        roadAssistantController.uploadImages();
-                                      }),
-                                  BottomSheetAction(
-                                      title: const Text(
-                                        'Take Picture',
-                                        style: TextStyle(fontSize: 14),
-                                      ),
-                                      onPressed: (context) {
-                                        roadAssistantController.uploadImages2();
-                                      }),
-                                ],
-                                cancelAction: CancelAction(
-                                    title: const Text(
-                                        'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
-                              );
+                                              showAdaptiveActionSheet(
+                                                context: context,
+                                                title:
+                                                    const Text('Share Image'),
+                                                androidBorderRadius: 30,
+                                                actions: <BottomSheetAction>[
+                                                  BottomSheetAction(
+                                                      title: const Text(
+                                                        'Gallery',
+                                                        style: TextStyle(
+                                                            fontSize: 14),
+                                                      ),
+                                                      onPressed: (context) {
+                                                        roadAssistantController
+                                                            .uploadImages();
+                                                      }),
+                                                  BottomSheetAction(
+                                                      title: const Text(
+                                                        'Take Picture',
+                                                        style: TextStyle(
+                                                            fontSize: 14),
+                                                      ),
+                                                      onPressed: (context) {
+                                                        roadAssistantController
+                                                            .uploadImages2();
+                                                      }),
+                                                ],
+                                                cancelAction: CancelAction(
+                                                    title: const Text(
+                                                        'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                                              );
                                             },
                                             child: Container(
                                               decoration: BoxDecoration(

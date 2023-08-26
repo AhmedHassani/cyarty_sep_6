@@ -90,8 +90,7 @@ class Languages extends Translations {
           'Item Status': 'حالة العنصر',
           'old': 'قديم',
           'new': 'جديد',
-          'Year From': 'من سنة',
-          'Year To': 'الى سنة',
+         
           'Settings': 'الاعدادات',
           'language_select': 'اختر اللغة',
           'Guest': 'ضيف',
@@ -105,11 +104,13 @@ class Languages extends Translations {
           'All': 'الكل',
           'Cars For Sale': 'سيارات للبيع',
           'Cars Rental': 'سيارات للايجار',
-          'Road Assistance': 'مساعدة الطريق',
+          'Road Assistance': 'خدمات الطريق',
           'Spare parts': 'قطع الغيار',
           'Workshops': 'ورش العمل',
           'Select Year': 'اختر السنة',
           'network_error': 'خطأ في الاتصال',
+          'error': 'خطأ',
+          'info': 'معلومات',
         },
         'en': {
           'Home': 'Home',
@@ -216,6 +217,8 @@ class Languages extends Translations {
           'Workshops': 'Workshops',
           'Select Year': 'Select Year',
           'network_error': 'Something went wrong',
+          'error': 'Error',
+          'info': 'Info',
         },
       };
 }

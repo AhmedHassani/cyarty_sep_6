@@ -1,12 +1,14 @@
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/config/functions.dart';
 import 'package:cyarty/config/user_type.dart';
+import 'package:cyarty/core/network_manager.dart';
 import 'package:cyarty/model/request/register_request.dart';
 import 'package:cyarty/model/request/verify_request.dart';
 import 'package:cyarty/model/response/register_response.dart';
 import 'package:cyarty/repository/register_repository.dart';
 import 'package:cyarty/views/verify/verify.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'package:otp_text_field/otp_text_field.dart';
@@ -25,10 +27,7 @@ class RegisterController extends GetxController {
   Rx<OtpFieldController> otpFieldController = OtpFieldController().obs;
   Box tokenBox = Get.find<Box>(tag: TOKEN);
   register() async {
-    Get.defaultDialog(
-      title: '',
-      content: const Center(child: CircularProgressIndicator()),
-    );
+    EasyLoading.show();
 
     String phone = phoneController.value.text;
 
@@ -44,7 +43,7 @@ class RegisterController extends GetxController {
       ),
     );
     response.fold((l) {
-      Get.back();
+      EasyLoading.dismiss();
       if (l.errors.isNotEmpty) {
         l.errors.forEach((key, value) {
           Get.snackbar(
@@ -55,8 +54,8 @@ class RegisterController extends GetxController {
         });
       }
       print(l.message);
-    }, (r) {
-      Get.back();
+    }, (r) async {
+      EasyLoading.dismiss();
       print(r.data);
       var data = r.data;
       registerResponse.value = RegisterResponse.fromMap(data['data']);
@@ -64,9 +63,11 @@ class RegisterController extends GetxController {
       tokenBox.put('register', true);
       tokenBox.put('phone', phoneController.value.text);
       tokenBox.put('password', passwordController.value.text);
-      Get.offAll(
-        () => const VerifyPage(),
-      );
+      await Network.initializeInterceptors().then((value) async {
+        Get.offAll(
+          () => const VerifyPage(),
+        );
+      });
     });
   }
 
@@ -81,6 +82,7 @@ class RegisterController extends GetxController {
     print(registerResponse.value.phone);
     response.fold((l) {
       Get.back();
+
       if (l.errors.isNotEmpty) {
         l.errors.forEach((key, value) {
           Get.snackbar(
@@ -126,7 +128,6 @@ class RegisterController extends GetxController {
         print(l.message);
       }, (r) {
         Get.back();
-        
       });
       return response.isRight();
     }

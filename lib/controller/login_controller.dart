@@ -17,6 +17,7 @@ import 'package:cyarty/views/tabs/tabs.dart';
 import 'package:cyarty/views/verify/reverify.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 
@@ -47,13 +48,7 @@ class LoginController extends GetxController {
     phone =
         phone.startsWith('0') ? phone.replaceFirst('0', '+964') : '+964$phone';
     print(phone);
-    Get.defaultDialog(
-      title: '',
-      content: const Center(child: CircularProgressIndicator()),
-    );
-
-    print('cc $phone');
-    print('cc ${passwordController.value.text}');
+    EasyLoading.show();
     final result = await loginRepository.login(
       LoginRequest(
         phone: phone,
@@ -62,9 +57,10 @@ class LoginController extends GetxController {
     );
 
     result.fold((l) {
+      EasyLoading.dismiss();
+
       isLoading.value = false;
 
-      Get.back();
       phoneController.value.clear();
       phoneResetController.value.clear();
       passwordController.value.clear();
@@ -86,13 +82,14 @@ class LoginController extends GetxController {
         );
       });
     }, (r) async {
+      EasyLoading.dismiss();
       phoneController.value.text = '';
       phoneResetController.value.clear();
       passwordController.value.clear();
       otpResetController.value.clear();
       await Network.initializeInterceptors().then((value) async {
         isLoading.value = false;
-        Get.back();
+        
         Box users = Get.find<Box>(tag: USER);
         user.value = User.fromMap(r.data['data']);
         tokenBox.put(TOKEN, user.value.token);

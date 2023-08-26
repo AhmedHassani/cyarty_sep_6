@@ -95,8 +95,7 @@ class CustomDrawer extends StatelessWidget {
                             :
                         // ignore: unrelated_type_equality_checks
                         langController.active_lang == 'ar' ? Text(
-                          '${userResult!.phone}+'.substring(1) ??
-                              '',
+                          '${userResult!.phone}+'.substring(1),
                           style: TextStyle(
 
                             fontSize: size.height * 0.012,
@@ -201,7 +200,7 @@ class CustomDrawer extends StatelessWidget {
                     onTap: () {
                       tokenBox.get(TOKEN, defaultValue: null) == null
                           ? showDialogUser()
-                          : Get.offAll(() => const EditProfile());
+                          : Get.offAll(() =>  EditProfile());
                     },
                     title: Text(
                       'Profile'.tr,
@@ -213,7 +212,7 @@ class CustomDrawer extends StatelessWidget {
                   )
                 : GestureDetector(
                     onTap: () {
-                      Get.offAll(() => const EditProfile());
+                      Get.offAll(() =>  EditProfile());
                       // EditProfile
                     },
                     child: Container(

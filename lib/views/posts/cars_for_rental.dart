@@ -279,7 +279,11 @@ class CarsOfRentalPost extends StatelessWidget {
                           width: size.width,
                           height: size.height * 0.050,
                           child: ElevatedButton(
-                            style: btnStyle,
+                            style: btnStyle.copyWith(
+                              backgroundColor: MaterialStateProperty.all(
+                                const Color(0xffffffff),
+                              ),
+                            ),
                             onPressed: () {
                               showAdaptiveActionSheet(
                                 context: context,

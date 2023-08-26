@@ -128,31 +128,31 @@ class PostsPage extends StatelessWidget {
                                                                 .images!
                                                                 .length >
                                                             1,
-                                                        replacement: Container(
-                                                          decoration:
-                                                              BoxDecoration(
-                                                            image:
-                                                                DecorationImage(
-                                                              image:
-                                                                  CachedNetworkImageProvider(
-                                                                getImage(
-                                                                  postsController
-                                                                      .posts[z]
-                                                                      .images!
-                                                                      .first
-                                                                      .imagePath!,
-                                                                ),
-                                                              ),
-                                                              colorFilter: ColorFilter.mode(
-                                                                  Colors.black
-                                                                      .withOpacity(
-                                                                          0.2),
-                                                                  BlendMode
-                                                                      .darken),
-                                                              fit: BoxFit.cover,
-                                                            ),
-                                                          ),
-                                                        ),
+                                                        replacement:
+                                                            postsController
+                                                                    .posts[z]
+                                                                    .images!
+                                                                    .isEmpty
+                                                                ? const SizedBox()
+                                                                : Container(
+                                                                    decoration:
+                                                                        BoxDecoration(
+                                                                      image:
+                                                                          DecorationImage(
+                                                                        image:
+                                                                            CachedNetworkImageProvider(
+                                                                          getImage(
+                                                                            postsController.posts[z].images!.first.imagePath!,
+                                                                          ),
+                                                                        ),
+                                                                        colorFilter: ColorFilter.mode(
+                                                                            Colors.black.withOpacity(0.2),
+                                                                            BlendMode.darken),
+                                                                        fit: BoxFit
+                                                                            .cover,
+                                                                      ),
+                                                                    ),
+                                                                  ),
                                                         child: Swiper(
                                                           layout: SwiperLayout
                                                               .DEFAULT,
@@ -197,16 +197,6 @@ class PostsPage extends StatelessWidget {
                                                                 ),
                                                               ),
                                                             );
-                                                            // return CachedNetworkImage(
-                                                            //     imageUrl:
-                                                            //   getImage(
-                                                            // postsController
-                                                            //     .posts[z]
-                                                            //     .images![a]
-                                                            //     .imagePath!,
-                                                            //     ),
-                                                            //     fit: BoxFit.cover,
-                                                            //   );
                                                           },
                                                           autoplay: false,
                                                           onIndexChanged:
@@ -231,47 +221,63 @@ class PostsPage extends StatelessWidget {
                                                         ),
                                                       ),
                                                     ),
-                                                    Padding(
-                                                      padding:
-                                                          const EdgeInsets.all(
-                                                              8.0),
-                                                      child: Align(
-                                                        alignment:
-                                                            Alignment.topRight,
-                                                        child: Container(
-                                                          height: size.height *
-                                                              0.035,
-                                                          width: postsController
-                                                                  .posts[z]
-                                                                  .price!
-                                                                  .length *
-                                                              size.width *
-                                                              0.022,
-                                                          decoration:
-                                                              BoxDecoration(
-                                                            color: Colors.white,
-                                                            borderRadius:
-                                                                BorderRadius
-                                                                    .circular(
-                                                              15,
-                                                            ),
-                                                          ),
-                                                          alignment:
-                                                              Alignment.center,
-                                                          child: Text(
-                                                            '${oCcy.format(
-                                                              double.parse(
-                                                                postsController
-                                                                    .posts[z]
-                                                                    .price!,
+                                                    Visibility(
+                                                      visible: postsController
+                                                              .posts[z].price !=
+                                                          null,
+                                                      child: Padding(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .all(8.0),
+                                                        child: Align(
+                                                          alignment: Alignment
+                                                              .topRight,
+                                                          child: Container(
+                                                            height:
+                                                                size.height *
+                                                                    0.035,
+                                                            width: postsController
+                                                                        .posts[
+                                                                            z]
+                                                                        .price !=
+                                                                    null
+                                                                ? (postsController
+                                                                            .posts[z]
+                                                                            .price
+                                                                            ?.length ??
+                                                                        0) *
+                                                                    size.width *
+                                                                    0.022
+                                                                : 0,
+                                                            decoration:
+                                                                BoxDecoration(
+                                                              color:
+                                                                  Colors.white,
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                15,
                                                               ),
-                                                            )} \$',
-                                                            style: TextStyle(
-                                                                fontSize:
-                                                                    size.height *
-                                                                        0.012,
-                                                                color: Colors
-                                                                    .green),
+                                                            ),
+                                                            alignment: Alignment
+                                                                .center,
+                                                            child: Text(
+                                                              '${oCcy.format(
+                                                                double.parse(
+                                                                  postsController
+                                                                          .posts[
+                                                                              z]
+                                                                          .price ??
+                                                                      '0',
+                                                                ),
+                                                              )} \$',
+                                                              style: TextStyle(
+                                                                  fontSize:
+                                                                      size.height *
+                                                                          0.012,
+                                                                  color: Colors
+                                                                      .green),
+                                                            ),
                                                           ),
                                                         ),
                                                       ),
@@ -405,6 +411,7 @@ class PostsPage extends StatelessWidget {
                                                                         0.025,
                                                                   ),
                                                                 ),
+                                                                const Gap(5),
                                                               ],
                                                             ),
                                                           ),

@@ -6,6 +6,7 @@ import 'package:cyarty/views/login/login.dart';
 import 'package:cyarty/views/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 class AuthController extends GetxController {
@@ -24,6 +25,9 @@ class AuthController extends GetxController {
     tokenBox.put(TYPE, null);
     tokenBox.put(ID, null);
     tokenBox.put(TOKEN, null);
+    tokenBox.delete(TYPE);
+    tokenBox.delete(ID);
+    tokenBox.delete(TOKEN);
     initializeController.user.value = LoggedUser();
     Get.offAll(() => LoginPage());
   }

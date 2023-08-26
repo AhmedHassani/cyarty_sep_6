@@ -293,7 +293,7 @@ class ProfilePage extends StatelessWidget {
                                   child: Text(
                                     'UPDATE PROFILE'.tr,
                                     style: const TextStyle(
-                                        fontSize: 16, color: Colors.black),
+                                        fontSize: 16, color: Colors.white),
                                   ),
                                 ),
                               ),

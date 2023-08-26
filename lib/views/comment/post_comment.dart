@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/model/response/post.dart';
+import 'package:flutter_swiper_plus/flutter_swiper_plus.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -126,51 +127,55 @@ class PostComment extends StatelessWidget {
                                           ),
                                           fit: BoxFit.fill,
                                         )
-                                      : CarouselSlider(
-                                          items: post.images!
-                                              .map((e) => e.imagePath == null ||
-                                                      e.imagePath!
-                                                          .contains('png') ||
-                                                      e.imagePath!
-                                                          .contains('jpg') ||
-                                                      e.imagePath!
-                                                          .contains('jpeg')
-                                                  ? Container(
-                                                      color: Colors.indigo,
-                                                      height:
-                                                          constraint.maxHeight,
-                                                      width: double.infinity,
-                                                      child: Container(
-                                                        color: Colors.black,
-                                                        child:
-                                                            CachedNetworkImage(
-                                                          imageUrl: getImage(
-                                                            e.imagePath!,
-                                                          ),
-                                                          fit: BoxFit.fill,
-                                                        ),
-                                                      ))
-                                                  : SizedBox(
-                                                      width: size.width,
-                                                      child: Image.asset(
-                                                        'assets/images/car_parts.png',
-                                                        fit: BoxFit.cover,
-                                                        width: size.width,
-                                                      ),
-                                                    ))
-                                              .toList(),
-                                          options: CarouselOptions(
-                                            viewportFraction: 1.0,
-                                            enlargeCenterPage: false,
-                                            autoPlay: true,
-                                            disableCenter: true,
+                                      : Swiper(
+                                          layout: SwiperLayout.DEFAULT,
+                                          itemWidth: context.width,
+                                          itemCount: post.images!.length,
+                                          physics:
+                                              const BouncingScrollPhysics(),
+                                          itemBuilder:
+                                              (BuildContext context, int a) {
+                                            return Container(
+                                              decoration: BoxDecoration(
+                                                image: DecorationImage(
+                                                  image:
+                                                      CachedNetworkImageProvider(
+                                                    getImage(
+                                                      post.images![a]
+                                                          .imagePath!,
+                                                    ),
+                                                  ),
+                                                  colorFilter: ColorFilter.mode(
+                                                      Colors.black
+                                                          .withOpacity(0.2),
+                                                      BlendMode.darken),
+                                                  fit: BoxFit.cover,
+                                                ),
+                                              ),
+                                            );
+                                            // return CachedNetworkImage(
+                                            //     imageUrl:
+                                            //   getImage(
+                                            // postsController
+                                            //     .posts[z]
+                                            //     .images![a]
+                                            //     .imagePath!,
+                                            //     ),
+                                            //     fit: BoxFit.cover,
+                                            //   );
+                                          },
+                                          autoplay: false,
+                                          onIndexChanged: (value) {
+                                            print(value);
+                                          },
+                                          loop: true,
+                                          pagination: const SwiperPagination(
+                                              builder: SwiperPagination.rect),
+                                          index: 2,
+                                          control: SwiperControl(
+                                            key: Key(post.id!.toString()),
                                           ),
                                         ),
-                                ),
-                                Container(
-                                  color: Colors.black.withOpacity(
-                                    0.2,
-                                  ),
                                 ),
                                 Padding(
                                   padding: const EdgeInsets.all(8.0),
@@ -178,7 +183,7 @@ class PostComment extends StatelessWidget {
                                     alignment: Alignment.topRight,
                                     child: Container(
                                       height: size.height * 0.03,
-                                      width: post.price!.length *
+                                      width: (post.price?.length ?? 0) *
                                           size.width *
                                           0.024,
                                       padding: const EdgeInsets.all(7),
@@ -192,7 +197,7 @@ class PostComment extends StatelessWidget {
                                       child: Text(
                                         '${oCcy.format(
                                           double.parse(
-                                            post.price!,
+                                            post.price ?? '0',
                                           ),
                                         )} \$',
                                         style: TextStyle(

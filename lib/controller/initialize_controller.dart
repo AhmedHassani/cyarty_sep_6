@@ -26,6 +26,7 @@ class InitializeController extends GetxController {
         }, (r) {
           print(r);
           user.value = LoggedUser.fromMap(r.data['data']);
+          
         });
       }
     }

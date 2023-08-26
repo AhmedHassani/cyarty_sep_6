@@ -331,7 +331,11 @@ class SpareParts extends StatelessWidget {
                             width: size.width,
                             height: size.height * 0.050,
                             child: ElevatedButton(
-                              style: btnStyle,
+                              style: btnStyle.copyWith(
+                                backgroundColor: MaterialStateProperty.all(
+                                  const Color(0xffffffff),
+                                ),
+                              ),
                               onPressed: () {
                                 showAdaptiveActionSheet(
                                   context: context,
@@ -411,37 +415,39 @@ class SpareParts extends StatelessWidget {
                                                   ),
                                                 ),
                                                 Align(
-                                                alignment: Alignment.topRight,
-                                                child: Padding(
-                                                  padding:
-                                                      const EdgeInsets.all(8.0),
-                                                  child: GestureDetector(
-                                                    onTap: () {
-                                                      QuickAlert.show(
-                                                        context: context,
-                                                        type: QuickAlertType
-                                                            .confirm,
-                                                        text: 'delete_img'.tr,
-                                                        confirmBtnText:
-                                                            'yes'.tr,
-                                                        cancelBtnText: 'no'.tr,
-                                                        confirmBtnColor:
-                                                            Colors.green,
-                                                        onConfirmBtnTap: () {
-                                                          sparePartController
-                                                              .removeImage(
-                                                                  index);
-                                                        },
-                                                      );
-                                                    },
-                                                    child: const Icon(
-                                                      Icons.delete,
-                                                      size: 24,
-                                                      color: Colors.redAccent,
+                                                  alignment: Alignment.topRight,
+                                                  child: Padding(
+                                                    padding:
+                                                        const EdgeInsets.all(
+                                                            8.0),
+                                                    child: GestureDetector(
+                                                      onTap: () {
+                                                        QuickAlert.show(
+                                                          context: context,
+                                                          type: QuickAlertType
+                                                              .confirm,
+                                                          text: 'delete_img'.tr,
+                                                          confirmBtnText:
+                                                              'yes'.tr,
+                                                          cancelBtnText:
+                                                              'no'.tr,
+                                                          confirmBtnColor:
+                                                              Colors.green,
+                                                          onConfirmBtnTap: () {
+                                                            sparePartController
+                                                                .removeImage(
+                                                                    index);
+                                                          },
+                                                        );
+                                                      },
+                                                      child: const Icon(
+                                                        Icons.delete,
+                                                        size: 24,
+                                                        color: Colors.redAccent,
+                                                      ),
                                                     ),
                                                   ),
-                                                ),
-                                              )
+                                                )
                                               ],
                                             ),
                                           )

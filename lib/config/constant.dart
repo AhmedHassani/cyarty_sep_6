@@ -1,3 +1,4 @@
+import 'package:alice/alice.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_phone_direct_caller/flutter_phone_direct_caller.dart';
 import 'package:intl/intl.dart';
@@ -16,10 +17,13 @@ var outline = const OutlineInputBorder(
     color: Colors.grey,
   ), //<-- SEE HERE
 );
+Alice alice = Alice(
+
+);
 
 final btnStyle = ElevatedButton.styleFrom(
   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-  backgroundColor: Colors.white,
+  backgroundColor: Colors.black,
 );
 
 const TOKEN = 'token';

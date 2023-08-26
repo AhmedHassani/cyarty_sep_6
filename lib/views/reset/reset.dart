@@ -39,7 +39,7 @@ class ResetPasswordPage extends StatelessWidget {
                     const Gap(15),
                     Text(
                       'FORGOT \nPASSWORD'.tr,
-                      style: const TextStyle(fontSize: 44, color: Colors.white),
+                      style: const TextStyle(fontSize: 44, color: Colors.black),
                     ),
                     const Gap(35),
                     TextFormField(
@@ -132,7 +132,7 @@ class ResetPasswordPage extends StatelessWidget {
                           'VERIFY'.tr,
                           style: const TextStyle(
                             fontSize: 16,
-                            color: Colors.black,
+                            color: Colors.white,
                           ),
                         ),
                       ),

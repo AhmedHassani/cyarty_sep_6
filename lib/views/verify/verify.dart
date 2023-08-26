@@ -150,7 +150,7 @@ class _VerifyPageState extends State<VerifyPage> {
                           : null,
                       child: const Text(
                         'Verify',
-                        style: TextStyle(fontSize: 16, color: Colors.black),
+                        style: TextStyle(fontSize: 16, color: Colors.white),
                       ),
                     ),
                   ),

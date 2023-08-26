@@ -6,6 +6,12 @@ import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 
 class ProfileRepository {
+
+
+
+
+
+  
   Future<Either<Failure, Response>> fetchFields() async {
     try {
       final response = await Network.dio.get('service-types');

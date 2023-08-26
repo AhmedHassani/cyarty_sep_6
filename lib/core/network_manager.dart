@@ -9,13 +9,13 @@ import 'package:hive_flutter/hive_flutter.dart';
 class Network {
   static final dio = Dio(
     BaseOptions(
-      baseUrl: 'http://cyarty.com/api/v1/',
+      baseUrl: 'https://cyarty.com/api/v1/',
       receiveDataWhenStatusError: true,
     ),
   );
 
   static Future<void> initializeInterceptors() async {
-    // dio.interceptors.add(alice.getDioInterceptor());
+    dio.interceptors.add(alice.getDioInterceptor());
     dio.interceptors.add(InterceptorsWrapper(
       onRequest: (request, handler) async {
         Box tokenBox = Get.find<Box>(tag: TOKEN);
@@ -43,7 +43,6 @@ class Network {
         return handler.next(response); // continue
       },
       onError: (error, handler) {
-
         showError('network_error'.tr);
         return handler.next(error); //continue
       },
