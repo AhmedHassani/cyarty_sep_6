@@ -522,25 +522,39 @@ class SpareParts extends StatelessWidget {
                             onPressed: () {
                               if (_formKey.currentState!.validate()) {
                                 if (_desc.text.isEmpty) {
-                                  showError('err_description'.tr);
+                                  showError(
+                                      context: context,
+                                      message: 'err_description'.tr);
                                 } else if (_price.text.isEmpty) {
-                                  showError('err_price'.tr);
+                                  showError(
+                                      context: context,
+                                      message: 'err_price'.tr);
                                 } else if (sparePartController
                                         .activeBrand.value.id ==
                                     null) {
-                                  showError('select brand'.tr);
+                                  showError(
+                                      context: context,
+                                      message: 'select brand'.tr);
                                 } else if (sparePartController
                                         .activeModel.value.id ==
                                     null) {
-                                  showError('select model'.tr);
+                                  showError(
+                                      context: context,
+                                      message: 'select model'.tr);
                                 } else if (sparePartController
                                     .selectedYearString.isEmpty) {
-                                  showError('check input'.tr);
+                                  showError(
+                                      context: context,
+                                      message: 'check input'.tr);
                                 } else if (sparePartController
                                     .selectedToYearString.isEmpty) {
-                                  showError('check input'.tr);
+                                  showError(
+                                      context: context,
+                                      message: 'check input'.tr);
                                 } else if (sparePartController.files.isEmpty) {
-                                  showError('image_upload_err'.tr);
+                                  showError(
+                                      context: context,
+                                      message: 'image_upload_err'.tr);
                                 } else {
                                   sparePartController.postData(
                                     _desc.text,

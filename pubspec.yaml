@@ -48,7 +48,9 @@ dependencies:
   hive_generator: ^2.0.0
 
   # localizations
-  intl: ^0.18.1
+  flutter_localizations:
+    sdk: flutter
+  intl: any
 
   # utils
   url_launcher: ^6.1.11
@@ -68,6 +70,7 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  generate: true
 
   assets:
     - assets/images/

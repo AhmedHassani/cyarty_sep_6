@@ -41,7 +41,7 @@ class Network {
         return handler.next(response); // continue
       },
       onError: (error, handler) {
-        showError('network_error'.tr);
+        showError(context: context, message: 'network_error'.tr);
         return handler.next(error); //continue
       },
     ));

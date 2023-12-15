@@ -93,7 +93,7 @@ class ProfileController extends GetxController {
 
   updateActive(int index) {
     if (index == 2) {
-      showError('شلونة الحجي');
+      showError(context: context, message: 'شلونة الحجي');
     }
   }
 
@@ -146,7 +146,7 @@ class ProfileController extends GetxController {
     result.fold((l) {
       Get.back();
 
-      showError(l.message);
+      showError(context: context, message: l.message);
       if (l.errors.isNotEmpty) {
         l.errors.forEach((key, value) {
           Get.snackbar(

@@ -90,7 +90,8 @@ class RoomChatController extends GetxController {
       XFile? imageSource =
           await ImagePicker().pickImage(source: ImageSource.gallery);
       image.value = File(imageSource!.path);
-      showSuccess('تم اضافه الصورة ب امكانك ارسالها الان');
+      showSuccess(
+          context: context, message: 'تم اضافه الصورة ب امكانك ارسالها الان');
     } on PlatformException catch (e) {
       print('Failed to pick image: $e');
     }
@@ -101,7 +102,8 @@ class RoomChatController extends GetxController {
       XFile? imageSource =
           await ImagePicker().pickImage(source: ImageSource.camera);
       image.value = File(imageSource!.path);
-      showSuccess('تم اضافه الصورة ب امكانك ارسالها الان');
+      showSuccess(
+          context: context, message: 'تم اضافه الصورة ب امكانك ارسالها الان');
     } on PlatformException catch (e) {
       print('Failed to pick image: $e');
     }

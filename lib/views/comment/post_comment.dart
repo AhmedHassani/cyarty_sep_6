@@ -381,7 +381,7 @@ class _PostCommentState extends State<PostComment> {
             //             commentController.text, post.id!);
             //         if (result) {
             //           commentController.text = '';
-            //           showSuccess('تم اضافة التعليق بنجاح');
+            //           showSuccess(context: context, message: 'تم اضافة التعليق بنجاح');
             //         }
             //       }
             //     },

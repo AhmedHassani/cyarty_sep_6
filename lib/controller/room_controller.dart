@@ -19,7 +19,7 @@ class RoomController extends GetxController {
     result.fold((l) {}, (r) {
       rooms.removeAt(index);
       Get.back();
-      showSuccess('تم حذف الدردشة بنجاح');
+      showSuccess(context: context, message: 'تم حذف الدردشة بنجاح');
     });
   }
 

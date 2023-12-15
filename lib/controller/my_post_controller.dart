@@ -46,7 +46,7 @@ class MyPostsController extends GetxController {
 
       posts.remove(posts.firstWhere((element) => element.id == index));
       Get.back();
-      showSuccess('تم حذف المنشور بنجاح');
+      showSuccess(context: context, message: 'تم حذف المنشور بنجاح');
     });
   }
 }

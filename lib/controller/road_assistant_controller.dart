@@ -31,7 +31,7 @@ class RoadAssistantController extends GetxController {
       if (files.length > 4) {
         Get.back();
 
-        showError('لا يمكنك اختيار اكثر من 4 صور');
+        showError(context: context, message: 'لا يمكنك اختيار اكثر من 4 صور');
       } else {
         File image = File(element!.path);
         final filePath = image.absolute.path;
@@ -55,7 +55,7 @@ class RoadAssistantController extends GetxController {
     if (images.length > 4 ||
         files.length > 4 ||
         files.length + images.length > 4) {
-      showError('لا يمكنك اختيار اكثر من 4 صور');
+      showError(context: context, message: 'لا يمكنك اختيار اكثر من 4 صور');
     } else {
       for (var element in images) {
         File image = File(element.path);
@@ -84,7 +84,7 @@ class RoadAssistantController extends GetxController {
   postData(String content, int price) async {
     sending.value = true;
     if (files.isEmpty) {
-      showError('ارفق صورة واحدة على الاقل');
+      showError(context: context, message: 'ارفق صورة واحدة على الاقل');
       sending.value = false;
     } else {
       final result =
@@ -92,10 +92,10 @@ class RoadAssistantController extends GetxController {
 
       result.fold((l) {
         sending.value = false;
-        showError(l.message);
+        showError(context: context, message: l.message);
       }, (r) {
         sending.value = false;
-        showSuccess('تم اضافة المنشور بنجاح ');
+        showSuccess(context: context, message: 'تم اضافة المنشور بنجاح ');
         Get.offAll(() => const TapsPage());
       });
     }

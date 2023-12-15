@@ -30,14 +30,16 @@ class VerifyController extends GetxController {
       print(l.message);
     }, (r) {
       Get.back();
-      showSuccess('تم اعادة ارسال الرمز');
+      showSuccess(context: context, message: 'تم اعادة ارسال الرمز');
     });
     return response.isRight();
   }
 
   Future<bool> verify(String phone) async {
     if (otpController.value.text.length < 6) {
-      showError('يجب ان يتكون رمز التفعيل من ٦ احرف او ارقام');
+      showError(
+          context: context,
+          message: 'يجب ان يتكون رمز التفعيل من ٦ احرف او ارقام');
       return false;
     } else {
       Get.defaultDialog(

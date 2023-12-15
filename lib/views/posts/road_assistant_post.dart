@@ -262,7 +262,9 @@ class RoadAssistant extends StatelessWidget {
                           ),
                           onPressed: () {
                             if (roadAssistantController.files.isEmpty) {
-                              showError('image_upload_err'.tr);
+                              showError(
+                                  context: context,
+                                  message: 'image_upload_err'.tr);
                             } else {
                               roadAssistantController.postData(
                                   _desc.text, int.parse(_price.text));

@@ -424,22 +424,29 @@ class CarForSalePost extends StatelessWidget {
                           ),
                           onPressed: () {
                             if (desc.text.isEmpty) {
-                              showError('err_description'.tr);
+                              showError(
+                                  context: context,
+                                  message: 'err_description'.tr);
                             } else if (price.text.isEmpty) {
-                              showError('err_price'.tr);
+                              showError(
+                                  context: context, message: 'err_price'.tr);
                             } else if (carForSaleController
                                     .activeBrand.value.id ==
                                 null) {
-                              showError('select brand'.tr);
+                              showError(
+                                  context: context, message: 'select brand'.tr);
                             } else if (carForSaleController
                                     .activeModel.value.id ==
                                 null) {
-                              showError('select model'.tr);
+                              showError(
+                                  context: context, message: 'select model'.tr);
                             } else if (carForSaleController
                                 .selectedYearString.isEmpty) {
-                              showError('check input'.tr);
+                              showError(
+                                  context: context, message: 'check input'.tr);
                             } else if (distance.text.isEmpty) {
-                              showError('check input'.tr);
+                              showError(
+                                  context: context, message: 'check input'.tr);
                             } else {
                               carForSaleController.postData(
                                   desc.text,

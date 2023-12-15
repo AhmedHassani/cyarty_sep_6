@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:cyarty/config/constant.dart';
+import 'package:cyarty/l10n/extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -8,9 +9,12 @@ import 'package:unique_identifier/unique_identifier.dart';
 
 import '../views/login/login.dart';
 
-showError(String message) {
+void showError({
+  required BuildContext context,
+  required String message,
+}) {
   Get.snackbar(
-    'error'.tr,
+    context.l10n.error,
     message,
     snackPosition: SnackPosition.BOTTOM,
   );
@@ -26,9 +30,12 @@ Future<void> initUniqueIdentifierState() async {
   }
 }
 
-showSuccess(String message) {
+void showSuccess({
+  required BuildContext context,
+  required String message,
+}) {
   Get.snackbar(
-    'info'.tr,
+    context.l10n.info,
     message,
     backgroundColor: Colors.green,
     colorText: Colors.white,
@@ -111,5 +118,5 @@ bool validateImage(File image) {
   final bytes = image.readAsBytesSync().lengthInBytes;
   final kb = bytes / 1024;
   final mb = kb / 1024;
-  return mb > 2 ? false : true;
+  return mb > 2;
 }

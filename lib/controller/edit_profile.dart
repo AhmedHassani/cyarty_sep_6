@@ -151,7 +151,7 @@ class EditProfileController extends GetxController {
 
   updateActive(int index) {
     if (index == 2) {
-      showError('شلونة الحجي');
+      showError(context: context, message: 'شلونة الحجي');
     }
   }
 
@@ -171,7 +171,7 @@ class EditProfileController extends GetxController {
       if (files.length < 4) {
         files.add(File(image!.path));
       } else {
-        showError('لا يمكنك اختيار اكثر من 4 صور');
+        showError(context: context, message: 'لا يمكنك اختيار اكثر من 4 صور');
       }
       Get.back();
     } on PlatformException catch (e) {
@@ -184,7 +184,7 @@ class EditProfileController extends GetxController {
       if (files.length < 4) {
         files.add(File(element.path));
       } else {
-        showError('لا يمكنك اختيار اكثر من 4 صور');
+        showError(context: context, message: 'لا يمكنك اختيار اكثر من 4 صور');
       }
     }
     return files;
@@ -192,17 +192,17 @@ class EditProfileController extends GetxController {
 
   updateProfile() async {
     if (fullNameController.value.text.length < 5) {
-      showError('يرجى ادخال الاسم بصورة كاملة');
+      showError(context: context, message: 'يرجى ادخال الاسم بصورة كاملة');
     } else if (phoneController.value.text.length < 10) {
-      showError('يرجى التئكد من صحة رقم الهاتف ');
+      showError(context: context, message: 'يرجى التئكد من صحة رقم الهاتف ');
     } else if (activeServiceType.value == 0) {
-      showError('يرجى اختيار نوع الخدمة');
+      showError(context: context, message: 'يرجى اختيار نوع الخدمة');
     } else if (serviceController.value.text.length < 5) {
-      showError('يرجى التئكد من صحة اسم الخدمة');
+      showError(context: context, message: 'يرجى التئكد من صحة اسم الخدمة');
     } else if (activeServiceGovernorate.value == 0) {
-      showError('يرجى اختيار المحافظة');
+      showError(context: context, message: 'يرجى اختيار المحافظة');
     } else if (activeServiceCity.value == 0) {
-      showError('يرجى اختيار المدينة ');
+      showError(context: context, message: 'يرجى اختيار المدينة ');
     } else if (index.value == 0) {
       index.value++;
     }
@@ -217,7 +217,7 @@ class EditProfileController extends GetxController {
       images.removeAt(index);
 
       Get.back();
-      showSuccess('تم حذف الصورة بنجاح!');
+      showSuccess(context: context, message: 'تم حذف الصورة بنجاح!');
     });
   }
 

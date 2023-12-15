@@ -1,16 +1,19 @@
 import 'dart:io';
 
 import 'package:cyarty/config/functions.dart';
+import 'package:cyarty/controller/controller_shared.dart';
+import 'package:cyarty/l10n/l10n.dart';
 import 'package:cyarty/model/response/brand.dart';
 import 'package:cyarty/repository/brand_repository.dart';
 import 'package:cyarty/repository/post_repository.dart';
 import 'package:cyarty/views/tabs/tabs.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_native_image/flutter_native_image.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
-class CarForSaleController extends GetxController {
+class CarForSaleController extends GetxController with ControllerSharedMixin {
   RxList<File> files = <File>[].obs;
 
   RxList<Brand> brands = <Brand>[].obs;
@@ -51,66 +54,27 @@ class CarForSaleController extends GetxController {
     activeModel.value = model!;
   }
 
-  Future uploadImages() async {
+  Future uploadImages(BuildContext context) async {
     try {
       List<XFile> images = await ImagePicker().pickMultiImage();
       Get.back();
-      selectedFiles(images);
+      selectedFiles(context, images);
     } on PlatformException catch (e) {
       print('Failed to pick image: $e');
       Get.back();
     }
   }
 
-  Future uploadImages2() async {
-    try {
-      XFile? element =
-          await ImagePicker().pickImage(source: ImageSource.camera);
-
-      if (files.length > 4) {
-        Get.back();
-
-        showError('لا يمكنك اختيار اكثر من 4 صور');
-      } else {
-        File image = File(element!.path);
-        final filePath = image.absolute.path;
-        // Create output file path
-        // eg:- "Volume/VM/abcd_out.jpeg"
-
-        File compressedFile = await FlutterNativeImage.compressImage(
-          filePath,
-          quality: 80,
-        );
-        files.add(compressedFile);
-        Get.back();
-      }
-    } on PlatformException catch (e) {
-      print('Failed to pick image: $e');
-      Get.back();
-    }
+  Future<void> uploadImages2(BuildContext context) {
+    return uploadImagesBase(context: context, files: files);
   }
 
-  Future<List<File>> selectedFiles(List<XFile> images) async {
-    if (images.length > 4 ||
-        files.length > 4 ||
-        files.length + images.length > 4) {
-      showError('لا يمكنك اختيار اكثر من 4 صور');
-    } else {
-      for (var element in images) {
-        File image = File(element.path);
-        final filePath = image.absolute.path;
-
-        File compressedFile = await FlutterNativeImage.compressImage(
-          filePath,
-          quality: 80,
-        );
-        files.add(compressedFile);
-      }
-    }
-    return files;
+  Future<List<File>> selectedFiles(BuildContext context, List<XFile> images) {
+    return selectedFilesBase(context, images, files);
   }
 
   postData(
+    BuildContext context,
     String content,
     int price,
     int year,
@@ -119,7 +83,10 @@ class CarForSaleController extends GetxController {
   ) async {
     sending.value = true;
     if (files.isEmpty) {
-      showError('ارفق صورة واحدة على الاقل');
+      showError(
+        context: context,
+        message: context.l10n.uploadOneImageValidation,
+      );
       sending.value = false;
     } else {
       final result = await postRepository.postCarForSale(
@@ -133,11 +100,14 @@ class CarForSaleController extends GetxController {
           files);
       result.fold((l) {
         sending.value = false;
-        showError(l.message);
+        showError(context: context, message: l.message);
       }, (r) {
         sending.value = false;
         print(r);
-        showSuccess('تم اضافة المنشور بنجاح ');
+        showSuccess(
+          context: context,
+          message: context.l10n.postAddedSuccessfully,
+        );
         Get.offAll(() => const TapsPage());
       });
     }

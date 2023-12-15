@@ -79,7 +79,7 @@ class SparePartController extends GetxController {
       if (files.length > 4) {
         Get.back();
 
-        showError('لا يمكنك اختيار اكثر من 4 صور');
+        showError(context: context, message: 'لا يمكنك اختيار اكثر من 4 صور');
       } else {
         File image = File(element!.path);
         final filePath = image.absolute.path;
@@ -103,7 +103,7 @@ class SparePartController extends GetxController {
     if (images.length > 4 ||
         files.length > 4 ||
         files.length + images.length > 4) {
-      showError('لا يمكنك اختيار اكثر من 4 صور');
+      showError(context: context, message: 'لا يمكنك اختيار اكثر من 4 صور');
     } else {
       for (var element in images) {
         File image = File(element.path);
@@ -139,7 +139,7 @@ class SparePartController extends GetxController {
 
     if (files.isEmpty) {
       sending.value = false;
-      showError('ارفق صورة واحدة على الاقل');
+      showError(context: context, message: 'ارفق صورة واحدة على الاقل');
     } else {
       final result = await postRepository.postSparePart(
           content,
@@ -153,10 +153,10 @@ class SparePartController extends GetxController {
       result.fold((l) {
         sending.value = false;
         print(l);
-        showError(l.message);
+        showError(context: context, message: l.message);
       }, (r) {
         sending.value = false;
-        showSuccess('تم اضافة المنشور بنجاح ');
+        showSuccess(context: context, message: 'تم اضافة المنشور بنجاح ');
         Get.offAll(() => const TapsPage());
       });
     }

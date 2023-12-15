@@ -268,33 +268,46 @@ class _ProfilePageState extends State<ProfilePage> {
                                             .length <
                                         5) {
                                       showError(
-                                          'full name should not be empty'.tr);
+                                          context: context,
+                                          message:
+                                              'full name should not be empty'
+                                                  .tr);
                                     } else if (profileController
                                             .phoneController.value.text.length <
                                         10) {
                                       showError(
-                                          'phone number should be at least 10 number'
-                                              .tr);
+                                          context: context,
+                                          message:
+                                              'phone number should be at least 10 number'
+                                                  .tr);
                                     } else if (profileController
                                             .activeServiceType.value ==
                                         0) {
-                                      showError('select service type'.tr);
+                                      showError(
+                                          context: context,
+                                          message: 'select service type'.tr);
                                     } else if (profileController
                                             .activeServiceGovernante.value ==
                                         0) {
-                                      showError('select Governante'.tr);
+                                      showError(
+                                          context: context,
+                                          message: 'select Governante'.tr);
                                     } else if (profileController
                                             .activeServiceCity.value ==
                                         0) {
                                       // City
-                                      showError('select City'.tr);
+                                      showError(
+                                          context: context,
+                                          message: 'select City'.tr);
                                     } else if (profileController
                                             .serviceController
                                             .value
                                             .text
                                             .length <
                                         5) {
-                                      showError('service_name'.tr);
+                                      showError(
+                                          context: context,
+                                          message: 'service_name'.tr);
                                     } else {
                                       profileController.updateActive(
                                           profileController.active.value++);

@@ -255,7 +255,9 @@ class _WorkshopPostPageState extends State<WorkshopPostPage> {
                           ),
                           onPressed: () {
                             if (workshopController.files.isEmpty) {
-                              showError('image_upload_err'.tr);
+                              showError(
+                                  context: context,
+                                  message: 'image_upload_err'.tr);
                             } else {
                               workshopController.postData(desc.text);
                             }

@@ -476,24 +476,35 @@ class CarsOfRentalPost extends StatelessWidget {
                             onPressed: () {
                               if (desc.text.isEmpty) {
                                 // err_description
-                                showError('err_description'.tr);
+                                showError(
+                                    context: context,
+                                    message: 'err_description'.tr);
                               } else if (price.text.isEmpty) {
                                 // err_price
-                                showError('err_price'.tr);
+                                showError(
+                                    context: context, message: 'err_price'.tr);
                               } else if (carsForRentalController
                                       .activeBrand.value.id ==
                                   null) {
-                                showError('select brand'.tr);
+                                showError(
+                                    context: context,
+                                    message: 'select brand'.tr);
                               } else if (carsForRentalController
                                       .activeModel.value.id ==
                                   null) {
-                                showError('select model'.tr);
+                                showError(
+                                    context: context,
+                                    message: 'select model'.tr);
                               } else if (carsForRentalController
                                   .per.value.isEmpty) {
-                                showError('check input'.tr);
+                                showError(
+                                    context: context,
+                                    message: 'check input'.tr);
                               } else if (carsForRentalController
                                   .files.isEmpty) {
-                                showError('image_upload_err'.tr);
+                                showError(
+                                    context: context,
+                                    message: 'image_upload_err'.tr);
                               } else {
                                 carsForRentalController.postData(
                                     desc.text,

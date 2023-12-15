@@ -295,7 +295,7 @@ class LoginController extends GetxController {
     result.fold((l) {
       Get.back();
 
-      showError(l.message);
+      showError(context: context, message: l.message);
     }, (r) {
       Get.back();
 

@@ -163,7 +163,9 @@ class _CommentsPageState extends State<CommentsPage> {
                                                   .then((value) =>
                                                       _commentController.text =
                                                           '')
-                                              : showError('comment_empty'.tr);
+                                              : showError(
+                                                  context: context,
+                                                  message: 'comment_empty'.tr);
                                     },
                                   ),
                                 ),

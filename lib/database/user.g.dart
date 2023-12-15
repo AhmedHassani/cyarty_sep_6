@@ -22,7 +22,7 @@ class UserResultAdapter extends TypeAdapter<UserResult> {
       type: fields[2] as String,
       phone: fields[4] as String,
       token: fields[3] as String,
-      service_type: fields[5] as String,
+      serviceType: fields[5] as String,
     );
   }
 
@@ -41,7 +41,7 @@ class UserResultAdapter extends TypeAdapter<UserResult> {
       ..writeByte(4)
       ..write(obj.phone)
       ..writeByte(5)
-      ..write(obj.service_type);
+      ..write(obj.serviceType);
   }
 
   @override
