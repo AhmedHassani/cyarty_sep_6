@@ -5,9 +5,7 @@ import "package:cyarty/views/comment/comments.dart";
 import "package:cyarty/views/widgets/custom_drawer.dart";
 import "package:cyarty/views/widgets/top_bar.dart";
 import "package:flutter/material.dart";
-
 import "package:get/get.dart";
-import "package:intl/intl.dart";
 
 class NewsPage extends StatelessWidget {
   const NewsPage({super.key});

@@ -1,7 +1,6 @@
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/config/functions.dart";
 import "package:cyarty/config/user_type.dart";
-import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/model/request/register_request.dart";
 import "package:cyarty/model/request/verify_request.dart";
 import "package:cyarty/model/response/register_response.dart";
@@ -61,11 +60,8 @@ class RegisterController extends GetxController {
       tokenBox.put("register", true);
       tokenBox.put("phone", phoneController.value.text);
       tokenBox.put("password", passwordController.value.text);
-      await Network.initializeInterceptors().then((value) async {
-        Get.offAll(
-          () => const VerifyPage(),
-        );
-      });
+
+      Get.offAll(VerifyPage.new);
     });
   }
 

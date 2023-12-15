@@ -3,7 +3,6 @@ import "package:cyarty/config/functions.dart";
 import "package:cyarty/controller/auth_controller.dart";
 import "package:cyarty/controller/initialize_controller.dart";
 import "package:cyarty/controller/login_controller.dart";
-import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/database/user.dart";
 import "package:firebase_core/firebase_core.dart";
 import "package:firebase_messaging/firebase_messaging.dart";
@@ -60,8 +59,6 @@ class InitApp {
     Get.put<Box>(tokenBox, tag: tokenTag);
     Get.put<Box>(userBox, tag: userTag);
     await Hive.openBox("persons");
-
-    Network.initializeInterceptors();
 
     LoginController loginController = LoginController();
 

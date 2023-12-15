@@ -4,14 +4,14 @@ import "package:get/get.dart";
 import "package:hive_flutter/hive_flutter.dart";
 
 class Network {
-  static final Dio dio = Dio(
-    BaseOptions(
-      baseUrl: "https://cyarty.com/api/v1/",
-      receiveDataWhenStatusError: true,
-    ),
-  );
+  static Dio get dio {
+    final dio = Dio(
+      BaseOptions(
+        baseUrl: "https://cyarty.com/api/v1/",
+        receiveDataWhenStatusError: true,
+      ),
+    );
 
-  static Future<void> initializeInterceptors() async {
     dio.interceptors.add(alice.getDioInterceptor());
     dio.interceptors.add(
       InterceptorsWrapper(
@@ -44,5 +44,7 @@ class Network {
         },
       ),
     );
+
+    return dio;
   }
 }

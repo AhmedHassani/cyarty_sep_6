@@ -7,7 +7,7 @@ import "package:flutter/services.dart";
 import "package:get/get.dart";
 import "package:unique_identifier/unique_identifier.dart";
 
-import '../views/login/login_page.dart';
+import "../views/login/login_page.dart";
 
 void showError({
   required BuildContext context,

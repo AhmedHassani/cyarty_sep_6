@@ -1,6 +1,5 @@
-import 'package:cyarty/views/login/login_page.dart';
+import "package:cyarty/views/login/login_page.dart";
 import "package:flutter/material.dart";
-
 import "package:get/get.dart";
 
 class HomePage extends StatelessWidget {
@@ -55,9 +54,10 @@ class HomePage extends StatelessWidget {
                   child: Text(
                     "GET STARTED".tr,
                     style: const TextStyle(
-                        fontSize: 18,
-                        color: Colors.black,
-                        fontWeight: FontWeight.normal,),
+                      fontSize: 18,
+                      color: Colors.black,
+                      fontWeight: FontWeight.normal,
+                    ),
                   ),
                 ),
               ),

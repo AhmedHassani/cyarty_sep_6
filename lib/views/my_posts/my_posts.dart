@@ -10,7 +10,6 @@ import "package:cyarty/views/widgets/custom_drawer.dart";
 import "package:cyarty/views/widgets/top_bar.dart";
 import "package:flutter/material.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
-
 import "package:get/get.dart";
 
 class MyPosts extends StatelessWidget {
@@ -156,7 +155,8 @@ class MyPosts extends StatelessWidget {
                                                   Padding(
                                                     padding:
                                                         const EdgeInsets.all(
-                                                            8.0),
+                                                      8.0,
+                                                    ),
                                                     child: Align(
                                                       alignment:
                                                           Alignment.topRight,
@@ -197,7 +197,8 @@ class MyPosts extends StatelessWidget {
                                                   Padding(
                                                     padding:
                                                         const EdgeInsets.all(
-                                                            16.0),
+                                                      16.0,
+                                                    ),
                                                     child: Align(
                                                       alignment: Alignment
                                                           .bottomCenter,
