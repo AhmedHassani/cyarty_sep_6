@@ -5,59 +5,62 @@ import "package:flutter/material.dart";
 import "package:get/get.dart";
 import "package:hive_flutter/hive_flutter.dart";
 
+class Authenticator extends Interceptor {
+  @override
+  Future<void> onRequest(
+    RequestOptions options,
+    RequestInterceptorHandler handler,
+  ) async {
+    final tokenBox = Get.find<Box>(tag: tokenTag);
+    final settingBox = Get.find<Box>(tag: settingsTag);
+
+    final token = tokenBox.get(tokenTag);
+
+    if (token != null) {
+      options.headers["Authorization"] = "Bearer $token";
+    }
+
+    options.headers.addAll({
+      "Accept": "application/json",
+      "Accept-Language": settingBox.get("lang", defaultValue: "en"),
+      "Content-Type": "application/json",
+      "Connection": "keep-alive",
+      "CY-API-Key": "zO7bIz1PJeqqq74W6XPSDzuADQZtLU3X",
+    });
+
+    return handler.next(options);
+  }
+}
+
 class Network {
   static Dio get dio {
     final dio = Dio(
       BaseOptions(
         baseUrl: "https://cyarty.com/api/v1/",
-        receiveDataWhenStatusError: true,
-        sendTimeout: const Duration(minutes: 1),
-        receiveTimeout: const Duration(minutes: 1),
-        connectTimeout: const Duration(minutes: 1),
+        // receiveDataWhenStatusError: true,
+        sendTimeout: const Duration(seconds: 20),
+        receiveTimeout: const Duration(seconds: 20),
+        connectTimeout: const Duration(seconds: 20),
       ),
     );
 
-    dio.interceptors.add(alice.getDioInterceptor());
+    // dio.interceptors.add(alice.getDioInterceptor());
     dio.interceptors.add(
       AwesomeDioInterceptor(
-        logRequestTimeout: false,
-        logRequestHeaders: false,
-        logResponseHeaders: false,
+        logRequestTimeout: true,
+        logRequestHeaders: true,
+        logResponseHeaders: true,
         logger: debugPrint,
       ),
     );
 
-    dio.interceptors.add(
-      InterceptorsWrapper(
-        onRequest: (request, handler) async {
-          Box tokenBox = Get.find<Box>(tag: tokenTag);
-          Box settingBox = Get.find<Box>(tag: settingsTag);
+    dio.interceptors.add(Authenticator());
 
-          var token = tokenBox.get(tokenTag) ?? "";
-
-          if (token != "") {
-            request.headers["Authorization"] = "Bearer $token";
-          }
-          var headers = {
-            "Accept": "application/json",
-            "Accept-Language": settingBox.get("lang", defaultValue: "en"),
-            "CY-API-Key": "zO7bIz1PJeqqq74W6XPSDzuADQZtLU3X",
-          };
-
-          request.headers.addAll(headers);
-
-          return handler.next(request); //continue
-        },
-        onResponse: (response, handler) {
-          print(response.requestOptions);
-          print(response.headers);
-          return handler.next(response);
-        },
-        onError: (error, handler) {
-          return handler.next(error); //continue
-        },
-      ),
-    );
+    // dio.interceptors.add(
+    //   InterceptorsWrapper(
+    //     onRequest: (options, handler) {},
+    //   ),
+    // );
 
     return dio;
   }

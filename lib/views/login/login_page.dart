@@ -20,7 +20,7 @@ import "package:useful_hook/useful_hook.dart";
 
 R castDioException<R>({
   required Object? error,
-  required StackTrace stackTrace,
+  required StackTrace? stackTrace,
   required R Function(String userMessage, String message) apiError,
   required R Function() orElse,
 }) {
@@ -47,7 +47,7 @@ class _LoginRepository {
   _LoginRepository({required Dio dio}) : _dio = dio;
 
   Future<LoginResponse> login(LoginRequest body) async {
-    final data = json.encode(body.toJson());
+    final data = body.toJson();
     final response = await _dio.post(
       "auth/login",
       data: data,
@@ -271,8 +271,19 @@ class LoginPage extends HookConsumerWidget {
                         EasyLoading.dismiss();
 
                         loginState.value.whenOrNull(
-                          data: (data) {},
-                          error: (error, stackTrace) {},
+                          data: (data) {
+                            print(data);
+                          },
+                          error: (error, stackTrace) => castDioException(
+                            error: error,
+                            stackTrace: stackTrace,
+                            apiError: (userMessage, message) {
+                              EasyLoading.showError(userMessage);
+                            },
+                            orElse: () {
+                              EasyLoading.showError("userMessage");
+                            },
+                          ),
                         );
                       },
                 child: Text(
