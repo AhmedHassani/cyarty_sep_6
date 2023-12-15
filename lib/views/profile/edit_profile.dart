@@ -30,7 +30,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
-      backgroundColor: const Color(0xffE8ECF0),
+      backgroundColor: scaffoldBackgroundColor,
       drawer: const CustomDrawer(active: "Profile"),
       body: Obx(() {
         if (c.loading.value) {
@@ -408,7 +408,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             width: size.width,
                             height: size.height * 0.055,
                             child: ElevatedButton(
-                              style: btnStyle,
+                              style: buttonStyle,
                               onPressed: () {
                                 c.updateProfile(context);
                               },

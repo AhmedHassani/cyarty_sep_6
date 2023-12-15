@@ -14,7 +14,7 @@ class ServiceDetail extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
-      backgroundColor: const Color(0xffE8ECF0),
+      backgroundColor: scaffoldBackgroundColor,
       drawer: const CustomDrawer(
         active: "Services",
       ),

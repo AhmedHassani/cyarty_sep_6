@@ -286,7 +286,7 @@ class _CarsOfRentalPostState extends State<CarsOfRentalPost> {
                           width: size.width,
                           height: size.height * 0.050,
                           child: ElevatedButton(
-                            style: btnStyle.copyWith(
+                            style: buttonStyle.copyWith(
                               backgroundColor: MaterialStateProperty.all(
                                 const Color(0xffffffff),
                               ),
@@ -486,7 +486,7 @@ class _CarsOfRentalPostState extends State<CarsOfRentalPost> {
                             ),
                           )
                         : ElevatedButton(
-                            style: btnStyle.copyWith(
+                            style: buttonStyle.copyWith(
                               backgroundColor: MaterialStateProperty.all(
                                 secondaryColor,
                               ),

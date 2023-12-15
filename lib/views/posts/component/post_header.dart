@@ -120,7 +120,7 @@ class PostUserHeader extends StatelessWidget {
                     post.serviceType!.name!,
                     style: TextStyle(
                       fontSize: size.height * 0.01,
-                      color: const Color(0xff252B32),
+                      color: primaryColor,
                     ),
                   ),
                 ),

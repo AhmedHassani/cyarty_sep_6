@@ -17,28 +17,28 @@ class NewsPage extends StatelessWidget {
     final newsController = Get.put<NewsController>(NewsController());
 
     final size = MediaQuery.sizeOf(context);
-    var outputFormat = DateFormat(DateFormat.YEAR_MONTH_DAY);
-    // TODO: implement build
+
     return Scaffold(
-      backgroundColor: const Color(0xffE8ECF0),
+      backgroundColor: scaffoldBackgroundColor,
       drawer: const Drawer(
-          child: CustomDrawer(
-        active: "Home",
-      ), // Populate the Drawer in the next step.
-          ),
-      body: Obx(() => newsController.isLoading.value
-          ? const Center(
-              child: CircularProgressIndicator(
-                color: secondaryColor,
-              ),
-            )
-          : SingleChildScrollView(
-              child: SafeArea(
-                child: SizedBox(
-                  width: size.width,
-                  child: Padding(
-                    padding: const EdgeInsets.all(14.0),
-                    child: Column(
+        child: CustomDrawer(
+          active: "Home",
+        ), // Populate the Drawer in the next step.
+      ),
+      body: Obx(
+        () => newsController.isLoading.value
+            ? const Center(
+                child: CircularProgressIndicator(
+                  color: secondaryColor,
+                ),
+              )
+            : SingleChildScrollView(
+                child: SafeArea(
+                  child: SizedBox(
+                    width: size.width,
+                    child: Padding(
+                      padding: const EdgeInsets.all(14.0),
+                      child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const TopBar(),
@@ -94,15 +94,17 @@ class NewsPage extends StatelessWidget {
                                                   newsController
                                                       .news[index].title!,
                                                   style: const TextStyle(
-                                                      fontSize: 14,
-                                                      color: secondaryColor,),
+                                                    fontSize: 14,
+                                                    color: secondaryColor,
+                                                  ),
                                                 ),
                                                 Text(
                                                   outputFormat.format(
-                                                      DateTime.parse(
-                                                          newsController
-                                                              .news[index]
-                                                              .createdAt!,),),
+                                                    DateTime.parse(
+                                                      newsController.news[index]
+                                                          .createdAt!,
+                                                    ),
+                                                  ),
                                                   style: const TextStyle(
                                                     fontSize: 12,
                                                     color: Colors.grey,
@@ -113,7 +115,9 @@ class NewsPage extends StatelessWidget {
                                           ),
                                           Padding(
                                             padding: const EdgeInsets.symmetric(
-                                                horizontal: 8, vertical: 4,),
+                                              horizontal: 8,
+                                              vertical: 4,
+                                            ),
                                             child: Text(
                                               newsController
                                                   .news[index].content!,
@@ -133,11 +137,13 @@ class NewsPage extends StatelessWidget {
                               },
                             ),
                           ),
-                        ],),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),),
+      ),
     );
   }
 }

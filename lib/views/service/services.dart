@@ -24,7 +24,7 @@ class _ServicesPageState extends State<ServicesPage> {
     final size = MediaQuery.sizeOf(context);
 
     return Scaffold(
-      backgroundColor: const Color(0xffE8ECF0),
+      backgroundColor: scaffoldBackgroundColor,
       drawer: const Drawer(
         child: CustomDrawer(
           active: "Services",
@@ -148,7 +148,8 @@ class _ServicesPageState extends State<ServicesPage> {
                                                   decoration: BoxDecoration(
                                                     borderRadius:
                                                         BorderRadius.circular(
-                                                            15,),
+                                                      15,
+                                                    ),
                                                     color: const Color(
                                                       0xffEFF3F8,
                                                     ),
@@ -178,7 +179,8 @@ class _ServicesPageState extends State<ServicesPage> {
                                                   decoration: BoxDecoration(
                                                     borderRadius:
                                                         BorderRadius.circular(
-                                                            15,),
+                                                      15,
+                                                    ),
                                                     color: const Color(
                                                       0xffEFF3F8,
                                                     ),
@@ -311,7 +313,7 @@ class _ServicesPageState extends State<ServicesPage> {
                                               width: constraint.maxWidth * 0.7,
                                               height:
                                                   constraint.maxHeight * 0.17,
-                                              color: const Color(0xff252B32),
+                                              color: primaryColor,
                                               child: Center(
                                                 child: Text(
                                                   servicesController

@@ -233,7 +233,7 @@ class CarForSalePost extends StatelessWidget {
                           width: size.width,
                           height: size.height * 0.050,
                           child: ElevatedButton(
-                            style: btnStyle.copyWith(
+                            style: buttonStyle.copyWith(
                               backgroundColor: MaterialStateProperty.all(
                                 const Color(0xffffffff),
                               ),
@@ -433,7 +433,7 @@ class CarForSalePost extends StatelessWidget {
                             ),
                           )
                         : ElevatedButton(
-                            style: btnStyle.copyWith(
+                            style: buttonStyle.copyWith(
                               backgroundColor: MaterialStateProperty.all(
                                 secondaryColor,
                               ),

@@ -130,7 +130,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                       width: size.width,
                       height: size.height * 0.05,
                       child: ElevatedButton(
-                        style: btnStyle,
+                        style: buttonStyle,
                         onPressed: () {
                           if (myKey.currentState!.validate()) {
                             loginController.resetPassword();

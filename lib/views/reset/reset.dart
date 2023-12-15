@@ -132,7 +132,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                       width: size.width,
                       height: size.height * 0.05,
                       child: ElevatedButton(
-                        style: btnStyle,
+                        style: buttonStyle,
                         onPressed: () {
                           loginController.forgetPassword(context, widget.phone);
                         },

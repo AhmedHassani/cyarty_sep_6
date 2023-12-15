@@ -306,7 +306,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       width: size.width,
                       height: size.height * 0.055,
                       child: ElevatedButton(
-                        style: btnStyle,
+                        style: buttonStyle,
                         onPressed: () {
                           if (formKey.currentState!.validate()) {
                             registerController.register();

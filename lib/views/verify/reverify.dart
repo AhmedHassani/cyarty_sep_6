@@ -117,7 +117,7 @@ class _ReverifyPageState extends State<ReverifyPage> {
                     width: size.width,
                     height: size.height * 0.055,
                     child: ElevatedButton(
-                      style: btnStyle,
+                      style: buttonStyle,
                       onPressed: enabled
                           ? () async {
                               bool success = await verifyController.verify(

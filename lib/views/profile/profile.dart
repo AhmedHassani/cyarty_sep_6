@@ -45,7 +45,7 @@ class _ProfilePageState extends State<ProfilePage> {
     final size = MediaQuery.sizeOf(context);
     LoginController loginController = Get.find<LoginController>();
     return Scaffold(
-      backgroundColor: const Color(0xffE8ECF0),
+      backgroundColor: scaffoldBackgroundColor,
       body: SafeArea(
         child: Obx(
           () => loginController.isLoading.value
@@ -261,7 +261,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                 width: size.width,
                                 height: size.height * 0.055,
                                 child: ElevatedButton(
-                                  style: btnStyle,
+                                  style: buttonStyle,
                                   onPressed: () {
                                     if (profileController
                                             .fullNameProfileController

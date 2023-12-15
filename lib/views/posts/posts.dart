@@ -39,7 +39,7 @@ class _PostsPageState extends State<PostsPage> {
     final searchEditingController = TextEditingController();
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
-      backgroundColor: const Color(0xffE8ECF0),
+      backgroundColor: scaffoldBackgroundColor,
       drawer: const Drawer(
         child: CustomDrawer(
           active: "Home",

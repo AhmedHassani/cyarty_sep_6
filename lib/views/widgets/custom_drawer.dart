@@ -42,7 +42,7 @@ class _CustomDrawerState extends State<CustomDrawer> {
 
     UserResult? userResult = users.get("user");
     return Container(
-      color: const Color(0xff252B32),
+      color: primaryColor,
       width: size.width * 0.5,
       child: Padding(
         padding: const EdgeInsets.all(16.0),

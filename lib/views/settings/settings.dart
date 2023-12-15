@@ -1,3 +1,4 @@
+import "package:cyarty/config/constant.dart";
 import "package:cyarty/controller/settings_controller.dart";
 import "package:cyarty/views/widgets/custom_drawer.dart";
 import "package:cyarty/views/widgets/top_bar.dart";
@@ -20,16 +21,18 @@ class _SettingsPageState extends State<SettingsPage> {
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
-        backgroundColor: const Color(0xffE8ECF0),
-        drawer: const Drawer(
-            child: CustomDrawer(
-                active: "Settings",), // Populate the Drawer in the next step.
-            ),
-        body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child:
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      backgroundColor: scaffoldBackgroundColor,
+      drawer: const Drawer(
+        child: CustomDrawer(
+          active: "Settings",
+        ), // Populate the Drawer in the next step.
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
               const TopBar(),
               const SizedBox.square(dimension: 25),
               Container(
@@ -75,8 +78,10 @@ class _SettingsPageState extends State<SettingsPage> {
                   ],
                 ),
               ),
-            ],),
+            ],
           ),
-        ),);
+        ),
+      ),
+    );
   }
 }

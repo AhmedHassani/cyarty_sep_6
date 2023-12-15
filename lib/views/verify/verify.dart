@@ -116,7 +116,7 @@ class _VerifyPageState extends State<VerifyPage> {
                     width: size.width,
                     height: size.height * 0.055,
                     child: ElevatedButton(
-                      style: btnStyle,
+                      style: buttonStyle,
                       onPressed: enabled
                           ? () async {
                               if (registerController
