@@ -4,10 +4,12 @@ import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/gen/assets.gen.dart";
 import "package:cyarty/l10n/extension.dart";
 import "package:cyarty/model/request/login_request.dart";
+import "package:cyarty/model/request/new_password_request.dart";
 import "package:cyarty/views/forget/forget_password.dart";
 import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/register/register.dart";
 import "package:dio/dio.dart";
+import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:flutter_hooks/flutter_hooks.dart";
@@ -46,8 +48,45 @@ class _LoginRepository {
 
   Future<LoginResponse> login(LoginRequest body) async {
     final data = json.encode(body.toJson());
-    final response = await _dio.post("auth/login", data: data);
+    final response = await _dio.post(
+      "auth/login",
+      data: data,
+    );
     return LoginResponse.fromJson(response.data);
+  }
+
+  Future<Map<String, dynamic>> forgetPassword(String phone) async {
+    var formData = json.encode({"phone": phone});
+    final response = await _dio.post(
+      "auth/forgetPassword",
+      data: formData,
+    );
+    return response.data;
+  }
+
+  Future<Map<String, dynamic>> updateToken(String token) async {
+    var formData = json.encode({"fcm_token": token});
+    final response = await _dio.put(
+      "users/fcm/update",
+      data: formData,
+    );
+
+    return response.data;
+  }
+
+  Future<Map<String, dynamic>> resetPassword(NewPasswordRequest body) async {
+    final formData = json.encode({
+      "new_password": body.newPassword,
+      "otp": body.otp,
+      "phone": body.phone,
+    });
+
+    final response = await _dio.post(
+      "auth/newPassword",
+      data: formData,
+    );
+
+    return response.data;
   }
 }
 
@@ -76,13 +115,21 @@ class LoginPage extends HookConsumerWidget {
           padding: const EdgeInsets.symmetric(vertical: 12.0),
           formKey: formKey,
           children: [
-            Padding(
-              padding: padding,
-              child: Text(
-                l10n.signIn,
-                style: TextStyle(
-                  fontSize: 44,
-                  color: colorScheme.onSurface,
+            InkWell(
+              onTap: !kDebugMode
+                  ? null
+                  : () {
+                      phoneController.text = "07713456677";
+                      passwordController.text = "123!@#Aa";
+                    },
+              child: Padding(
+                padding: padding,
+                child: Text(
+                  l10n.signIn,
+                  style: TextStyle(
+                    fontSize: 44,
+                    color: colorScheme.onSurface,
+                  ),
                 ),
               ),
             ),

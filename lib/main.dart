@@ -17,11 +17,11 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Firebase.initializeApp();
-  initUniqueIdentifierState();
+  await initUniqueIdentifierState();
   await Hive.initFlutter();
 
   EasyLoading.instance
-    ..displayDuration = const Duration(milliseconds: 2000)
+    ..displayDuration = const Duration(seconds: 2)
     ..indicatorType = EasyLoadingIndicatorType.fadingCircle
     ..loadingStyle = EasyLoadingStyle.dark
     ..indicatorSize = 45.0
@@ -33,10 +33,9 @@ Future<void> main() async {
     ..maskColor = Colors.blue.withOpacity(0.5)
     ..userInteractions = true
     ..dismissOnTap = false;
-  FirebaseMessaging firebaseMessaging = FirebaseMessaging.instance;
 
-  firebaseMessaging.subscribeToTopic("all");
-  firebaseMessaging.requestPermission(
+  FirebaseMessaging.instance.subscribeToTopic("all");
+  FirebaseMessaging.instance.requestPermission(
     alert: true,
     announcement: false,
     badge: true,
@@ -45,29 +44,21 @@ Future<void> main() async {
     provisional: false,
     sound: true,
   );
-  firebaseMessaging.getToken().then((token) {
-// Print the Token in Console
-  });
+  FirebaseMessaging.instance.getToken().then((token) {});
   FirebaseMessaging.onMessage.listen((RemoteMessage message) {
     if (message.notification != null) {}
   });
 
   Hive.registerAdapter(UserResultAdapter());
-  final Box settingsBox = await Hive.openBox(settingsTag);
-  final Box tokenBox = await Hive.openBox(tokenTag);
-  final Box userBox = await Hive.openBox(userTag);
-  Get.put<Box>(settingsBox, tag: settingsTag);
-  Get.put<Box>(tokenBox, tag: tokenTag);
-  Get.put<Box>(userBox, tag: userTag);
+
+  Get.put<Box>(await Hive.openBox(settingsTag), tag: settingsTag);
+  Get.put<Box>(await Hive.openBox(tokenTag), tag: tokenTag);
+  Get.put<Box>(await Hive.openBox(userTag), tag: userTag);
   await Hive.openBox("persons");
 
-  LoginController loginController = LoginController();
-
-  InitializeController initializeController = InitializeController();
-  Get.put<InitializeController>(initializeController);
-  AuthController authController = AuthController();
-  Get.put<AuthController>(authController);
-  Get.put<LoginController>(loginController);
+  Get.put(InitializeController());
+  Get.put(AuthController());
+  Get.put(LoginController());
 
   runApp(
     const ProviderScope(

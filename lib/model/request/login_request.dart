@@ -27,7 +27,7 @@ class LoginResponse with _$LoginResponse {
 }
 
 data(Map<String, dynamic> map) {
-  final user = User.fromMap(map);
+  final _ = User.fromMap(map);
   if (User.fromMap(map).type == "vendor") {
     // users.put(
     //   "user",
