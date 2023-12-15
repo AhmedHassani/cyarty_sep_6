@@ -9,11 +9,14 @@ class ProfileRepository {
     try {
       final response = await Network.dio.get("service-types");
       return Right(response);
-    } on DioError catch (e) {
-      return Left(Failure(
+    } on DioException catch (e) {
+      return Left(
+        Failure(
           message: e.response!.data["user_message"],
           errors: {"error": e.response!.data["message"]},
-          statusCode: e.response!.statusCode.toString(),),);
+          statusCode: e.response!.statusCode.toString(),
+        ),
+      );
     }
   }
 
@@ -21,11 +24,14 @@ class ProfileRepository {
     try {
       final response = await Network.dio.delete("services/images/$id");
       return Right(response);
-    } on DioError catch (e) {
-      return Left(Failure(
+    } on DioException catch (e) {
+      return Left(
+        Failure(
           message: e.response!.data["user_message"],
           errors: {"error": e.response!.data["message"]},
-          statusCode: e.response!.statusCode.toString(),),);
+          statusCode: e.response!.statusCode.toString(),
+        ),
+      );
     }
   }
 
@@ -33,7 +39,7 @@ class ProfileRepository {
     try {
       final response = await Network.dio.get("users/$id");
       return Right(response);
-    } on DioError {
+    } on DioException {
       return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
     }
   }
@@ -42,16 +48,21 @@ class ProfileRepository {
     try {
       final response = await Network.dio.get("cities");
       return Right(response);
-    } on DioError catch (e) {
-      return Left(Failure(
+    } on DioException catch (e) {
+      return Left(
+        Failure(
           message: e.response!.data["user_message"],
           errors: {"error": e.response!.data["message"]},
-          statusCode: e.response!.statusCode.toString(),),);
+          statusCode: e.response!.statusCode.toString(),
+        ),
+      );
     }
   }
 
   Future<Either<Failure, Response>> updateProfile(
-      ProfileRequest profileRequest, String id,) async {
+    ProfileRequest profileRequest,
+    String id,
+  ) async {
     List uploadList = [];
     for (var file in profileRequest.serviceImages) {
       var multipartFile = await MultipartFile.fromFile(file.path);
@@ -91,7 +102,7 @@ class ProfileRepository {
         ),
       );
       return Right(response);
-    } on DioError catch (e) {
+    } on DioException catch (e) {
       throw Exception(e.message);
     }
   }

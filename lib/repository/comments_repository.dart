@@ -8,7 +8,7 @@ class CommentsRepository {
     try {
       final response = await Network.dio.get("posts/$id/comments");
       return Right(response);
-    } on DioError {
+    } on DioException {
       return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
     }
   }

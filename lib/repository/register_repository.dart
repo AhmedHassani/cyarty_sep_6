@@ -10,7 +10,8 @@ import "package:dio/dio.dart";
 
 class RegisterRepository {
   Future<Either<Failure, Response>> register(
-      RegisterRequest registerRequest,) async {
+    RegisterRequest registerRequest,
+  ) async {
     try {
       var formData = jsonEncode({
         "name": registerRequest.name,
@@ -25,7 +26,7 @@ class RegisterRepository {
       var response = await Network.dio.post("auth/register", data: formData);
 
       return Right(response);
-    } on DioError catch (e) {
+    } on DioException catch (e) {
       print(e.error);
       print(e.response!.data);
       return Left(
@@ -47,11 +48,14 @@ class RegisterRepository {
       print(formData);
       var response = await Network.dio.post("auth/verify", data: formData);
       return Right(response);
-    } on DioError catch (e) {
-      return Left(Failure(
+    } on DioException catch (e) {
+      return Left(
+        Failure(
           message: e.response!.data["user_message"],
           errors: {"erroe": e.response!.data["message"]},
-          statusCode: e.response!.statusCode.toString(),),);
+          statusCode: e.response!.statusCode.toString(),
+        ),
+      );
     }
   }
 
@@ -63,11 +67,14 @@ class RegisterRepository {
       print(formData);
       var response = await Network.dio.post("auth/resend", data: formData);
       return Right(response);
-    } on DioError catch (e) {
-      return Left(Failure(
+    } on DioException catch (e) {
+      return Left(
+        Failure(
           message: e.response!.data["user_message"],
           errors: {"erroe": e.response!.data["message"]},
-          statusCode: e.response!.statusCode.toString(),),);
+          statusCode: e.response!.statusCode.toString(),
+        ),
+      );
     }
   }
 }

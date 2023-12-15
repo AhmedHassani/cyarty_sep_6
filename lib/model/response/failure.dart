@@ -4,8 +4,8 @@ class Failure {
   String statusCode;
 
   Failure({
-    required this.message,
+    String? message,
     required this.errors,
     required this.statusCode,
-  });
+  }) : message = message ?? "";
 }

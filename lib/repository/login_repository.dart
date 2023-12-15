@@ -16,7 +16,7 @@ class LoginRepository {
       final response = await Network.dio.post("auth/login", data: formData);
 
       return Right(response);
-    } on DioError catch (e) {
+    } on DioException catch (e) {
       print(e.response);
       print(e.error);
       return Left(
@@ -36,7 +36,7 @@ class LoginRepository {
           await Network.dio.post("auth/forgetPassword", data: formData);
 
       return Right(response);
-    } on DioError catch (e) {
+    } on DioException catch (e) {
       return Left(
         Failure(
           message: e.response!.data["user_message"],
@@ -54,7 +54,7 @@ class LoginRepository {
           await Network.dio.put("users/fcm/update", data: formData);
 
       return Right(response);
-    } on DioError catch (e) {
+    } on DioException catch (e) {
       return Left(
         Failure(
           message: e.response!.data["user_message"],
@@ -79,7 +79,7 @@ class LoginRepository {
           await Network.dio.post("auth/newPassword", data: formData);
 
       return Right(response);
-    } on DioError catch (e) {
+    } on DioException catch (e) {
       return Left(
         Failure(
           message: e.response!.data["user_message"],

@@ -8,19 +8,25 @@ import "package:dio/dio.dart";
 
 class ChatRepository {
   Future<Either<Failure, Response>> sendTextMessage(
-      int userId, String content,) async {
+    int userId,
+    String content,
+  ) async {
     final data = jsonEncode(
-        {"to_user_id": userId, "content_type": "text", "message": content},);
+      {"to_user_id": userId, "content_type": "text", "message": content},
+    );
 
     try {
       final result = await Network.dio.post("chat/messages", data: data);
 
       return Right(result);
-    } on DioError catch (e) {
-      return Left(Failure(
+    } on DioException catch (e) {
+      return Left(
+        Failure(
           message: e.message,
           errors: e.response!.data["messages"],
-          statusCode: e.response!.statusCode.toString(),),);
+          statusCode: e.response!.statusCode.toString(),
+        ),
+      );
     }
   }
 
@@ -29,11 +35,14 @@ class ChatRepository {
       final result = await Network.dio.get("chat/user/$userId/messages");
 
       return Right(result);
-    } on DioError catch (e) {
-      return Left(Failure(
+    } on DioException catch (e) {
+      return Left(
+        Failure(
           message: e.message,
           errors: e.response!.data["messages"],
-          statusCode: e.response!.statusCode.toString(),),);
+          statusCode: e.response!.statusCode.toString(),
+        ),
+      );
     }
   }
 
@@ -42,11 +51,14 @@ class ChatRepository {
       final result = await Network.dio.get("chat/rooms");
 
       return Right(result);
-    } on DioError catch (e) {
-      return Left(Failure(
+    } on DioException catch (e) {
+      return Left(
+        Failure(
           message: e.message,
           errors: e.response!.data["messages"],
-          statusCode: e.response!.statusCode.toString(),),);
+          statusCode: e.response!.statusCode.toString(),
+        ),
+      );
     }
   }
 
@@ -55,16 +67,21 @@ class ChatRepository {
       final result = await Network.dio.delete("chat/rooms/$id");
 
       return Right(result);
-    } on DioError catch (e) {
-      return Left(Failure(
+    } on DioException catch (e) {
+      return Left(
+        Failure(
           message: e.message,
           errors: e.response!.data["messages"],
-          statusCode: e.response!.statusCode.toString(),),);
+          statusCode: e.response!.statusCode.toString(),
+        ),
+      );
     }
   }
 
   Future<Either<Failure, Response>> sendFileMessage(
-      int userId, File image,) async {
+    int userId,
+    File image,
+  ) async {
     var formData = FormData.fromMap({
       "to_user_id": userId,
       "content_type": "image",
@@ -78,11 +95,14 @@ class ChatRepository {
       final result = await Network.dio.post("chat/messages", data: formData);
 
       return Right(result);
-    } on DioError catch (e) {
-      return Left(Failure(
+    } on DioException catch (e) {
+      return Left(
+        Failure(
           message: e.message,
           errors: e.response!.data["messages"],
-          statusCode: e.response!.statusCode.toString(),),);
+          statusCode: e.response!.statusCode.toString(),
+        ),
+      );
     }
   }
 }

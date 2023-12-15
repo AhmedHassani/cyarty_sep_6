@@ -13,7 +13,8 @@ dependencies:
     sdk: flutter
 
   # network
-  dio: ^4.0.0
+  dio: ^5.4.0
+  awesome_dio_interceptor: ^1.0.0
 
   # ui
   adaptive_action_sheet: ^2.0.2

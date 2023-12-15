@@ -8,7 +8,7 @@ class ItemsRepository {
     try {
       final response = await Network.dio.get("services/$id/items");
       return Right(response);
-    } on DioError {
+    } on DioException {
       return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
     }
   }

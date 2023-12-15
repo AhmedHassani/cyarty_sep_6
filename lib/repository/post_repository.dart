@@ -20,13 +20,15 @@ class PostRepository {
       print(offset);
       final response = await Network.dio.get(
         "posts?offset=$offset&limit=$limit",
-        options: Options(headers: {
-          "Device-UID": identifier,
-        },),
+        options: Options(
+          headers: {
+            "Device-UID": identifier,
+          },
+        ),
       );
       print("ios haider===============${response.data}");
       return Right(response);
-    } on DioError catch (e) {
+    } on DioException catch (e) {
       print(e.response);
       print(e.message);
 
@@ -35,17 +37,22 @@ class PostRepository {
   }
 
   Future<Either<Failure, Response>> fetchSearchPosts(
-      String word, int offset, int limit,) async {
+    String word,
+    int offset,
+    int limit,
+  ) async {
     try {
       print(offset);
       final response = await Network.dio.get(
         "posts?offset=$offset&limit=$limit&keyword=$word",
-        options: Options(headers: {
-          "Device-UID": identifier,
-        },),
+        options: Options(
+          headers: {
+            "Device-UID": identifier,
+          },
+        ),
       );
       return Right(response);
-    } on DioError catch (e) {
+    } on DioException catch (e) {
       print(e.response);
       print(e.message);
 
@@ -54,14 +61,15 @@ class PostRepository {
   }
 
   Future<Either<Failure, Response>> postCarForSale(
-      String content,
-      int price,
-      int brandId,
-      int modelId,
-      int year,
-      String color,
-      int distance,
-      List<File> files,) async {
+    String content,
+    int price,
+    int brandId,
+    int modelId,
+    int year,
+    String color,
+    int distance,
+    List<File> files,
+  ) async {
     final UserResult loggedUser = users.get("user");
 
     print("important ${loggedUser.serviceID}");
@@ -89,7 +97,7 @@ class PostRepository {
     try {
       final response = await Network.dio.post("posts", data: formData);
       return Right(response);
-    } on DioError catch (e) {
+    } on DioException catch (e) {
       return Left(
         Failure(
           message: e.message,
@@ -101,14 +109,15 @@ class PostRepository {
   }
 
   Future<Either<Failure, Response>> postCarForRent(
-      String content,
-      int price,
-      int brandId,
-      int modelId,
-      int year,
-      String color,
-      String per,
-      List<File> files,) async {
+    String content,
+    int price,
+    int brandId,
+    int modelId,
+    int year,
+    String color,
+    String per,
+    List<File> files,
+  ) async {
     var formData = FormData.fromMap({
       "type": "supply",
       "content": content,
@@ -131,7 +140,7 @@ class PostRepository {
     try {
       final response = await Network.dio.post("posts", data: formData);
       return Right(response);
-    } on DioError catch (e) {
+    } on DioException catch (e) {
       return Left(
         Failure(
           message: e.message,
@@ -143,14 +152,15 @@ class PostRepository {
   }
 
   Future<Either<Failure, Response>> postSparePart(
-      String content,
-      int price,
-      String status,
-      int brandId,
-      int modelId,
-      int yearForm,
-      int yearTo,
-      List<File> files,) async {
+    String content,
+    int price,
+    String status,
+    int brandId,
+    int modelId,
+    int yearForm,
+    int yearTo,
+    List<File> files,
+  ) async {
     var formData = FormData.fromMap({
       "type": "supply",
       "content": content,
@@ -174,7 +184,7 @@ class PostRepository {
     try {
       final response = await Network.dio.post("posts", data: formData);
       return Right(response);
-    } on DioError catch (e) {
+    } on DioException catch (e) {
       return Left(
         Failure(
           message: e.message,
@@ -186,7 +196,9 @@ class PostRepository {
   }
 
   Future<Either<Failure, Response>> postWorkshops(
-      String content, List<File> files,) async {
+    String content,
+    List<File> files,
+  ) async {
     var formData = FormData.fromMap({
       "type": "supply",
       "content": content,
@@ -204,7 +216,7 @@ class PostRepository {
     try {
       final response = await Network.dio.post("posts", data: formData);
       return Right(response);
-    } on DioError catch (e) {
+    } on DioException catch (e) {
       return Left(
         Failure(
           message: e.message,
@@ -238,7 +250,7 @@ class PostRepository {
     try {
       final response = await Network.dio.post("posts", data: formData);
       return Right(response);
-    } on DioError catch (e) {
+    } on DioException catch (e) {
       return Left(
         Failure(
           message: e.message,
@@ -254,29 +266,33 @@ class PostRepository {
       final response =
           await Network.dio.get("users/posts/myPosts?offset:0&limit=10");
       return Right(response);
-    } on DioError {
+    } on DioException {
       return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
     }
   }
 
   Future<Either<Failure, Response>> deleteMyPosts(
-      int userId, int postId,) async {
+    int userId,
+    int postId,
+  ) async {
     try {
       final response = await Network.dio.delete("users/$userId/posts/$postId");
       return Right(response);
-    } on DioError {
+    } on DioException {
       return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
     }
   }
 
   Future<Either<Failure, Response>> postComment(
-      String content, int postId,) async {
+    String content,
+    int postId,
+  ) async {
     try {
       final data = jsonEncode({"content": content});
       final response =
           await Network.dio.post("posts/$postId/comments", data: data);
       return Right(response);
-    } on DioError {
+    } on DioException {
       return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
     }
   }
