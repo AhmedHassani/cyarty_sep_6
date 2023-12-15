@@ -9,24 +9,24 @@ import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 class AuthController extends GetxController {
-  Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
+  Box tokenBox = Get.find<Box>(tag: tokenTag);
 
   InitializeController initializeController = Get.find<InitializeController>();
 
   Widget getFirst() {
-    return tokenBox.get(tokenPrefKey, defaultValue: null) == null
+    return tokenBox.get(tokenTag, defaultValue: null) == null
         ? const HomePage()
         : const SplashScreen();
   }
 
   logout() {
-    tokenBox.put(typePrefKey, null);
-    tokenBox.put(idPrefKey, null);
-    tokenBox.put(tokenPrefKey, null);
-    tokenBox.delete(typePrefKey);
-    tokenBox.delete(idPrefKey);
-    tokenBox.delete(tokenPrefKey);
+    tokenBox.put(typeTag, null);
+    tokenBox.put(idTag, null);
+    tokenBox.put(tokenTag, null);
+    tokenBox.delete(typeTag);
+    tokenBox.delete(idTag);
+    tokenBox.delete(tokenTag);
     initializeController.user.value = LoggedUser();
-    Get.offAll(() => LoginPage());
+    Get.offAll(() => const LoginPage());
   }
 }

@@ -16,34 +16,32 @@ class Service {
   String? name;
   String? address;
   String? phone;
-  int? governorate_id;
-  int? city_id;
-  int? user_id;
-  int? service_type_id;
+  int? governorateID;
+  int? cityID;
+  int? userID;
+  int? serviceTypeID;
   String? description;
   Service([
     this.id,
     this.name,
     this.address,
     this.phone,
-    this.governorate_id,
-    this.city_id,
-    this.user_id,
-    this.service_type_id,
+    this.governorateID,
+    this.cityID,
+    this.userID,
+    this.serviceTypeID,
     this.description,
   ]);
-
-  
 
   Service copyWith({
     int? id,
     String? name,
     String? address,
     String? phone,
-    int? governorate_id,
-    int? city_id,
-    int? user_id,
-    int? service_type_id,
+    int? governorateID,
+    int? cityID,
+    int? userID,
+    int? serviceTypeID,
     String? description,
   }) {
     return Service(
@@ -51,10 +49,10 @@ class Service {
       name ?? this.name,
       address ?? this.address,
       phone ?? this.phone,
-      governorate_id ?? this.governorate_id,
-      city_id ?? this.city_id,
-      user_id ?? this.user_id,
-      service_type_id ?? this.service_type_id,
+      governorateID ?? this.governorateID,
+      cityID ?? this.cityID,
+      userID ?? this.userID,
+      serviceTypeID ?? this.serviceTypeID,
       description ?? this.description,
     );
   }
@@ -65,10 +63,10 @@ class Service {
       'name': name,
       'address': address,
       'phone': phone,
-      'governorate_id': governorate_id,
-      'city_id': city_id,
-      'user_id': user_id,
-      'service_type_id': service_type_id,
+      'governorate_id': governorateID,
+      'city_id': cityID,
+      'user_id': userID,
+      'service_type_id': serviceTypeID,
       'description': description,
     };
   }
@@ -89,39 +87,40 @@ class Service {
 
   String toJson() => json.encode(toMap());
 
-  factory Service.fromJson(String source) => Service.fromMap(json.decode(source));
+  factory Service.fromJson(String source) =>
+      Service.fromMap(json.decode(source));
 
   @override
   String toString() {
-    return 'Service(id: $id, name: $name, address: $address, phone: $phone, governorate_id: $governorate_id, city_id: $city_id, user_id: $user_id, service_type_id: $service_type_id, description: $description)';
+    return 'Service(id: $id, name: $name, address: $address, phone: $phone, governorate_id: $governorateID, city_id: $cityID, user_id: $userID, service_type_id: $serviceTypeID, description: $description)';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-  
+
     return other is Service &&
-      other.id == id &&
-      other.name == name &&
-      other.address == address &&
-      other.phone == phone &&
-      other.governorate_id == governorate_id &&
-      other.city_id == city_id &&
-      other.user_id == user_id &&
-      other.service_type_id == service_type_id &&
-      other.description == description;
+        other.id == id &&
+        other.name == name &&
+        other.address == address &&
+        other.phone == phone &&
+        other.governorateID == governorateID &&
+        other.cityID == cityID &&
+        other.userID == userID &&
+        other.serviceTypeID == serviceTypeID &&
+        other.description == description;
   }
 
   @override
   int get hashCode {
     return id.hashCode ^
-      name.hashCode ^
-      address.hashCode ^
-      phone.hashCode ^
-      governorate_id.hashCode ^
-      city_id.hashCode ^
-      user_id.hashCode ^
-      service_type_id.hashCode ^
-      description.hashCode;
+        name.hashCode ^
+        address.hashCode ^
+        phone.hashCode ^
+        governorateID.hashCode ^
+        cityID.hashCode ^
+        userID.hashCode ^
+        serviceTypeID.hashCode ^
+        description.hashCode;
   }
 }

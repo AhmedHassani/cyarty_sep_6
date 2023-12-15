@@ -2,21 +2,26 @@ import 'package:cyarty/controller/settings_controller.dart';
 import 'package:cyarty/views/widgets/custom_drawer.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
-class SettingsPage extends StatelessWidget {
-  final lang = ['ar', 'en'];
-  SettingsController settingsController =
-      Get.put<SettingsController>(SettingsController());
+class SettingsPage extends StatefulWidget {
+  const SettingsPage({super.key});
 
-  SettingsPage({super.key});
+  @override
+  State<SettingsPage> createState() => _SettingsPageState();
+}
+
+class _SettingsPageState extends State<SettingsPage> {
+  final lang = ['ar', 'en'];
+
+  final settingsController = Get.put(SettingsController());
+
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     return Scaffold(
         backgroundColor: const Color(0xffE8ECF0),
-        drawer: Drawer(
+        drawer: const Drawer(
             child: CustomDrawer(
                 active: "Settings") // Populate the Drawer in the next step.
             ),
@@ -25,8 +30,8 @@ class SettingsPage extends StatelessWidget {
             padding: const EdgeInsets.all(8.0),
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              TopBar(),
-              const Gap(25),
+              const TopBar(),
+              const SizedBox.square(dimension: 25),
               Container(
                 height: size.height * 0.065,
                 width: size.width,
@@ -48,7 +53,7 @@ class SettingsPage extends StatelessWidget {
                     Obx(
                       () => DropdownButton(
                         // Initial Value
-                        value: settingsController.active_lang.value,
+                        value: settingsController.activeLang.value,
 
                         // Down Arrow Icon
                         icon: const Icon(Icons.keyboard_arrow_down),

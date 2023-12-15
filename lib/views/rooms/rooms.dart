@@ -5,20 +5,26 @@ import 'package:cyarty/views/widgets/custom_drawer.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 import 'package:quickalert/quickalert.dart';
 
-class RoomScreen extends StatelessWidget {
-  RoomController roomController = Get.put<RoomController>(RoomController());
+class RoomPage extends StatefulWidget {
+  const RoomPage({super.key});
 
-  RoomScreen({super.key});
+  @override
+  State<RoomPage> createState() => _RoomPageState();
+}
+
+class _RoomPageState extends State<RoomPage> {
+  final roomController = Get.put(RoomController());
+
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     return Scaffold(
         backgroundColor: scaffoldBackgroundColor,
-        drawer: CustomDrawer(
+        drawer: const CustomDrawer(
           active: 'Home',
         ),
         body: Obx(
@@ -32,8 +38,8 @@ class RoomScreen extends StatelessWidget {
                       padding: const EdgeInsets.all(8.0),
                       child: Column(
                         children: [
-                          TopBar(),
-                          const Gap(25),
+                          const TopBar(),
+                          const SizedBox.square(dimension: 25),
                           Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: Container(
@@ -63,7 +69,7 @@ class RoomScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const Gap(10),
+                          const SizedBox.square(dimension: 10),
                           SizedBox(
                             width: size.width,
                             child: ListView.separated(
@@ -72,7 +78,7 @@ class RoomScreen extends StatelessWidget {
                                 itemBuilder: (context, index) {
                                   return GestureDetector(
                                     onTap: () {
-                                      Get.to(() => RoomChatScreen(
+                                      Get.to(() => RoomChatPage(
                                             room: roomController.rooms[index],
                                           ));
                                     },
@@ -95,8 +101,8 @@ class RoomScreen extends StatelessWidget {
                                                   'assets/images/user.png',
                                                 ),
                                               ),
-                                              const Gap(
-                                                10,
+                                              const SizedBox.square(
+                                                dimension: 10,
                                               ),
                                               Column(
                                                 crossAxisAlignment:
@@ -113,8 +119,8 @@ class RoomScreen extends StatelessWidget {
                                                         color: secondaryColor,
                                                         fontSize: 14),
                                                   ),
-                                                  const Gap(
-                                                    10,
+                                                  const SizedBox.square(
+                                                    dimension: 10,
                                                   ),
                                                 ],
                                               ),
@@ -157,7 +163,7 @@ class RoomScreen extends StatelessWidget {
                                   );
                                 },
                                 separatorBuilder: (context, index) {
-                                  return const Gap(10);
+                                  return const SizedBox.square(dimension: 10);
                                 },
                                 itemCount: roomController.rooms.length),
                           )

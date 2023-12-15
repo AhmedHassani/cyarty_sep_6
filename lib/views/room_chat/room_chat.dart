@@ -7,22 +7,29 @@ import 'package:cyarty/model/response/message.dart';
 import 'package:cyarty/model/response/room.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-class RoomChatScreen extends StatelessWidget {
+class RoomChatPage extends StatefulWidget {
   final Room room;
 
-  RoomChatScreen({super.key, required this.room});
+  const RoomChatPage({super.key, required this.room});
 
+  @override
+  State<RoomChatPage> createState() => _RoomChatPageState();
+}
+
+class _RoomChatPageState extends State<RoomChatPage> {
   TextEditingController messageTextEditingController = TextEditingController();
+
   final f = DateFormat('yyyy-MM-dd hh:mm a');
+
   @override
   Widget build(BuildContext context) {
     RoomChatController roomChatController =
-        Get.put<RoomChatController>(RoomChatController(room));
-    final size = MediaQuery.of(context).size;
+        Get.put<RoomChatController>(RoomChatController(widget.room));
+    final size = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
       resizeToAvoidBottomInset: false,
@@ -56,11 +63,11 @@ class RoomChatScreen extends StatelessWidget {
                                   Image.asset(
                                     'assets/images/user.png',
                                   ),
-                                  const Gap(
-                                    10,
+                                  const SizedBox.square(
+                                    dimension: 10,
                                   ),
                                   Text(
-                                    room.userName,
+                                    widget.room.userName,
                                     style: const TextStyle(
                                       fontSize: 12,
                                       color: Colors.white,
@@ -82,7 +89,7 @@ class RoomChatScreen extends StatelessWidget {
                           ],
                         ),
                       ),
-                      const Gap(10),
+                      const SizedBox.square(dimension: 10),
                       Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: SizedBox(
@@ -116,13 +123,13 @@ class RoomChatScreen extends StatelessWidget {
                               //       '${room.user_from_id} ${message.user_from_id}'),
                               // );
 
-                              return room.userID == message.user_from_id
+                              return widget.room.userID == message.userFromID
                                   ? Row(
                                       mainAxisAlignment:
                                           MainAxisAlignment.start,
                                       children: [
                                         Flexible(
-                                          child: message.content_type == "text"
+                                          child: message.contentType == "text"
                                               ? Column(
                                                   crossAxisAlignment:
                                                       CrossAxisAlignment.start,
@@ -159,8 +166,8 @@ class RoomChatScreen extends StatelessWidget {
                                                                   secondaryColor,
                                                             ),
                                                           ),
-                                                          const Gap(
-                                                            10,
+                                                          const SizedBox.square(
+                                                            dimension: 10,
                                                           ),
                                                           Text(
                                                               message.message!),
@@ -175,7 +182,7 @@ class RoomChatScreen extends StatelessWidget {
                                                       child: Text(
                                                         f.format(
                                                           DateTime.parse(
-                                                            message.created_at!,
+                                                            message.createdAt!,
                                                           ),
                                                         ),
                                                         style: const TextStyle(
@@ -200,7 +207,7 @@ class RoomChatScreen extends StatelessWidget {
                                                           child: Image.network(
                                                             getImage(
                                                               message
-                                                                  .media_path!,
+                                                                  .mediaPath!,
                                                             ),
                                                           ),
                                                         ),
@@ -214,7 +221,7 @@ class RoomChatScreen extends StatelessWidget {
                                                       child: Text(
                                                         f.format(
                                                           DateTime.parse(
-                                                            message.created_at!,
+                                                            message.createdAt!,
                                                           ),
                                                         ),
                                                         style: const TextStyle(
@@ -232,7 +239,7 @@ class RoomChatScreen extends StatelessWidget {
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       children: [
                                         Flexible(
-                                          child: message.content_type == "text"
+                                          child: message.contentType == "text"
                                               ? Column(
                                                   crossAxisAlignment:
                                                       CrossAxisAlignment.end,
@@ -270,8 +277,8 @@ class RoomChatScreen extends StatelessWidget {
                                                                   secondaryColor,
                                                             ),
                                                           ),
-                                                          const Gap(
-                                                            10,
+                                                          const SizedBox.square(
+                                                            dimension: 10,
                                                           ),
                                                           Text(
                                                               message.message!),
@@ -284,7 +291,7 @@ class RoomChatScreen extends StatelessWidget {
                                                         horizontal: 8.0,
                                                       ),
                                                       child: Text(
-                                                        message.created_at!,
+                                                        message.createdAt!,
                                                         style: const TextStyle(
                                                           color: Colors.grey,
                                                           fontSize: 13,
@@ -309,7 +316,7 @@ class RoomChatScreen extends StatelessWidget {
                                                           child: Image.network(
                                                             getImage(
                                                               message
-                                                                  .media_path!,
+                                                                  .mediaPath!,
                                                             ),
                                                           ),
                                                         ),
@@ -323,7 +330,7 @@ class RoomChatScreen extends StatelessWidget {
                                                       child: Text(
                                                         f.format(
                                                           DateTime.parse(
-                                                            message.created_at!,
+                                                            message.createdAt!,
                                                           ),
                                                         ),
                                                         style: const TextStyle(

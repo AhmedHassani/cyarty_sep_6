@@ -90,7 +90,6 @@ class Languages extends Translations {
           'Item Status': 'حالة العنصر',
           'old': 'قديم',
           'new': 'جديد',
-         
           'Settings': 'الاعدادات',
           'language_select': 'اختر اللغة',
           'Guest': 'ضيف',

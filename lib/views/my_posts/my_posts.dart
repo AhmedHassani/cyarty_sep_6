@@ -10,7 +10,7 @@ import 'package:cyarty/views/widgets/custom_drawer.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 
 class MyPosts extends StatelessWidget {
@@ -20,11 +20,11 @@ class MyPosts extends StatelessWidget {
   Widget build(BuildContext context) {
     MyPostsController postsController =
         Get.put<MyPostsController>(MyPostsController());
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     // TODO: implement build
     return Scaffold(
       backgroundColor: const Color(0xffE8ECF0),
-      drawer: Drawer(
+      drawer: const Drawer(
           child: CustomDrawer(
               active: "My Posts") // Populate the Drawer in the next step.
           ),
@@ -42,8 +42,8 @@ class MyPosts extends StatelessWidget {
                       child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            TopBar(),
-                            const Gap(25),
+                            const TopBar(),
+                            const SizedBox.square(dimension: 25),
                             ListView.separated(
                                 physics: const NeverScrollableScrollPhysics(),
                                 shrinkWrap: true,
@@ -60,15 +60,16 @@ class MyPosts extends StatelessWidget {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        Gap(size.height * 0.013),
+                                        SizedBox.square(
+                                            dimension: size.height * 0.013),
                                         PostUserHeader(
                                           size: size,
                                           post: post,
                                           myPost: true,
                                         ),
-                                        const Gap(10),
+                                        const SizedBox.square(dimension: 10),
                                         PostDetail(post: post, size: size),
-                                        const Gap(5),
+                                        const SizedBox.square(dimension: 5),
                                         Expanded(
                                             flex: 6,
                                             child: SizedBox(
@@ -236,7 +237,10 @@ class MyPosts extends StatelessWidget {
                                                                     CrossAxisAlignment
                                                                         .center,
                                                                 children: [
-                                                                  const Gap(5),
+                                                                  const SizedBox
+                                                                      .square(
+                                                                      dimension:
+                                                                          5),
                                                                   GestureDetector(
                                                                     onTap:
                                                                         () {},
@@ -298,7 +302,10 @@ class MyPosts extends StatelessWidget {
                                                                           0.025,
                                                                     ),
                                                                   ),
-                                                                  const Gap(5),
+                                                                  const SizedBox
+                                                                      .square(
+                                                                      dimension:
+                                                                          5),
                                                                 ],
                                                               ),
                                                             ),
@@ -315,7 +322,7 @@ class MyPosts extends StatelessWidget {
                                   );
                                 },
                                 separatorBuilder: (context, int index) {
-                                  return const Gap(15);
+                                  return const SizedBox.square(dimension: 15);
                                 },
                                 itemCount: postsController.posts.length)
                           ]),

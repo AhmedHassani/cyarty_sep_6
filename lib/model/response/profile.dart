@@ -1,4 +1,4 @@
-class Profile {
+class UserProfile {
   int? id;
   String? token;
   String? name;
@@ -7,21 +7,22 @@ class Profile {
   String? email;
 
   List? images;
-  ServiceType? serviceType;
-  Service? service;
+  ProfileServiceType? serviceType;
+  ProfileService? service;
 
-  Profile(
-      {this.id,
-      this.token,
-      this.name,
-      this.type,
-      this.phone,
-      this.email,
-      this.images,
-      this.serviceType,
-      this.service});
+  UserProfile({
+    this.id,
+    this.token,
+    this.name,
+    this.type,
+    this.phone,
+    this.email,
+    this.images,
+    this.serviceType,
+    this.service,
+  });
 
-  Profile.fromJson(Map<String, dynamic> json) {
+  UserProfile.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     token = json['token'];
     name = json['name'];
@@ -36,10 +37,11 @@ class Profile {
       });
     }
     serviceType = json['service_type'] != null
-        ? ServiceType.fromJson(json['service_type'])
+        ? ProfileServiceType.fromJson(json['service_type'])
         : null;
-    service =
-        json['service'] != null ? Service.fromJson(json['service']) : null;
+    service = json['service'] != null
+        ? ProfileService.fromJson(json['service'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -64,17 +66,22 @@ class Profile {
   }
 }
 
-class ServiceType {
+class ProfileServiceType {
   int? id;
   String? name;
   String? description;
   String? imagePath;
   Pivot? pivot;
 
-  ServiceType(
-      {this.id, this.name, this.description, this.imagePath, this.pivot});
+  ProfileServiceType({
+    this.id,
+    this.name,
+    this.description,
+    this.imagePath,
+    this.pivot,
+  });
 
-  ServiceType.fromJson(Map<String, dynamic> json) {
+  ProfileServiceType.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
     description = json['description'];
@@ -116,7 +123,7 @@ class Pivot {
   }
 }
 
-class Service {
+class ProfileService {
   int? id;
   String? name;
   String? address;
@@ -128,9 +135,9 @@ class Service {
   String? description;
   String? createdAt;
   String? updatedAt;
-  List<Images>? images;
+  List<ServiceImages>? images;
 
-  Service(
+  ProfileService(
       {this.id,
       this.name,
       this.address,
@@ -144,7 +151,7 @@ class Service {
       this.updatedAt,
       this.images});
 
-  Service.fromJson(Map<String, dynamic> json) {
+  ProfileService.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
     address = json['address'];
@@ -157,9 +164,9 @@ class Service {
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     if (json['images'] != null) {
-      images = <Images>[];
+      images = <ServiceImages>[];
       json['images'].forEach((v) {
-        images!.add(Images.fromJson(v));
+        images!.add(ServiceImages.fromJson(v));
       });
     }
   }
@@ -184,14 +191,14 @@ class Service {
   }
 }
 
-class Images {
+class ServiceImages {
   int? id;
   String? imagePath;
   int? serviceId;
 
-  Images({this.id, this.imagePath, this.serviceId});
+  ServiceImages({this.id, this.imagePath, this.serviceId});
 
-  Images.fromJson(Map<String, dynamic> json) {
+  ServiceImages.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     imagePath = json['image_path'];
     serviceId = json['service_id'];

@@ -25,7 +25,7 @@ class RegisterController extends GetxController {
   Rx<RegisterResponse> registerResponse =
       RegisterResponse(name: '', otp: '', phone: '').obs;
   Rx<OtpFieldController> otpFieldController = OtpFieldController().obs;
-  Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
+  Box tokenBox = Get.find<Box>(tag: tokenTag);
   register() async {
     EasyLoading.show();
 
@@ -38,8 +38,8 @@ class RegisterController extends GetxController {
         name: fullNameController.value.text,
         phone: phone,
         password: passwordController.value.text,
-        c_password: passwordController.value.text,
-        user_type: userType.value == UserType.customer ? "customer" : "vendor",
+        cPassword: passwordController.value.text,
+        userType: userType.value == UserType.customer ? "customer" : "vendor",
       ),
     );
     response.fold((l) {

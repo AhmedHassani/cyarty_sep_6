@@ -12,7 +12,7 @@ class MyPostsController extends GetxController {
   RxInt limit = 10.obs;
 
   RxBool loading = true.obs;
-  Box users = Get.find<Box>(tag: userPrefKey);
+  Box users = Get.find<Box>(tag: userTag);
   @override
   void onInit() {
     fetchPost();

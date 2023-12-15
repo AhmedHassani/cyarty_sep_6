@@ -7,7 +7,7 @@ import 'package:cyarty/views/widgets/input.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:quickalert/quickalert.dart';
@@ -24,10 +24,10 @@ class RoadAssistant extends StatelessWidget {
   Widget build(BuildContext context) {
     RoadAssistantController roadAssistantController =
         Get.put<RoadAssistantController>(RoadAssistantController());
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      drawer: CustomDrawer(active: 'Home'),
+      drawer: const CustomDrawer(active: 'Home'),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(
@@ -35,8 +35,8 @@ class RoadAssistant extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TopBar(),
-                const Gap(25),
+                const TopBar(),
+                const SizedBox.square(dimension: 25),
                 CustomInput(
                   maxLines: 4,
                   iconData: Iconsax.info_circle,
@@ -47,7 +47,7 @@ class RoadAssistant extends StatelessWidget {
                   node: _descNode,
                   textEditingController: _desc,
                 ),
-                const Gap(10),
+                const SizedBox.square(dimension: 10),
                 CustomInput(
                   iconData: Iconsax.info_circle,
                   hint: 'Price'.tr,
@@ -61,7 +61,7 @@ class RoadAssistant extends StatelessWidget {
                   node: _priceNode,
                   textEditingController: _price,
                 ),
-                const Gap(20),
+                const SizedBox.square(dimension: 20),
                 Obx(
                   () => roadAssistantController.files.isEmpty
                       ? SizedBox(
@@ -110,7 +110,7 @@ class RoadAssistant extends StatelessWidget {
                                   Iconsax.image,
                                   color: secondaryColor,
                                 ),
-                                const Gap(10),
+                                const SizedBox.square(dimension: 10),
                                 Text(
                                   'UPLOAD IMAGES'.tr,
                                   style: const TextStyle(
@@ -241,11 +241,11 @@ class RoadAssistant extends StatelessWidget {
                                 },
                               ),
                             ),
-                            const Gap(10),
+                            const SizedBox.square(dimension: 10),
                           ],
                         ),
                 ),
-                const Gap(10),
+                const SizedBox.square(dimension: 10),
                 SizedBox(
                   width: size.width,
                   height: size.height * 0.050,

@@ -2,30 +2,36 @@ import 'package:adaptive_action_sheet/adaptive_action_sheet.dart';
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/edit_profile.dart';
 import 'package:cyarty/model/response/city.dart';
-import 'package:cyarty/model/response/governante.dart';
+import 'package:cyarty/model/response/governorate.dart';
 import 'package:cyarty/model/response/service_type.dart';
 import 'package:cyarty/views/widgets/custom_drawer.dart';
 import 'package:cyarty/views/widgets/input.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:quickalert/models/quickalert_type.dart';
 import 'package:quickalert/widgets/quickalert_dialog.dart';
 
-class EditProfile extends StatelessWidget {
+class EditProfilePage extends StatefulWidget {
+  const EditProfilePage({super.key});
+
+  @override
+  State<EditProfilePage> createState() => _EditProfilePageState();
+}
+
+class _EditProfilePageState extends State<EditProfilePage> {
   @override
   Widget build(BuildContext context) {
     EditProfileController editProfileController =
         Get.put<EditProfileController>(EditProfileController());
 
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: const Color(0xffE8ECF0),
-      drawer: CustomDrawer(
+      drawer: const CustomDrawer(
         active: 'Profile',
       ),
       body: Obx(
@@ -45,8 +51,8 @@ class EditProfile extends StatelessWidget {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            TopBar(),
-                            const Gap(20),
+                            const TopBar(),
+                            const SizedBox.square(dimension: 20),
                             Text(
                               'WELCOME \nTO'.tr,
                               style: const TextStyle(
@@ -54,7 +60,7 @@ class EditProfile extends StatelessWidget {
                                 color: Color(0xff004ABC),
                               ),
                             ),
-                            const Gap(10),
+                            const SizedBox.square(dimension: 10),
                             Text(
                               editProfileController
                                   .fullNameController.value.text,
@@ -65,7 +71,7 @@ class EditProfile extends StatelessWidget {
                               thickness: 1,
                               color: Color(0xff707070),
                             ),
-                            const Gap(10),
+                            const SizedBox.square(dimension: 10),
                             CustomInput(
                               iconData: Iconsax.user,
                               hint: 'FullName'.tr,
@@ -79,7 +85,7 @@ class EditProfile extends StatelessWidget {
                                   .fullNameController.value,
                               node: editProfileController.fullNameNode,
                             ),
-                            const Gap(10),
+                            const SizedBox.square(dimension: 10),
                             IntlPhoneField(
                               controller:
                                   editProfileController.phoneController.value,
@@ -112,10 +118,10 @@ class EditProfile extends StatelessWidget {
                                 print(phone.completeNumber);
                               },
                               onCountryChanged: (country) {
-                                print('Country changed to: ' + country.name);
+                                print('Country changed to: ${country.name}');
                               },
                             ),
-                            const Gap(10),
+                            const SizedBox.square(dimension: 10),
                             Visibility(
                               visible:
                                   editProfileController.profile.value.type !=
@@ -157,7 +163,7 @@ class EditProfile extends StatelessWidget {
                                 dropdownBuilder: (context, selectedItem) {
                                   return Text(
                                     selectedItem?.name ?? 'Field'.tr,
-                                    style: TextStyle(color: Colors.grey),
+                                    style: const TextStyle(color: Colors.grey),
                                   );
                                 },
                                 selectedItem: editProfileController
@@ -197,7 +203,7 @@ class EditProfile extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            const Gap(10),
+                            const SizedBox.square(dimension: 10),
                             Visibility(
                               visible:
                                   editProfileController.profile.value.type ==
@@ -216,7 +222,7 @@ class EditProfile extends StatelessWidget {
                                     .serviceController.value,
                               ),
                             ),
-                            const Gap(10),
+                            const SizedBox.square(dimension: 10),
                             Visibility(
                               visible:
                                   editProfileController.profile.value.type ==
@@ -234,14 +240,14 @@ class EditProfile extends StatelessWidget {
                                 selectedItem: editProfileController
                                             .governorates.isNotEmpty &&
                                         editProfileController
-                                                .activeServiceGovernante
+                                                .activeServiceGovernorate
                                                 .value !=
                                             0
                                     ? editProfileController.governorates
                                         .where((p0) =>
                                             p0.id ==
                                             editProfileController
-                                                .activeServiceGovernante.value)
+                                                .activeServiceGovernorate.value)
                                         .first
                                     : null,
                                 dropdownDecoratorProps: DropDownDecoratorProps(
@@ -268,7 +274,7 @@ class EditProfile extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            const Gap(10),
+                            const SizedBox.square(dimension: 10),
                             Visibility(
                               visible:
                                   editProfileController.profile.value.type ==
@@ -318,7 +324,7 @@ class EditProfile extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            const Gap(10),
+                            const SizedBox.square(dimension: 10),
                             Visibility(
                               visible:
                                   editProfileController.profile.value.type ==
@@ -326,13 +332,15 @@ class EditProfile extends StatelessWidget {
                               child: CustomInput(
                                 iconData: Iconsax.location,
                                 hint: 'Address'.tr,
-                                myFunction: (String? z) {},
+                                myFunction: (String? z) {
+                                  return null;
+                                },
                                 node: editProfileController.address,
                                 textEditingController: editProfileController
                                     .addressController.value,
                               ),
                             ),
-                            const Gap(10),
+                            const SizedBox.square(dimension: 10),
                             Visibility(
                               visible:
                                   editProfileController.profile.value.type ==
@@ -340,13 +348,15 @@ class EditProfile extends StatelessWidget {
                               child: CustomInput(
                                 iconData: Iconsax.user_octagon,
                                 hint: 'Description'.tr,
-                                myFunction: (String? z) {},
+                                myFunction: (String? z) {
+                                  return null;
+                                },
                                 node: editProfileController.desc,
                                 textEditingController:
                                     editProfileController.descController.value,
                               ),
                             ),
-                            const Gap(10),
+                            const SizedBox.square(dimension: 10),
                             Visibility(
                               visible:
                                   editProfileController.profile.value.type ==
@@ -432,7 +442,7 @@ class EditProfile extends StatelessWidget {
                                     )
                                   : Container()),
                             ),
-                            Gap(10),
+                            const SizedBox.square(dimension: 10),
                             Visibility(
                               visible:
                                   editProfileController.profile.value.type ==
@@ -513,7 +523,8 @@ class EditProfile extends StatelessWidget {
                                                 Iconsax.gallery,
                                                 color: Colors.black,
                                               ),
-                                              const Gap(15),
+                                              const SizedBox.square(
+                                                  dimension: 15),
                                               Text(
                                                 'UPLOAD IMAGES'.tr,
                                                 style: const TextStyle(
@@ -625,7 +636,7 @@ class EditProfile extends StatelessWidget {
                                           },
                                         ),
                                       ),
-                                      const Gap(20),
+                                      const SizedBox.square(dimension: 20),
                                       SizedBox(
                                         width: size.width * 0.8,
                                         height: size.height * 0.05,

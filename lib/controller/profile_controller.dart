@@ -5,7 +5,7 @@ import 'package:cyarty/config/functions.dart';
 import 'package:cyarty/database/user.dart';
 import 'package:cyarty/model/request/profile_request.dart';
 import 'package:cyarty/model/response/city.dart';
-import 'package:cyarty/model/response/governante.dart';
+import 'package:cyarty/model/response/governorate.dart';
 import 'package:cyarty/model/response/service_type.dart';
 import 'package:cyarty/repository/profile_repository.dart';
 import 'package:cyarty/views/posts/posts.dart';
@@ -34,7 +34,7 @@ class ProfileController extends GetxController {
   RxInt activeServiceGovernante = 0.obs;
   RxInt activeServiceCity = 0.obs;
   RxInt active = 0.obs;
-  Box users = Get.find<Box>(tag: userPrefKey);
+  Box users = Get.find<Box>(tag: userTag);
 
   @override
   void onInit() {
@@ -134,14 +134,14 @@ class ProfileController extends GetxController {
     final result = await profileRepository.updateProfile(
         ProfileRequest(
             name: fullNameProfileController.value.text,
-            service_name: serviceController.value.text,
-            service_governorate_id: activeServiceGovernante.value.toString(),
-            service_city_id: activeServiceCity.value.toString(),
-            service_address: addressController.value.text,
-            service_description: descriptionController.value.text,
-            service_type_id: activeServiceType.value.toString(),
-            service_phone: phoneController.value.text,
-            service_images: files),
+            serviceName: serviceController.value.text,
+            serviceGovernorateID: activeServiceGovernante.value.toString(),
+            serviceCityID: activeServiceCity.value.toString(),
+            serviceAddress: addressController.value.text,
+            serviceDescription: descriptionController.value.text,
+            serviceTypeID: activeServiceType.value.toString(),
+            servicePhone: phoneController.value.text,
+            serviceImages: files),
         userResult.id.toString());
     result.fold((l) {
       Get.back();
@@ -159,7 +159,7 @@ class ProfileController extends GetxController {
     }, (r) {
       Get.back();
       if (r.data['success']) {
-        Get.offAll(() => PostsPage());
+        Get.offAll(() => const PostsPage());
       }
 
       print(r.data);

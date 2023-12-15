@@ -16,9 +16,9 @@ class RegisterRepository {
         "name": registerRequest.name,
         "email": "",
         "password": registerRequest.password,
-        "c_password": registerRequest.c_password,
+        "c_password": registerRequest.cPassword,
         "phone": registerRequest.phone,
-        "user_type": registerRequest.user_type,
+        "user_type": registerRequest.userType,
         'device_id': identifier,
       });
 

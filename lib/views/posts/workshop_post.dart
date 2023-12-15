@@ -6,28 +6,35 @@ import 'package:cyarty/views/widgets/custom_drawer.dart';
 import 'package:cyarty/views/widgets/input.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:quickalert/quickalert.dart';
 
-class WorkshopPostScreen extends StatelessWidget {
-  FocusNode descNode = FocusNode();
-  TextEditingController desc = TextEditingController();
-  FocusNode priceNode = FocusNode();
-  TextEditingController price = TextEditingController();
+class WorkshopPostPage extends StatefulWidget {
+  const WorkshopPostPage({super.key});
 
-  WorkshopPostScreen({super.key});
+  @override
+  State<WorkshopPostPage> createState() => _WorkshopPostPageState();
+}
+
+class _WorkshopPostPageState extends State<WorkshopPostPage> {
+  FocusNode descNode = FocusNode();
+
+  TextEditingController desc = TextEditingController();
+
+  FocusNode priceNode = FocusNode();
+
+  TextEditingController price = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     WorkshopController workshopController =
         Get.put<WorkshopController>(WorkshopController());
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      drawer: CustomDrawer(active: 'Home'),
+      drawer: const CustomDrawer(active: 'Home'),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(
@@ -35,8 +42,8 @@ class WorkshopPostScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TopBar(),
-                const Gap(25),
+                const TopBar(),
+                const SizedBox.square(dimension: 25),
                 CustomInput(
                   maxLines: 4,
                   iconData: Iconsax.info_circle,
@@ -47,8 +54,8 @@ class WorkshopPostScreen extends StatelessWidget {
                   node: descNode,
                   textEditingController: desc,
                 ),
-                const Gap(10),
-                const Gap(20),
+                const SizedBox.square(dimension: 10),
+                const SizedBox.square(dimension: 20),
                 Obx(
                   () => workshopController.files.isEmpty
                       ? SizedBox(
@@ -126,7 +133,7 @@ class WorkshopPostScreen extends StatelessWidget {
                                   Iconsax.image,
                                   color: secondaryColor,
                                 ),
-                                const Gap(10),
+                                const SizedBox.square(dimension: 10),
                                 Text(
                                   'UPLOAD IMAGES'.tr,
                                   style: const TextStyle(
@@ -226,11 +233,11 @@ class WorkshopPostScreen extends StatelessWidget {
                                 },
                               ),
                             ),
-                            const Gap(10),
+                            const SizedBox.square(dimension: 10),
                           ],
                         ),
                 ),
-                const Gap(10),
+                const SizedBox.square(dimension: 10),
                 SizedBox(
                   width: size.width,
                   height: size.height * 0.050,

@@ -2,28 +2,34 @@ import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/config/user_type.dart';
 import 'package:cyarty/controller/register_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
 import '../../controller/settings_controller.dart';
 
-class RegisterPage extends StatelessWidget {
+class RegisterPage extends StatefulWidget {
+  const RegisterPage({super.key});
+
+  @override
+  State<RegisterPage> createState() => _RegisterPageState();
+}
+
+class _RegisterPageState extends State<RegisterPage> {
   final formKey = GlobalKey<FormState>();
+
   UserType userType = UserType.customer;
 
-  FocusNode fullnameNode = FocusNode();
-  FocusNode phoneNode = FocusNode();
-  FocusNode passNode = FocusNode();
-  FocusNode confirmpassNode = FocusNode();
-  SettingsController langController = Get.put(SettingsController());
-  RegisterController registerController =
-      Get.put<RegisterController>(RegisterController());
+  final fullNameNode = FocusNode();
+  final phoneNode = FocusNode();
+  final passNode = FocusNode();
+  final confirmPasswordNode = FocusNode();
+  final langController = Get.put(SettingsController());
+  final registerController = Get.put(RegisterController());
 
-  RegisterPage({super.key});
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -39,14 +45,14 @@ class RegisterPage extends StatelessWidget {
                     const BackButton(
                       color: Colors.white,
                     ),
-                    const Gap(20),
+                    const SizedBox.square(dimension: 20),
                     Text(
                       'SIGN UP'.tr,
                       style: const TextStyle(fontSize: 44, color: Colors.black),
                     ),
-                    const Gap(20),
+                    const SizedBox.square(dimension: 20),
                     TextFormField(
-                      focusNode: fullnameNode,
+                      focusNode: fullNameNode,
                       controller: registerController.fullNameController.value,
                       keyboardType: TextInputType.text,
                       validator: (String? value) {
@@ -73,7 +79,7 @@ class RegisterPage extends StatelessWidget {
                         disabledBorder: outline,
                       ),
                     ),
-                    const Gap(20),
+                    const SizedBox.square(dimension: 20),
                     TextFormField(
                       controller: registerController.phoneController.value,
                       style: const TextStyle(color: Colors.grey, fontSize: 16),
@@ -91,9 +97,9 @@ class RegisterPage extends StatelessWidget {
                                 'assets/images/iraq.png',
                                 width: 30,
                               ),
-                              const Gap(10),
+                              const SizedBox.square(dimension: 10),
                               // ignore: unrelated_type_equality_checks
-                              langController.active_lang == 'ar'
+                              langController.activeLang == 'ar'
                                   ? const Text(
                                       '964+',
                                     )
@@ -119,7 +125,7 @@ class RegisterPage extends StatelessWidget {
                         return null;
                       },
                     ),
-                    const Gap(20),
+                    const SizedBox.square(dimension: 20),
                     // IntlPhoneField(
                     //   controller: registerController.phoneController.value,
                     //   decoration: InputDecoration(
@@ -188,9 +194,9 @@ class RegisterPage extends StatelessWidget {
                         onSaved: (newValue) {
                           passNode.unfocus();
                         }),
-                    const Gap(15),
+                    const SizedBox.square(dimension: 15),
                     TextFormField(
-                        focusNode: confirmpassNode,
+                        focusNode: confirmPasswordNode,
                         obscureText: true,
                         controller:
                             registerController.confirmpasswordController.value,
@@ -221,15 +227,15 @@ class RegisterPage extends StatelessWidget {
                           disabledBorder: outline,
                         ),
                         onEditingComplete: () {
-                          confirmpassNode.unfocus();
+                          confirmPasswordNode.unfocus();
                         },
                         onFieldSubmitted: (value) {
-                          confirmpassNode.unfocus();
+                          confirmPasswordNode.unfocus();
                         },
                         onSaved: (newValue) {
-                          confirmpassNode.unfocus();
+                          confirmPasswordNode.unfocus();
                         }),
-                    const Gap(15),
+                    const SizedBox.square(dimension: 15),
                     Container(
                       decoration: BoxDecoration(
                           color: Colors.white,
@@ -250,18 +256,21 @@ class RegisterPage extends StatelessWidget {
                                   },
                                 );
                               }),
-                              Obx(() => Text(
-                                    'Customer'.tr,
-                                    style: TextStyle(
-                                        fontSize: 14,
-                                        color: registerController.userType ==
-                                                UserType.customer
-                                            ? primaryColor
-                                            : Colors.grey),
-                                  ))
+                              Obx(
+                                () => Text(
+                                  'Customer'.tr,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: registerController.userType.value ==
+                                            UserType.customer
+                                        ? primaryColor
+                                        : Colors.grey,
+                                  ),
+                                ),
+                              )
                             ],
                           ),
-                          const Gap(15),
+                          const SizedBox.square(dimension: 15),
                           Row(
                             children: [
                               Obx(() {
@@ -279,17 +288,18 @@ class RegisterPage extends StatelessWidget {
                                     'Service provider'.tr,
                                     style: TextStyle(
                                         fontSize: 14,
-                                        color: registerController.userType ==
-                                                UserType.serviceprovider
-                                            ? primaryColor
-                                            : Colors.grey),
+                                        color:
+                                            registerController.userType.value ==
+                                                    UserType.serviceprovider
+                                                ? primaryColor
+                                                : Colors.grey),
                                   ))
                             ],
                           ),
                         ],
                       ),
                     ),
-                    const Gap(25),
+                    const SizedBox.square(dimension: 25),
                     SizedBox(
                       width: size.width,
                       height: size.height * 0.055,
@@ -307,7 +317,7 @@ class RegisterPage extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const Gap(15),
+                    const SizedBox.square(dimension: 15),
                   ],
                 ),
               ),

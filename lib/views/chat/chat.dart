@@ -6,7 +6,7 @@ import 'package:cyarty/controller/chat_controller.dart';
 import 'package:cyarty/model/response/message.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'package:intl/intl.dart';
@@ -32,14 +32,14 @@ class _ChatScreenState extends State<ChatScreen> {
 
   final f = DateFormat('yyyy-MM-dd hh:mm a');
 
-  Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
+  Box tokenBox = Get.find<Box>(tag: tokenTag);
 
   @override
   Widget build(BuildContext context) {
     final chatController = Get.put<ChatController>(
       ChatController(recipientId: widget.recipientId),
     );
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
       resizeToAvoidBottomInset: false,
@@ -73,8 +73,8 @@ class _ChatScreenState extends State<ChatScreen> {
                                   Image.asset(
                                     'assets/images/user.png',
                                   ),
-                                  const Gap(
-                                    10,
+                                  const SizedBox.square(
+                                    dimension: 10,
                                   ),
                                   Text(
                                     widget.name,
@@ -99,7 +99,7 @@ class _ChatScreenState extends State<ChatScreen> {
                           ],
                         ),
                       ),
-                      const Gap(10),
+                      const SizedBox.square(dimension: 10),
                       Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: SizedBox(
@@ -132,13 +132,13 @@ class _ChatScreenState extends State<ChatScreen> {
                               //       '${room.user_from_id} ${message.user_from_id}'),
                               // );
 
-                              return widget.recipientId == message.user_from_id
+                              return widget.recipientId == message.userFromID
                                   ? Row(
                                       mainAxisAlignment:
                                           MainAxisAlignment.start,
                                       children: [
                                         Flexible(
-                                          child: message.content_type == "text"
+                                          child: message.contentType == "text"
                                               ? Column(
                                                   crossAxisAlignment:
                                                       CrossAxisAlignment.start,
@@ -176,8 +176,8 @@ class _ChatScreenState extends State<ChatScreen> {
                                                                   secondaryColor,
                                                             ),
                                                           ),
-                                                          const Gap(
-                                                            10,
+                                                          const SizedBox.square(
+                                                            dimension: 10,
                                                           ),
                                                           Text(
                                                               message.message!),
@@ -192,7 +192,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                                       child: Text(
                                                         f.format(
                                                           DateTime.parse(
-                                                            message.created_at!,
+                                                            message.createdAt!,
                                                           ),
                                                         ),
                                                         style: const TextStyle(
@@ -217,7 +217,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                                           child: Image.network(
                                                             getImage(
                                                               message
-                                                                  .media_path!,
+                                                                  .mediaPath!,
                                                             ),
                                                           ),
                                                         ),
@@ -231,7 +231,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                                       child: Text(
                                                         f.format(
                                                           DateTime.parse(
-                                                            message.created_at!,
+                                                            message.createdAt!,
                                                           ),
                                                         ),
                                                         style: const TextStyle(
@@ -249,7 +249,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       children: [
                                         Flexible(
-                                          child: message.content_type == "text"
+                                          child: message.contentType == "text"
                                               ? Column(
                                                   crossAxisAlignment:
                                                       CrossAxisAlignment.end,
@@ -288,8 +288,8 @@ class _ChatScreenState extends State<ChatScreen> {
                                                                   secondaryColor,
                                                             ),
                                                           ),
-                                                          const Gap(
-                                                            10,
+                                                          const SizedBox.square(
+                                                            dimension: 10,
                                                           ),
                                                           Text(
                                                               message.message!),
@@ -302,7 +302,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                                         horizontal: 8.0,
                                                       ),
                                                       child: Text(
-                                                        message.created_at!,
+                                                        message.createdAt!,
                                                         style: const TextStyle(
                                                           color: Colors.grey,
                                                           fontSize: 13,
@@ -327,7 +327,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                                           child: Image.network(
                                                             getImage(
                                                               message
-                                                                  .media_path!,
+                                                                  .mediaPath!,
                                                             ),
                                                           ),
                                                         ),
@@ -341,7 +341,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                                       child: Text(
                                                         f.format(
                                                           DateTime.parse(
-                                                            message.created_at!,
+                                                            message.createdAt!,
                                                           ),
                                                         ),
                                                         style: const TextStyle(
@@ -378,8 +378,7 @@ class _ChatScreenState extends State<ChatScreen> {
               Expanded(
                 child: GestureDetector(
                   onTap: () {
-                    if (tokenBox.get(tokenPrefKey, defaultValue: null) ==
-                        null) {
+                    if (tokenBox.get(tokenTag, defaultValue: null) == null) {
                       showDialogUser();
                     } else {
                       showAdaptiveActionSheet(
@@ -444,8 +443,7 @@ class _ChatScreenState extends State<ChatScreen> {
               Expanded(
                 child: GestureDetector(
                   onTap: () async {
-                    if (tokenBox.get(tokenPrefKey, defaultValue: null) ==
-                        null) {
+                    if (tokenBox.get(tokenTag, defaultValue: null) == null) {
                       showDialogUser();
                     } else {
                       if (messageTextEditingController.text.isNotEmpty) {

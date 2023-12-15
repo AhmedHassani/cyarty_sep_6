@@ -77,8 +77,6 @@ class CarForSaleController extends GetxController {
         // Create output file path
         // eg:- "Volume/VM/abcd_out.jpeg"
 
-        final properties =
-            await FlutterNativeImage.getImageProperties(filePath);
         File compressedFile = await FlutterNativeImage.compressImage(
           filePath,
           quality: 80,
@@ -102,8 +100,6 @@ class CarForSaleController extends GetxController {
         File image = File(element.path);
         final filePath = image.absolute.path;
 
-        final properties =
-            await FlutterNativeImage.getImageProperties(filePath);
         File compressedFile = await FlutterNativeImage.compressImage(
           filePath,
           quality: 80,

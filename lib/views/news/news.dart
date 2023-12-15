@@ -5,7 +5,7 @@ import 'package:cyarty/views/comment/comments.dart';
 import 'package:cyarty/views/widgets/custom_drawer.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -14,16 +14,17 @@ class NewsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    NewsController newsController = Get.put<NewsController>(NewsController());
+    final newsController = Get.put<NewsController>(NewsController());
 
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     var outputFormat = DateFormat(DateFormat.YEAR_MONTH_DAY);
     // TODO: implement build
     return Scaffold(
       backgroundColor: const Color(0xffE8ECF0),
-      drawer: Drawer(
+      drawer: const Drawer(
           child: CustomDrawer(
-              active: "Home") // Populate the Drawer in the next step.
+        active: "Home",
+      ) // Populate the Drawer in the next step.
           ),
       body: Obx(() => newsController.isLoading.value
           ? const Center(
@@ -40,8 +41,8 @@ class NewsPage extends StatelessWidget {
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          TopBar(),
-                          const Gap(10),
+                          const TopBar(),
+                          const SizedBox.square(dimension: 10),
                           SizedBox(
                             width: size.width,
                             child: ListView.builder(
@@ -81,7 +82,7 @@ class NewsPage extends StatelessWidget {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          const Gap(6),
+                                          const SizedBox.square(dimension: 6),
                                           Padding(
                                             padding: const EdgeInsets.all(8.0),
                                             child: Row(

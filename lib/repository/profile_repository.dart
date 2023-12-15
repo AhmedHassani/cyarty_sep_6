@@ -53,7 +53,7 @@ class ProfileRepository {
   Future<Either<Failure, Response>> updateProfile(
       ProfileRequest profileRequest, String id) async {
     List uploadList = [];
-    for (var file in profileRequest.service_images) {
+    for (var file in profileRequest.serviceImages) {
       var multipartFile = await MultipartFile.fromFile(file.path);
       uploadList.add(multipartFile);
     }
@@ -61,14 +61,14 @@ class ProfileRepository {
     print(id);
     var formData = FormData.fromMap({
       'name': profileRequest.name,
-      'service_name': profileRequest.service_name,
-      'service_governorate_id': profileRequest.service_governorate_id,
-      'service_city_id': profileRequest.service_city_id,
-      'service_address': profileRequest.service_address,
-      'service_description': profileRequest.service_description,
-      'service_type_id': profileRequest.service_type_id,
-      'service_phone': profileRequest.service_phone,
-      'service_images[]': profileRequest.service_images
+      'service_name': profileRequest.serviceName,
+      'service_governorate_id': profileRequest.serviceGovernorateID,
+      'service_city_id': profileRequest.serviceCityID,
+      'service_address': profileRequest.serviceAddress,
+      'service_description': profileRequest.serviceDescription,
+      'service_type_id': profileRequest.serviceTypeID,
+      'service_phone': profileRequest.servicePhone,
+      'service_images[]': profileRequest.serviceImages
           .map(
             (item) => MultipartFile.fromFileSync(
               item.path,

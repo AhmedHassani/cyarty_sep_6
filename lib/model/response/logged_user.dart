@@ -12,29 +12,29 @@ import 'package:cyarty/model/response/service.dart';
 class LoggedUser {
   String? name;
   String? phone;
-  String? user_type;
-  String? image_path;
+  String? userType;
+  String? imagePath;
   Service? service;
   LoggedUser([
     this.name,
     this.phone,
-    this.user_type,
-    this.image_path,
+    this.userType,
+    this.imagePath,
     this.service,
   ]);
 
   LoggedUser copyWith({
     String? name,
     String? phone,
-    String? user_type,
-    String? image_path,
+    String? userType,
+    String? imagePath,
     Service? service,
   }) {
     return LoggedUser(
       name ?? this.name,
       phone ?? this.phone,
-      user_type ?? this.user_type,
-      image_path ?? this.image_path,
+      userType ?? this.userType,
+      imagePath ?? this.imagePath,
       service ?? this.service,
     );
   }
@@ -43,8 +43,8 @@ class LoggedUser {
     return {
       'name': name,
       'phone': phone,
-      'user_type': user_type,
-      'image_path': image_path,
+      'user_type': userType,
+      'image_path': imagePath,
       'service': service?.toMap(),
     };
   }
@@ -66,7 +66,7 @@ class LoggedUser {
 
   @override
   String toString() {
-    return 'LoggedUser(name: $name, phone: $phone, user_type: $user_type, image_path: $image_path, service: $service)';
+    return 'LoggedUser(name: $name, phone: $phone, user_type: $userType, image_path: $imagePath, service: $service)';
   }
 
   @override
@@ -76,8 +76,8 @@ class LoggedUser {
     return other is LoggedUser &&
         other.name == name &&
         other.phone == phone &&
-        other.user_type == user_type &&
-        other.image_path == image_path &&
+        other.userType == userType &&
+        other.imagePath == imagePath &&
         other.service == service;
   }
 
@@ -85,8 +85,8 @@ class LoggedUser {
   int get hashCode {
     return name.hashCode ^
         phone.hashCode ^
-        user_type.hashCode ^
-        image_path.hashCode ^
+        userType.hashCode ^
+        imagePath.hashCode ^
         service.hashCode;
   }
 }

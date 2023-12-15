@@ -15,16 +15,17 @@ class UserResult {
   @HiveField(4)
   final String phone;
   @HiveField(5)
-  final String service_type;
+  final String serviceType;
   @HiveField(6)
-  int? service_id;
+  int? serviceID;
 
-  UserResult(
-      {required this.id,
-      required this.name,
-      required this.type,
-      required this.phone,
-      required this.token,
-      required this.service_type,
-      this.service_id});
+  UserResult({
+    required this.id,
+    required this.name,
+    required this.type,
+    required this.phone,
+    required this.token,
+    required this.serviceType,
+    this.serviceID,
+  });
 }

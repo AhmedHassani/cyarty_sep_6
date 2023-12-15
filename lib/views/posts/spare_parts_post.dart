@@ -9,24 +9,17 @@ import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:quickalert/quickalert.dart';
 
 class SpareParts extends StatelessWidget {
-  final _sparePartKey = GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>();
   final _desc = TextEditingController();
   final _descNode = FocusNode();
   final _price = TextEditingController();
   final _priceNode = FocusNode();
-  final _status = TextEditingController();
-  final _statusrNode = FocusNode();
-  final _yearFrom = TextEditingController();
-  final _yearFromNode = FocusNode();
-  final _yearTo = TextEditingController();
-  final _yearToNode = FocusNode();
 
   SpareParts({super.key});
 
@@ -34,21 +27,21 @@ class SpareParts extends StatelessWidget {
   Widget build(BuildContext context) {
     SparePartController sparePartController =
         Get.put<SparePartController>(SparePartController());
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      drawer: CustomDrawer(active: 'Home'),
+      drawer: const CustomDrawer(active: 'Home'),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(8.0),
             child: Form(
-              key: _sparePartKey,
+              key: _formKey,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  TopBar(),
-                  const Gap(25),
+                  const TopBar(),
+                  const SizedBox.square(dimension: 25),
                   CustomInput(
                     maxLines: 4,
                     iconData: Iconsax.info_circle,
@@ -59,7 +52,7 @@ class SpareParts extends StatelessWidget {
                     node: _descNode,
                     textEditingController: _desc,
                   ),
-                  const Gap(10),
+                  const SizedBox.square(dimension: 10),
                   CustomInput(
                     iconData: Iconsax.info_circle,
                     hint: 'Price'.tr,
@@ -73,12 +66,12 @@ class SpareParts extends StatelessWidget {
                     node: _priceNode,
                     textEditingController: _price,
                   ),
-                  const Gap(20),
+                  const SizedBox.square(dimension: 20),
                   Text(
                     "Spare Item Details".tr,
                     style: const TextStyle(fontSize: 14, color: secondaryColor),
                   ),
-                  const Gap(10),
+                  const SizedBox.square(dimension: 10),
                   DropdownSearch<String>(
                     items: const ["old", "new"],
                     dropdownBuilder: (context, selectedItem) {
@@ -113,7 +106,7 @@ class SpareParts extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const Gap(10),
+                  const SizedBox.square(dimension: 10),
                   DropdownSearch<Brand>(
                     items: sparePartController.brands,
                     dropdownBuilder: (context, selectedItem) {
@@ -148,7 +141,7 @@ class SpareParts extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const Gap(10),
+                  const SizedBox.square(dimension: 10),
                   DropdownSearch<Models>(
                     items: sparePartController.models,
                     dropdownBuilder: (context, selectedItem) {
@@ -183,7 +176,7 @@ class SpareParts extends StatelessWidget {
                     ),
                     onChanged: sparePartController.setModels,
                   ),
-                  const Gap(10),
+                  const SizedBox.square(dimension: 10),
                   Row(
                     children: [
                       Expanded(
@@ -232,7 +225,7 @@ class SpareParts extends StatelessWidget {
                                 color: Colors.grey,
                                 size: 24,
                               ),
-                              const Gap(10),
+                              const SizedBox.square(dimension: 10),
                               Obx(() => Visibility(
                                     visible: sparePartController
                                         .selectedYearString.value.isNotEmpty,
@@ -252,7 +245,7 @@ class SpareParts extends StatelessWidget {
                           ),
                         ),
                       )),
-                      const Gap(10),
+                      const SizedBox.square(dimension: 10),
                       Expanded(
                         child: GestureDetector(
                           onTap: () {
@@ -299,7 +292,7 @@ class SpareParts extends StatelessWidget {
                                   color: Colors.grey,
                                   size: 24,
                                 ),
-                                const Gap(10),
+                                const SizedBox.square(dimension: 10),
                                 Obx(() => Visibility(
                                       visible: sparePartController
                                           .selectedToYearString
@@ -324,7 +317,7 @@ class SpareParts extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const Gap(10),
+                  const SizedBox.square(dimension: 10),
                   Obx(
                     () => sparePartController.files.isEmpty
                         ? SizedBox(
@@ -373,7 +366,7 @@ class SpareParts extends StatelessWidget {
                                     Iconsax.image,
                                     color: secondaryColor,
                                   ),
-                                  const Gap(10),
+                                  const SizedBox.square(dimension: 10),
                                   Text(
                                     'UPLOAD IMAGES'.tr,
                                     style: const TextStyle(
@@ -506,11 +499,11 @@ class SpareParts extends StatelessWidget {
                                   },
                                 ),
                               ),
-                              const Gap(10),
+                              const SizedBox.square(dimension: 10),
                             ],
                           ),
                   ),
-                  const Gap(10),
+                  const SizedBox.square(dimension: 10),
                   SizedBox(
                     width: size.width,
                     height: size.height * 0.050,
@@ -527,7 +520,7 @@ class SpareParts extends StatelessWidget {
                               ),
                             ),
                             onPressed: () {
-                              if (_sparePartKey.currentState!.validate()) {
+                              if (_formKey.currentState!.validate()) {
                                 if (_desc.text.isEmpty) {
                                   showError('err_description'.tr);
                                 } else if (_price.text.isEmpty) {

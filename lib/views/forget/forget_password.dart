@@ -1,7 +1,7 @@
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/login_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 
 import '../../controller/settings_controller.dart';
@@ -24,7 +24,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -41,12 +41,12 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                     const BackButton(
                       color: Colors.white,
                     ),
-                    const Gap(15),
+                    const SizedBox.square(dimension: 15),
                     Text(
                       'FORGOT \nPASSWORD'.tr,
                       style: const TextStyle(fontSize: 44, color: Colors.black),
                     ),
-                    const Gap(35),
+                    const SizedBox.square(dimension: 35),
                     TextFormField(
                       controller: loginController.phoneResetController.value,
                       style: const TextStyle(color: Colors.grey, fontSize: 16),
@@ -64,9 +64,9 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                                 'assets/images/iraq.png',
                                 width: 30,
                               ),
-                              const Gap(10),
+                              const SizedBox.square(dimension: 10),
                               // ignore: unrelated_type_equality_checks
-                              langController.active_lang == 'ar'
+                              langController.activeLang == 'ar'
                                   ? const Text(
                                       '964+',
                                     )

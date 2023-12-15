@@ -53,12 +53,12 @@ class InitApp {
     });
 
     Hive.registerAdapter(UserResultAdapter());
-    final Box settingsBox = await Hive.openBox(settingsPrefKey);
-    final Box tokenBox = await Hive.openBox(tokenPrefKey);
-    final Box userBox = await Hive.openBox(userPrefKey);
-    Get.put<Box>(settingsBox, tag: settingsPrefKey);
-    Get.put<Box>(tokenBox, tag: tokenPrefKey);
-    Get.put<Box>(userBox, tag: userPrefKey);
+    final Box settingsBox = await Hive.openBox(settingsTag);
+    final Box tokenBox = await Hive.openBox(tokenTag);
+    final Box userBox = await Hive.openBox(userTag);
+    Get.put<Box>(settingsBox, tag: settingsTag);
+    Get.put<Box>(tokenBox, tag: tokenTag);
+    Get.put<Box>(userBox, tag: userTag);
     await Hive.openBox('persons');
 
     Network.initializeInterceptors();

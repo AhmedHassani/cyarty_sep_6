@@ -73,7 +73,7 @@ showDialogUser() {
                     ),
                   ),
                   onTap: () {
-                    Get.to(() => LoginPage());
+                    Get.to(() => const LoginPage());
                   },
                 ),
                 const SizedBox(width: 10),

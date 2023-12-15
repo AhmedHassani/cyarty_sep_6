@@ -9,7 +9,7 @@ import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:quickalert/quickalert.dart';
@@ -32,10 +32,10 @@ class CarsOfRentalPost extends StatelessWidget {
   Widget build(BuildContext context) {
     CarsForRentalController carsForRentalController =
         Get.put<CarsForRentalController>(CarsForRentalController());
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      drawer: CustomDrawer(active: 'Home'),
+      drawer: const CustomDrawer(active: 'Home'),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(
@@ -43,8 +43,8 @@ class CarsOfRentalPost extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TopBar(),
-                const Gap(25),
+                const TopBar(),
+                const SizedBox.square(dimension: 25),
                 CustomInput(
                   maxLines: 4,
                   iconData: Iconsax.info_circle,
@@ -55,7 +55,7 @@ class CarsOfRentalPost extends StatelessWidget {
                   node: descNode,
                   textEditingController: desc,
                 ),
-                const Gap(10),
+                const SizedBox.square(dimension: 10),
                 Row(
                   children: [
                     Expanded(
@@ -74,7 +74,7 @@ class CarsOfRentalPost extends StatelessWidget {
                         textEditingController: price,
                       ),
                     ),
-                    const Gap(5),
+                    const SizedBox.square(dimension: 5),
                     Expanded(
                       child: DropdownSearch<String>(
                         items: const [
@@ -123,12 +123,12 @@ class CarsOfRentalPost extends StatelessWidget {
                     ),
                   ],
                 ),
-                const Gap(20),
+                const SizedBox.square(dimension: 20),
                 Text(
                   "Details".tr,
                   style: const TextStyle(fontSize: 14, color: secondaryColor),
                 ),
-                const Gap(10),
+                const SizedBox.square(dimension: 10),
                 DropdownSearch<Brand>(
                   items: carsForRentalController.brands,
                   dropdownBuilder: (context, selectedItem) {
@@ -163,7 +163,7 @@ class CarsOfRentalPost extends StatelessWidget {
                     ),
                   ),
                 ),
-                const Gap(10),
+                const SizedBox.square(dimension: 10),
                 DropdownSearch<Models>(
                   items: carsForRentalController.models,
                   dropdownBuilder: (context, selectedItem) {
@@ -198,7 +198,7 @@ class CarsOfRentalPost extends StatelessWidget {
                   ),
                   onChanged: carsForRentalController.setModels,
                 ),
-                const Gap(10),
+                const SizedBox.square(dimension: 10),
                 GestureDetector(
                   onTap: () {
                     showDialog(
@@ -242,7 +242,7 @@ class CarsOfRentalPost extends StatelessWidget {
                           color: Colors.grey,
                           size: 24,
                         ),
-                        const Gap(10),
+                        const SizedBox.square(dimension: 10),
                         Obx(() => Visibility(
                               visible: carsForRentalController
                                   .selectedYearString.value.isNotEmpty,
@@ -262,7 +262,7 @@ class CarsOfRentalPost extends StatelessWidget {
                     ),
                   ),
                 ),
-                const Gap(10),
+                const SizedBox.square(dimension: 10),
                 CustomInput(
                   iconData: Iconsax.color_swatch,
                   hint: 'Color'.tr,
@@ -272,7 +272,7 @@ class CarsOfRentalPost extends StatelessWidget {
                   node: colorNode,
                   textEditingController: color,
                 ),
-                const Gap(15),
+                const SizedBox.square(dimension: 15),
                 Obx(
                   () => carsForRentalController.files.isEmpty
                       ? SizedBox(
@@ -321,7 +321,7 @@ class CarsOfRentalPost extends StatelessWidget {
                                   Iconsax.image,
                                   color: secondaryColor,
                                 ),
-                                const Gap(10),
+                                const SizedBox.square(dimension: 10),
                                 Text(
                                   'UPLOAD IMAGES'.tr,
                                   style: const TextStyle(
@@ -452,11 +452,11 @@ class CarsOfRentalPost extends StatelessWidget {
                                 },
                               ),
                             ),
-                            const Gap(10),
+                            const SizedBox.square(dimension: 10),
                           ],
                         ),
                 ),
-                const Gap(10),
+                const SizedBox.square(dimension: 10),
                 SizedBox(
                   width: size.width,
                   height: size.height * 0.050,

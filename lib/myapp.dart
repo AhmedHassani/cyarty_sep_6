@@ -19,7 +19,7 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   AuthController authController = Get.find<AuthController>();
 
-  Box settingBox = Get.find<Box>(tag: settingsPrefKey);
+  Box settingBox = Get.find<Box>(tag: settingsTag);
 
   // This widget is the root of your application.
   @override

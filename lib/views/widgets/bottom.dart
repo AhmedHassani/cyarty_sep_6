@@ -18,7 +18,7 @@ class CustomBottom extends StatelessWidget {
       selectedItemColor: Colors.black,
       onTap: (value) {
         if (value == 0) {
-          Get.offAll(() => PostsPage());
+          Get.offAll(() => const PostsPage());
         } else {
           Get.offAll(() => const NewsPage());
         }

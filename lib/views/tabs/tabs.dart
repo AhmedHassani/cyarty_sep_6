@@ -17,11 +17,14 @@ class TapsPage extends StatefulWidget {
 }
 
 class _TapsPageState extends State<TapsPage> {
-  Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
+  Box tokenBox = Get.find<Box>(tag: tokenTag);
 
-  Box users = Get.find<Box>(tag: userPrefKey);
+  Box users = Get.find<Box>(tag: userTag);
   int active = 0;
-  List<Widget> pages = [PostsPage(), const NewsPage()];
+  List<Widget> pages = [
+    const PostsPage(),
+    const NewsPage(),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -30,9 +33,9 @@ class _TapsPageState extends State<TapsPage> {
       floatingActionButton: FloatingActionButton(
         backgroundColor: const Color(0xff004ABC),
         onPressed: () {
-          tokenBox.get(tokenPrefKey, defaultValue: null) == null
+          tokenBox.get(tokenTag, defaultValue: null) == null
               ? showDialogUser()
-              : Get.offAll(() => AddPost());
+              : Get.offAll(() => const AddPost());
         },
         child: const Icon(
           Icons.add,

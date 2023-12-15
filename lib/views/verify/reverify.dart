@@ -4,7 +4,7 @@ import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/verify_controller.dart';
 import 'package:cyarty/views/login/login.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 
 class ReverifyPage extends StatefulWidget {
@@ -46,7 +46,7 @@ class _ReverifyPageState extends State<ReverifyPage> {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -62,14 +62,14 @@ class _ReverifyPageState extends State<ReverifyPage> {
                     'Verify',
                     style: TextStyle(fontSize: 32, color: Colors.white),
                   ),
-                  const Gap(50),
+                  const SizedBox.square(dimension: 50),
                   const Center(
                     child: Text(
                       'We have sent a 6 digit OTP to your phone',
                       style: TextStyle(fontSize: 14, color: Colors.white),
                     ),
                   ),
-                  const Gap(20),
+                  const SizedBox.square(dimension: 20),
                   TextFormField(
                       focusNode: focusNode,
                       controller: verifyController.otpController.value,
@@ -100,14 +100,14 @@ class _ReverifyPageState extends State<ReverifyPage> {
                       onSaved: (newValue) {
                         focusNode.unfocus();
                       }),
-                  const Gap(10),
+                  const SizedBox.square(dimension: 10),
                   Center(
                       child: Text(
                     '00:${myDuration.inSeconds}',
                     style:
                         const TextStyle(color: Color(0xff999999), fontSize: 14),
                   )),
-                  const Gap(10),
+                  const SizedBox.square(dimension: 10),
                   const Spacer(),
                   SizedBox(
                     width: size.width,
@@ -120,7 +120,7 @@ class _ReverifyPageState extends State<ReverifyPage> {
                                   await verifyController.verify(widget.phone);
                               if (success) {
                                 _timer.cancel();
-                                Get.offAll(LoginPage());
+                                Get.offAll(const LoginPage());
                               }
                             }
                           : null,
@@ -130,7 +130,7 @@ class _ReverifyPageState extends State<ReverifyPage> {
                       ),
                     ),
                   ),
-                  const Gap(25),
+                  const SizedBox.square(dimension: 25),
                   Center(
                     child: GestureDetector(
                       onTap: () async {

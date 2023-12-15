@@ -5,27 +5,37 @@ import 'package:cyarty/controller/login_controller.dart';
 import 'package:cyarty/controller/profile_controller.dart';
 import 'package:cyarty/database/user.dart';
 import 'package:cyarty/model/response/city.dart';
-import 'package:cyarty/model/response/governante.dart';
+import 'package:cyarty/model/response/governorate.dart';
 import 'package:cyarty/model/response/service_type.dart';
 import 'package:cyarty/views/widgets/input.dart';
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'package:iconsax/iconsax.dart';
 
-class ProfilePage extends StatelessWidget {
-  FocusNode nameNode = FocusNode();
-  FocusNode emailNode = FocusNode();
-  FocusNode phoneNode = FocusNode();
-  FocusNode serviceNode = FocusNode();
-  FocusNode addressNode = FocusNode();
-  FocusNode descriptionNode = FocusNode();
+class ProfilePage extends StatefulWidget {
+  const ProfilePage({super.key});
 
-  Box users = Get.find<Box>(tag: userPrefKey);
+  @override
+  State<ProfilePage> createState() => _ProfilePageState();
+}
 
-  ProfilePage({super.key});
+class _ProfilePageState extends State<ProfilePage> {
+  final nameNode = FocusNode();
+
+  final emailNode = FocusNode();
+
+  final phoneNode = FocusNode();
+
+  final serviceNode = FocusNode();
+
+  final addressNode = FocusNode();
+
+  final descriptionNode = FocusNode();
+
+  final users = Get.find<Box>(tag: userTag);
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +43,7 @@ class ProfilePage extends StatelessWidget {
     ProfileController profileController =
         Get.put<ProfileController>(ProfileController());
 
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     LoginController loginController = Get.find<LoginController>();
     return Scaffold(
       backgroundColor: const Color(0xffE8ECF0),
@@ -54,7 +64,7 @@ class ProfilePage extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Image.asset('assets/images/cyarty_logo.png'),
-                              const Gap(20),
+                              const SizedBox.square(dimension: 20),
                               Text(
                                 'WELCOME \nTO'.tr,
                                 style: const TextStyle(
@@ -62,7 +72,7 @@ class ProfilePage extends StatelessWidget {
                                   color: Color(0xff004ABC),
                                 ),
                               ),
-                              const Gap(10),
+                              const SizedBox.square(dimension: 10),
                               Text(
                                 userResult.name,
                                 style: const TextStyle(
@@ -72,7 +82,7 @@ class ProfilePage extends StatelessWidget {
                                 thickness: 1,
                                 color: Color(0xff707070),
                               ),
-                              const Gap(10),
+                              const SizedBox.square(dimension: 10),
                               CustomInput(
                                 iconData: Iconsax.user,
                                 hint: 'FULLNAME'.tr,
@@ -86,7 +96,7 @@ class ProfilePage extends StatelessWidget {
                                 textEditingController: profileController
                                     .fullNameProfileController.value,
                               ),
-                              const Gap(10),
+                              const SizedBox.square(dimension: 10),
                               CustomInput(
                                 iconData: Iconsax.mobile,
                                 hint: 'PHONE NUMBER'.tr,
@@ -100,7 +110,7 @@ class ProfilePage extends StatelessWidget {
                                 textEditingController:
                                     profileController.phoneController.value,
                               ),
-                              const Gap(10),
+                              const SizedBox.square(dimension: 10),
                               DropdownSearch<ServiceType>(
                                 items: profileController.serviceTypes,
                                 dropdownBuilder: (context, selectedItem) {
@@ -134,7 +144,7 @@ class ProfilePage extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              const Gap(10),
+                              const SizedBox.square(dimension: 10),
                               CustomInput(
                                 iconData: Iconsax.category_2,
                                 hint: 'Service Name'.tr,
@@ -148,7 +158,7 @@ class ProfilePage extends StatelessWidget {
                                 textEditingController:
                                     profileController.serviceController.value,
                               ),
-                              const Gap(10),
+                              const SizedBox.square(dimension: 10),
                               DropdownSearch<Governorate>(
                                 items: profileController.governorates,
                                 dropdownBuilder: (context, selectedItem) {
@@ -182,7 +192,7 @@ class ProfilePage extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              const Gap(10),
+                              const SizedBox.square(dimension: 10),
                               DropdownSearch<City>(
                                 items: profileController.city,
                                 dropdownBuilder: (context, selectedItem) {
@@ -216,7 +226,7 @@ class ProfilePage extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              const Gap(10),
+                              const SizedBox.square(dimension: 10),
                               CustomInput(
                                 iconData: Iconsax.location,
                                 hint: 'Address'.tr,
@@ -230,7 +240,7 @@ class ProfilePage extends StatelessWidget {
                                 textEditingController:
                                     profileController.addressController.value,
                               ),
-                              const Gap(10),
+                              const SizedBox.square(dimension: 10),
                               CustomInput(
                                 iconData: Iconsax.user_octagon,
                                 hint: 'Description'.tr,
@@ -244,7 +254,7 @@ class ProfilePage extends StatelessWidget {
                                 textEditingController: profileController
                                     .descriptionController.value,
                               ),
-                              const Gap(10),
+                              const SizedBox.square(dimension: 10),
                               SizedBox(
                                 width: size.width,
                                 height: size.height * 0.055,
@@ -297,7 +307,7 @@ class ProfilePage extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              const Gap(15),
+                              const SizedBox.square(dimension: 15),
                             ],
                           ),
                           SizedBox(
@@ -358,7 +368,8 @@ class ProfilePage extends StatelessWidget {
                                                   Iconsax.gallery,
                                                   color: Colors.black,
                                                 ),
-                                                const Gap(15),
+                                                const SizedBox.square(
+                                                    dimension: 15),
                                                 Text(
                                                   'UPLOAD IMAGES'.tr,
                                                   style: const TextStyle(
@@ -471,7 +482,7 @@ class ProfilePage extends StatelessWidget {
                                             },
                                           ),
                                         ),
-                                        const Gap(20),
+                                        const SizedBox.square(dimension: 20),
                                         SizedBox(
                                           width: size.width * 0.8,
                                           height: size.height * 0.05,

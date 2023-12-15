@@ -3,7 +3,7 @@ import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/my_post_controller.dart';
 import 'package:cyarty/model/response/post.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 
 class PostUserHeader extends StatelessWidget {
@@ -39,7 +39,7 @@ class PostUserHeader extends StatelessWidget {
                     ),
                     radius: size.height * 0.02,
                   ),
-                  Gap(size.height * 0.015),
+                  SizedBox.square(dimension: size.height * 0.015),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -98,8 +98,8 @@ class PostUserHeader extends StatelessWidget {
                     size: size.height * 0.025,
                   ),
                 ),
-                Gap(
-                  size.height * 0.002,
+                SizedBox.square(
+                  dimension: size.height * 0.002,
                 ),
                 Container(
                   height: size.height * 0.03,

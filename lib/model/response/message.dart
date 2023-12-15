@@ -22,54 +22,54 @@ import 'package:flutter/foundation.dart';
 //   }
 class Message {
   final int id;
-  final int user_from_id;
-  final int user_to_id;
-  final int room_id;
-  final String content_type;
+  final int userFromID;
+  final int userToID;
+  final int roomID;
+  final String contentType;
   final String? message;
-  final String? media_path;
-  final String? created_at;
-  final String? updated_at;
+  final String? mediaPath;
+  final String? createdAt;
+  final String? updatedAt;
   final Map<String, dynamic>? from;
   final Map<String, dynamic>? to;
 
   Message(
     this.id,
-    this.user_from_id,
-    this.user_to_id,
-    this.room_id,
-    this.content_type,
+    this.userFromID,
+    this.userToID,
+    this.roomID,
+    this.contentType,
     this.message,
-    this.media_path,
-    this.created_at,
-    this.updated_at,
+    this.mediaPath,
+    this.createdAt,
+    this.updatedAt,
     this.from,
     this.to,
   );
 
   Message copyWith({
     int? id,
-    int? user_from_id,
-    int? user_to_id,
-    int? room_id,
-    String? content_type,
+    int? userFromID,
+    int? userToID,
+    int? roomID,
+    String? contentType,
     String? message,
-    String? media_path,
-    String? created_at,
-    String? updated_at,
+    String? mediaPath,
+    String? createdAt,
+    String? updatedAt,
     Map<String, dynamic>? from,
     Map<String, dynamic>? to,
   }) {
     return Message(
       id ?? this.id,
-      user_from_id ?? this.user_from_id,
-      user_to_id ?? this.user_to_id,
-      room_id ?? this.room_id,
-      content_type ?? this.content_type,
+      userFromID ?? this.userFromID,
+      userToID ?? this.userToID,
+      roomID ?? this.roomID,
+      contentType ?? this.contentType,
       message ?? this.message,
-      media_path ?? this.media_path,
-      created_at ?? this.created_at,
-      updated_at ?? this.updated_at,
+      mediaPath ?? this.mediaPath,
+      createdAt ?? this.createdAt,
+      updatedAt ?? this.updatedAt,
       from ?? this.from,
       to ?? this.to,
     );
@@ -78,14 +78,14 @@ class Message {
   Map<String, dynamic> toMap() {
     return {
       'id': id,
-      'user_from_id': user_from_id,
-      'user_to_id': user_to_id,
-      'room_id': room_id,
-      'content_type': content_type,
+      'user_from_id': userFromID,
+      'user_to_id': userToID,
+      'room_id': roomID,
+      'content_type': contentType,
       'message': message,
-      'media_path': media_path,
-      'created_at': created_at,
-      'updated_at': updated_at,
+      'media_path': mediaPath,
+      'created_at': createdAt,
+      'updated_at': updatedAt,
       'from': from,
       'to': to,
     };
@@ -114,7 +114,7 @@ class Message {
 
   @override
   String toString() {
-    return 'Message(id: $id, user_from_id: $user_from_id, user_to_id: $user_to_id, room_id: $room_id, content_type: $content_type, message: $message, media_path: $media_path, created_at: $created_at, updated_at: $updated_at, from: $from, to: $to)';
+    return 'Message(id: $id, user_from_id: $userFromID, user_to_id: $userToID, room_id: $roomID, content_type: $contentType, message: $message, media_path: $mediaPath, created_at: $createdAt, updated_at: $updatedAt, from: $from, to: $to)';
   }
 
   @override
@@ -123,14 +123,14 @@ class Message {
 
     return other is Message &&
         other.id == id &&
-        other.user_from_id == user_from_id &&
-        other.user_to_id == user_to_id &&
-        other.room_id == room_id &&
-        other.content_type == content_type &&
+        other.userFromID == userFromID &&
+        other.userToID == userToID &&
+        other.roomID == roomID &&
+        other.contentType == contentType &&
         other.message == message &&
-        other.media_path == media_path &&
-        other.created_at == created_at &&
-        other.updated_at == updated_at &&
+        other.mediaPath == mediaPath &&
+        other.createdAt == createdAt &&
+        other.updatedAt == updatedAt &&
         mapEquals(other.from, from) &&
         mapEquals(other.to, to);
   }
@@ -138,14 +138,14 @@ class Message {
   @override
   int get hashCode {
     return id.hashCode ^
-        user_from_id.hashCode ^
-        user_to_id.hashCode ^
-        room_id.hashCode ^
-        content_type.hashCode ^
+        userFromID.hashCode ^
+        userToID.hashCode ^
+        roomID.hashCode ^
+        contentType.hashCode ^
         message.hashCode ^
-        media_path.hashCode ^
-        created_at.hashCode ^
-        updated_at.hashCode ^
+        mediaPath.hashCode ^
+        createdAt.hashCode ^
+        updatedAt.hashCode ^
         from.hashCode ^
         to.hashCode;
   }

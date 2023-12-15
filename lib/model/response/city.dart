@@ -3,22 +3,22 @@ import 'dart:convert';
 class City {
   int id;
   String name;
-  int governorate_id;
+  int governorateID;
   City({
     required this.id,
     required this.name,
-    required this.governorate_id,
+    required this.governorateID,
   });
 
   City copyWith({
     int? id,
     String? name,
-    int? governorate_id,
+    int? governorateID,
   }) {
     return City(
       id: id ?? this.id,
       name: name ?? this.name,
-      governorate_id: governorate_id ?? this.governorate_id,
+      governorateID: governorateID ?? this.governorateID,
     );
   }
 
@@ -26,7 +26,7 @@ class City {
     return {
       'id': id,
       'name': name,
-      'governorate_id': governorate_id,
+      'governorate_id': governorateID,
     };
   }
 
@@ -34,7 +34,7 @@ class City {
     return City(
       id: map['id']?.toInt() ?? 0,
       name: map['name'] ?? '',
-      governorate_id: map['governorate_id']?.toInt() ?? 0,
+      governorateID: map['governorate_id']?.toInt() ?? 0,
     );
   }
 
@@ -43,18 +43,19 @@ class City {
   factory City.fromJson(String source) => City.fromMap(json.decode(source));
 
   @override
-  String toString() => 'City(id: $id, name: $name, governorate_id: $governorate_id)';
+  String toString() =>
+      'City(id: $id, name: $name, governorate_id: $governorateID)';
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-  
+
     return other is City &&
-      other.id == id &&
-      other.name == name &&
-      other.governorate_id == governorate_id;
+        other.id == id &&
+        other.name == name &&
+        other.governorateID == governorateID;
   }
 
   @override
-  int get hashCode => id.hashCode ^ name.hashCode ^ governorate_id.hashCode;
+  int get hashCode => id.hashCode ^ name.hashCode ^ governorateID.hashCode;
 }

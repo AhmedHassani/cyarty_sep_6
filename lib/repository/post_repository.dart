@@ -7,13 +7,13 @@ import 'package:cyarty/database/user.dart';
 import 'package:cyarty/model/response/failure.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
-import 'package:get/get.dart' as Get;
+import 'package:get/get.dart' as getx;
 import 'package:hive/hive.dart';
 
 import '../config/functions.dart';
 
 class PostRepository {
-  Box users = Get.Get.find<Box>(tag: userPrefKey);
+  Box users = getx.Get.find<Box>(tag: userTag);
 
   Future<Either<Failure, Response>> fetchPosts(int offset, int limit) async {
     try {
@@ -64,7 +64,7 @@ class PostRepository {
       List<File> files) async {
     final UserResult loggedUser = users.get('user');
 
-    print('important ${loggedUser.service_id}');
+    print('important ${loggedUser.serviceID}');
     var formData = FormData.fromMap({
       "type": "supply",
       "content": content,

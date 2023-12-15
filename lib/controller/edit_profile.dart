@@ -6,8 +6,8 @@ import 'package:cyarty/controller/initialize_controller.dart';
 import 'package:cyarty/database/user.dart';
 import 'package:cyarty/model/request/profile_request.dart';
 import 'package:cyarty/model/response/city.dart';
-import 'package:cyarty/model/response/governante.dart';
-import 'package:cyarty/model/response/profile.dart' as Profile;
+import 'package:cyarty/model/response/governorate.dart';
+import 'package:cyarty/model/response/profile.dart';
 import 'package:cyarty/model/response/service_type.dart';
 import 'package:cyarty/repository/profile_repository.dart';
 import 'package:cyarty/views/posts/posts.dart';
@@ -26,16 +26,16 @@ class EditProfileController extends GetxController {
   InitializeController initializeController = Get.find<InitializeController>();
   FocusNode fullNameNode = FocusNode();
 
-  Box users = Get.find<Box>(tag: userPrefKey);
+  Box users = Get.find<Box>(tag: userTag);
 
-  Rx<Profile.Profile> profile = Profile.Profile().obs;
+  Rx<UserProfile> profile = UserProfile().obs;
 
   RxList<ServiceType> serviceTypes = <ServiceType>[].obs;
   RxList<Governorate> governorates = <Governorate>[].obs;
   RxList<City> city = <City>[].obs;
 
   RxInt activeServiceType = 0.obs;
-  RxInt activeServiceGovernante = 0.obs;
+  RxInt activeServiceGovernorate = 0.obs;
   RxInt activeServiceCity = 0.obs;
   RxInt active = 0.obs;
 
@@ -50,7 +50,7 @@ class EditProfileController extends GetxController {
 
   RxList<File> files = <File>[].obs;
 
-  RxList<Profile.Images> images = <Profile.Images>[].obs;
+  RxList<ServiceImages> images = <ServiceImages>[].obs;
   @override
   void onInit() {
     super.onInit();
@@ -60,7 +60,7 @@ class EditProfileController extends GetxController {
     phoneController.value.text =
         userResult.phone.substring(4, userResult.phone.length);
     fetchAllServiceTypes().then((value) {
-      fetchAllGovernantes().then((value) {
+      fetchAllGovernorateList().then((value) {
         getUserProfile();
       });
     });
@@ -81,32 +81,32 @@ class EditProfileController extends GetxController {
     }, (r) {
       loading.value = false;
 
-      profile.value = Profile.Profile.fromJson(r.data['data']);
-      if (Profile.Profile.fromJson(r.data['data']).service != null) {
+      profile.value = UserProfile.fromJson(r.data['data']);
+      if (UserProfile.fromJson(r.data['data']).service != null) {
         serviceController.value.text =
-            Profile.Profile.fromJson(r.data['data']).service!.name!;
+            UserProfile.fromJson(r.data['data']).service!.name!;
 
         activeServiceType.value =
-            Profile.Profile.fromJson(r.data['data']).service!.serviceTypeId!;
+            UserProfile.fromJson(r.data['data']).service!.serviceTypeId!;
 
-        setItem(Profile.Profile.fromJson(r.data['data']).service!.id!);
-        activeServiceGovernante.value =
-            Profile.Profile.fromJson(r.data['data']).service!.governorateId!;
+        setItem(UserProfile.fromJson(r.data['data']).service!.id!);
+        activeServiceGovernorate.value =
+            UserProfile.fromJson(r.data['data']).service!.governorateId!;
 
         city.value = governorates
-            .where((p0) => p0.id == activeServiceGovernante.value)
+            .where((p0) => p0.id == activeServiceGovernorate.value)
             .first
             .cities;
 
         activeServiceCity.value =
-            Profile.Profile.fromJson(r.data['data']).service!.cityId!;
+            UserProfile.fromJson(r.data['data']).service!.cityId!;
 
         addressController.value.text =
-            Profile.Profile.fromJson(r.data['data']).service!.address ?? '';
+            UserProfile.fromJson(r.data['data']).service!.address ?? '';
         descController.value.text =
-            Profile.Profile.fromJson(r.data['data']).service!.description ?? '';
+            UserProfile.fromJson(r.data['data']).service!.description ?? '';
         for (var element
-            in Profile.Profile.fromJson(r.data['data']).service!.images!) {
+            in UserProfile.fromJson(r.data['data']).service!.images!) {
           images.add(element);
         }
       }
@@ -124,7 +124,7 @@ class EditProfileController extends GetxController {
     });
   }
 
-  Future fetchAllGovernantes() async {
+  Future fetchAllGovernorateList() async {
     final response = await profileRepository.fetchGovernorates();
     response.fold((l) {}, (r) {
       final data = r.data;
@@ -142,7 +142,7 @@ class EditProfileController extends GetxController {
   setCity(Governorate? governorate) {
     city.clear();
     city.value = governorate!.cities;
-    activeServiceGovernante.value = governorate.id;
+    activeServiceGovernorate.value = governorate.id;
   }
 
   setServiceCity(City? city) {
@@ -199,7 +199,7 @@ class EditProfileController extends GetxController {
       showError('يرجى اختيار نوع الخدمة');
     } else if (serviceController.value.text.length < 5) {
       showError('يرجى التئكد من صحة اسم الخدمة');
-    } else if (activeServiceGovernante.value == 0) {
+    } else if (activeServiceGovernorate.value == 0) {
       showError('يرجى اختيار المحافظة');
     } else if (activeServiceCity.value == 0) {
       showError('يرجى اختيار المدينة ');
@@ -235,14 +235,14 @@ class EditProfileController extends GetxController {
     final result = await profileRepository.updateProfile(
         ProfileRequest(
             name: fullNameController.value.text,
-            service_name: serviceController.value.text,
-            service_governorate_id: activeServiceGovernante.value.toString(),
-            service_city_id: activeServiceCity.value.toString(),
-            service_address: addressController.value.text,
-            service_description: descController.value.text,
-            service_type_id: activeServiceType.value.toString(),
-            service_phone: phone,
-            service_images: files),
+            serviceName: serviceController.value.text,
+            serviceGovernorateID: activeServiceGovernorate.value.toString(),
+            serviceCityID: activeServiceCity.value.toString(),
+            serviceAddress: addressController.value.text,
+            serviceDescription: descController.value.text,
+            serviceTypeID: activeServiceType.value.toString(),
+            servicePhone: phone,
+            serviceImages: files),
         userResult.id.toString());
     result.fold((l) {
       Get.back();
@@ -250,7 +250,7 @@ class EditProfileController extends GetxController {
     }, (r) {
       Get.back();
       if (r.data['success']) {
-        Get.offAll(() => PostsPage());
+        Get.offAll(() => const PostsPage());
       }
 
       print(r.data);

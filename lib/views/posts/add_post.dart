@@ -9,7 +9,7 @@ import 'package:cyarty/views/posts/workshop_post.dart';
 import 'package:cyarty/views/widgets/custom_drawer.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 
@@ -21,19 +21,19 @@ class AddPost extends StatefulWidget {
 }
 
 class _AddPostState extends State<AddPost> {
-  Box users = Get.find<Box>(tag: userPrefKey);
+  Box users = Get.find<Box>(tag: userTag);
 
   @override
   Widget build(BuildContext context) {
     EditProfileController editProfileController =
         Get.put(EditProfileController());
     UserResult userResult = users.get('user');
-    print(userResult.service_type);
-    final size = MediaQuery.of(context).size;
+    print(userResult.serviceType);
+    final size = MediaQuery.sizeOf(context);
 
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      drawer: CustomDrawer(
+      drawer: const CustomDrawer(
         active: 'Home',
       ),
       body: Obx(
@@ -47,8 +47,8 @@ class _AddPostState extends State<AddPost> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    TopBar(),
-                    const Gap(15),
+                    const TopBar(),
+                    const SizedBox.square(dimension: 15),
                     Text(
                       "WHAT DO YOU WANT TO POST?".tr,
                       style: const TextStyle(
@@ -56,7 +56,7 @@ class _AddPostState extends State<AddPost> {
                         color: secondaryColor,
                       ),
                     ),
-                    const Gap(20),
+                    const SizedBox.square(dimension: 20),
                     Visibility(
                       visible: editProfileController
                                   .profile.value.service?.serviceTypeId ==
@@ -87,7 +87,7 @@ class _AddPostState extends State<AddPost> {
                         ),
                       ),
                     ),
-                    const Gap(5),
+                    const SizedBox.square(dimension: 5),
                     Visibility(
                       visible: editProfileController
                                   .profile.value.service?.serviceTypeId ==
@@ -118,7 +118,7 @@ class _AddPostState extends State<AddPost> {
                         ),
                       ),
                     ),
-                    const Gap(5),
+                    const SizedBox.square(dimension: 5),
                     Visibility(
                       visible: editProfileController
                                   .profile.value.service?.serviceTypeId ==
@@ -128,7 +128,7 @@ class _AddPostState extends State<AddPost> {
                               5,
                       child: GestureDetector(
                         onTap: () {
-                          Get.to(() => WorkshopPostScreen());
+                          Get.to(() => const WorkshopPostPage());
                         },
                         child: Container(
                           width: size.width,
@@ -149,7 +149,7 @@ class _AddPostState extends State<AddPost> {
                         ),
                       ),
                     ),
-                    const Gap(5),
+                    const SizedBox.square(dimension: 5),
                     Visibility(
                       visible: editProfileController
                                   .profile.value.service?.serviceTypeId ==
@@ -180,7 +180,7 @@ class _AddPostState extends State<AddPost> {
                         ),
                       ),
                     ),
-                    const Gap(5),
+                    const SizedBox.square(dimension: 5),
                     Visibility(
                       visible: editProfileController
                                   .profile.value.service?.serviceTypeId ==

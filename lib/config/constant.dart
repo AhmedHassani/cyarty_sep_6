@@ -24,11 +24,11 @@ final btnStyle = ElevatedButton.styleFrom(
   backgroundColor: Colors.black,
 );
 
-const tokenPrefKey = 'token';
-const userPrefKey = 'user';
-const idPrefKey = 'id';
-const typePrefKey = 'type';
-const settingsPrefKey = 'settings';
+const tokenTag = 'token';
+const userTag = 'user';
+const idTag = 'id';
+const typeTag = 'type';
+const settingsTag = 'settings';
 
 String getImage(String path) {
   return storageApiURL + path;

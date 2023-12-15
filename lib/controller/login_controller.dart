@@ -32,7 +32,7 @@ class LoginController extends GetxController {
 
   RxBool isLoading = false.obs;
 
-  Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
+  Box tokenBox = Get.find<Box>(tag: tokenTag);
   InitializeController initializeController = InitializeController();
 
   RxString phone = ''.obs;
@@ -90,11 +90,11 @@ class LoginController extends GetxController {
       await Network.initializeInterceptors().then((value) async {
         isLoading.value = false;
 
-        Box users = Get.find<Box>(tag: userPrefKey);
+        Box users = Get.find<Box>(tag: userTag);
         user.value = User.fromMap(r.data['data']);
-        tokenBox.put(tokenPrefKey, user.value.token);
-        tokenBox.put(idPrefKey, user.value.id);
-        tokenBox.put(typePrefKey, user.value.type);
+        tokenBox.put(tokenTag, user.value.token);
+        tokenBox.put(idTag, user.value.id);
+        tokenBox.put(typeTag, user.value.type);
         if (User.fromMap(r.data['data']).type == "vendor") {
           users.put(
             'user',
@@ -104,10 +104,10 @@ class LoginController extends GetxController {
               type: User.fromMap(r.data['data']).type!,
               phone: User.fromMap(r.data['data']).phone!,
               token: User.fromMap(r.data['data']).token!,
-              service_type: User.fromMap(r.data['data']).serviceType == null
+              serviceType: User.fromMap(r.data['data']).serviceType == null
                   ? ''
                   : User.fromMap(r.data['data']).serviceType!.name,
-              service_id: User.fromMap(r.data['data']).service?['id'],
+              serviceID: User.fromMap(r.data['data']).service?['id'],
             ),
           );
         } else {
@@ -119,7 +119,7 @@ class LoginController extends GetxController {
               type: User.fromMap(r.data['data']).type!,
               phone: User.fromMap(r.data['data']).phone!,
               token: User.fromMap(r.data['data']).token!,
-              service_type: '',
+              serviceType: '',
             ),
           );
         }
@@ -151,7 +151,7 @@ class LoginController extends GetxController {
           });
           // ProfilePage
           Get.offAll(
-            () => ProfilePage(),
+            () => const ProfilePage(),
           );
         }
       });
@@ -189,11 +189,11 @@ class LoginController extends GetxController {
       tokenBox.delete('register');
       tokenBox.delete('password');
       await Network.initializeInterceptors().then((value) async {
-        Box users = Get.find<Box>(tag: userPrefKey);
+        Box users = Get.find<Box>(tag: userTag);
         user.value = User.fromMap(r.data['data']);
-        tokenBox.put(tokenPrefKey, user.value.token);
-        tokenBox.put(idPrefKey, user.value.id);
-        tokenBox.put(typePrefKey, user.value.type);
+        tokenBox.put(tokenTag, user.value.token);
+        tokenBox.put(idTag, user.value.id);
+        tokenBox.put(typeTag, user.value.type);
         if (User.fromMap(r.data['data']).type == "vendor") {
           users.put(
             'user',
@@ -203,10 +203,10 @@ class LoginController extends GetxController {
               type: User.fromMap(r.data['data']).type!,
               phone: User.fromMap(r.data['data']).phone!,
               token: User.fromMap(r.data['data']).token!,
-              service_type: User.fromMap(r.data['data']).serviceType == null
+              serviceType: User.fromMap(r.data['data']).serviceType == null
                   ? ''
                   : User.fromMap(r.data['data']).serviceType!.name,
-              service_id: User.fromMap(r.data['data']).service?['id'],
+              serviceID: User.fromMap(r.data['data']).service?['id'],
             ),
           );
         } else {
@@ -218,7 +218,7 @@ class LoginController extends GetxController {
               type: User.fromMap(r.data['data']).type!,
               phone: User.fromMap(r.data['data']).phone!,
               token: User.fromMap(r.data['data']).token!,
-              service_type: '',
+              serviceType: '',
             ),
           );
         }
@@ -249,7 +249,7 @@ class LoginController extends GetxController {
           });
           // ProfilePage
           Get.offAll(
-            () => ProfilePage(),
+            () => const ProfilePage(),
           );
         }
       });
@@ -300,7 +300,7 @@ class LoginController extends GetxController {
       Get.back();
 
       if (r.data["success"]) {
-        Get.offAll(() => LoginPage());
+        Get.offAll(() => const LoginPage());
       }
     });
   }

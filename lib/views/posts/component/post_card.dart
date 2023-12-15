@@ -9,27 +9,31 @@ import 'package:cyarty/views/posts/component/post_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_swiper_plus/flutter_swiper_plus.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 
 import '../../../config/functions.dart';
 
-class PostCard extends StatelessWidget {
-  PostCard({
-    Key? key,
+class PostCard extends StatefulWidget {
+  const PostCard({
+    super.key,
     required this.postsController,
     required this.size,
-    //required this.userResult,
-  }) : super(key: key);
+  });
 
   final PostsController postsController;
   final Size size;
 
+  @override
+  State<PostCard> createState() => _PostCardState();
+}
+
+class _PostCardState extends State<PostCard> {
   CarouselController carouselController = CarouselController();
 
   //final UserResult userResult;
-  final Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
+  final Box tokenBox = Get.find<Box>(tag: tokenTag);
 
   @override
   Widget build(BuildContext context) {
@@ -39,11 +43,11 @@ class PostCard extends StatelessWidget {
         shrinkWrap: true,
         primary: true,
         itemBuilder: (context, int index) {
-          Post post = postsController.posts[index];
+          Post post = widget.postsController.posts[index];
 
           return Container(
-            width: size.width,
-            height: size.height * 0.58,
+            width: widget.size.width,
+            height: widget.size.height * 0.58,
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(10),
@@ -51,19 +55,19 @@ class PostCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Gap(size.height * 0.013),
+                SizedBox.square(dimension: widget.size.height * 0.013),
                 PostUserHeader(
-                  size: size,
+                  size: widget.size,
                   post: post,
                   myPost: false,
                 ),
-                const Gap(10),
-                PostDetail(post: post, size: size),
-                const Gap(5),
+                const SizedBox.square(dimension: 10),
+                PostDetail(post: post, size: widget.size),
+                const SizedBox.square(dimension: 5),
                 Expanded(
                     flex: 7,
                     child: SizedBox(
-                      width: size.width,
+                      width: widget.size.width,
                       child: Stack(
                         fit: StackFit.passthrough,
                         children: [
@@ -148,8 +152,10 @@ class PostCard extends StatelessWidget {
                             child: Align(
                               alignment: Alignment.topRight,
                               child: Container(
-                                height: size.height * 0.035,
-                                width: post.price!.length * size.width * 0.022,
+                                height: widget.size.height * 0.035,
+                                width: post.price!.length *
+                                    widget.size.width *
+                                    0.022,
                                 decoration: BoxDecoration(
                                   color: Colors.white,
                                   borderRadius: BorderRadius.circular(
@@ -164,7 +170,7 @@ class PostCard extends StatelessWidget {
                                     ),
                                   )} \$',
                                   style: TextStyle(
-                                      fontSize: size.height * 0.012,
+                                      fontSize: widget.size.height * 0.012,
                                       color: Colors.green),
                                 ),
                               ),
@@ -175,8 +181,8 @@ class PostCard extends StatelessWidget {
                             child: Align(
                               alignment: Alignment.bottomCenter,
                               child: Container(
-                                height: size.height * 0.04,
-                                width: size.width * 0.8,
+                                height: widget.size.height * 0.04,
+                                width: widget.size.width * 0.8,
                                 decoration: const BoxDecoration(
                                   color: Colors.white,
                                   borderRadius: BorderRadius.only(
@@ -194,7 +200,7 @@ class PostCard extends StatelessWidget {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.center,
                                     children: [
-                                      const Gap(5),
+                                      const SizedBox.square(dimension: 5),
                                       GestureDetector(
                                         onTap: () {
                                           Get.offAll(
@@ -206,7 +212,7 @@ class PostCard extends StatelessWidget {
                                         child: Icon(
                                           FontAwesomeIcons.solidMessage,
                                           color: const Color(0xff252B32),
-                                          size: size.height * 0.025,
+                                          size: widget.size.height * 0.025,
                                         ),
                                       ),
                                       const Padding(
@@ -220,7 +226,7 @@ class PostCard extends StatelessWidget {
                                         onTap: () {
                                           print(post.user!.phone);
 
-                                          tokenBox.get(tokenPrefKey,
+                                          tokenBox.get(tokenTag,
                                                       defaultValue: null) ==
                                                   null
                                               ? showDialogUser()
@@ -228,7 +234,7 @@ class PostCard extends StatelessWidget {
                                         },
                                         child: Icon(
                                           FontAwesomeIcons.phone,
-                                          size: size.height * 0.025,
+                                          size: widget.size.height * 0.025,
                                         ),
                                       ),
                                       const Padding(
@@ -255,7 +261,7 @@ class PostCard extends StatelessWidget {
                                         child: Icon(
                                           FontAwesomeIcons.solidCommentDots,
                                           color: const Color(0xff252B32),
-                                          size: size.height * 0.025,
+                                          size: widget.size.height * 0.025,
                                         ),
                                       ),
                                     ],
@@ -272,9 +278,9 @@ class PostCard extends StatelessWidget {
           );
         },
         separatorBuilder: (context, int index) {
-          return const Gap(15);
+          return const SizedBox.square(dimension: 15);
         },
-        itemCount: postsController.posts.length,
+        itemCount: widget.postsController.posts.length,
       ),
     );
   }

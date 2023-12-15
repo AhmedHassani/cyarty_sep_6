@@ -1,25 +1,33 @@
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/login_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
-class ResetPasswordPage extends StatelessWidget {
-  final String phone;
-  ResetPasswordPage({
-    Key? key,
+class ResetPasswordPage extends StatefulWidget {
+  const ResetPasswordPage({
+    super.key,
     required this.phone,
-  }) : super(key: key);
+  });
 
+  final String phone;
+
+  @override
+  State<ResetPasswordPage> createState() => _ResetPasswordPageState();
+}
+
+class _ResetPasswordPageState extends State<ResetPasswordPage> {
   final resetPasswordKey = GlobalKey<FormState>();
+
   final newPasswordNode = FocusNode();
+
   final otpNode = FocusNode();
 
   LoginController loginController = Get.find<LoginController>();
+
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -36,12 +44,12 @@ class ResetPasswordPage extends StatelessWidget {
                     const BackButton(
                       color: Colors.white,
                     ),
-                    const Gap(15),
+                    const SizedBox.square(dimension: 15),
                     Text(
                       'FORGOT \nPASSWORD'.tr,
                       style: const TextStyle(fontSize: 44, color: Colors.black),
                     ),
-                    const Gap(35),
+                    const SizedBox.square(dimension: 35),
                     TextFormField(
                         focusNode: newPasswordNode,
                         controller: loginController.newPasswordController.value,
@@ -80,7 +88,7 @@ class ResetPasswordPage extends StatelessWidget {
                         onSaved: (newValue) {
                           newPasswordNode.unfocus();
                         }),
-                    const Gap(35),
+                    const SizedBox.square(dimension: 35),
                     TextFormField(
                         focusNode: otpNode,
                         controller: loginController.otpResetController.value,
@@ -126,7 +134,7 @@ class ResetPasswordPage extends StatelessWidget {
                       child: ElevatedButton(
                         style: btnStyle,
                         onPressed: () {
-                          loginController.forgetPassword(phone);
+                          loginController.forgetPassword(widget.phone);
                         },
                         child: Text(
                           'VERIFY'.tr,

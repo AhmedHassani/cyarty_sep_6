@@ -1,16 +1,21 @@
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/splash_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 
-class SplashScreen extends StatelessWidget {
+class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
   @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  final splashController = Get.put(SplashController());
+  
+  @override
   Widget build(BuildContext context) {
-    SplashController splashController =
-        Get.put<SplashController>(SplashController());
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
       body: SafeArea(
@@ -23,7 +28,7 @@ class SplashScreen extends StatelessWidget {
                 'assets/images/logo2.png',
               ),
             ),
-            const Gap(10),
+            const SizedBox.square(dimension: 10),
             const Padding(
               padding: EdgeInsets.all(8.0),
               child: Center(

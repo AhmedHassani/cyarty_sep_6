@@ -1,35 +1,35 @@
 import 'dart:convert';
 
 class Image {
-  int? service_id;
-  String? image_path;
+  int? serviceID;
+  String? imagePath;
 
   Image({
-    this.service_id,
-    this.image_path,
+    this.serviceID,
+    this.imagePath,
   });
 
   Image copyWith({
-    int? service_id,
-    String? image_path,
+    int? serviceID,
+    String? imagePath,
   }) {
     return Image(
-      service_id: service_id ?? this.service_id,
-      image_path: image_path ?? this.image_path,
+      serviceID: serviceID ?? this.serviceID,
+      imagePath: imagePath ?? this.imagePath,
     );
   }
 
   Map<String, dynamic> toMap() {
     return {
-      'service_id': service_id,
-      'image_path': image_path,
+      'service_id': serviceID,
+      'image_path': imagePath,
     };
   }
 
   factory Image.fromMap(Map<String, dynamic> map) {
     return Image(
-      service_id: map['service_id']?.toInt(),
-      image_path: map['image_path'],
+      serviceID: map['service_id']?.toInt(),
+      imagePath: map['image_path'],
     );
   }
 
@@ -38,18 +38,17 @@ class Image {
   factory Image.fromJson(String source) => Image.fromMap(json.decode(source));
 
   @override
-  String toString() =>
-      'Image(service_id: $service_id, image_path: $image_path)';
+  String toString() => 'Image(service_id: $serviceID, image_path: $imagePath)';
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
 
     return other is Image &&
-        other.service_id == service_id &&
-        other.image_path == image_path;
+        other.serviceID == serviceID &&
+        other.imagePath == imagePath;
   }
 
   @override
-  int get hashCode => service_id.hashCode ^ image_path.hashCode;
+  int get hashCode => serviceID.hashCode ^ imagePath.hashCode;
 }

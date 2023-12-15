@@ -3,7 +3,7 @@ import 'package:cyarty/config/functions.dart';
 import 'package:cyarty/controller/comments_controller.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 
@@ -22,7 +22,7 @@ class CommentsPage extends StatefulWidget {
 }
 
 class _CommentsPageState extends State<CommentsPage> {
-  Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
+  Box tokenBox = Get.find<Box>(tag: tokenTag);
 
   final TextEditingController _commentController = TextEditingController();
 
@@ -32,11 +32,11 @@ class _CommentsPageState extends State<CommentsPage> {
   Widget build(BuildContext context) {
     CommentsController commentsController =
         Get.put(CommentsController(postId: widget.id));
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: Colors.white,
       resizeToAvoidBottomInset: true,
-      drawer: CustomDrawer(active: 'Home'),
+      drawer: const CustomDrawer(active: 'Home'),
       body: SafeArea(
         child: Obx(
           () => commentsController.isLoading.value
@@ -50,8 +50,8 @@ class _CommentsPageState extends State<CommentsPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        TopBar(),
-                        const Gap(20),
+                        const TopBar(),
+                        const SizedBox.square(dimension: 20),
                         Expanded(
                           child: SizedBox(
                             width: size.width * 0.95,
@@ -73,7 +73,7 @@ class _CommentsPageState extends State<CommentsPage> {
                                         fit: BoxFit.cover,
                                       ),
                                     ),
-                                    const Gap(10),
+                                    const SizedBox.square(dimension: 10),
                                     Expanded(
                                       flex: 2,
                                       child: Column(
@@ -81,7 +81,7 @@ class _CommentsPageState extends State<CommentsPage> {
                                             CrossAxisAlignment.start,
                                         children: [
                                           Text(comment.user!.name!),
-                                          const Gap(2),
+                                          const SizedBox.square(dimension: 2),
                                           Container(
                                             width: double.infinity,
                                             padding: const EdgeInsets.all(8),
@@ -95,7 +95,7 @@ class _CommentsPageState extends State<CommentsPage> {
                                                   const TextStyle(fontSize: 12),
                                             ),
                                           ),
-                                          const Gap(2),
+                                          const SizedBox.square(dimension: 2),
                                           Row(
                                             children: [
                                               const Spacer(),
@@ -152,7 +152,7 @@ class _CommentsPageState extends State<CommentsPage> {
                                       size: 32,
                                     ),
                                     onTap: () async {
-                                      tokenBox.get(tokenPrefKey,
+                                      tokenBox.get(tokenTag,
                                                   defaultValue: null) ==
                                               null
                                           ? showDialogUser()

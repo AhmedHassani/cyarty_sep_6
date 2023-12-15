@@ -3,7 +3,7 @@ import 'package:cyarty/controller/login_controller.dart';
 import 'package:cyarty/views/forget/forget_password.dart';
 import 'package:cyarty/views/register/register.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -29,7 +29,7 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -51,13 +51,13 @@ class _LoginPageState extends State<LoginPage> {
                             const TextStyle(fontSize: 44, color: primaryColor),
                       ),
                     ),
-                    const Gap(70),
+                    const SizedBox.square(dimension: 70),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const Spacer(),
                         // ignore: unrelated_type_equality_checks
-                        langController.active_lang == 'ar'
+                        langController.activeLang == 'ar'
                             ? Image.asset(
                                 'assets/images/editnew2.jpg',
                                 height: size.height * 0.22,
@@ -89,9 +89,9 @@ class _LoginPageState extends State<LoginPage> {
                                   'assets/images/iraq.png',
                                   width: 30,
                                 ),
-                                const Gap(10),
+                                const SizedBox.square(dimension: 10),
                                 // ignore: unrelated_type_equality_checks
-                                langController.active_lang == 'ar'
+                                langController.activeLang == 'ar'
                                     ? const Text(
                                         '964+',
                                       )
@@ -156,7 +156,7 @@ class _LoginPageState extends State<LoginPage> {
                     //         '===========Country changed to: ${country.dialCode}');
                     //   },
                     // ),
-                    const Gap(15),
+                    const SizedBox.square(dimension: 15),
                     Padding(
                       padding: const EdgeInsets.only(right: 14, left: 14),
                       child: TextFormField(
@@ -196,12 +196,12 @@ class _LoginPageState extends State<LoginPage> {
                             passNode.unfocus();
                           }),
                     ),
-                    const Gap(15),
+                    const SizedBox.square(dimension: 15),
                     Padding(
                       padding: const EdgeInsets.only(right: 14, left: 14),
                       child: GestureDetector(
                         onTap: () {
-                          Get.to(() => RegisterPage());
+                          Get.to(() => const RegisterPage());
                         },
                         child: Text.rich(
                           TextSpan(
@@ -219,12 +219,12 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ),
                     ),
-                    const Gap(5),
+                    const SizedBox.square(dimension: 5),
                     Padding(
                       padding: const EdgeInsets.only(right: 14, left: 14),
                       child: GestureDetector(
                         onTap: () {
-                          Get.to(() => ForgetPassword());
+                          Get.to(() => const ForgetPassword());
                         },
                         child: Text(
                           'Forget Password'.tr,
@@ -232,7 +232,7 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ),
                     ),
-                    const Gap(25),
+                    const SizedBox.square(dimension: 25),
                     Padding(
                       padding: const EdgeInsets.only(right: 14, left: 14),
                       child: SizedBox(
@@ -257,7 +257,7 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ),
                     ),
-                    const Gap(15),
+                    const SizedBox.square(dimension: 15),
                   ],
                 ),
               ),

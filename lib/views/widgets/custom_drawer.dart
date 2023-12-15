@@ -6,7 +6,7 @@ import 'package:cyarty/views/profile/edit_profile.dart';
 import 'package:cyarty/views/settings/settings.dart';
 import 'package:cyarty/views/tabs/tabs.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 
@@ -15,23 +15,30 @@ import '../../controller/settings_controller.dart';
 import '../../database/user.dart';
 import '../service/services.dart';
 
-class CustomDrawer extends StatelessWidget {
+class CustomDrawer extends StatefulWidget {
   final String active;
 
-  CustomDrawer({super.key, required this.active});
+  const CustomDrawer({
+    super.key,
+    required this.active,
+  });
 
-  InitializeController initializeController = Get.find<InitializeController>();
-  AuthController authController = Get.find<AuthController>();
-  Box users = Get.find<Box>(tag: userPrefKey);
+  @override
+  State<CustomDrawer> createState() => _CustomDrawerState();
+}
 
-  SettingsController langController = Get.put(SettingsController());
-  final Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
+class _CustomDrawerState extends State<CustomDrawer> {
+  final initializeController = Get.find<InitializeController>();
+  final authController = Get.find<AuthController>();
+  final users = Get.find<Box>(tag: userTag);
+  final langController = Get.put(SettingsController());
+  final tokenBox = Get.find<Box>(tag: tokenTag);
 
   fetchUser() async {}
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
 
     UserResult? userResult = users.get('user');
     return Container(
@@ -42,15 +49,15 @@ class CustomDrawer extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Gap(size.height * 0.05),
-            Gap(size.height * 0.02),
+            SizedBox.square(dimension: size.height * 0.05),
+            SizedBox.square(dimension: size.height * 0.02),
             LayoutBuilder(builder: (context, constraint) {
               return SizedBox(
                 width: constraint.maxWidth,
                 child: Row(
                   children: [
                     Obx(
-                      () => initializeController.user.value.image_path == null
+                      () => initializeController.user.value.imagePath == null
                           ? SizedBox(
                               width: size.height * 0.06,
                               height: size.width * 0.12,
@@ -63,16 +70,16 @@ class CustomDrawer extends StatelessWidget {
                               width: size.height * 0.06,
                               height: size.width * 0.12,
                               child: Image.network(
-                                initializeController.user.value.image_path!,
+                                initializeController.user.value.imagePath!,
                                 fit: BoxFit.cover,
                               ),
                             ),
                     ),
-                    Gap(size.height * 0.02),
+                    SizedBox.square(dimension: size.height * 0.02),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        tokenBox.get(tokenPrefKey, defaultValue: null) == null
+                        tokenBox.get(tokenTag, defaultValue: null) == null
                             ? const Text('')
                             : Text(
                                 userResult!.name.toUpperCase(),
@@ -81,8 +88,8 @@ class CustomDrawer extends StatelessWidget {
                                   fontSize: size.height * 0.018,
                                 ),
                               ),
-                        const Gap(3),
-                        tokenBox.get(tokenPrefKey, defaultValue: null) == null
+                        const SizedBox.square(dimension: 3),
+                        tokenBox.get(tokenTag, defaultValue: null) == null
                             ? Text(
                                 'Guest'.tr,
                                 // userResult.name.toUpperCase(),
@@ -93,7 +100,7 @@ class CustomDrawer extends StatelessWidget {
                               )
                             :
                             // ignore: unrelated_type_equality_checks
-                            langController.active_lang == 'ar'
+                            langController.activeLang == 'ar'
                                 ? Text(
                                     '${userResult!.phone}+'.substring(1),
                                     style: TextStyle(
@@ -108,8 +115,8 @@ class CustomDrawer extends StatelessWidget {
                                       fontSize: size.height * 0.012,
                                     ),
                                   ),
-                        const Gap(3),
-                        tokenBox.get(tokenPrefKey, defaultValue: null) == null
+                        const SizedBox.square(dimension: 3),
+                        tokenBox.get(tokenTag, defaultValue: null) == null
                             ? const Text('')
                             : Text(
                                 '@${userResult!.type}',
@@ -124,8 +131,8 @@ class CustomDrawer extends StatelessWidget {
                 ),
               );
             }),
-            Gap(size.height * 0.02),
-            active != "Home"
+            SizedBox.square(dimension: size.height * 0.02),
+            widget.active != "Home"
                 ? ListTile(
                     onTap: () {
                       Get.offAll(() => const TapsPage());
@@ -159,11 +166,11 @@ class CustomDrawer extends StatelessWidget {
                       ),
                     ),
                   ),
-            const Gap(10),
-            active != "Services"
+            const SizedBox.square(dimension: 10),
+            widget.active != "Services"
                 ? ListTile(
                     onTap: () {
-                      Get.offAll(() => ServicesPage());
+                      Get.offAll(() => const ServicesPage());
                     },
                     title: Text(
                       'Services'.tr,
@@ -175,7 +182,7 @@ class CustomDrawer extends StatelessWidget {
                   )
                 : GestureDetector(
                     onTap: () {
-                      Get.offAll(() => ServicesPage());
+                      Get.offAll(() => const ServicesPage());
                     },
                     child: Container(
                       decoration: BoxDecoration(
@@ -194,13 +201,13 @@ class CustomDrawer extends StatelessWidget {
                       ),
                     ),
                   ),
-            const Gap(10),
-            active != "Profile"
+            const SizedBox.square(dimension: 10),
+            widget.active != "Profile"
                 ? ListTile(
                     onTap: () {
-                      tokenBox.get(tokenPrefKey, defaultValue: null) == null
+                      tokenBox.get(tokenTag, defaultValue: null) == null
                           ? showDialogUser()
-                          : Get.offAll(() => EditProfile());
+                          : Get.offAll(() => const EditProfilePage());
                     },
                     title: Text(
                       'Profile'.tr,
@@ -212,7 +219,7 @@ class CustomDrawer extends StatelessWidget {
                   )
                 : GestureDetector(
                     onTap: () {
-                      Get.offAll(() => EditProfile());
+                      Get.offAll(() => const EditProfilePage());
                       // EditProfile
                     },
                     child: Container(
@@ -232,8 +239,8 @@ class CustomDrawer extends StatelessWidget {
                       ),
                     ),
                   ),
-            const Gap(10),
-            active != "My Posts"
+            const SizedBox.square(dimension: 10),
+            widget.active != "My Posts"
                 ? ListTile(
                     onTap: () {
                       Get.offAll(() => const MyPosts());
@@ -267,11 +274,11 @@ class CustomDrawer extends StatelessWidget {
                       ),
                     ),
                   ),
-            const Gap(10),
-            active != "Settings"
+            const SizedBox.square(dimension: 10),
+            widget.active != "Settings"
                 ? ListTile(
                     onTap: () {
-                      Get.offAll(() => SettingsPage());
+                      Get.offAll(() => const SettingsPage());
                     },
                     title: Text(
                       'Settings'.tr,
@@ -283,7 +290,7 @@ class CustomDrawer extends StatelessWidget {
                   )
                 : GestureDetector(
                     onTap: () {
-                      Get.offAll(() => SettingsPage());
+                      Get.offAll(() => const SettingsPage());
                     },
                     child: Container(
                       decoration: BoxDecoration(
@@ -315,7 +322,7 @@ class CustomDrawer extends StatelessWidget {
                   borderRadius: BorderRadius.circular(25),
                 ),
                 child: Center(
-                  child: tokenBox.get(tokenPrefKey, defaultValue: null) == null
+                  child: tokenBox.get(tokenTag, defaultValue: null) == null
                       ? Text(
                           'SIGN IN'.tr,
                           style: TextStyle(

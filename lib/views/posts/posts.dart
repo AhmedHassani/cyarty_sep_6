@@ -1,11 +1,7 @@
-import 'dart:ui';
-
 import 'package:cached_network_image/cached_network_image.dart';
-
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/config/functions.dart';
 import 'package:cyarty/controller/posts_controller.dart';
-import 'package:cyarty/model/response/post.dart';
 import 'package:cyarty/views/chat/chat.dart';
 import 'package:cyarty/views/comment/comments.dart';
 import 'package:cyarty/views/comment/post_comment.dart';
@@ -13,32 +9,38 @@ import 'package:cyarty/views/posts/component/post_detail.dart';
 import 'package:cyarty/views/posts/component/post_header.dart';
 import 'package:cyarty/views/posts/component/posts_category.dart';
 import 'package:cyarty/views/posts/component/search_component.dart';
-
 import 'package:cyarty/views/widgets/custom_drawer.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_swiper_plus/flutter_swiper_plus.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 
-import 'component/post_card.dart';
+class PostsPage extends StatefulWidget {
+  const PostsPage({super.key});
 
-class PostsPage extends StatelessWidget {
+  @override
+  State<PostsPage> createState() => _PostsPageState();
+}
+
+class _PostsPageState extends State<PostsPage> {
   PostsController postsController = Get.put<PostsController>(PostsController());
-  Box users = Get.find<Box>(tag: userPrefKey);
-  final Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
-  PostsPage({super.key});
+
+  Box users = Get.find<Box>(tag: userTag);
+
+  final Box tokenBox = Get.find<Box>(tag: tokenTag);
+
   @override
   Widget build(BuildContext context) {
     //UserResult userResult = users.get('user');
     GlobalKey formKey = GlobalKey<FormState>();
     final searchEditingController = TextEditingController();
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: const Color(0xffE8ECF0),
-      drawer: Drawer(
+      drawer: const Drawer(
           child: CustomDrawer(
               active: "Home") // Populate the Drawer in the next step.
           ),
@@ -58,8 +60,8 @@ class PostsPage extends StatelessWidget {
                       child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            TopBar(),
-                            Gap(size.height * 0.02),
+                            const TopBar(),
+                            SizedBox.square(dimension: size.height * 0.02),
                             PostSearchComponent(
                                 size: size,
                                 formKey: formKey,
@@ -77,10 +79,10 @@ class PostsPage extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            const Gap(5),
+                            const SizedBox.square(dimension: 5),
                             PostsCategory(
                                 size: size, postsController: postsController),
-                            Gap(size.height * 0.01),
+                            SizedBox.square(dimension: size.height * 0.01),
                             Obx(
                               () => ListView.separated(
                                 physics: const NeverScrollableScrollPhysics(),
@@ -103,17 +105,18 @@ class PostsPage extends StatelessWidget {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          Gap(size.height * 0.013),
+                                          SizedBox.square(
+                                              dimension: size.height * 0.013),
                                           PostUserHeader(
                                             size: size,
                                             post: postsController.posts[z],
                                             myPost: false,
                                           ),
-                                          const Gap(10),
+                                          const SizedBox.square(dimension: 10),
                                           PostDetail(
                                               post: postsController.posts[z],
                                               size: size),
-                                          const Gap(5),
+                                          const SizedBox.square(dimension: 5),
                                           Expanded(
                                               flex: 7,
                                               child: SizedBox(
@@ -324,7 +327,10 @@ class PostsPage extends StatelessWidget {
                                                                   CrossAxisAlignment
                                                                       .center,
                                                               children: [
-                                                                const Gap(5),
+                                                                const SizedBox
+                                                                    .square(
+                                                                    dimension:
+                                                                        5),
                                                                 GestureDetector(
                                                                   onTap: () {
                                                                     Get.offAll(
@@ -361,7 +367,7 @@ class PostsPage extends StatelessWidget {
                                                                 ),
                                                                 GestureDetector(
                                                                   onTap: () {
-                                                                    tokenBox.get(tokenPrefKey, defaultValue: null) ==
+                                                                    tokenBox.get(tokenTag, defaultValue: null) ==
                                                                             null
                                                                         ? showDialogUser()
                                                                         : callNumber(postsController
@@ -392,7 +398,7 @@ class PostsPage extends StatelessWidget {
                                                                 ),
                                                                 GestureDetector(
                                                                   onTap: () {
-                                                                    tokenBox.get(tokenPrefKey,
+                                                                    tokenBox.get(tokenTag,
                                                                                 defaultValue: null) ==
                                                                             null
                                                                         ? showDialogUser()
@@ -411,7 +417,10 @@ class PostsPage extends StatelessWidget {
                                                                         0.025,
                                                                   ),
                                                                 ),
-                                                                const Gap(5),
+                                                                const SizedBox
+                                                                    .square(
+                                                                    dimension:
+                                                                        5),
                                                               ],
                                                             ),
                                                           ),
@@ -427,7 +436,7 @@ class PostsPage extends StatelessWidget {
                                   );
                                 },
                                 separatorBuilder: (context, int index) {
-                                  return const Gap(15);
+                                  return const SizedBox.square(dimension: 15);
                                 },
                                 itemCount: postsController.posts.length,
                               ),

@@ -16,11 +16,11 @@ class Network {
     dio.interceptors.add(alice.getDioInterceptor());
     dio.interceptors.add(InterceptorsWrapper(
       onRequest: (request, handler) async {
-        Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
-        Box settingBox = Get.find<Box>(tag: settingsPrefKey);
+        Box tokenBox = Get.find<Box>(tag: tokenTag);
+        Box settingBox = Get.find<Box>(tag: settingsTag);
 
         // var token = await GetStorage().read('login_token');
-        var token = tokenBox.get(tokenPrefKey) ?? '';
+        var token = tokenBox.get(tokenTag) ?? '';
 
         if (token != '') {
           request.headers['Authorization'] = 'Bearer $token';

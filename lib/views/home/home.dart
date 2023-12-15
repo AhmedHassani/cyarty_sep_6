@@ -1,6 +1,6 @@
 import 'package:cyarty/views/login/login.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 
 class HomePage extends StatelessWidget {
@@ -8,7 +8,7 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -16,12 +16,12 @@ class HomePage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Gap(30),
+              const SizedBox.square(dimension: 30),
               Text(
                 'WELCOME \nTO'.tr,
                 style: const TextStyle(fontSize: 44, color: Colors.white),
               ),
-              const Gap(30),
+              const SizedBox.square(dimension: 30),
               Row(
                 children: [
                   Expanded(
@@ -29,12 +29,12 @@ class HomePage extends StatelessWidget {
                       'assets/images/logo.png',
                     ),
                   ),
-                  const Gap(20),
+                  const SizedBox.square(dimension: 20),
                   Expanded(
                     child: Column(
                       children: [
                         Image.asset('assets/images/cyarty.png'),
-                        const Gap(15),
+                        const SizedBox.square(dimension: 15),
                         Image.asset('assets/images/cyarty2.png'),
                       ],
                     ),
@@ -50,7 +50,7 @@ class HomePage extends StatelessWidget {
                     backgroundColor: Colors.white,
                   ),
                   onPressed: () {
-                    Get.offAll(LoginPage());
+                    Get.offAll(const LoginPage());
                   },
                   child: Text(
                     'GET STARTED'.tr,

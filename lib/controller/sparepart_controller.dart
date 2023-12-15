@@ -86,9 +86,7 @@ class SparePartController extends GetxController {
         // Create output file path
         // eg:- "Volume/VM/abcd_out.jpeg"
 
-        ImageProperties properties =
-            await FlutterNativeImage.getImageProperties(filePath);
-        File compressedFile = await FlutterNativeImage.compressImage(
+        final compressedFile = await FlutterNativeImage.compressImage(
           filePath,
           quality: 80,
         );
@@ -121,9 +119,7 @@ class SparePartController extends GetxController {
         // ).then((value) {
         //   files.add(File(value!.path));
         // });
-        ImageProperties properties =
-            await FlutterNativeImage.getImageProperties(filePath);
-        File compressedFile = await FlutterNativeImage.compressImage(
+        final compressedFile = await FlutterNativeImage.compressImage(
           filePath,
           quality: 80,
         );

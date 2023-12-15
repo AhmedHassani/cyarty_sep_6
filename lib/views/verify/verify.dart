@@ -6,7 +6,7 @@ import 'package:cyarty/controller/register_controller.dart';
 import 'package:cyarty/views/login/login.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 
 class VerifyPage extends StatefulWidget {
@@ -42,7 +42,7 @@ class _VerifyPageState extends State<VerifyPage> {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -58,14 +58,14 @@ class _VerifyPageState extends State<VerifyPage> {
                     'Sign Up',
                     style: TextStyle(fontSize: 32, color: Colors.white),
                   ),
-                  const Gap(50),
+                  const SizedBox.square(dimension: 50),
                   const Center(
                     child: Text(
                       'We have sent a 6 digit OTP to your phone',
                       style: TextStyle(fontSize: 14, color: Colors.white),
                     ),
                   ),
-                  const Gap(20),
+                  const SizedBox.square(dimension: 20),
                   TextFormField(
                       focusNode: focusNode,
                       controller: registerController.otpController.value,
@@ -99,14 +99,14 @@ class _VerifyPageState extends State<VerifyPage> {
                       onSaved: (newValue) {
                         focusNode.unfocus();
                       }),
-                  const Gap(10),
+                  const SizedBox.square(dimension: 10),
                   Center(
                       child: Text(
                     '00:${myDuration.inSeconds}',
                     style:
                         const TextStyle(color: Color(0xff999999), fontSize: 14),
                   )),
-                  const Gap(10),
+                  const SizedBox.square(dimension: 10),
                   const Spacer(),
                   SizedBox(
                     width: size.width,
@@ -142,7 +142,7 @@ class _VerifyPageState extends State<VerifyPage> {
                                         registerController.tokenBox
                                             .get('password'));
                                   } else {
-                                    Get.offAll(LoginPage());
+                                    Get.offAll(const LoginPage());
                                   }
                                 }
                               }
@@ -154,7 +154,7 @@ class _VerifyPageState extends State<VerifyPage> {
                       ),
                     ),
                   ),
-                  const Gap(25),
+                  const SizedBox.square(dimension: 25),
                   Center(
                     child: GestureDetector(
                       onTap: () async {

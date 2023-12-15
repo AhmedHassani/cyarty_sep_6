@@ -1,19 +1,24 @@
 import 'package:cyarty/views/rooms/rooms.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 
 import '../../config/constant.dart';
 import '../../config/functions.dart';
 
-class TopBar extends StatelessWidget {
-  Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
+class TopBar extends StatefulWidget {
+  const TopBar({super.key});
 
-  TopBar({super.key});
+  @override
+  State<TopBar> createState() => _TopBarState();
+}
+
+class _TopBarState extends State<TopBar> {
+  final tokenBox = Get.find<Box>(tag: tokenTag);
+
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -29,7 +34,7 @@ class TopBar extends StatelessWidget {
                 size: size.height * 0.028,
               ),
             ),
-            const Gap(20),
+            const SizedBox.square(dimension: 20),
             SizedBox(
               width: size.width * 0.2,
               height: size.height * 0.04,
@@ -46,10 +51,10 @@ class TopBar extends StatelessWidget {
           children: [
             InkWell(
               onTap: () {
-                if (tokenBox.get(tokenPrefKey, defaultValue: null) == null) {
+                if (tokenBox.get(tokenTag, defaultValue: null) == null) {
                   showDialogUser();
                 } else {
-                  Get.to(() => RoomScreen());
+                  Get.to(() => const RoomPage());
                 }
               },
               child: Icon(

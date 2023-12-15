@@ -8,7 +8,7 @@ import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_swiper_plus/flutter_swiper_plus.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'package:iconsax/iconsax.dart';
@@ -33,14 +33,14 @@ class _PostCommentState extends State<PostComment> {
 
   @override
   Widget build(BuildContext context) {
-    final Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
+    final Box tokenBox = Get.find<Box>(tag: tokenTag);
     final langController = Get.put(SettingsController());
 
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
       resizeToAvoidBottomInset: false,
-      drawer: CustomDrawer(active: "Home"),
+      drawer: const CustomDrawer(active: "Home"),
       body: SafeArea(
         child: SingleChildScrollView(
           child: SizedBox(
@@ -51,10 +51,10 @@ class _PostCommentState extends State<PostComment> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  TopBar(),
-                  const Gap(15),
+                  const TopBar(),
+                  const SizedBox.square(dimension: 15),
                   const BackButton(),
-                  const Gap(15),
+                  const SizedBox.square(dimension: 15),
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: SizedBox(
@@ -68,7 +68,7 @@ class _PostCommentState extends State<PostComment> {
                             ),
                             radius: size.height * 0.02,
                           ),
-                          const Gap(15),
+                          const SizedBox.square(dimension: 15),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -108,7 +108,7 @@ class _PostCommentState extends State<PostComment> {
                       ),
                     ),
                   ),
-                  const Gap(10),
+                  const SizedBox.square(dimension: 10),
                   Flexible(
                     child: SizedBox(
                       height: size.height * 0.35,
@@ -219,7 +219,7 @@ class _PostCommentState extends State<PostComment> {
                       ),
                     ),
                   ),
-                  const Gap(10),
+                  const SizedBox.square(dimension: 10),
                   Wrap(
                     runSpacing: 5,
                     spacing: 5,
@@ -287,7 +287,7 @@ class _PostCommentState extends State<PostComment> {
                         ),
                         alignment: Alignment.center,
                         // ignore: unrelated_type_equality_checks
-                        child: langController.active_lang == 'ar'
+                        child: langController.activeLang == 'ar'
                             ? Text(
                                 '${widget.post.user?.phone} +'.substring(1),
                                 style: TextStyle(
@@ -305,7 +305,7 @@ class _PostCommentState extends State<PostComment> {
                       ),
                     ],
                   ),
-                  const Gap(10),
+                  const SizedBox.square(dimension: 10),
                   Text(
                     widget.post.content!,
                     maxLines: 6,
@@ -315,7 +315,7 @@ class _PostCommentState extends State<PostComment> {
                       fontSize: size.height * 0.018,
                     ),
                   ),
-                  const Gap(5),
+                  const SizedBox.square(dimension: 5),
                 ],
               ),
             ),
@@ -399,7 +399,7 @@ class _PostCommentState extends State<PostComment> {
                   size: size.height * 0.02,
                 ),
                 onTap: () {
-                  tokenBox.get(tokenPrefKey, defaultValue: null) == null
+                  tokenBox.get(tokenTag, defaultValue: null) == null
                       ? showDialogUser()
                       : callNumber(widget.post.user!.phone!);
                 },
@@ -417,7 +417,7 @@ class _PostCommentState extends State<PostComment> {
                   size: size.height * 0.02,
                 ),
                 onTap: () {
-                  tokenBox.get(tokenPrefKey, defaultValue: null) == null
+                  tokenBox.get(tokenTag, defaultValue: null) == null
                       ? showDialogUser()
                       : Get.to(
                           () => ChatScreen(

@@ -4,23 +4,28 @@ import 'package:cyarty/controller/services_controller.dart';
 import 'package:cyarty/views/widgets/custom_drawer.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
+
 import 'package:get/get.dart';
 
 import '../service_details/service_detail.dart';
 
-class ServicesPage extends StatelessWidget {
-  ServicesController servicesController =
-      Get.put<ServicesController>(ServicesController());
+class ServicesPage extends StatefulWidget {
+  const ServicesPage({super.key});
 
-  ServicesPage({super.key});
+  @override
+  State<ServicesPage> createState() => _ServicesPageState();
+}
+
+class _ServicesPageState extends State<ServicesPage> {
+  final servicesController = Get.put(ServicesController());
+
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
-    // TODO: implement build
+    final size = MediaQuery.sizeOf(context);
+
     return Scaffold(
       backgroundColor: const Color(0xffE8ECF0),
-      drawer: Drawer(
+      drawer: const Drawer(
           child: CustomDrawer(
               active: "Services") // Populate the Drawer in the next step.
           ),
@@ -33,8 +38,8 @@ class ServicesPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  TopBar(),
-                  const Gap(10),
+                  const TopBar(),
+                  const SizedBox.square(dimension: 10),
                   Obx(() => SizedBox(
                         height: size.height * 0.06,
                         child: ListView.builder(
@@ -98,7 +103,9 @@ class ServicesPage extends StatelessWidget {
                                               crossAxisAlignment:
                                                   CrossAxisAlignment.start,
                                               children: [
-                                                Gap(size.height * 0.02),
+                                                SizedBox.square(
+                                                    dimension:
+                                                        size.height * 0.02),
                                                 Text(
                                                   servicesController
                                                       .services[index].name,
@@ -110,7 +117,9 @@ class ServicesPage extends StatelessWidget {
                                                     fontWeight: FontWeight.bold,
                                                   ),
                                                 ),
-                                                Gap(size.height * 0.02),
+                                                SizedBox.square(
+                                                    dimension:
+                                                        size.height * 0.02),
                                                 Text(
                                                   servicesController
                                                           .services[index]
@@ -125,7 +134,9 @@ class ServicesPage extends StatelessWidget {
                                                     fontWeight: FontWeight.bold,
                                                   ),
                                                 ),
-                                                Gap(size.height * 0.02),
+                                                SizedBox.square(
+                                                    dimension:
+                                                        size.height * 0.02),
                                                 Row(
                                                   children: [
                                                     Container(
@@ -155,7 +166,9 @@ class ServicesPage extends StatelessWidget {
                                                         ),
                                                       ),
                                                     ),
-                                                    Gap(size.height * 0.012),
+                                                    SizedBox.square(
+                                                        dimension: size.height *
+                                                            0.012),
                                                     Container(
                                                       padding:
                                                           const EdgeInsets.all(
@@ -184,7 +197,9 @@ class ServicesPage extends StatelessWidget {
                                                     ),
                                                   ],
                                                 ),
-                                                Gap(size.height * 0.03),
+                                                SizedBox.square(
+                                                    dimension:
+                                                        size.height * 0.03),
                                                 Center(
                                                   child: SizedBox(
                                                     height: size.height * 0.04,
@@ -255,7 +270,7 @@ class ServicesPage extends StatelessWidget {
                                                             .services[index]
                                                             .images
                                                             .first
-                                                            .image_path!,
+                                                            .imagePath!,
                                                       ),
                                                       fit: BoxFit.cover,
                                                       fadeInDuration:

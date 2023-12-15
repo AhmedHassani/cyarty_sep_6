@@ -1,1 +1,4 @@
-enum UserType { customer, serviceprovider }
+enum UserType {
+  customer,
+  serviceprovider,
+}
