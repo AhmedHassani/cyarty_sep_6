@@ -1,7 +1,7 @@
-import 'package:alice/alice.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_phone_direct_caller/flutter_phone_direct_caller.dart';
-import 'package:intl/intl.dart';
+import "package:alice/alice.dart";
+import "package:flutter/material.dart";
+import "package:flutter_phone_direct_caller/flutter_phone_direct_caller.dart";
+import "package:intl/intl.dart";
 
 const primaryColor = Color(0xff252B32);
 const secondaryColor = Color(0xff004ABC);
@@ -9,7 +9,7 @@ const scaffoldBackgroundColor = Color(0xffE8ECF0);
 var outputFormat = DateFormat(DateFormat.YEAR_MONTH_DAY);
 final oCcy = NumberFormat("#,##0.00", "en_US");
 
-const storageApiURL = 'https://cyarty.com/storage/';
+const storageApiURL = "https://cyarty.com/storage/";
 var outline = const OutlineInputBorder(
   borderRadius: BorderRadius.all(Radius.circular(10)),
   borderSide: BorderSide(
@@ -24,17 +24,17 @@ final btnStyle = ElevatedButton.styleFrom(
   backgroundColor: Colors.black,
 );
 
-const tokenTag = 'token';
-const userTag = 'user';
-const idTag = 'id';
-const typeTag = 'type';
-const settingsTag = 'settings';
+const tokenTag = "token";
+const userTag = "user";
+const idTag = "id";
+const typeTag = "type";
+const settingsTag = "settings";
 
 String getImage(String path) {
   return storageApiURL + path;
 }
 
-callNumber(String number) async {
+Future<void> callNumber(String number) async {
   await FlutterPhoneDirectCaller.callNumber(number);
 }
 

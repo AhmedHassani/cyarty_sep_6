@@ -1,13 +1,13 @@
-import 'package:cyarty/views/news/news.dart';
-import 'package:cyarty/views/posts/add_post.dart';
-import 'package:cyarty/views/posts/posts.dart';
-import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:get/get.dart';
-import 'package:hive/hive.dart';
+import "package:cyarty/views/news/news.dart";
+import "package:cyarty/views/posts/add_post.dart";
+import "package:cyarty/views/posts/posts.dart";
+import "package:flutter/material.dart";
+import "package:font_awesome_flutter/font_awesome_flutter.dart";
+import "package:get/get.dart";
+import "package:hive/hive.dart";
 
-import '../../config/constant.dart';
-import '../../config/functions.dart';
+import "../../config/constant.dart";
+import "../../config/functions.dart";
 
 class TapsPage extends StatefulWidget {
   const TapsPage({super.key});
@@ -31,7 +31,7 @@ class _TapsPageState extends State<TapsPage> {
     return Scaffold(
       body: pages[active],
       floatingActionButton: FloatingActionButton(
-        backgroundColor: const Color(0xff004ABC),
+        backgroundColor: secondaryColor,
         onPressed: () {
           tokenBox.get(tokenTag, defaultValue: null) == null
               ? showDialogUser()
@@ -55,12 +55,13 @@ class _TapsPageState extends State<TapsPage> {
         },
         unselectedItemColor: Colors.grey,
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.house), label: 'HOME'),
+          BottomNavigationBarItem(icon: Icon(Icons.house), label: "HOME"),
           BottomNavigationBarItem(
-              icon: Icon(
-                FontAwesomeIcons.bell,
-              ),
-              label: 'HOME'),
+            icon: Icon(
+              FontAwesomeIcons.bell,
+            ),
+            label: "HOME",
+          ),
         ],
       ),
     );

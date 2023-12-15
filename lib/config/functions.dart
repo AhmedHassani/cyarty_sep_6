@@ -1,13 +1,13 @@
-import 'dart:io';
+import "dart:io";
 
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/l10n/extension.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:get/get.dart';
-import 'package:unique_identifier/unique_identifier.dart';
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/l10n/extension.dart";
+import "package:flutter/material.dart";
+import "package:flutter/services.dart";
+import "package:get/get.dart";
+import "package:unique_identifier/unique_identifier.dart";
 
-import '../views/login/login.dart';
+import "../views/login/login.dart";
 
 void showError({
   required BuildContext context,
@@ -24,9 +24,9 @@ String? identifier;
 Future<void> initUniqueIdentifierState() async {
   try {
     identifier = await UniqueIdentifier.serial;
-    print('=========id ===$identifier');
+    print("=========id ===$identifier");
   } on PlatformException {
-    identifier = 'Failed to get Unique Identifier';
+    identifier = "Failed to get Unique Identifier";
   }
 }
 
@@ -43,8 +43,8 @@ void showSuccess({
   );
 }
 
-showDialogUser() {
-  Get.defaultDialog(
+Future<void> showDialogUser() {
+  return Get.defaultDialog(
     radius: 10,
     content: SizedBox(
       width: 300,
@@ -55,7 +55,7 @@ showDialogUser() {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Please sign in to continue using this feature.'.tr,
+              "Please sign in to continue using this feature.".tr,
               style: TextStyle(fontSize: 17, color: Colors.grey[700]),
             ),
             const SizedBox(height: 24),
@@ -71,7 +71,7 @@ showDialogUser() {
                     ),
                     child: Center(
                       child: Text(
-                        'LOGIN'.tr,
+                        "LOGIN".tr,
                         style: const TextStyle(
                           fontSize: 14,
                           color: Colors.white,
@@ -94,7 +94,7 @@ showDialogUser() {
                     ),
                     child: Center(
                       child: Text(
-                        'Cancel'.tr,
+                        "Cancel".tr,
                         style: const TextStyle(fontSize: 14),
                       ),
                     ),
@@ -109,7 +109,7 @@ showDialogUser() {
         ),
       ),
     ),
-    title: 'Warning'.tr,
+    title: "Warning".tr,
     titleStyle: const TextStyle(color: Colors.black, fontSize: 17),
   );
 }

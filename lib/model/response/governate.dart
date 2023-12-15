@@ -1,4 +1,4 @@
-import 'dart:convert';
+import "dart:convert";
 
 class GovernorateModel {
   int id;
@@ -21,15 +21,15 @@ class GovernorateModel {
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
-      'name': name,
+      "id": id,
+      "name": name,
     };
   }
 
   factory GovernorateModel.fromMap(Map<String, dynamic> map) {
     return GovernorateModel(
-      id: map['id']?.toInt() ?? 0,
-      name: map['name'] ?? '',
+      id: map["id"]?.toInt() ?? 0,
+      name: map["name"] ?? "",
     );
   }
 
@@ -39,7 +39,7 @@ class GovernorateModel {
       GovernorateModel.fromMap(json.decode(source));
 
   @override
-  String toString() => 'GovernateModel(id: $id, name: $name)';
+  String toString() => "GovernateModel(id: $id, name: $name)";
 
   @override
   bool operator ==(Object other) {

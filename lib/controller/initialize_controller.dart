@@ -1,8 +1,8 @@
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/model/response/logged_user.dart';
-import 'package:cyarty/repository/profile_repository.dart';
-import 'package:get/get.dart';
-import 'package:hive/hive.dart';
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/model/response/logged_user.dart";
+import "package:cyarty/repository/profile_repository.dart";
+import "package:get/get.dart";
+import "package:hive/hive.dart";
 
 class InitializeController extends GetxController {
   Box tokenBox = Get.find<Box>(tag: tokenTag);
@@ -14,10 +14,10 @@ class InitializeController extends GetxController {
     super.onInit();
   }
 
-  fetchUserProfile() async {
+  Future<void> fetchUserProfile() async {
     int id = tokenBox.get(idTag, defaultValue: 0) ?? 0;
-    String token = tokenBox.get(tokenTag, defaultValue: '') ?? '';
-    if (token != '') {
+    String token = tokenBox.get(tokenTag, defaultValue: "") ?? "";
+    if (token != "") {
       if (id != 0) {
         final result = await profileRepository.fetchUser(id);
 
@@ -25,19 +25,19 @@ class InitializeController extends GetxController {
           print(l);
         }, (r) {
           print(r);
-          user.value = LoggedUser.fromMap(r.data['data']);
+          user.value = LoggedUser.fromMap(r.data["data"]);
         });
       }
     }
   }
 
-  setUser(LoggedUser myuser) {
-    user.value = myuser;
+  void setUser(LoggedUser myUser) {
+    user.value = myUser;
   }
 
-  fetchUserProfileById(int id) async {
-    String token = tokenBox.get(tokenTag, defaultValue: '') ?? '';
-    if (token != '') {
+  Future<void> fetchUserProfileById(int id) async {
+    String token = tokenBox.get(tokenTag, defaultValue: "") ?? "";
+    if (token != "") {
       if (id != 0) {
         final result = await profileRepository.fetchUser(id);
 
@@ -45,7 +45,7 @@ class InitializeController extends GetxController {
           print(l);
         }, (r) {
           print(r);
-          user.value = LoggedUser.fromMap(r.data['data']);
+          user.value = LoggedUser.fromMap(r.data["data"]);
         });
       }
     }

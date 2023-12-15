@@ -1,12 +1,12 @@
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/config/user_type.dart';
-import 'package:cyarty/controller/register_controller.dart';
-import 'package:flutter/material.dart';
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/config/user_type.dart";
+import "package:cyarty/controller/register_controller.dart";
+import "package:flutter/material.dart";
 
-import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
+import "package:get/get.dart";
+import "package:iconsax/iconsax.dart";
 
-import '../../controller/settings_controller.dart';
+import "../../controller/settings_controller.dart";
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -47,7 +47,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     ),
                     const SizedBox.square(dimension: 20),
                     Text(
-                      'SIGN UP'.tr,
+                      "SIGN UP".tr,
                       style: const TextStyle(fontSize: 44, color: Colors.black),
                     ),
                     const SizedBox.square(dimension: 20),
@@ -63,7 +63,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       },
                       style: const TextStyle(color: Colors.grey, fontSize: 16),
                       decoration: InputDecoration(
-                        hintText: 'FULLNAME'.tr,
+                        hintText: "FULLNAME".tr,
                         hintStyle: const TextStyle(color: Colors.grey),
                         prefixIcon: const Icon(
                           Iconsax.user,
@@ -84,7 +84,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       controller: registerController.phoneController.value,
                       style: const TextStyle(color: Colors.grey, fontSize: 16),
                       decoration: InputDecoration(
-                        hintText: 'PHONE NUMBER'.tr,
+                        hintText: "PHONE NUMBER".tr,
                         hintStyle: const TextStyle(
                           color: Colors.grey,
                         ),
@@ -94,16 +94,16 @@ class _RegisterPageState extends State<RegisterPage> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Image.asset(
-                                'assets/images/iraq.png',
+                                "assets/images/iraq.png",
                                 width: 30,
                               ),
                               const SizedBox.square(dimension: 10),
                               // ignore: unrelated_type_equality_checks
-                              langController.activeLang == 'ar'
+                              langController.activeLang == "ar"
                                   ? const Text(
-                                      '964+',
+                                      "964+",
                                     )
-                                  : const Text('+964'),
+                                  : const Text("+964"),
                             ],
                           ),
                         ),
@@ -158,88 +158,88 @@ class _RegisterPageState extends State<RegisterPage> {
                     //   onCountryChanged: (country) {},
                     // ),
                     TextFormField(
-                        focusNode: passNode,
-                        obscureText: true,
-                        controller: registerController.passwordController.value,
-                        validator: (String? value) {
-                          if (value!.length < 6) {
-                            return "password should be at least 6 digits".tr;
-                          }
-                          return null;
-                        },
-                        style:
-                            const TextStyle(color: Colors.grey, fontSize: 16),
-                        decoration: InputDecoration(
-                          prefixIcon: const Icon(
-                            Iconsax.password_check,
-                            color: Colors.grey,
-                            size: 24,
-                          ),
-                          filled: true, //<
-                          fillColor: Colors.white,
-                          hintText: 'PASSWORD'.tr,
-                          hintStyle: const TextStyle(color: Colors.grey),
-                          border: outline,
-                          enabledBorder: outline,
-                          errorBorder: outline,
-                          focusedBorder: outline,
-                          disabledBorder: outline,
+                      focusNode: passNode,
+                      obscureText: true,
+                      controller: registerController.passwordController.value,
+                      validator: (String? value) {
+                        if (value!.length < 6) {
+                          return "password should be at least 6 digits".tr;
+                        }
+                        return null;
+                      },
+                      style: const TextStyle(color: Colors.grey, fontSize: 16),
+                      decoration: InputDecoration(
+                        prefixIcon: const Icon(
+                          Iconsax.password_check,
+                          color: Colors.grey,
+                          size: 24,
                         ),
-                        onEditingComplete: () {
-                          passNode.unfocus();
-                        },
-                        onFieldSubmitted: (value) {
-                          passNode.unfocus();
-                        },
-                        onSaved: (newValue) {
-                          passNode.unfocus();
-                        }),
+                        filled: true, //<
+                        fillColor: Colors.white,
+                        hintText: "PASSWORD".tr,
+                        hintStyle: const TextStyle(color: Colors.grey),
+                        border: outline,
+                        enabledBorder: outline,
+                        errorBorder: outline,
+                        focusedBorder: outline,
+                        disabledBorder: outline,
+                      ),
+                      onEditingComplete: () {
+                        passNode.unfocus();
+                      },
+                      onFieldSubmitted: (value) {
+                        passNode.unfocus();
+                      },
+                      onSaved: (newValue) {
+                        passNode.unfocus();
+                      },
+                    ),
                     const SizedBox.square(dimension: 15),
                     TextFormField(
-                        focusNode: confirmPasswordNode,
-                        obscureText: true,
-                        controller:
-                            registerController.confirmpasswordController.value,
-                        validator: (String? value) {
-                          if (value! !=
-                              registerController
-                                  .passwordController.value.text) {
-                            return "Password must be same as above".tr;
-                          }
-                          return null;
-                        },
-                        style:
-                            const TextStyle(color: Colors.grey, fontSize: 16),
-                        decoration: InputDecoration(
-                          prefixIcon: const Icon(
-                            Iconsax.password_check,
-                            color: Colors.grey,
-                            size: 24,
-                          ),
-                          filled: true, //<
-                          fillColor: Colors.white,
-                          hintText: 'Confirm PASSWORD'.tr,
-                          hintStyle: const TextStyle(color: Colors.grey),
-                          border: outline,
-                          enabledBorder: outline,
-                          errorBorder: outline,
-                          focusedBorder: outline,
-                          disabledBorder: outline,
+                      focusNode: confirmPasswordNode,
+                      obscureText: true,
+                      controller:
+                          registerController.confirmPasswordController.value,
+                      validator: (String? value) {
+                        if (value! !=
+                            registerController.passwordController.value.text) {
+                          return "Password must be same as above".tr;
+                        }
+                        return null;
+                      },
+                      style: const TextStyle(color: Colors.grey, fontSize: 16),
+                      decoration: InputDecoration(
+                        prefixIcon: const Icon(
+                          Iconsax.password_check,
+                          color: Colors.grey,
+                          size: 24,
                         ),
-                        onEditingComplete: () {
-                          confirmPasswordNode.unfocus();
-                        },
-                        onFieldSubmitted: (value) {
-                          confirmPasswordNode.unfocus();
-                        },
-                        onSaved: (newValue) {
-                          confirmPasswordNode.unfocus();
-                        }),
+                        filled: true, //<
+                        fillColor: Colors.white,
+                        hintText: "Confirm PASSWORD".tr,
+                        hintStyle: const TextStyle(color: Colors.grey),
+                        border: outline,
+                        enabledBorder: outline,
+                        errorBorder: outline,
+                        focusedBorder: outline,
+                        disabledBorder: outline,
+                      ),
+                      onEditingComplete: () {
+                        confirmPasswordNode.unfocus();
+                      },
+                      onFieldSubmitted: (value) {
+                        confirmPasswordNode.unfocus();
+                      },
+                      onSaved: (newValue) {
+                        confirmPasswordNode.unfocus();
+                      },
+                    ),
                     const SizedBox.square(dimension: 15),
                     Container(
                       decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(10)),
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -248,7 +248,7 @@ class _RegisterPageState extends State<RegisterPage> {
                               Obx(() {
                                 print(registerController.userType.value);
                                 return Radio(
-                                  activeColor: const Color(0xff004ABC),
+                                  activeColor: secondaryColor,
                                   value: UserType.customer,
                                   groupValue: registerController.userType.value,
                                   onChanged: (UserType? value) {
@@ -258,7 +258,7 @@ class _RegisterPageState extends State<RegisterPage> {
                               }),
                               Obx(
                                 () => Text(
-                                  'Customer'.tr,
+                                  "Customer".tr,
                                   style: TextStyle(
                                     fontSize: 14,
                                     color: registerController.userType.value ==
@@ -267,7 +267,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                         : Colors.grey,
                                   ),
                                 ),
-                              )
+                              ),
                             ],
                           ),
                           const SizedBox.square(dimension: 15),
@@ -276,7 +276,7 @@ class _RegisterPageState extends State<RegisterPage> {
                               Obx(() {
                                 print(registerController.userType.value);
                                 return Radio(
-                                  activeColor: const Color(0xff004ABC),
+                                  activeColor: secondaryColor,
                                   value: UserType.serviceprovider,
                                   groupValue: registerController.userType.value,
                                   onChanged: (UserType? value) {
@@ -284,16 +284,18 @@ class _RegisterPageState extends State<RegisterPage> {
                                   },
                                 );
                               }),
-                              Obx(() => Text(
-                                    'Service provider'.tr,
-                                    style: TextStyle(
-                                        fontSize: 14,
-                                        color:
-                                            registerController.userType.value ==
-                                                    UserType.serviceprovider
-                                                ? primaryColor
-                                                : Colors.grey),
-                                  ))
+                              Obx(
+                                () => Text(
+                                  "Service provider".tr,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: registerController.userType.value ==
+                                            UserType.serviceprovider
+                                        ? primaryColor
+                                        : Colors.grey,
+                                  ),
+                                ),
+                              ),
                             ],
                           ),
                         ],
@@ -311,9 +313,11 @@ class _RegisterPageState extends State<RegisterPage> {
                           }
                         },
                         child: Text(
-                          'Sign Up'.tr,
+                          "Sign Up".tr,
                           style: const TextStyle(
-                              fontSize: 16, color: Colors.white),
+                            fontSize: 16,
+                            color: Colors.white,
+                          ),
                         ),
                       ),
                     ),

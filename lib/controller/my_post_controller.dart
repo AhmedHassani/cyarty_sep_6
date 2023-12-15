@@ -1,10 +1,11 @@
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/config/functions.dart';
-import 'package:cyarty/database/user.dart';
-import 'package:cyarty/model/response/post.dart';
-import 'package:cyarty/repository/post_repository.dart';
-import 'package:get/get.dart';
-import 'package:hive/hive.dart';
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/config/functions.dart";
+import "package:cyarty/l10n/extension.dart";
+import "package:cyarty/model/response/post.dart";
+import "package:cyarty/repository/post_repository.dart";
+import "package:flutter/material.dart";
+import "package:get/get.dart";
+import "package:hive/hive.dart";
 
 class MyPostsController extends GetxController {
   RxList<Post> posts = <Post>[].obs;
@@ -19,13 +20,13 @@ class MyPostsController extends GetxController {
     super.onInit();
   }
 
-  fetchPost() async {
+  Future<void> fetchPost() async {
     final result = await postRepository.fetchMyPosts(offset.value, limit.value);
     result.fold((l) {
       loading.value = false;
     }, (r) {
       loading.value = false;
-      final res = r.data['data'];
+      final res = r.data["data"];
 
       if ((res as List).isNotEmpty) {
         for (var element in res) {
@@ -35,8 +36,8 @@ class MyPostsController extends GetxController {
     });
   }
 
-  deletePost(int index) async {
-    UserResult userResult = users.get('user');
+  Future<void> deletePost(BuildContext context, int index) async {
+    final userResult = users.get("user");
 
     final result = await postRepository.deleteMyPosts(userResult.id, index);
     result.fold((l) {
@@ -46,7 +47,10 @@ class MyPostsController extends GetxController {
 
       posts.remove(posts.firstWhere((element) => element.id == index));
       Get.back();
-      showSuccess(context: context, message: 'تم حذف المنشور بنجاح');
+      showSuccess(
+        context: context,
+        message: context.l10n.postDeletedSuccessfully,
+      );
     });
   }
 }

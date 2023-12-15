@@ -1,7 +1,7 @@
-import 'dart:convert';
+import "dart:convert";
 
-import 'package:cyarty/model/response/city.dart';
-import 'package:flutter/foundation.dart';
+import "package:cyarty/model/response/city.dart";
+import "package:flutter/foundation.dart";
 
 class Governorate {
   int id;
@@ -27,17 +27,17 @@ class Governorate {
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
-      'name': name,
-      'cities': cities.map((x) => x.toMap()).toList(),
+      "id": id,
+      "name": name,
+      "cities": cities.map((x) => x.toMap()).toList(),
     };
   }
 
   factory Governorate.fromMap(Map<String, dynamic> map) {
     return Governorate(
-      id: map['id']?.toInt() ?? 0,
-      name: map['name'] ?? '',
-      cities: List<City>.from(map['cities']?.map((x) => City.fromMap(x))),
+      id: map["id"]?.toInt() ?? 0,
+      name: map["name"] ?? "",
+      cities: List<City>.from(map["cities"]?.map((x) => City.fromMap(x))),
     );
   }
 
@@ -46,7 +46,7 @@ class Governorate {
   factory Governorate.fromJson(String source) => Governorate.fromMap(json.decode(source));
 
   @override
-  String toString() => 'Governorate(id: $id, name: $name, cities: $cities)';
+  String toString() => "Governorate(id: $id, name: $name, cities: $cities)";
 
   @override
   bool operator ==(Object other) {

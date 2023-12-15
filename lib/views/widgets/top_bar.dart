@@ -1,10 +1,10 @@
-import 'package:cyarty/views/rooms/rooms.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:hive/hive.dart';
+import "package:cyarty/views/rooms/rooms.dart";
+import "package:flutter/material.dart";
+import "package:get/get.dart";
+import "package:hive/hive.dart";
 
-import '../../config/constant.dart';
-import '../../config/functions.dart';
+import "../../config/constant.dart";
+import "../../config/functions.dart";
 
 class TopBar extends StatefulWidget {
   const TopBar({super.key});
@@ -41,7 +41,7 @@ class _TopBarState extends State<TopBar> {
               child: FittedBox(
                 fit: BoxFit.fill,
                 child: Image.asset(
-                  'assets/images/cyarty_logo.png',
+                  "assets/images/cyarty_logo.png",
                 ),
               ),
             ),
@@ -63,7 +63,7 @@ class _TopBarState extends State<TopBar> {
               ),
             ),
           ],
-        )
+        ),
       ],
     );
   }

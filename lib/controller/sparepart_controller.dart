@@ -1,30 +1,32 @@
-import 'dart:io';
+import "dart:io";
 
-import 'package:cyarty/config/functions.dart';
-import 'package:cyarty/model/response/brand.dart';
-import 'package:cyarty/repository/brand_repository.dart';
-import 'package:cyarty/repository/post_repository.dart';
-import 'package:cyarty/views/tabs/tabs.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_native_image/flutter_native_image.dart';
-import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
+import "package:cyarty/config/functions.dart";
+import "package:cyarty/l10n/extension.dart";
+import "package:cyarty/model/response/brand.dart";
+import "package:cyarty/repository/brand_repository.dart";
+import "package:cyarty/repository/post_repository.dart";
+import "package:cyarty/views/tabs/tabs.dart";
+import "package:flutter/material.dart";
+import "package:flutter/services.dart";
+import "package:flutter_native_image/flutter_native_image.dart";
+import "package:get/get.dart";
+import "package:image_picker/image_picker.dart";
 
 class SparePartController extends GetxController {
-  RxList<File> files = <File>[].obs;
+  final files = <File>[].obs;
 
-  RxList<Brand> brands = <Brand>[].obs;
-  RxList<Models> models = <Models>[].obs;
-  Rx<Brand> activeBrand = Brand().obs;
-  Rx<Models> activeModel = Models().obs;
+  final brands = <Brand>[].obs;
+  final models = <Models>[].obs;
+  final activeBrand = Brand().obs;
+  final activeModel = Models().obs;
 
-  Rx<DateTime> selectedYear = DateTime.now().obs;
-  RxString selectedYearString = ''.obs;
-  // to year
-  Rx<DateTime> selectedToYear = DateTime.now().obs;
-  RxString selectedToYearString = ''.obs;
+  final selectedYear = DateTime.now().obs;
+  final selectedYearString = "".obs;
 
-  RxString status = ''.obs;
+  final selectedToYear = DateTime.now().obs;
+  final selectedToYearString = "".obs;
+
+  RxString status = "".obs;
   RxBool sending = false.obs;
   @override
   void onInit() {
@@ -32,7 +34,7 @@ class SparePartController extends GetxController {
     super.onInit();
   }
 
-  fetchBrands() async {
+  void fetchBrands() async {
     final result = await brandRepository.fetchBrands();
 
     result.fold((l) {}, (r) {
@@ -45,46 +47,47 @@ class SparePartController extends GetxController {
     });
   }
 
-  setBrand(Brand? brand) {
+  void setBrand(Brand? brand) {
     print(brand);
     models.value = brand!.models!;
     activeBrand.value = brand;
   }
 
-  setStatus(String? statusVal) {
+  void setStatus(String? statusVal) {
     print(status);
     status.value = statusVal!;
   }
 
-  setModels(Models? model) {
+  void setModels(Models? model) {
     activeModel.value = model!;
   }
 
-  Future uploadImages() async {
+  Future uploadImages(BuildContext context) async {
     try {
-      List<XFile> images = await ImagePicker().pickMultiImage();
+      final images = await ImagePicker().pickMultiImage();
       Get.back();
-      selectedFiles(images);
+      selectedFiles(context, images);
     } on PlatformException catch (e) {
-      print('Failed to pick image: $e');
+      print("Failed to pick image: $e");
       Get.back();
     }
   }
 
-  Future uploadImages2() async {
+  Future uploadImages2(BuildContext context) async {
     try {
-      XFile? element =
-          await ImagePicker().pickImage(source: ImageSource.camera);
+      const int maxFiles = 4;
+      final element = await ImagePicker().pickImage(source: ImageSource.camera);
 
-      if (files.length > 4) {
+      if (files.length > maxFiles) {
         Get.back();
 
-        showError(context: context, message: 'لا يمكنك اختيار اكثر من 4 صور');
+        showError(
+          context: context,
+          message: context.l10n.maxFilesValidation(maxFiles),
+        );
       } else {
-        File image = File(element!.path);
+        final image = File(element!.path);
         final filePath = image.absolute.path;
-        // Create output file path
-        // eg:- "Volume/VM/abcd_out.jpeg"
 
         final compressedFile = await FlutterNativeImage.compressImage(
           filePath,
@@ -94,31 +97,28 @@ class SparePartController extends GetxController {
         Get.back();
       }
     } on PlatformException catch (e) {
-      print('Failed to pick image: $e');
+      print("Failed to pick image: $e");
       Get.back();
     }
   }
 
-  Future<List<File>> selectedFiles(List<XFile> images) async {
-    if (images.length > 4 ||
-        files.length > 4 ||
-        files.length + images.length > 4) {
-      showError(context: context, message: 'لا يمكنك اختيار اكثر من 4 صور');
+  Future<List<File>> selectedFiles(
+    BuildContext context,
+    List<XFile> images,
+  ) async {
+    const maxFiles = 4;
+    if (images.length > maxFiles ||
+        files.length > maxFiles ||
+        files.length + images.length > maxFiles) {
+      showError(
+        context: context,
+        message: context.l10n.maxFilesValidation(maxFiles),
+      );
     } else {
       for (var element in images) {
         File image = File(element.path);
         final filePath = image.absolute.path;
-        // Create output file path
-        // eg:- "Volume/VM/abcd_out.jpeg"
-        // final lastIndex = filePath.lastIndexOf(new RegExp(r'.jp'));
-        // final splitted = filePath.substring(0, (lastIndex));
-        // final outPath = "${splitted}_out${filePath.substring(lastIndex)}";
-        // var result = await FlutterImageCompress.compressAndGetFile(
-        //   image.path,
-        //   outPath,
-        // ).then((value) {
-        //   files.add(File(value!.path));
-        // });
+
         final compressedFile = await FlutterNativeImage.compressImage(
           filePath,
           quality: 80,
@@ -129,7 +129,8 @@ class SparePartController extends GetxController {
     return files;
   }
 
-  postData(
+  Future<void> postData(
+    BuildContext context,
     String content,
     int price,
     int yearFrom,
@@ -139,40 +140,41 @@ class SparePartController extends GetxController {
 
     if (files.isEmpty) {
       sending.value = false;
-      showError(context: context, message: 'ارفق صورة واحدة على الاقل');
+      showError(context: context, message: "ارفق صورة واحدة على الاقل");
     } else {
       final result = await postRepository.postSparePart(
-          content,
-          price,
-          status.value,
-          activeBrand.value.id!,
-          activeModel.value.id!,
-          yearFrom,
-          yearTo,
-          files);
+        content,
+        price,
+        status.value,
+        activeBrand.value.id!,
+        activeModel.value.id!,
+        yearFrom,
+        yearTo,
+        files,
+      );
       result.fold((l) {
         sending.value = false;
         print(l);
         showError(context: context, message: l.message);
       }, (r) {
         sending.value = false;
-        showSuccess(context: context, message: 'تم اضافة المنشور بنجاح ');
+        showSuccess(context: context, message: "تم اضافة المنشور بنجاح ");
         Get.offAll(() => const TapsPage());
       });
     }
   }
 
-  selectFromYear(DateTime dateTime) {
+  void selectFromYear(DateTime dateTime) {
     selectedYear.value = dateTime;
     selectedYearString.value = dateTime.year.toString();
   }
 
-  selectToYear(DateTime dateTime) {
+  void selectToYear(DateTime dateTime) {
     selectedToYear.value = dateTime;
     selectedToYearString.value = dateTime.year.toString();
   }
 
-  removeImage(int index) {
+  void removeImage(int index) {
     files.removeAt(index);
     Get.back();
   }

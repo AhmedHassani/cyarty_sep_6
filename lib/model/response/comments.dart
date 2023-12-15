@@ -9,23 +9,23 @@ class Comment {
   Comment({this.id, this.content, this.commentedAt, this.user});
 
   Comment.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    content = json['content'];
+    id = json["id"];
+    content = json["content"];
 
-    commentedAt = json['commented_at'];
+    commentedAt = json["commented_at"];
 
-    user = json['user'] != null ? User.fromJson(json['user']) : null;
+    user = json["user"] != null ? User.fromJson(json["user"]) : null;
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['content'] = content;
+    data["id"] = id;
+    data["content"] = content;
 
-    data['commented_at'] = commentedAt;
+    data["commented_at"] = commentedAt;
 
     if (user != null) {
-      data['user'] = user!.toJson();
+      data["user"] = user!.toJson();
     }
     return data;
   }
@@ -40,19 +40,19 @@ class User {
   User({this.id, this.name, this.userType, this.images});
 
   User.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    name = json['name'];
-    userType = json['user_type'];
-    images = json['images'];
+    id = json["id"];
+    name = json["name"];
+    userType = json["user_type"];
+    images = json["images"];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['name'] = name;
-    data['user_type'] = userType;
+    data["id"] = id;
+    data["name"] = name;
+    data["user_type"] = userType;
     if (images != null) {
-      data['images'] = images!.map((v) => v.toJson()).toList();
+      data["images"] = images!.map((v) => v.toJson()).toList();
     }
     return data;
   }

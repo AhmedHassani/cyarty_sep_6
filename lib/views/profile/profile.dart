@@ -1,19 +1,18 @@
-import 'package:adaptive_action_sheet/adaptive_action_sheet.dart';
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/config/functions.dart';
-import 'package:cyarty/controller/login_controller.dart';
-import 'package:cyarty/controller/profile_controller.dart';
-import 'package:cyarty/database/user.dart';
-import 'package:cyarty/model/response/city.dart';
-import 'package:cyarty/model/response/governorate.dart';
-import 'package:cyarty/model/response/service_type.dart';
-import 'package:cyarty/views/widgets/input.dart';
-import 'package:dropdown_search/dropdown_search.dart';
-import 'package:flutter/material.dart';
-
-import 'package:get/get.dart';
-import 'package:hive/hive.dart';
-import 'package:iconsax/iconsax.dart';
+import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/config/functions.dart";
+import "package:cyarty/controller/login_controller.dart";
+import "package:cyarty/controller/profile_controller.dart";
+import "package:cyarty/database/user.dart";
+import "package:cyarty/model/response/city.dart";
+import "package:cyarty/model/response/governorate.dart";
+import "package:cyarty/model/response/service_type.dart";
+import "package:cyarty/views/widgets/input.dart";
+import "package:dropdown_search/dropdown_search.dart";
+import "package:flutter/material.dart";
+import "package:get/get.dart";
+import "package:hive/hive.dart";
+import "package:iconsax/iconsax.dart";
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -39,7 +38,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
-    UserResult userResult = users.get('user');
+    UserResult userResult = users.get("user");
     ProfileController profileController =
         Get.put<ProfileController>(ProfileController());
 
@@ -48,12 +47,13 @@ class _ProfilePageState extends State<ProfilePage> {
     return Scaffold(
       backgroundColor: const Color(0xffE8ECF0),
       body: SafeArea(
-        child: Obx(() => loginController.isLoading.value
-            ? const Center(
-                child: CircularProgressIndicator(color: secondaryColor),
-              )
-            : SingleChildScrollView(
-                child: SizedBox(
+        child: Obx(
+          () => loginController.isLoading.value
+              ? const Center(
+                  child: CircularProgressIndicator(color: secondaryColor),
+                )
+              : SingleChildScrollView(
+                  child: SizedBox(
                     width: size.width,
                     child: Padding(
                       padding: const EdgeInsets.all(8.0),
@@ -63,10 +63,10 @@ class _ProfilePageState extends State<ProfilePage> {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Image.asset('assets/images/cyarty_logo.png'),
+                              Image.asset("assets/images/cyarty_logo.png"),
                               const SizedBox.square(dimension: 20),
                               Text(
-                                'WELCOME \nTO'.tr,
+                                "WELCOME \nTO".tr,
                                 style: const TextStyle(
                                   fontSize: 25,
                                   color: Color(0xff004ABC),
@@ -76,7 +76,9 @@ class _ProfilePageState extends State<ProfilePage> {
                               Text(
                                 userResult.name,
                                 style: const TextStyle(
-                                    fontSize: 16, color: Color(0xff999999)),
+                                  fontSize: 16,
+                                  color: Color(0xff999999),
+                                ),
                               ),
                               const Divider(
                                 thickness: 1,
@@ -85,7 +87,7 @@ class _ProfilePageState extends State<ProfilePage> {
                               const SizedBox.square(dimension: 10),
                               CustomInput(
                                 iconData: Iconsax.user,
-                                hint: 'FULLNAME'.tr,
+                                hint: "FULLNAME".tr,
                                 myFunction: (String? z) {
                                   if (z!.length < 4) {
                                     return "full name should not be empty".tr;
@@ -99,7 +101,7 @@ class _ProfilePageState extends State<ProfilePage> {
                               const SizedBox.square(dimension: 10),
                               CustomInput(
                                 iconData: Iconsax.mobile,
-                                hint: 'PHONE NUMBER'.tr,
+                                hint: "PHONE NUMBER".tr,
                                 myFunction: (String? z) {
                                   if (GetUtils.isEmail(z!)) {
                                     return "incorrect email format";
@@ -115,7 +117,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                 items: profileController.serviceTypes,
                                 dropdownBuilder: (context, selectedItem) {
                                   return Text(
-                                    selectedItem?.name ?? 'Field'.tr,
+                                    selectedItem?.name ?? "Field".tr,
                                     style: const TextStyle(color: Colors.grey),
                                   );
                                 },
@@ -147,7 +149,7 @@ class _ProfilePageState extends State<ProfilePage> {
                               const SizedBox.square(dimension: 10),
                               CustomInput(
                                 iconData: Iconsax.category_2,
-                                hint: 'Service Name'.tr,
+                                hint: "Service Name".tr,
                                 myFunction: (String? z) {
                                   if (z!.isEmpty) {
                                     return "";
@@ -163,7 +165,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                 items: profileController.governorates,
                                 dropdownBuilder: (context, selectedItem) {
                                   return Text(
-                                    selectedItem?.name ?? 'Governorate'.tr,
+                                    selectedItem?.name ?? "Governorate".tr,
                                     style: const TextStyle(color: Colors.grey),
                                   );
                                 },
@@ -197,7 +199,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                 items: profileController.city,
                                 dropdownBuilder: (context, selectedItem) {
                                   return Text(
-                                    selectedItem?.name ?? 'City'.tr,
+                                    selectedItem?.name ?? "City".tr,
                                     style: const TextStyle(color: Colors.grey),
                                   );
                                 },
@@ -229,7 +231,7 @@ class _ProfilePageState extends State<ProfilePage> {
                               const SizedBox.square(dimension: 10),
                               CustomInput(
                                 iconData: Iconsax.location,
-                                hint: 'Address'.tr,
+                                hint: "Address".tr,
                                 myFunction: (String? z) {
                                   if (GetUtils.isEmail(z!)) {
                                     return "";
@@ -243,7 +245,7 @@ class _ProfilePageState extends State<ProfilePage> {
                               const SizedBox.square(dimension: 10),
                               CustomInput(
                                 iconData: Iconsax.user_octagon,
-                                hint: 'Description'.tr,
+                                hint: "Description".tr,
                                 myFunction: (String? z) {
                                   if (GetUtils.isEmail(z!)) {
                                     return "";
@@ -268,37 +270,41 @@ class _ProfilePageState extends State<ProfilePage> {
                                             .length <
                                         5) {
                                       showError(
-                                          context: context,
-                                          message:
-                                              'full name should not be empty'
-                                                  .tr);
+                                        context: context,
+                                        message:
+                                            "full name should not be empty".tr,
+                                      );
                                     } else if (profileController
                                             .phoneController.value.text.length <
                                         10) {
                                       showError(
-                                          context: context,
-                                          message:
-                                              'phone number should be at least 10 number'
-                                                  .tr);
+                                        context: context,
+                                        message:
+                                            "phone number should be at least 10 number"
+                                                .tr,
+                                      );
                                     } else if (profileController
                                             .activeServiceType.value ==
                                         0) {
                                       showError(
-                                          context: context,
-                                          message: 'select service type'.tr);
+                                        context: context,
+                                        message: "select service type".tr,
+                                      );
                                     } else if (profileController
-                                            .activeServiceGovernante.value ==
+                                            .activeServiceGovernorate.value ==
                                         0) {
                                       showError(
-                                          context: context,
-                                          message: 'select Governante'.tr);
+                                        context: context,
+                                        message: "select Governante".tr,
+                                      );
                                     } else if (profileController
                                             .activeServiceCity.value ==
                                         0) {
                                       // City
                                       showError(
-                                          context: context,
-                                          message: 'select City'.tr);
+                                        context: context,
+                                        message: "select City".tr,
+                                      );
                                     } else if (profileController
                                             .serviceController
                                             .value
@@ -306,17 +312,22 @@ class _ProfilePageState extends State<ProfilePage> {
                                             .length <
                                         5) {
                                       showError(
-                                          context: context,
-                                          message: 'service_name'.tr);
+                                        context: context,
+                                        message: "service_name".tr,
+                                      );
                                     } else {
                                       profileController.updateActive(
-                                          profileController.active.value++);
+                                        context,
+                                        profileController.active.value++,
+                                      );
                                     }
                                   },
                                   child: Text(
-                                    'UPDATE PROFILE'.tr,
+                                    "UPDATE PROFILE".tr,
                                     style: const TextStyle(
-                                        fontSize: 16, color: Colors.white),
+                                      fontSize: 16,
+                                      color: Colors.white,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -343,33 +354,39 @@ class _ProfilePageState extends State<ProfilePage> {
                                           onPressed: () {
                                             showAdaptiveActionSheet(
                                               context: context,
-                                              title: const Text('share Image'),
+                                              title: const Text("share Image"),
                                               androidBorderRadius: 30,
                                               actions: <BottomSheetAction>[
                                                 BottomSheetAction(
-                                                    title: const Text(
-                                                      'Gallery',
-                                                      style: TextStyle(
-                                                          fontSize: 14),
+                                                  title: const Text(
+                                                    "Gallery",
+                                                    style: TextStyle(
+                                                      fontSize: 14,
                                                     ),
-                                                    onPressed: (context) {
-                                                      profileController
-                                                          .uploadImages();
-                                                    }),
+                                                  ),
+                                                  onPressed: (context) {
+                                                    profileController
+                                                        .uploadImages();
+                                                  },
+                                                ),
                                                 BottomSheetAction(
-                                                    title: const Text(
-                                                      'Take Picture',
-                                                      style: TextStyle(
-                                                          fontSize: 14),
+                                                  title: const Text(
+                                                    "Take Picture",
+                                                    style: TextStyle(
+                                                      fontSize: 14,
                                                     ),
-                                                    onPressed: (context) {
-                                                      profileController
-                                                          .uploadImages2();
-                                                    }),
+                                                  ),
+                                                  onPressed: (context) {
+                                                    profileController
+                                                        .uploadImages2();
+                                                  },
+                                                ),
                                               ],
                                               cancelAction: CancelAction(
-                                                  title: const Text(
-                                                      'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                                                title: const Text(
+                                                  "Cancel",
+                                                ),
+                                              ), // onPressed parameter is optional by default will dismiss the ActionSheet
                                             );
                                           },
                                           child: Center(
@@ -382,9 +399,10 @@ class _ProfilePageState extends State<ProfilePage> {
                                                   color: Colors.black,
                                                 ),
                                                 const SizedBox.square(
-                                                    dimension: 15),
+                                                  dimension: 15,
+                                                ),
                                                 Text(
-                                                  'UPLOAD IMAGES'.tr,
+                                                  "UPLOAD IMAGES".tr,
                                                   style: const TextStyle(
                                                     fontSize: 14,
                                                     color: Colors.black,
@@ -416,8 +434,9 @@ class _ProfilePageState extends State<ProfilePage> {
                                                   ? Padding(
                                                       padding: const EdgeInsets
                                                           .symmetric(
-                                                          horizontal: 6,
-                                                          vertical: 4),
+                                                        horizontal: 6,
+                                                        vertical: 4,
+                                                      ),
                                                       child: ClipRRect(
                                                         borderRadius:
                                                             BorderRadius
@@ -432,57 +451,70 @@ class _ProfilePageState extends State<ProfilePage> {
                                                   : Padding(
                                                       padding: const EdgeInsets
                                                           .symmetric(
-                                                          horizontal: 6,
-                                                          vertical: 4),
+                                                        horizontal: 6,
+                                                        vertical: 4,
+                                                      ),
                                                       child: GestureDetector(
                                                         onTap: () {
                                                           showAdaptiveActionSheet(
                                                             context: context,
                                                             title: const Text(
-                                                                'share Image'),
+                                                              "share Image",
+                                                            ),
                                                             androidBorderRadius:
                                                                 30,
                                                             actions: <BottomSheetAction>[
                                                               BottomSheetAction(
-                                                                  title:
-                                                                      const Text(
-                                                                    'Gallery',
-                                                                    style: TextStyle(
-                                                                        fontSize:
-                                                                            14),
+                                                                title:
+                                                                    const Text(
+                                                                  "Gallery",
+                                                                  style:
+                                                                      TextStyle(
+                                                                    fontSize:
+                                                                        14,
                                                                   ),
-                                                                  onPressed:
-                                                                      (context) {
-                                                                    profileController
-                                                                        .uploadImages();
-                                                                  }),
+                                                                ),
+                                                                onPressed:
+                                                                    (context) {
+                                                                  profileController
+                                                                      .uploadImages();
+                                                                },
+                                                              ),
                                                               BottomSheetAction(
-                                                                  title:
-                                                                      const Text(
-                                                                    'Take Picture',
-                                                                    style: TextStyle(
-                                                                        fontSize:
-                                                                            14),
+                                                                title:
+                                                                    const Text(
+                                                                  "Take Picture",
+                                                                  style:
+                                                                      TextStyle(
+                                                                    fontSize:
+                                                                        14,
                                                                   ),
-                                                                  onPressed:
-                                                                      (context) {
-                                                                    profileController
-                                                                        .uploadImages2();
-                                                                  }),
+                                                                ),
+                                                                onPressed:
+                                                                    (context) {
+                                                                  profileController
+                                                                      .uploadImages2();
+                                                                },
+                                                              ),
                                                             ],
-                                                            cancelAction: CancelAction(
-                                                                title: const Text(
-                                                                    'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                                                            cancelAction:
+                                                                CancelAction(
+                                                              title: const Text(
+                                                                "Cancel",
+                                                              ),
+                                                            ), // onPressed parameter is optional by default will dismiss the ActionSheet
                                                           );
                                                         },
                                                         child: Container(
-                                                          decoration: BoxDecoration(
-                                                              color:
-                                                                  Colors.white,
-                                                              borderRadius:
-                                                                  BorderRadius
-                                                                      .circular(
-                                                                          15)),
+                                                          decoration:
+                                                              BoxDecoration(
+                                                            color: Colors.white,
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                              15,
+                                                            ),
+                                                          ),
                                                           child: const Center(
                                                             child: Icon(
                                                               Iconsax.add,
@@ -508,11 +540,13 @@ class _ProfilePageState extends State<ProfilePage> {
                                               ),
                                             ),
                                             onPressed: () {
-                                              profileController.updateProfile();
+                                              profileController.updateProfile(
+                                                context,
+                                              );
                                             },
                                             child: Center(
                                               child: Text(
-                                                'UPDATE PROFILE'.tr,
+                                                "UPDATE PROFILE".tr,
                                                 style: const TextStyle(
                                                   fontSize: 14,
                                                   color: Colors.black,
@@ -524,11 +558,13 @@ class _ProfilePageState extends State<ProfilePage> {
                                       ],
                                     ),
                             ),
-                          )
+                          ),
                         ],
                       ),
-                    )),
-              )),
+                    ),
+                  ),
+                ),
+        ),
       ),
     );
   }

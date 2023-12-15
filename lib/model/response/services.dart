@@ -1,11 +1,11 @@
-import 'dart:convert';
+import "dart:convert";
 
-import 'package:flutter/foundation.dart';
+import "package:flutter/foundation.dart";
 
-import 'package:cyarty/model/response/city_model.dart';
-import 'package:cyarty/model/response/governate.dart';
-import 'package:cyarty/model/response/image.dart';
-import 'package:cyarty/model/response/service_type.dart';
+import "package:cyarty/model/response/city_model.dart";
+import "package:cyarty/model/response/governate.dart";
+import "package:cyarty/model/response/image.dart";
+import "package:cyarty/model/response/service_type.dart";
 
 class Services {
   int id;
@@ -31,15 +31,15 @@ class Services {
 
   factory Services.fromMap(Map<String, dynamic> map) {
     return Services(
-      id: map['id']?.toInt() ?? 0,
-      name: map['name'] ?? '',
-      address: map['address'],
-      phone: map['phone'] ?? '',
-      description: map['description'],
-      serviceType: ServiceType.fromMap(map['service_type']),
-      images: List<Image>.from(map['images']?.map((x) => Image.fromMap(x))),
-      governorate: GovernorateModel.fromMap(map['governorate']),
-      city: CityModel.fromMap(map['city']),
+      id: map["id"]?.toInt() ?? 0,
+      name: map["name"] ?? "",
+      address: map["address"],
+      phone: map["phone"] ?? "",
+      description: map["description"],
+      serviceType: ServiceType.fromMap(map["service_type"]),
+      images: List<Image>.from(map["images"]?.map((x) => Image.fromMap(x))),
+      governorate: GovernorateModel.fromMap(map["governorate"]),
+      city: CityModel.fromMap(map["city"]),
     );
   }
 
@@ -48,7 +48,7 @@ class Services {
 
   @override
   String toString() {
-    return 'Services(id: $id, address: $address, phone: $phone, description: $description, service_type: $serviceType, images: $images, governorate: $governorate, city: $city)';
+    return "Services(id: $id, address: $address, phone: $phone, description: $description, service_type: $serviceType, images: $images, governorate: $governorate, city: $city)";
   }
 
   @override

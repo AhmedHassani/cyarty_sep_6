@@ -1,10 +1,10 @@
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/controller/login_controller.dart';
-import 'package:flutter/material.dart';
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/controller/login_controller.dart";
+import "package:flutter/material.dart";
 
-import 'package:get/get.dart';
+import "package:get/get.dart";
 
-import '../../controller/settings_controller.dart';
+import "../../controller/settings_controller.dart";
 
 class ForgetPassword extends StatefulWidget {
   const ForgetPassword({super.key});
@@ -43,7 +43,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                     ),
                     const SizedBox.square(dimension: 15),
                     Text(
-                      'FORGOT \nPASSWORD'.tr,
+                      "FORGOT \nPASSWORD".tr,
                       style: const TextStyle(fontSize: 44, color: Colors.black),
                     ),
                     const SizedBox.square(dimension: 35),
@@ -51,7 +51,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                       controller: loginController.phoneResetController.value,
                       style: const TextStyle(color: Colors.grey, fontSize: 16),
                       decoration: InputDecoration(
-                        hintText: 'PHONE NUMBER'.tr,
+                        hintText: "PHONE NUMBER".tr,
                         hintStyle: const TextStyle(
                           color: Colors.grey,
                         ),
@@ -61,16 +61,16 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Image.asset(
-                                'assets/images/iraq.png',
+                                "assets/images/iraq.png",
                                 width: 30,
                               ),
                               const SizedBox.square(dimension: 10),
                               // ignore: unrelated_type_equality_checks
-                              langController.activeLang == 'ar'
+                              langController.activeLang == "ar"
                                   ? const Text(
-                                      '964+',
+                                      "964+",
                                     )
-                                  : const Text('+964'),
+                                  : const Text("+964"),
                             ],
                           ),
                         ),
@@ -137,14 +137,14 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                           }
                         },
                         child: Text(
-                          'Verify'.tr,
+                          "Verify".tr,
                           style: const TextStyle(
                             fontSize: 16,
                             color: Colors.white,
                           ),
                         ),
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),

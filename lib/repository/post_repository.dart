@@ -1,16 +1,16 @@
-import 'dart:convert';
-import 'dart:io';
+import "dart:convert";
+import "dart:io";
 
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/core/network_manager.dart';
-import 'package:cyarty/database/user.dart';
-import 'package:cyarty/model/response/failure.dart';
-import 'package:dartz/dartz.dart';
-import 'package:dio/dio.dart';
-import 'package:get/get.dart' as getx;
-import 'package:hive/hive.dart';
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/core/network_manager.dart";
+import "package:cyarty/database/user.dart";
+import "package:cyarty/model/response/failure.dart";
+import "package:dartz/dartz.dart";
+import "package:dio/dio.dart";
+import "package:get/get.dart" as getx;
+import "package:hive/hive.dart";
 
-import '../config/functions.dart';
+import "../config/functions.dart";
 
 class PostRepository {
   Box users = getx.Get.find<Box>(tag: userTag);
@@ -19,37 +19,37 @@ class PostRepository {
     try {
       print(offset);
       final response = await Network.dio.get(
-        'posts?offset=$offset&limit=$limit',
+        "posts?offset=$offset&limit=$limit",
         options: Options(headers: {
-          'Device-UID': identifier,
-        }),
+          "Device-UID": identifier,
+        },),
       );
-      print('ios haider===============${response.data}');
+      print("ios haider===============${response.data}");
       return Right(response);
     } on DioError catch (e) {
       print(e.response);
       print(e.message);
 
-      return Left(Failure(message: '', errors: {'error': ''}, statusCode: ''));
+      return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
     }
   }
 
   Future<Either<Failure, Response>> fetchSearchPosts(
-      String word, int offset, int limit) async {
+      String word, int offset, int limit,) async {
     try {
       print(offset);
       final response = await Network.dio.get(
-        'posts?offset=$offset&limit=$limit&keyword=$word',
+        "posts?offset=$offset&limit=$limit&keyword=$word",
         options: Options(headers: {
-          'Device-UID': identifier,
-        }),
+          "Device-UID": identifier,
+        },),
       );
       return Right(response);
     } on DioError catch (e) {
       print(e.response);
       print(e.message);
 
-      return Left(Failure(message: '', errors: {'error': ''}, statusCode: ''));
+      return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
     }
   }
 
@@ -61,10 +61,10 @@ class PostRepository {
       int year,
       String color,
       int distance,
-      List<File> files) async {
-    final UserResult loggedUser = users.get('user');
+      List<File> files,) async {
+    final UserResult loggedUser = users.get("user");
 
-    print('important ${loggedUser.serviceID}');
+    print("important ${loggedUser.serviceID}");
     var formData = FormData.fromMap({
       "type": "supply",
       "content": content,
@@ -81,20 +81,20 @@ class PostRepository {
           .map(
             (item) => MultipartFile.fromFileSync(
               item.path,
-              filename: item.path.split('/').last,
+              filename: item.path.split("/").last,
             ),
           )
           .toList(),
     });
     try {
-      final response = await Network.dio.post('posts', data: formData);
+      final response = await Network.dio.post("posts", data: formData);
       return Right(response);
     } on DioError catch (e) {
       return Left(
         Failure(
           message: e.message,
-          errors: {'error': e.message},
-          statusCode: '',
+          errors: {"error": e.message},
+          statusCode: "",
         ),
       );
     }
@@ -108,35 +108,35 @@ class PostRepository {
       int year,
       String color,
       String per,
-      List<File> files) async {
+      List<File> files,) async {
     var formData = FormData.fromMap({
-      'type': "supply",
-      'content': content,
+      "type": "supply",
+      "content": content,
       "per": per,
       "year": year,
       "color": color,
       "service_type_id": 2,
-      'price': price,
-      'brand_id': brandId,
-      'model_id': modelId,
-      'images[]': files
+      "price": price,
+      "brand_id": brandId,
+      "model_id": modelId,
+      "images[]": files
           .map(
             (item) => MultipartFile.fromFileSync(
               item.path,
-              filename: item.path.split('/').last,
+              filename: item.path.split("/").last,
             ),
           )
-          .toList()
+          .toList(),
     });
     try {
-      final response = await Network.dio.post('posts', data: formData);
+      final response = await Network.dio.post("posts", data: formData);
       return Right(response);
     } on DioError catch (e) {
       return Left(
         Failure(
           message: e.message,
-          errors: {'error': ''},
-          statusCode: '',
+          errors: {"error": ""},
+          statusCode: "",
         ),
       );
     }
@@ -150,66 +150,66 @@ class PostRepository {
       int modelId,
       int yearForm,
       int yearTo,
-      List<File> files) async {
+      List<File> files,) async {
     var formData = FormData.fromMap({
-      'type': "supply",
-      'content': content,
+      "type": "supply",
+      "content": content,
       "per": "otp",
       "service_type_id": 4,
-      'price': price,
-      'brand_id': brandId,
-      'model_id': modelId,
-      'from_year': yearForm == 0 ? null : yearForm,
-      'to_year': yearTo == 0 ? null : yearTo,
-      'status': status,
-      'images[]': files
+      "price": price,
+      "brand_id": brandId,
+      "model_id": modelId,
+      "from_year": yearForm == 0 ? null : yearForm,
+      "to_year": yearTo == 0 ? null : yearTo,
+      "status": status,
+      "images[]": files
           .map(
             (item) => MultipartFile.fromFileSync(
               item.path,
-              filename: item.path.split('/').last,
+              filename: item.path.split("/").last,
             ),
           )
-          .toList()
+          .toList(),
     });
     try {
-      final response = await Network.dio.post('posts', data: formData);
+      final response = await Network.dio.post("posts", data: formData);
       return Right(response);
     } on DioError catch (e) {
       return Left(
         Failure(
           message: e.message,
-          errors: {'error': ''},
-          statusCode: '',
+          errors: {"error": ""},
+          statusCode: "",
         ),
       );
     }
   }
 
   Future<Either<Failure, Response>> postWorkshops(
-      String content, List<File> files) async {
+      String content, List<File> files,) async {
     var formData = FormData.fromMap({
-      'type': "supply",
-      'content': content,
+      "type": "supply",
+      "content": content,
       "per": "otp",
       "service_type_id": 5,
-      'images[]': files
+      "images[]": files
           .map(
             (item) => MultipartFile.fromFileSync(
               item.path,
-              filename: item.path.split('/').last,
+              filename: item.path.split("/").last,
             ),
           )
-          .toList()
+          .toList(),
     });
     try {
-      final response = await Network.dio.post('posts', data: formData);
+      final response = await Network.dio.post("posts", data: formData);
       return Right(response);
     } on DioError catch (e) {
       return Left(
         Failure(
           message: e.message,
-          errors: {'error': ''},
-          statusCode: '',
+          errors: {"error": ""},
+          statusCode: "",
         ),
       );
     }
@@ -221,8 +221,8 @@ class PostRepository {
     List<File> files,
   ) async {
     var formData = FormData.fromMap({
-      'type': "supply",
-      'content': content,
+      "type": "supply",
+      "content": content,
       "per": "otp",
       "service_type_id": 3,
       "price": price,
@@ -230,20 +230,20 @@ class PostRepository {
           .map(
             (item) => MultipartFile.fromFileSync(
               item.path,
-              filename: item.path.split('/').last,
+              filename: item.path.split("/").last,
             ),
           )
-          .toList()
+          .toList(),
     });
     try {
-      final response = await Network.dio.post('posts', data: formData);
+      final response = await Network.dio.post("posts", data: formData);
       return Right(response);
     } on DioError catch (e) {
       return Left(
         Failure(
           message: e.message,
-          errors: {'error': ''},
-          statusCode: '',
+          errors: {"error": ""},
+          statusCode: "",
         ),
       );
     }
@@ -252,32 +252,32 @@ class PostRepository {
   Future<Either<Failure, Response>> fetchMyPosts(int offset, int limit) async {
     try {
       final response =
-          await Network.dio.get('users/posts/myPosts?offset:0&limit=10');
+          await Network.dio.get("users/posts/myPosts?offset:0&limit=10");
       return Right(response);
     } on DioError {
-      return Left(Failure(message: '', errors: {'error': ''}, statusCode: ''));
+      return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
     }
   }
 
   Future<Either<Failure, Response>> deleteMyPosts(
-      int userId, int postId) async {
+      int userId, int postId,) async {
     try {
-      final response = await Network.dio.delete('users/$userId/posts/$postId');
+      final response = await Network.dio.delete("users/$userId/posts/$postId");
       return Right(response);
     } on DioError {
-      return Left(Failure(message: '', errors: {'error': ''}, statusCode: ''));
+      return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
     }
   }
 
   Future<Either<Failure, Response>> postComment(
-      String content, int postId) async {
+      String content, int postId,) async {
     try {
-      final data = jsonEncode({'content': content});
+      final data = jsonEncode({"content": content});
       final response =
-          await Network.dio.post('posts/$postId/comments', data: data);
+          await Network.dio.post("posts/$postId/comments", data: data);
       return Right(response);
     } on DioError {
-      return Left(Failure(message: '', errors: {'error': ''}, statusCode: ''));
+      return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
     }
   }
 }

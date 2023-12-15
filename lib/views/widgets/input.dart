@@ -1,6 +1,6 @@
-import 'package:cyarty/config/constant.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import "package:cyarty/config/constant.dart";
+import "package:flutter/material.dart";
+import "package:flutter/services.dart";
 
 class CustomInput extends StatelessWidget {
   final FocusNode node;
@@ -58,6 +58,6 @@ class CustomInput extends StatelessWidget {
         },
         onSaved: (newValue) {
           node.unfocus();
-        });
+        },);
   }
 }

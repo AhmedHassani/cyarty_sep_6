@@ -1,19 +1,19 @@
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/config/functions.dart';
-import 'package:cyarty/controller/auth_controller.dart';
-import 'package:cyarty/controller/initialize_controller.dart';
-import 'package:cyarty/controller/login_controller.dart';
-import 'package:cyarty/core/network_manager.dart';
-import 'package:cyarty/database/user.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:get/get.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/config/functions.dart";
+import "package:cyarty/controller/auth_controller.dart";
+import "package:cyarty/controller/initialize_controller.dart";
+import "package:cyarty/controller/login_controller.dart";
+import "package:cyarty/core/network_manager.dart";
+import "package:cyarty/database/user.dart";
+import "package:firebase_core/firebase_core.dart";
+import "package:firebase_messaging/firebase_messaging.dart";
+import "package:flutter/material.dart";
+import "package:flutter_easyloading/flutter_easyloading.dart";
+import "package:get/get.dart";
+import "package:hive_flutter/hive_flutter.dart";
 
 class InitApp {
-  static initDB() async {
+  static Future<void> initDB() async {
     WidgetsFlutterBinding.ensureInitialized();
 
     await Firebase.initializeApp();
@@ -35,7 +35,7 @@ class InitApp {
       ..dismissOnTap = false;
     FirebaseMessaging firebaseMessaging = FirebaseMessaging.instance;
 
-    firebaseMessaging.subscribeToTopic('all');
+    firebaseMessaging.subscribeToTopic("all");
     firebaseMessaging.requestPermission(
       alert: true,
       announcement: false,
@@ -59,7 +59,7 @@ class InitApp {
     Get.put<Box>(settingsBox, tag: settingsTag);
     Get.put<Box>(tokenBox, tag: tokenTag);
     Get.put<Box>(userBox, tag: userTag);
-    await Hive.openBox('persons');
+    await Hive.openBox("persons");
 
     Network.initializeInterceptors();
 

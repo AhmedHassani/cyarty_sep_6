@@ -1,8 +1,8 @@
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/controller/splash_controller.dart';
-import 'package:flutter/material.dart';
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/controller/splash_controller.dart";
+import "package:flutter/material.dart";
 
-import 'package:get/get.dart';
+import "package:get/get.dart";
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -25,7 +25,7 @@ class _SplashScreenState extends State<SplashScreen> {
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Image.asset(
-                'assets/images/logo2.png',
+                "assets/images/logo2.png",
               ),
             ),
             const SizedBox.square(dimension: 10),

@@ -1,4 +1,4 @@
-import 'dart:convert';
+import "dart:convert";
 
 class ServiceType {
 
@@ -21,15 +21,15 @@ class ServiceType {
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
-      'name': name,
+      "id": id,
+      "name": name,
     };
   }
 
   factory ServiceType.fromMap(Map<String, dynamic> map) {
     return ServiceType(
-      id: map['id']?.toInt() ?? 0,
-      name: map['name'] ?? '',
+      id: map["id"]?.toInt() ?? 0,
+      name: map["name"] ?? "",
     );
   }
 
@@ -38,7 +38,7 @@ class ServiceType {
   factory ServiceType.fromJson(String source) => ServiceType.fromMap(json.decode(source));
 
   @override
-  String toString() => 'ServiceType(id: $id, name: $name)';
+  String toString() => "ServiceType(id: $id, name: $name)";
 
   @override
   bool operator ==(Object other) {

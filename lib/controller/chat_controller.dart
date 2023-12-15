@@ -1,11 +1,11 @@
-import 'dart:io';
+import "dart:io";
 
-import 'package:cyarty/model/response/message.dart';
-import 'package:cyarty/repository/chat_repository.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
+import "package:cyarty/model/response/message.dart";
+import "package:cyarty/repository/chat_repository.dart";
+import "package:flutter/material.dart";
+import "package:flutter/services.dart";
+import "package:get/get.dart";
+import "package:image_picker/image_picker.dart";
 
 class ChatController extends GetxController {
   final int recipientId;
@@ -14,13 +14,13 @@ class ChatController extends GetxController {
 
   RxList<Message> messages = <Message>[].obs;
 
-  Rx<File> image = File('').obs;
+  Rx<File> image = File("").obs;
   RxBool loading = true.obs;
   ScrollController scrollController = ScrollController();
   @override
   void onInit() {
     fetchMessages().then((value) {
-      print('aa');
+      print("aa");
 
       if (scrollController.hasClients) {
       } else {
@@ -38,7 +38,7 @@ class ChatController extends GetxController {
     }, (r) {
       print(r);
       fetchMessages().then((value) {
-        print('aa');
+        print("aa");
 
         if (scrollController.hasClients) {
           scrollController.jumpTo(scrollController.position.maxScrollExtent);
@@ -59,7 +59,7 @@ class ChatController extends GetxController {
     }, (r) {
       loading.value = false;
       messages.clear();
-      final resultData = r.data['data'];
+      final resultData = r.data["data"];
       for (var element in resultData) {
         if (!messages.contains(Message.fromMap(element))) {
           messages.add(Message.fromMap(element));
@@ -78,7 +78,7 @@ class ChatController extends GetxController {
     }, (r) {
       print(r);
       fetchMessages().then((value) {
-        print('aa');
+        print("aa");
 
         if (scrollController.hasClients) {
           scrollController.jumpTo(scrollController.position.maxScrollExtent);
@@ -92,23 +92,23 @@ class ChatController extends GetxController {
 
   Future uploadImage() async {
     try {
-      XFile? imageSource =
+      final imageSource =
           await ImagePicker().pickImage(source: ImageSource.gallery);
       image.value = File(imageSource!.path);
       Get.back();
     } on PlatformException catch (e) {
-      print('Failed to pick image: $e');
+      print("Failed to pick image: $e");
     }
   }
 
   Future uploadImage2() async {
     try {
-      XFile? imageSource =
+      final imageSource =
           await ImagePicker().pickImage(source: ImageSource.camera);
       image.value = File(imageSource!.path);
       Get.back();
     } on PlatformException catch (e) {
-      print('Failed to pick image: $e');
+      print("Failed to pick image: $e");
     }
   }
 }

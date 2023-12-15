@@ -1,20 +1,27 @@
-import 'package:adaptive_action_sheet/adaptive_action_sheet.dart';
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/config/functions.dart';
-import 'package:cyarty/controller/cars_for_rental_controller.dart';
-import 'package:cyarty/model/response/brand.dart';
-import 'package:cyarty/views/widgets/custom_drawer.dart';
-import 'package:cyarty/views/widgets/input.dart';
-import 'package:cyarty/views/widgets/top_bar.dart';
-import 'package:dropdown_search/dropdown_search.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/config/functions.dart";
+import "package:cyarty/controller/cars_for_rental_controller.dart";
+import "package:cyarty/model/response/brand.dart";
+import "package:cyarty/views/widgets/custom_drawer.dart";
+import "package:cyarty/views/widgets/input.dart";
+import "package:cyarty/views/widgets/top_bar.dart";
+import "package:dropdown_search/dropdown_search.dart";
+import "package:flutter/material.dart";
+import "package:flutter/services.dart";
 
-import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
-import 'package:quickalert/quickalert.dart';
+import "package:get/get.dart";
+import "package:iconsax/iconsax.dart";
+import "package:quickalert/quickalert.dart";
 
-class CarsOfRentalPost extends StatelessWidget {
+class CarsOfRentalPost extends StatefulWidget {
+  const CarsOfRentalPost({super.key});
+
+  @override
+  State<CarsOfRentalPost> createState() => _CarsOfRentalPostState();
+}
+
+class _CarsOfRentalPostState extends State<CarsOfRentalPost> {
   final desc = TextEditingController();
   final descNode = FocusNode();
   final price = TextEditingController();
@@ -26,16 +33,13 @@ class CarsOfRentalPost extends StatelessWidget {
   final distance = TextEditingController();
   final distanceNode = FocusNode();
 
-  CarsOfRentalPost({super.key});
-
   @override
   Widget build(BuildContext context) {
-    CarsForRentalController carsForRentalController =
-        Get.put<CarsForRentalController>(CarsForRentalController());
+    final c = Get.put(CarsForRentalController());
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      drawer: const CustomDrawer(active: 'Home'),
+      drawer: const CustomDrawer(active: "Home"),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(
@@ -48,7 +52,7 @@ class CarsOfRentalPost extends StatelessWidget {
                 CustomInput(
                   maxLines: 4,
                   iconData: Iconsax.info_circle,
-                  hint: 'Write a brief description'.tr,
+                  hint: "Write a brief description".tr,
                   myFunction: (String? z) {
                     return null;
                   },
@@ -62,7 +66,7 @@ class CarsOfRentalPost extends StatelessWidget {
                       flex: 2,
                       child: CustomInput(
                         iconData: Iconsax.info_circle,
-                        hint: 'Price'.tr,
+                        hint: "Price".tr,
                         inputFormatters: [
                           FilteringTextInputFormatter.allow(RegExp("[0-9]")),
                         ],
@@ -83,7 +87,7 @@ class CarsOfRentalPost extends StatelessWidget {
                           "day",
                           "week",
                           "month",
-                          "year"
+                          "year",
                         ],
                         dropdownBuilder: (context, selectedItem) {
                           return Text(
@@ -97,7 +101,7 @@ class CarsOfRentalPost extends StatelessWidget {
                         },
                         itemAsString: (item) =>
                             item == "otp" ? "once" : item.toString(),
-                        onChanged: carsForRentalController.setPer,
+                        onChanged: c.setPer,
                         dropdownDecoratorProps: DropDownDecoratorProps(
                           baseStyle: const TextStyle(color: Colors.grey),
                           dropdownSearchDecoration: InputDecoration(
@@ -130,7 +134,7 @@ class CarsOfRentalPost extends StatelessWidget {
                 ),
                 const SizedBox.square(dimension: 10),
                 DropdownSearch<Brand>(
-                  items: carsForRentalController.brands,
+                  items: c.brands,
                   dropdownBuilder: (context, selectedItem) {
                     return Text(
                       selectedItem == null
@@ -140,7 +144,7 @@ class CarsOfRentalPost extends StatelessWidget {
                     );
                   },
                   itemAsString: (item) => item.name.toString(),
-                  onChanged: carsForRentalController.setBrand,
+                  onChanged: c.setBrand,
                   dropdownDecoratorProps: DropDownDecoratorProps(
                     baseStyle: const TextStyle(color: Colors.grey),
                     dropdownSearchDecoration: InputDecoration(
@@ -165,7 +169,7 @@ class CarsOfRentalPost extends StatelessWidget {
                 ),
                 const SizedBox.square(dimension: 10),
                 DropdownSearch<Models>(
-                  items: carsForRentalController.models,
+                  items: c.models,
                   dropdownBuilder: (context, selectedItem) {
                     return Text(
                       selectedItem == null
@@ -196,7 +200,7 @@ class CarsOfRentalPost extends StatelessWidget {
                       backgroundColor: Colors.white,
                     ),
                   ),
-                  onChanged: carsForRentalController.setModels,
+                  onChanged: c.setModels,
                 ),
                 const SizedBox.square(dimension: 10),
                 GestureDetector(
@@ -214,10 +218,9 @@ class CarsOfRentalPost extends StatelessWidget {
                               // lastDate: DateTime.now(),
                               lastDate: DateTime(2100),
                               initialDate: DateTime.now(),
-                              selectedDate:
-                                  carsForRentalController.selectedYear.value,
+                              selectedDate: c.selectedYear.value,
                               onChanged: (DateTime dateTime) {
-                                carsForRentalController.selectToYear(dateTime);
+                                c.selectToYear(dateTime);
 
                                 Navigator.pop(context);
                               },
@@ -243,21 +246,25 @@ class CarsOfRentalPost extends StatelessWidget {
                           size: 24,
                         ),
                         const SizedBox.square(dimension: 10),
-                        Obx(() => Visibility(
-                              visible: carsForRentalController
-                                  .selectedYearString.value.isNotEmpty,
-                              replacement: Text(
-                                'year'.tr,
-                                style: const TextStyle(
-                                    color: Colors.grey, fontSize: 16),
+                        Obx(
+                          () => Visibility(
+                            visible: c.selectedYearString.value.isNotEmpty,
+                            replacement: Text(
+                              "year".tr,
+                              style: const TextStyle(
+                                color: Colors.grey,
+                                fontSize: 16,
                               ),
-                              child: Text(
-                                carsForRentalController
-                                    .selectedYearString.value,
-                                style: const TextStyle(
-                                    color: Colors.grey, fontSize: 16),
+                            ),
+                            child: Text(
+                              c.selectedYearString.value,
+                              style: const TextStyle(
+                                color: Colors.grey,
+                                fontSize: 16,
                               ),
-                            ))
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -265,7 +272,7 @@ class CarsOfRentalPost extends StatelessWidget {
                 const SizedBox.square(dimension: 10),
                 CustomInput(
                   iconData: Iconsax.color_swatch,
-                  hint: 'Color'.tr,
+                  hint: "Color".tr,
                   myFunction: (String? z) {
                     return null;
                   },
@@ -274,7 +281,7 @@ class CarsOfRentalPost extends StatelessWidget {
                 ),
                 const SizedBox.square(dimension: 15),
                 Obx(
-                  () => carsForRentalController.files.isEmpty
+                  () => c.files.isEmpty
                       ? SizedBox(
                           width: size.width,
                           height: size.height * 0.050,
@@ -287,29 +294,33 @@ class CarsOfRentalPost extends StatelessWidget {
                             onPressed: () {
                               showAdaptiveActionSheet(
                                 context: context,
-                                title: const Text('Share Image'),
+                                title: const Text("Share Image"),
                                 androidBorderRadius: 30,
                                 actions: <BottomSheetAction>[
                                   BottomSheetAction(
-                                      title: const Text(
-                                        'Gallery',
-                                        style: TextStyle(fontSize: 14),
-                                      ),
-                                      onPressed: (context) {
-                                        carsForRentalController.uploadImages();
-                                      }),
+                                    title: const Text(
+                                      "Gallery",
+                                      style: TextStyle(fontSize: 14),
+                                    ),
+                                    onPressed: (context) {
+                                      c.uploadImages(context);
+                                    },
+                                  ),
                                   BottomSheetAction(
-                                      title: const Text(
-                                        'Take Picture',
-                                        style: TextStyle(fontSize: 14),
-                                      ),
-                                      onPressed: (context) {
-                                        carsForRentalController.uploadImages2();
-                                      }),
+                                    title: const Text(
+                                      "Take Picture",
+                                      style: TextStyle(fontSize: 14),
+                                    ),
+                                    onPressed: (context) {
+                                      c.uploadImages2(context);
+                                    },
+                                  ),
                                 ],
                                 cancelAction: CancelAction(
-                                    title: const Text(
-                                        'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                                  title: const Text(
+                                    "Cancel",
+                                  ),
+                                ), // onPressed parameter is optional by default will dismiss the ActionSheet
                               );
                             },
                             child: Row(
@@ -323,7 +334,7 @@ class CarsOfRentalPost extends StatelessWidget {
                                 ),
                                 const SizedBox.square(dimension: 10),
                                 Text(
-                                  'UPLOAD IMAGES'.tr,
+                                  "UPLOAD IMAGES".tr,
                                   style: const TextStyle(
                                     color: Colors.black,
                                     fontSize: 14,
@@ -343,22 +354,21 @@ class CarsOfRentalPost extends StatelessWidget {
                                     const SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 3,
                                 ),
-                                itemCount:
-                                    carsForRentalController.files.length + 1,
+                                itemCount: c.files.length + 1,
                                 itemBuilder: (BuildContext ctx, index) {
-                                  return index !=
-                                          carsForRentalController.files.length
+                                  return index != c.files.length
                                       ? Padding(
                                           padding: const EdgeInsets.symmetric(
-                                              horizontal: 6, vertical: 4),
+                                            horizontal: 6,
+                                            vertical: 4,
+                                          ),
                                           child: Stack(
                                             children: [
                                               ClipRRect(
                                                 borderRadius:
                                                     BorderRadius.circular(5),
                                                 child: Image.file(
-                                                  carsForRentalController
-                                                      .files[index],
+                                                  c.files[index],
                                                   fit: BoxFit.fill,
                                                 ),
                                               ),
@@ -373,16 +383,16 @@ class CarsOfRentalPost extends StatelessWidget {
                                                         context: context,
                                                         type: QuickAlertType
                                                             .confirm,
-                                                        text: 'delete_img'.tr,
+                                                        text: "delete_img".tr,
                                                         confirmBtnText:
-                                                            'yes'.tr,
-                                                        cancelBtnText: 'no'.tr,
+                                                            "yes".tr,
+                                                        cancelBtnText: "no".tr,
                                                         confirmBtnColor:
                                                             Colors.green,
                                                         onConfirmBtnTap: () {
-                                                          carsForRentalController
-                                                              .removeImage(
-                                                                  index);
+                                                          c.removeImage(
+                                                            index,
+                                                          );
                                                         },
                                                       );
                                                     },
@@ -393,53 +403,61 @@ class CarsOfRentalPost extends StatelessWidget {
                                                     ),
                                                   ),
                                                 ),
-                                              )
+                                              ),
                                             ],
                                           ),
                                         )
                                       : Padding(
                                           padding: const EdgeInsets.symmetric(
-                                              horizontal: 6, vertical: 4),
+                                            horizontal: 6,
+                                            vertical: 4,
+                                          ),
                                           child: GestureDetector(
                                             onTap: () {
                                               showAdaptiveActionSheet(
                                                 context: context,
                                                 title:
-                                                    const Text('Share Image'),
+                                                    const Text("Share Image"),
                                                 androidBorderRadius: 30,
                                                 actions: <BottomSheetAction>[
                                                   BottomSheetAction(
-                                                      title: const Text(
-                                                        'Gallery',
-                                                        style: TextStyle(
-                                                            fontSize: 14),
+                                                    title: const Text(
+                                                      "Gallery",
+                                                      style: TextStyle(
+                                                        fontSize: 14,
                                                       ),
-                                                      onPressed: (context) {
-                                                        carsForRentalController
-                                                            .uploadImages();
-                                                      }),
+                                                    ),
+                                                    onPressed: (context) {
+                                                      c.uploadImages(context);
+                                                    },
+                                                  ),
                                                   BottomSheetAction(
-                                                      title: const Text(
-                                                        'Take Picture',
-                                                        style: TextStyle(
-                                                            fontSize: 14),
+                                                    title: const Text(
+                                                      "Take Picture",
+                                                      style: TextStyle(
+                                                        fontSize: 14,
                                                       ),
-                                                      onPressed: (context) {
-                                                        carsForRentalController
-                                                            .uploadImages2();
-                                                      }),
+                                                    ),
+                                                    onPressed: (context) {
+                                                      c.uploadImages2(context);
+                                                    },
+                                                  ),
                                                 ],
                                                 cancelAction: CancelAction(
-                                                    title: const Text(
-                                                        'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                                                  title: const Text(
+                                                    "Cancel",
+                                                  ),
+                                                ), // onPressed parameter is optional by default will dismiss the ActionSheet
                                               );
                                             },
                                             child: Container(
                                               decoration: BoxDecoration(
-                                                  color: Colors.white,
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          15)),
+                                                color: Colors.white,
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                  15,
+                                                ),
+                                              ),
                                               child: const Center(
                                                 child: Icon(
                                                   Iconsax.add,
@@ -461,7 +479,7 @@ class CarsOfRentalPost extends StatelessWidget {
                   width: size.width,
                   height: size.height * 0.050,
                   child: Obx(
-                    () => carsForRentalController.sending.value
+                    () => c.sending.value
                         ? const Center(
                             child: CircularProgressIndicator(
                               color: secondaryColor,
@@ -470,48 +488,52 @@ class CarsOfRentalPost extends StatelessWidget {
                         : ElevatedButton(
                             style: btnStyle.copyWith(
                               backgroundColor: MaterialStateProperty.all(
-                                const Color(0xff004ABC),
+                                secondaryColor,
                               ),
                             ),
                             onPressed: () {
                               if (desc.text.isEmpty) {
                                 // err_description
                                 showError(
-                                    context: context,
-                                    message: 'err_description'.tr);
+                                  context: context,
+                                  message: "err_description".tr,
+                                );
                               } else if (price.text.isEmpty) {
                                 // err_price
                                 showError(
-                                    context: context, message: 'err_price'.tr);
-                              } else if (carsForRentalController
-                                      .activeBrand.value.id ==
-                                  null) {
+                                  context: context,
+                                  message: "err_price".tr,
+                                );
+                              } else if (c.activeBrand.value.id == null) {
                                 showError(
-                                    context: context,
-                                    message: 'select brand'.tr);
-                              } else if (carsForRentalController
-                                      .activeModel.value.id ==
-                                  null) {
+                                  context: context,
+                                  message: "select brand".tr,
+                                );
+                              } else if (c.activeModel.value.id == null) {
                                 showError(
-                                    context: context,
-                                    message: 'select model'.tr);
-                              } else if (carsForRentalController
-                                  .per.value.isEmpty) {
+                                  context: context,
+                                  message: "select model".tr,
+                                );
+                              } else if (c.per.value.isEmpty) {
                                 showError(
-                                    context: context,
-                                    message: 'check input'.tr);
-                              } else if (carsForRentalController
-                                  .files.isEmpty) {
+                                  context: context,
+                                  message: "check input".tr,
+                                );
+                              } else if (c.files.isEmpty) {
                                 showError(
-                                    context: context,
-                                    message: 'image_upload_err'.tr);
+                                  context: context,
+                                  message: "image_upload_err".tr,
+                                );
                               } else {
-                                carsForRentalController.postData(
-                                    desc.text,
-                                    int.parse(price.text),
-                                    int.parse(carsForRentalController
-                                        .selectedYearString.value),
-                                    color.text);
+                                c.postData(
+                                  context,
+                                  desc.text,
+                                  int.parse(price.text),
+                                  int.parse(
+                                    c.selectedYearString.value,
+                                  ),
+                                  color.text,
+                                );
                               }
                             },
                             child: Row(
@@ -520,7 +542,7 @@ class CarsOfRentalPost extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
                                 Text(
-                                  'POST'.tr,
+                                  "POST".tr,
                                   style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 18,
@@ -530,7 +552,7 @@ class CarsOfRentalPost extends StatelessWidget {
                             ),
                           ),
                   ),
-                )
+                ),
               ],
             ),
           ),

@@ -1,6 +1,6 @@
-import 'package:cyarty/model/response/item.dart';
-import 'package:cyarty/repository/items_repository.dart';
-import 'package:get/get.dart';
+import "package:cyarty/model/response/item.dart";
+import "package:cyarty/repository/items_repository.dart";
+import "package:get/get.dart";
 
 class ItemsController extends GetxController {
   final int id;
@@ -15,7 +15,7 @@ class ItemsController extends GetxController {
     super.onInit();
   }
 
-  getItems() async {
+  Future<void> getItems() async {
     final results = await itemsRepository.fetchItems(id);
 
     results.fold((l) {

@@ -1,17 +1,17 @@
-import 'package:adaptive_action_sheet/adaptive_action_sheet.dart';
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/config/functions.dart';
-import 'package:cyarty/controller/car_for_sale_controller.dart';
-import 'package:cyarty/model/response/brand.dart';
-import 'package:cyarty/views/widgets/custom_drawer.dart';
-import 'package:cyarty/views/widgets/input.dart';
-import 'package:cyarty/views/widgets/top_bar.dart';
-import 'package:dropdown_search/dropdown_search.dart';
-import 'package:flutter/material.dart';
+import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/config/functions.dart";
+import "package:cyarty/controller/car_for_sale_controller.dart";
+import "package:cyarty/model/response/brand.dart";
+import "package:cyarty/views/widgets/custom_drawer.dart";
+import "package:cyarty/views/widgets/input.dart";
+import "package:cyarty/views/widgets/top_bar.dart";
+import "package:dropdown_search/dropdown_search.dart";
+import "package:flutter/material.dart";
 
-import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
-import 'package:quickalert/quickalert.dart';
+import "package:get/get.dart";
+import "package:iconsax/iconsax.dart";
+import "package:quickalert/quickalert.dart";
 
 class CarForSalePost extends StatelessWidget {
   CarForSalePost({super.key});
@@ -28,12 +28,11 @@ class CarForSalePost extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    CarForSaleController carForSaleController =
-        Get.put<CarForSaleController>(CarForSaleController());
+    final c = Get.put(CarForSaleController());
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      drawer: const CustomDrawer(active: 'Home'),
+      drawer: const CustomDrawer(active: "Home"),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(
@@ -46,7 +45,7 @@ class CarForSalePost extends StatelessWidget {
                 CustomInput(
                   maxLines: 4,
                   iconData: Iconsax.info_circle,
-                  hint: 'Write a brief description'.tr,
+                  hint: "Write a brief description".tr,
                   myFunction: (String? z) {
                     return null;
                   },
@@ -56,7 +55,7 @@ class CarForSalePost extends StatelessWidget {
                 const SizedBox.square(dimension: 10),
                 CustomInput(
                   iconData: Iconsax.info_circle,
-                  hint: 'Price'.tr,
+                  hint: "Price".tr,
                   textInputType: TextInputType.number,
                   myFunction: (String? z) {
                     return null;
@@ -71,7 +70,7 @@ class CarForSalePost extends StatelessWidget {
                 ),
                 const SizedBox.square(dimension: 10),
                 DropdownSearch<Brand>(
-                  items: carForSaleController.brands,
+                  items: c.brands,
                   dropdownBuilder: (context, selectedItem) {
                     return Text(
                       selectedItem == null
@@ -81,7 +80,7 @@ class CarForSalePost extends StatelessWidget {
                     );
                   },
                   itemAsString: (item) => item.name.toString(),
-                  onChanged: carForSaleController.setBrand,
+                  onChanged: c.setBrand,
                   dropdownDecoratorProps: DropDownDecoratorProps(
                     baseStyle: const TextStyle(color: Colors.grey),
                     dropdownSearchDecoration: InputDecoration(
@@ -106,7 +105,7 @@ class CarForSalePost extends StatelessWidget {
                 ),
                 const SizedBox.square(dimension: 10),
                 DropdownSearch<Models>(
-                  items: carForSaleController.models,
+                  items: c.models,
                   dropdownBuilder: (context, selectedItem) {
                     return Text(
                       selectedItem == null
@@ -137,7 +136,7 @@ class CarForSalePost extends StatelessWidget {
                       backgroundColor: Colors.white,
                     ),
                   ),
-                  onChanged: carForSaleController.setModels,
+                  onChanged: c.setModels,
                 ),
                 const SizedBox.square(dimension: 10),
                 GestureDetector(
@@ -155,10 +154,9 @@ class CarForSalePost extends StatelessWidget {
                               // lastDate: DateTime.now(),
                               lastDate: DateTime(2100),
                               initialDate: DateTime.now(),
-                              selectedDate:
-                                  carForSaleController.selectedYear.value,
+                              selectedDate: c.selectedYear.value,
                               onChanged: (DateTime dateTime) {
-                                carForSaleController.selectToYear(dateTime);
+                                c.selectToYear(dateTime);
 
                                 Navigator.pop(context);
                               },
@@ -184,20 +182,25 @@ class CarForSalePost extends StatelessWidget {
                           size: 24,
                         ),
                         const SizedBox.square(dimension: 10),
-                        Obx(() => Visibility(
-                              visible: carForSaleController
-                                  .selectedYearString.value.isNotEmpty,
-                              replacement: Text(
-                                'year'.tr,
-                                style: const TextStyle(
-                                    color: Colors.grey, fontSize: 16),
+                        Obx(
+                          () => Visibility(
+                            visible: c.selectedYearString.value.isNotEmpty,
+                            replacement: Text(
+                              "year".tr,
+                              style: const TextStyle(
+                                color: Colors.grey,
+                                fontSize: 16,
                               ),
-                              child: Text(
-                                carForSaleController.selectedYearString.value,
-                                style: const TextStyle(
-                                    color: Colors.grey, fontSize: 16),
+                            ),
+                            child: Text(
+                              c.selectedYearString.value,
+                              style: const TextStyle(
+                                color: Colors.grey,
+                                fontSize: 16,
                               ),
-                            ))
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -205,7 +208,7 @@ class CarForSalePost extends StatelessWidget {
                 const SizedBox.square(dimension: 10),
                 CustomInput(
                   iconData: Iconsax.color_swatch,
-                  hint: 'Color'.tr,
+                  hint: "Color".tr,
                   myFunction: (String? z) {
                     return null;
                   },
@@ -215,7 +218,7 @@ class CarForSalePost extends StatelessWidget {
                 const SizedBox.square(dimension: 10),
                 CustomInput(
                   iconData: Icons.social_distance,
-                  hint: 'Distance (KM)'.tr,
+                  hint: "Distance (KM)".tr,
                   myFunction: (String? z) {
                     return null;
                   },
@@ -225,7 +228,7 @@ class CarForSalePost extends StatelessWidget {
                 ),
                 const SizedBox.square(dimension: 10),
                 Obx(
-                  () => carForSaleController.files.isEmpty
+                  () => c.files.isEmpty
                       ? SizedBox(
                           width: size.width,
                           height: size.height * 0.050,
@@ -238,29 +241,33 @@ class CarForSalePost extends StatelessWidget {
                             onPressed: () {
                               showAdaptiveActionSheet(
                                 context: context,
-                                title: const Text('Share Image'),
+                                title: const Text("Share Image"),
                                 androidBorderRadius: 30,
                                 actions: <BottomSheetAction>[
                                   BottomSheetAction(
-                                      title: const Text(
-                                        'Gallery',
-                                        style: TextStyle(fontSize: 14),
-                                      ),
-                                      onPressed: (context) {
-                                        carForSaleController.uploadImages();
-                                      }),
+                                    title: const Text(
+                                      "Gallery",
+                                      style: TextStyle(fontSize: 14),
+                                    ),
+                                    onPressed: (context) {
+                                      c.uploadImages(context);
+                                    },
+                                  ),
                                   BottomSheetAction(
-                                      title: const Text(
-                                        'Take Picture',
-                                        style: TextStyle(fontSize: 14),
-                                      ),
-                                      onPressed: (context) {
-                                        carForSaleController.uploadImages2();
-                                      }),
+                                    title: const Text(
+                                      "Take Picture",
+                                      style: TextStyle(fontSize: 14),
+                                    ),
+                                    onPressed: (context) {
+                                      c.uploadImages2(context);
+                                    },
+                                  ),
                                 ],
                                 cancelAction: CancelAction(
-                                    title: const Text(
-                                        'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                                  title: const Text(
+                                    "Cancel",
+                                  ),
+                                ), // onPressed parameter is optional by default will dismiss the ActionSheet
                               );
                             },
                             child: Row(
@@ -274,7 +281,7 @@ class CarForSalePost extends StatelessWidget {
                                 ),
                                 const SizedBox.square(dimension: 10),
                                 Text(
-                                  'UPLOAD IMAGES'.tr,
+                                  "UPLOAD IMAGES".tr,
                                   style: const TextStyle(
                                     color: Colors.black,
                                     fontSize: 14,
@@ -294,22 +301,21 @@ class CarForSalePost extends StatelessWidget {
                                     const SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 3,
                                 ),
-                                itemCount:
-                                    carForSaleController.files.length + 1,
+                                itemCount: c.files.length + 1,
                                 itemBuilder: (BuildContext ctx, index) {
-                                  return index !=
-                                          carForSaleController.files.length
+                                  return index != c.files.length
                                       ? Padding(
                                           padding: const EdgeInsets.symmetric(
-                                              horizontal: 6, vertical: 4),
+                                            horizontal: 6,
+                                            vertical: 4,
+                                          ),
                                           child: Stack(
                                             children: [
                                               ClipRRect(
                                                 borderRadius:
                                                     BorderRadius.circular(5),
                                                 child: Image.file(
-                                                  carForSaleController
-                                                      .files[index],
+                                                  c.files[index],
                                                   fit: BoxFit.fill,
                                                 ),
                                               ),
@@ -324,16 +330,16 @@ class CarForSalePost extends StatelessWidget {
                                                         context: context,
                                                         type: QuickAlertType
                                                             .confirm,
-                                                        text: 'delete_img'.tr,
+                                                        text: "delete_img".tr,
                                                         confirmBtnText:
-                                                            'yes'.tr,
-                                                        cancelBtnText: 'no'.tr,
+                                                            "yes".tr,
+                                                        cancelBtnText: "no".tr,
                                                         confirmBtnColor:
                                                             Colors.green,
                                                         onConfirmBtnTap: () {
-                                                          carForSaleController
-                                                              .removeImage(
-                                                                  index);
+                                                          c.removeImage(
+                                                            index,
+                                                          );
                                                         },
                                                       );
                                                     },
@@ -344,53 +350,61 @@ class CarForSalePost extends StatelessWidget {
                                                     ),
                                                   ),
                                                 ),
-                                              )
+                                              ),
                                             ],
                                           ),
                                         )
                                       : Padding(
                                           padding: const EdgeInsets.symmetric(
-                                              horizontal: 6, vertical: 4),
+                                            horizontal: 6,
+                                            vertical: 4,
+                                          ),
                                           child: GestureDetector(
                                             onTap: () {
                                               showAdaptiveActionSheet(
                                                 context: context,
                                                 title:
-                                                    const Text('Share Image'),
+                                                    const Text("Share Image"),
                                                 androidBorderRadius: 30,
                                                 actions: <BottomSheetAction>[
                                                   BottomSheetAction(
-                                                      title: const Text(
-                                                        'Gallery',
-                                                        style: TextStyle(
-                                                            fontSize: 14),
+                                                    title: const Text(
+                                                      "Gallery",
+                                                      style: TextStyle(
+                                                        fontSize: 14,
                                                       ),
-                                                      onPressed: (context) {
-                                                        carForSaleController
-                                                            .uploadImages();
-                                                      }),
+                                                    ),
+                                                    onPressed: (context) {
+                                                      c.uploadImages(context);
+                                                    },
+                                                  ),
                                                   BottomSheetAction(
-                                                      title: const Text(
-                                                        'Take Picture',
-                                                        style: TextStyle(
-                                                            fontSize: 14),
+                                                    title: const Text(
+                                                      "Take Picture",
+                                                      style: TextStyle(
+                                                        fontSize: 14,
                                                       ),
-                                                      onPressed: (context) {
-                                                        carForSaleController
-                                                            .uploadImages2();
-                                                      }),
+                                                    ),
+                                                    onPressed: (context) {
+                                                      c.uploadImages2(context);
+                                                    },
+                                                  ),
                                                 ],
                                                 cancelAction: CancelAction(
-                                                    title: const Text(
-                                                        'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                                                  title: const Text(
+                                                    "Cancel",
+                                                  ),
+                                                ), // onPressed parameter is optional by default will dismiss the ActionSheet
                                               );
                                             },
                                             child: Container(
                                               decoration: BoxDecoration(
-                                                  color: Colors.white,
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          15)),
+                                                color: Colors.white,
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                  15,
+                                                ),
+                                              ),
                                               child: const Center(
                                                 child: Icon(
                                                   Iconsax.add,
@@ -411,70 +425,80 @@ class CarForSalePost extends StatelessWidget {
                 SizedBox(
                   width: size.width,
                   height: size.height * 0.050,
-                  child: Obx(() => carForSaleController.sending.value
-                      ? const Center(
-                          child:
-                              CircularProgressIndicator(color: secondaryColor),
-                        )
-                      : ElevatedButton(
-                          style: btnStyle.copyWith(
-                            backgroundColor: MaterialStateProperty.all(
-                              const Color(0xff004ABC),
+                  child: Obx(
+                    () => c.sending.value
+                        ? const Center(
+                            child: CircularProgressIndicator(
+                              color: secondaryColor,
                             ),
-                          ),
-                          onPressed: () {
-                            if (desc.text.isEmpty) {
-                              showError(
+                          )
+                        : ElevatedButton(
+                            style: btnStyle.copyWith(
+                              backgroundColor: MaterialStateProperty.all(
+                                secondaryColor,
+                              ),
+                            ),
+                            onPressed: () {
+                              if (desc.text.isEmpty) {
+                                showError(
                                   context: context,
-                                  message: 'err_description'.tr);
-                            } else if (price.text.isEmpty) {
-                              showError(
-                                  context: context, message: 'err_price'.tr);
-                            } else if (carForSaleController
-                                    .activeBrand.value.id ==
-                                null) {
-                              showError(
-                                  context: context, message: 'select brand'.tr);
-                            } else if (carForSaleController
-                                    .activeModel.value.id ==
-                                null) {
-                              showError(
-                                  context: context, message: 'select model'.tr);
-                            } else if (carForSaleController
-                                .selectedYearString.isEmpty) {
-                              showError(
-                                  context: context, message: 'check input'.tr);
-                            } else if (distance.text.isEmpty) {
-                              showError(
-                                  context: context, message: 'check input'.tr);
-                            } else {
-                              carForSaleController.postData(
+                                  message: "err_description".tr,
+                                );
+                              } else if (price.text.isEmpty) {
+                                showError(
+                                  context: context,
+                                  message: "err_price".tr,
+                                );
+                              } else if (c.activeBrand.value.id == null) {
+                                showError(
+                                  context: context,
+                                  message: "select brand".tr,
+                                );
+                              } else if (c.activeModel.value.id == null) {
+                                showError(
+                                  context: context,
+                                  message: "select model".tr,
+                                );
+                              } else if (c.selectedYearString.isEmpty) {
+                                showError(
+                                  context: context,
+                                  message: "check input".tr,
+                                );
+                              } else if (distance.text.isEmpty) {
+                                showError(
+                                  context: context,
+                                  message: "check input".tr,
+                                );
+                              } else {
+                                c.postData(
+                                  context,
                                   desc.text,
                                   int.parse(price.text),
-                                  int.parse(carForSaleController
-                                      .selectedYearString.value),
+                                  int.parse(c.selectedYearString.value),
                                   color.text,
-                                  int.parse(distance.text.isEmpty
-                                      ? '0'
-                                      : distance.text));
-                            }
-                          },
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            textBaseline: TextBaseline.ideographic,
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              Text(
-                                'POST'.tr,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 18,
+                                  int.parse(
+                                    distance.text.isEmpty ? "0" : distance.text,
+                                  ),
+                                );
+                              }
+                            },
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              textBaseline: TextBaseline.ideographic,
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Text(
+                                  "POST".tr,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 18,
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        )),
-                )
+                  ),
+                ),
               ],
             ),
           ),

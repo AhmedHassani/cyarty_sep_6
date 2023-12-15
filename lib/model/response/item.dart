@@ -6,12 +6,12 @@ class ItemModel {
 	ItemModel({this.success, this.data, this.message});
 
 	ItemModel.fromJson(Map<String, dynamic> json) {
-		success = json['success'];
-		if (json['data'] != null) {
+		success = json["success"];
+		if (json["data"] != null) {
 			data = <Data>[];
-			json['data'].forEach((v) { data!.add(Data.fromJson(v)); });
+			json["data"].forEach((v) { data!.add(Data.fromJson(v)); });
 		}
-		message = json['message'];
+		message = json["message"];
 	}
 
 
@@ -39,25 +39,25 @@ class Data {
 	Data({this.id, this.brandId, this.modelId, this.year, this.forData, this.color, this.unit, this.price, this.userId, this.serviceId, this.serviceTypeId, this.description, this.status, this.brand, this.model, this.user, this.images});
 
 	Data.fromJson(Map<String, dynamic> json) {
-		id = json['id'];
-		brandId = json['brand_id'];
-		modelId = json['model_id'];
-		year = json['year'];
-		forData = json['for'];
-		color = json['color'];
-		unit = json['unit'];
-		price = json['price'];
-		userId = json['user_id'];
-		serviceId = json['service_id'];
-		serviceTypeId = json['service_type_id'];
-		description = json['description'];
-		status = json['status'];
-		brand = json['brand'] != null ? Brand.fromJson(json['brand']) : null;
-		model = json['model'] != null ? Brand.fromJson(json['model']) : null;
-		user = json['user'] != null ? Brand.fromJson(json['user']) : null;
-		if (json['images'] != null) {
+		id = json["id"];
+		brandId = json["brand_id"];
+		modelId = json["model_id"];
+		year = json["year"];
+		forData = json["for"];
+		color = json["color"];
+		unit = json["unit"];
+		price = json["price"];
+		userId = json["user_id"];
+		serviceId = json["service_id"];
+		serviceTypeId = json["service_type_id"];
+		description = json["description"];
+		status = json["status"];
+		brand = json["brand"] != null ? Brand.fromJson(json["brand"]) : null;
+		model = json["model"] != null ? Brand.fromJson(json["model"]) : null;
+		user = json["user"] != null ? Brand.fromJson(json["user"]) : null;
+		if (json["images"] != null) {
 			images = <Images>[];
-			json['images'].forEach((v) { images!.add(Images.fromJson(v)); });
+			json["images"].forEach((v) { images!.add(Images.fromJson(v)); });
 		}
 	}
 
@@ -71,14 +71,14 @@ class Brand {
 	Brand({this.id, this.name});
 
 	Brand.fromJson(Map<String, dynamic> json) {
-		id = json['id'];
-		name = json['name'];
+		id = json["id"];
+		name = json["name"];
 	}
 
 	Map<String, dynamic> toJson() {
 		final Map<String, dynamic> data = <String, dynamic>{};
-		data['id'] = id;
-		data['name'] = name;
+		data["id"] = id;
+		data["name"] = name;
 		return data;
 	}
 }
@@ -91,16 +91,16 @@ class Images {
 	Images({this.id, this.imagePath, this.vehicleId});
 
 	Images.fromJson(Map<String, dynamic> json) {
-		id = json['id'];
-		imagePath = json['image_path'];
-		vehicleId = json['vehicle_id'];
+		id = json["id"];
+		imagePath = json["image_path"];
+		vehicleId = json["vehicle_id"];
 	}
 
 	Map<String, dynamic> toJson() {
 		final Map<String, dynamic> data = <String, dynamic>{};
-		data['id'] = id;
-		data['image_path'] = imagePath;
-		data['vehicle_id'] = vehicleId;
+		data["id"] = id;
+		data["image_path"] = imagePath;
+		data["vehicle_id"] = vehicleId;
 		return data;
 	}
 }

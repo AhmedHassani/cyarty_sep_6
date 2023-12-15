@@ -1,7 +1,7 @@
-import 'package:cyarty/controller/posts_controller.dart';
-import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:get/get.dart';
+import "package:cyarty/controller/posts_controller.dart";
+import "package:flutter/material.dart";
+import "package:font_awesome_flutter/font_awesome_flutter.dart";
+import "package:get/get.dart";
 
 class PostSearchComponent extends StatelessWidget {
   const PostSearchComponent({
@@ -46,7 +46,7 @@ class PostSearchComponent extends StatelessWidget {
                       errorBorder: _border,
                       focusedBorder: _border,
                       disabledBorder: _border,
-                      hintText: 'Search'.tr,
+                      hintText: "Search".tr,
                       alignLabelWithHint: true,
                       prefixIcon: Icon(
                         // ignore: deprecated_member_use
@@ -62,7 +62,7 @@ class PostSearchComponent extends StatelessWidget {
                             : IconButton(
                                 onPressed: () {
                                   postsController.clearSearch();
-                                  _searchEditingController.text = '';
+                                  _searchEditingController.text = "";
                                 },
                                 icon: Icon(
                                   // ignore: deprecated_member_use
@@ -93,14 +93,14 @@ class PostSearchComponent extends StatelessWidget {
                 width: size.width * 0.006,
                 decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(12)),
+                    borderRadius: BorderRadius.circular(12),),
                 child: Icon(
                   FontAwesomeIcons.magnifyingGlass,
                   size: size.height * 0.02,
                 ),
               ),
             ),
-          )
+          ),
         ],
       ),
     );

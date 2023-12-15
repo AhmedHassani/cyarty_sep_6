@@ -1,4 +1,4 @@
-import 'dart:convert';
+import "dart:convert";
 
 class RegisterResponse {
   String name;
@@ -24,17 +24,17 @@ class RegisterResponse {
 
   Map<String, dynamic> toMap() {
     return {
-      'name': name,
-      'phone': phone,
-      'otp': otp,
+      "name": name,
+      "phone": phone,
+      "otp": otp,
     };
   }
 
   factory RegisterResponse.fromMap(Map<String, dynamic> map) {
     return RegisterResponse(
-      name: map['name'] ?? '',
-      phone: map['phone'] ?? '',
-      otp: map['otp'] ?? '',
+      name: map["name"] ?? "",
+      phone: map["phone"] ?? "",
+      otp: map["otp"] ?? "",
     );
   }
 
@@ -45,7 +45,7 @@ class RegisterResponse {
 
   @override
   String toString() =>
-      'RegisterResponse(name: $name, phone: $phone, Otp: $otp)';
+      "RegisterResponse(name: $name, phone: $phone, Otp: $otp)";
 
   @override
   bool operator ==(Object other) {

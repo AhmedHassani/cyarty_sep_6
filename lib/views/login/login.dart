@@ -1,13 +1,13 @@
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/controller/login_controller.dart';
-import 'package:cyarty/views/forget/forget_password.dart';
-import 'package:cyarty/views/register/register.dart';
-import 'package:flutter/material.dart';
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/controller/login_controller.dart";
+import "package:cyarty/views/forget/forget_password.dart";
+import "package:cyarty/views/register/register.dart";
+import "package:flutter/material.dart";
 
-import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
+import "package:get/get.dart";
+import "package:iconsax/iconsax.dart";
 
-import '../../controller/settings_controller.dart';
+import "../../controller/settings_controller.dart";
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -46,7 +46,7 @@ class _LoginPageState extends State<LoginPage> {
                     Padding(
                       padding: const EdgeInsets.only(right: 14, left: 14),
                       child: Text(
-                        'SIGN IN'.tr,
+                        "SIGN IN".tr,
                         style:
                             const TextStyle(fontSize: 44, color: primaryColor),
                       ),
@@ -57,15 +57,15 @@ class _LoginPageState extends State<LoginPage> {
                       children: [
                         const Spacer(),
                         // ignore: unrelated_type_equality_checks
-                        langController.activeLang == 'ar'
+                        langController.activeLang == "ar"
                             ? Image.asset(
-                                'assets/images/editnew2.jpg',
+                                "assets/images/editnew2.jpg",
                                 height: size.height * 0.22,
                               )
                             : Image.asset(
-                                'assets/images/editnew.png',
+                                "assets/images/editnew.png",
                                 height: size.height * 0.22,
-                              )
+                              ),
                       ],
                     ),
 
@@ -76,7 +76,7 @@ class _LoginPageState extends State<LoginPage> {
                         style:
                             const TextStyle(color: Colors.grey, fontSize: 16),
                         decoration: InputDecoration(
-                          hintText: 'PHONE NUMBER'.tr,
+                          hintText: "PHONE NUMBER".tr,
                           hintStyle: const TextStyle(
                             color: Colors.grey,
                           ),
@@ -86,16 +86,16 @@ class _LoginPageState extends State<LoginPage> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Image.asset(
-                                  'assets/images/iraq.png',
+                                  "assets/images/iraq.png",
                                   width: 30,
                                 ),
                                 const SizedBox.square(dimension: 10),
                                 // ignore: unrelated_type_equality_checks
-                                langController.activeLang == 'ar'
+                                langController.activeLang == "ar"
                                     ? const Text(
-                                        '964+',
+                                        "964+",
                                       )
-                                    : const Text('+964'),
+                                    : const Text("+964"),
                               ],
                             ),
                           ),
@@ -178,7 +178,7 @@ class _LoginPageState extends State<LoginPage> {
                             ),
                             filled: true, //<
                             fillColor: Colors.white,
-                            hintText: 'PASSWORD'.tr,
+                            hintText: "PASSWORD".tr,
                             hintStyle: const TextStyle(color: Colors.grey),
                             border: outline,
                             enabledBorder: outline,
@@ -194,7 +194,7 @@ class _LoginPageState extends State<LoginPage> {
                           },
                           onSaved: (newValue) {
                             passNode.unfocus();
-                          }),
+                          },),
                     ),
                     const SizedBox.square(dimension: 15),
                     Padding(
@@ -205,15 +205,15 @@ class _LoginPageState extends State<LoginPage> {
                         },
                         child: Text.rich(
                           TextSpan(
-                            text: 'Don\'t have an account?'.tr,
+                            text: "Don't have an account?".tr,
                             style: const TextStyle(
-                                fontSize: 14, color: primaryColor),
+                                fontSize: 14, color: primaryColor,),
                             children: <InlineSpan>[
                               TextSpan(
-                                text: 'Register Now'.tr,
+                                text: "Register Now".tr,
                                 style: const TextStyle(
-                                    fontSize: 14, color: secondaryColor),
-                              )
+                                    fontSize: 14, color: secondaryColor,),
+                              ),
                             ],
                           ),
                         ),
@@ -227,7 +227,7 @@ class _LoginPageState extends State<LoginPage> {
                           Get.to(() => const ForgetPassword());
                         },
                         child: Text(
-                          'Forget Password'.tr,
+                          "Forget Password".tr,
                           style: const TextStyle(color: secondaryColor),
                         ),
                       ),
@@ -241,7 +241,7 @@ class _LoginPageState extends State<LoginPage> {
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
                             shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(15)),
+                                borderRadius: BorderRadius.circular(15),),
                             backgroundColor: primaryColor,
                           ),
                           onPressed: () {
@@ -250,9 +250,9 @@ class _LoginPageState extends State<LoginPage> {
                             }
                           },
                           child: Text(
-                            'LOGIN'.tr,
+                            "LOGIN".tr,
                             style: const TextStyle(
-                                fontSize: 16, color: Colors.white),
+                                fontSize: 16, color: Colors.white,),
                           ),
                         ),
                       ),

@@ -1,13 +1,13 @@
-import 'dart:async';
+import "dart:async";
 
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/controller/login_controller.dart';
-import 'package:cyarty/controller/register_controller.dart';
-import 'package:cyarty/views/login/login.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/controller/login_controller.dart";
+import "package:cyarty/controller/register_controller.dart";
+import "package:cyarty/views/login/login.dart";
+import "package:flutter/material.dart";
+import "package:flutter/services.dart";
 
-import 'package:get/get.dart';
+import "package:get/get.dart";
 
 class VerifyPage extends StatefulWidget {
   const VerifyPage({super.key});
@@ -55,57 +55,61 @@ class _VerifyPageState extends State<VerifyPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'Sign Up',
+                    "Sign Up",
                     style: TextStyle(fontSize: 32, color: Colors.white),
                   ),
                   const SizedBox.square(dimension: 50),
                   const Center(
                     child: Text(
-                      'We have sent a 6 digit OTP to your phone',
+                      "We have sent a 6 digit OTP to your phone",
                       style: TextStyle(fontSize: 14, color: Colors.white),
                     ),
                   ),
                   const SizedBox.square(dimension: 20),
                   TextFormField(
-                      focusNode: focusNode,
-                      controller: registerController.otpController.value,
-                      validator: (String? value) {
-                        if (value!.length < 6 || value.length > 6) {
-                          return "otp should be 6 digits";
-                        }
-                        return null;
-                      },
-                      style: const TextStyle(color: Colors.grey, fontSize: 16),
-                      inputFormatters: [
-                        FilteringTextInputFormatter.allow(RegExp('[a-zA-Z0-9]'))
-                      ],
-                      decoration: InputDecoration(
-                        filled: true, //<
-                        fillColor: Colors.white,
-                        hintText: 'OTP',
-                        hintStyle: const TextStyle(color: Colors.grey),
-                        border: outline,
-                        enabledBorder: outline,
-                        errorBorder: outline,
-                        focusedBorder: outline,
-                        disabledBorder: outline,
-                      ),
-                      onEditingComplete: () {
-                        focusNode.unfocus();
-                      },
-                      onFieldSubmitted: (value) {
-                        focusNode.unfocus();
-                      },
-                      onSaved: (newValue) {
-                        focusNode.unfocus();
-                      }),
+                    focusNode: focusNode,
+                    controller: registerController.otpController.value,
+                    validator: (String? value) {
+                      if (value!.length < 6 || value.length > 6) {
+                        return "otp should be 6 digits";
+                      }
+                      return null;
+                    },
+                    style: const TextStyle(color: Colors.grey, fontSize: 16),
+                    inputFormatters: [
+                      FilteringTextInputFormatter.allow(RegExp("[a-zA-Z0-9]")),
+                    ],
+                    decoration: InputDecoration(
+                      filled: true,
+                      fillColor: Colors.white,
+                      hintText: "OTP",
+                      hintStyle: const TextStyle(color: Colors.grey),
+                      border: outline,
+                      enabledBorder: outline,
+                      errorBorder: outline,
+                      focusedBorder: outline,
+                      disabledBorder: outline,
+                    ),
+                    onEditingComplete: () {
+                      focusNode.unfocus();
+                    },
+                    onFieldSubmitted: (value) {
+                      focusNode.unfocus();
+                    },
+                    onSaved: (newValue) {
+                      focusNode.unfocus();
+                    },
+                  ),
                   const SizedBox.square(dimension: 10),
                   Center(
-                      child: Text(
-                    '00:${myDuration.inSeconds}',
-                    style:
-                        const TextStyle(color: Color(0xff999999), fontSize: 14),
-                  )),
+                    child: Text(
+                      "00:${myDuration.inSeconds}",
+                      style: const TextStyle(
+                        color: Color(0xff999999),
+                        fontSize: 14,
+                      ),
+                    ),
+                  ),
                   const SizedBox.square(dimension: 10),
                   const Spacer(),
                   SizedBox(
@@ -119,28 +123,27 @@ class _VerifyPageState extends State<VerifyPage> {
                                       .otpController.value.text.length <
                                   6) {
                                 Get.snackbar(
-                                  'خطآ',
-                                  'يجب ان يحتوي الرمز على ٦ احرف او ارقام',
+                                  "خطآ",
+                                  "يجب ان يحتوي الرمز على ٦ احرف او ارقام",
                                   snackPosition: SnackPosition.BOTTOM,
                                 );
                               } else {
                                 bool success =
-                                    await registerController.verify();
+                                    await registerController.verify(context);
                                 if (success) {
                                   _timer.cancel();
-                                  //                                   tokenBox.put('register', true);
-                                  // tokenBox.put('phone', phoneController.value.text);
-                                  // tokenBox.put('password', passwordController.value.text);
+
                                   if (registerController.tokenBox
-                                      .get('register')) {
+                                      .get("register")) {
                                     LoginController controller =
                                         Get.put<LoginController>(
-                                            LoginController());
+                                      LoginController(),
+                                    );
                                     controller.login2(
-                                        registerController.tokenBox
-                                            .get('phone'),
-                                        registerController.tokenBox
-                                            .get('password'));
+                                      registerController.tokenBox.get("phone"),
+                                      registerController.tokenBox
+                                          .get("password"),
+                                    );
                                   } else {
                                     Get.offAll(const LoginPage());
                                   }
@@ -149,7 +152,7 @@ class _VerifyPageState extends State<VerifyPage> {
                             }
                           : null,
                       child: const Text(
-                        'Verify',
+                        "Verify",
                         style: TextStyle(fontSize: 16, color: Colors.white),
                       ),
                     ),
@@ -159,7 +162,9 @@ class _VerifyPageState extends State<VerifyPage> {
                     child: GestureDetector(
                       onTap: () async {
                         if (!enabled) {
-                          bool success = await registerController.resendOtp();
+                          final success = await registerController.resendOtp(
+                            context,
+                          );
                           if (success) {
                             setState(() {
                               enabled = true;
@@ -183,14 +188,15 @@ class _VerifyPageState extends State<VerifyPage> {
                         }
                       },
                       child: Text(
-                        'Resend',
+                        "Resend",
                         style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: enabled ? Colors.grey : Colors.white),
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: enabled ? Colors.grey : Colors.white,
+                        ),
                       ),
                     ),
-                  )
+                  ),
                 ],
               ),
             ),

@@ -1,16 +1,16 @@
-import 'dart:convert';
+import "dart:convert";
 
-import 'package:cyarty/config/functions.dart';
-import 'package:cyarty/core/network_manager.dart';
-import 'package:cyarty/model/request/register_request.dart';
-import 'package:cyarty/model/request/verify_request.dart';
-import 'package:cyarty/model/response/failure.dart';
-import 'package:dartz/dartz.dart';
-import 'package:dio/dio.dart';
+import "package:cyarty/config/functions.dart";
+import "package:cyarty/core/network_manager.dart";
+import "package:cyarty/model/request/register_request.dart";
+import "package:cyarty/model/request/verify_request.dart";
+import "package:cyarty/model/response/failure.dart";
+import "package:dartz/dartz.dart";
+import "package:dio/dio.dart";
 
 class RegisterRepository {
   Future<Either<Failure, Response>> register(
-      RegisterRequest registerRequest) async {
+      RegisterRequest registerRequest,) async {
     try {
       var formData = jsonEncode({
         "name": registerRequest.name,
@@ -19,10 +19,10 @@ class RegisterRepository {
         "c_password": registerRequest.cPassword,
         "phone": registerRequest.phone,
         "user_type": registerRequest.userType,
-        'device_id': identifier,
+        "device_id": identifier,
       });
 
-      var response = await Network.dio.post('auth/register', data: formData);
+      var response = await Network.dio.post("auth/register", data: formData);
 
       return Right(response);
     } on DioError catch (e) {
@@ -30,8 +30,8 @@ class RegisterRepository {
       print(e.response!.data);
       return Left(
         Failure(
-          message: e.response!.data['user_message'],
-          errors: e.response!.data['message'],
+          message: e.response!.data["user_message"],
+          errors: e.response!.data["message"],
           statusCode: e.response!.statusCode.toString(),
         ),
       );
@@ -45,13 +45,13 @@ class RegisterRepository {
         "phone": verifyRequest.phone,
       });
       print(formData);
-      var response = await Network.dio.post('auth/verify', data: formData);
+      var response = await Network.dio.post("auth/verify", data: formData);
       return Right(response);
     } on DioError catch (e) {
       return Left(Failure(
-          message: e.response!.data['user_message'],
-          errors: {'erroe': e.response!.data['message']},
-          statusCode: e.response!.statusCode.toString()));
+          message: e.response!.data["user_message"],
+          errors: {"erroe": e.response!.data["message"]},
+          statusCode: e.response!.statusCode.toString(),),);
     }
   }
 
@@ -61,13 +61,13 @@ class RegisterRepository {
         "phone": phone,
       });
       print(formData);
-      var response = await Network.dio.post('auth/resend', data: formData);
+      var response = await Network.dio.post("auth/resend", data: formData);
       return Right(response);
     } on DioError catch (e) {
       return Left(Failure(
-          message: e.response!.data['user_message'],
-          errors: {'erroe': e.response!.data['message']},
-          statusCode: e.response!.statusCode.toString()));
+          message: e.response!.data["user_message"],
+          errors: {"erroe": e.response!.data["message"]},
+          statusCode: e.response!.statusCode.toString(),),);
     }
   }
 }

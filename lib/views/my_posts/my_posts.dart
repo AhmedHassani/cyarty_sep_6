@@ -1,17 +1,17 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:carousel_slider/carousel_slider.dart';
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/controller/my_post_controller.dart';
-import 'package:cyarty/model/response/post.dart';
-import 'package:cyarty/views/comment/post_comment.dart';
-import 'package:cyarty/views/posts/component/post_detail.dart';
-import 'package:cyarty/views/posts/component/post_header.dart';
-import 'package:cyarty/views/widgets/custom_drawer.dart';
-import 'package:cyarty/views/widgets/top_bar.dart';
-import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import "package:cached_network_image/cached_network_image.dart";
+import "package:carousel_slider/carousel_slider.dart";
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/controller/my_post_controller.dart";
+import "package:cyarty/model/response/post.dart";
+import "package:cyarty/views/comment/post_comment.dart";
+import "package:cyarty/views/posts/component/post_detail.dart";
+import "package:cyarty/views/posts/component/post_header.dart";
+import "package:cyarty/views/widgets/custom_drawer.dart";
+import "package:cyarty/views/widgets/top_bar.dart";
+import "package:flutter/material.dart";
+import "package:font_awesome_flutter/font_awesome_flutter.dart";
 
-import 'package:get/get.dart';
+import "package:get/get.dart";
 
 class MyPosts extends StatelessWidget {
   const MyPosts({super.key});
@@ -26,7 +26,7 @@ class MyPosts extends StatelessWidget {
       backgroundColor: const Color(0xffE8ECF0),
       drawer: const Drawer(
           child: CustomDrawer(
-              active: "My Posts") // Populate the Drawer in the next step.
+              active: "My Posts",), // Populate the Drawer in the next step.
           ),
       body: SafeArea(
         child: Obx(
@@ -61,7 +61,7 @@ class MyPosts extends StatelessWidget {
                                           CrossAxisAlignment.start,
                                       children: [
                                         SizedBox.square(
-                                            dimension: size.height * 0.013),
+                                            dimension: size.height * 0.013,),
                                         PostUserHeader(
                                           size: size,
                                           post: post,
@@ -80,7 +80,7 @@ class MyPosts extends StatelessWidget {
                                                   onTap: () {
                                                     Get.to(() => PostComment(
                                                         post: postsController
-                                                            .posts[index]));
+                                                            .posts[index],),);
                                                   },
                                                   child: Stack(
                                                     fit: StackFit.expand,
@@ -109,9 +109,9 @@ class MyPosts extends StatelessWidget {
                                                                   items: post
                                                                       .images!
                                                                       .map((e) => e.imagePath == null ||
-                                                                              e.imagePath!.contains('png') ||
-                                                                              e.imagePath!.contains('jpg') ||
-                                                                              e.imagePath!.contains('jpeg')
+                                                                              e.imagePath!.contains("png") ||
+                                                                              e.imagePath!.contains("jpg") ||
+                                                                              e.imagePath!.contains("jpeg")
                                                                           ? Container(
                                                                               color: Colors.indigo,
                                                                               height: constraint.maxHeight,
@@ -127,7 +127,7 @@ class MyPosts extends StatelessWidget {
                                                                                 ),
                                                                               ),
                                                                             )
-                                                                          : Container())
+                                                                          : Container(),)
                                                                       .toList(),
                                                                   options: CarouselOptions(
                                                                       viewportFraction:
@@ -139,7 +139,7 @@ class MyPosts extends StatelessWidget {
                                                                       autoPlay:
                                                                           true,
                                                                       padEnds:
-                                                                          false),
+                                                                          false,),
                                                                 ),
                                                         ),
                                                       ),
@@ -177,17 +177,17 @@ class MyPosts extends StatelessWidget {
                                                             alignment: Alignment
                                                                 .center,
                                                             child: Text(
-                                                              '${oCcy.format(
+                                                              "${oCcy.format(
                                                                 double.parse(
                                                                   post.price!,
                                                                 ),
-                                                              )} \$',
+                                                              )} \$",
                                                               style: TextStyle(
                                                                   fontSize:
                                                                       size.height *
                                                                           0.012,
                                                                   color: Colors
-                                                                      .green),
+                                                                      .green,),
                                                             ),
                                                           ),
                                                         ),
@@ -214,11 +214,11 @@ class MyPosts extends StatelessWidget {
                                                                       .only(
                                                                 bottomLeft: Radius
                                                                     .circular(
-                                                                        15),
+                                                                        15,),
                                                                 bottomRight:
                                                                     Radius
                                                                         .circular(
-                                                                            15),
+                                                                            15,),
                                                               ),
                                                             ),
                                                             alignment: Alignment
@@ -228,7 +228,7 @@ class MyPosts extends StatelessWidget {
                                                                   const EdgeInsets
                                                                       .symmetric(
                                                                       horizontal:
-                                                                          6),
+                                                                          6,),
                                                               child: Row(
                                                                 mainAxisAlignment:
                                                                     MainAxisAlignment
@@ -240,7 +240,7 @@ class MyPosts extends StatelessWidget {
                                                                   const SizedBox
                                                                       .square(
                                                                       dimension:
-                                                                          5),
+                                                                          5,),
                                                                   GestureDetector(
                                                                     onTap:
                                                                         () {},
@@ -248,7 +248,7 @@ class MyPosts extends StatelessWidget {
                                                                       FontAwesomeIcons
                                                                           .solidMessage,
                                                                       color: const Color(
-                                                                          0xff252B32),
+                                                                          0xff252B32,),
                                                                       size: size
                                                                               .height *
                                                                           0.025,
@@ -257,7 +257,7 @@ class MyPosts extends StatelessWidget {
                                                                   const Padding(
                                                                     padding:
                                                                         EdgeInsets.all(
-                                                                            6.0),
+                                                                            6.0,),
                                                                     child:
                                                                         VerticalDivider(
                                                                       color: Colors
@@ -278,7 +278,7 @@ class MyPosts extends StatelessWidget {
                                                                   const Padding(
                                                                     padding:
                                                                         EdgeInsets.all(
-                                                                            6.0),
+                                                                            6.0,),
                                                                     child:
                                                                         VerticalDivider(
                                                                       color: Colors
@@ -290,13 +290,13 @@ class MyPosts extends StatelessWidget {
                                                                   GestureDetector(
                                                                     onTap: () {
                                                                       print(
-                                                                          'object');
+                                                                          "object",);
                                                                     },
                                                                     child: Icon(
                                                                       FontAwesomeIcons
                                                                           .solidCommentDots,
                                                                       color: const Color(
-                                                                          0xff252B32),
+                                                                          0xff252B32,),
                                                                       size: size
                                                                               .height *
                                                                           0.025,
@@ -305,7 +305,7 @@ class MyPosts extends StatelessWidget {
                                                                   const SizedBox
                                                                       .square(
                                                                       dimension:
-                                                                          5),
+                                                                          5,),
                                                                 ],
                                                               ),
                                                             ),
@@ -315,8 +315,8 @@ class MyPosts extends StatelessWidget {
                                                     ],
                                                   ),
                                                 );
-                                              }),
-                                            )),
+                                              },),
+                                            ),),
                                       ],
                                     ),
                                   );
@@ -324,8 +324,8 @@ class MyPosts extends StatelessWidget {
                                 separatorBuilder: (context, int index) {
                                   return const SizedBox.square(dimension: 15);
                                 },
-                                itemCount: postsController.posts.length)
-                          ]),
+                                itemCount: postsController.posts.length,),
+                          ],),
                     ),
                   ),
                 ),

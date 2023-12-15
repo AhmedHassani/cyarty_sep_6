@@ -1,4 +1,4 @@
-import 'dart:convert';
+import "dart:convert";
 
 class NewsItem {
   int? id;
@@ -52,31 +52,31 @@ class NewsItem {
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
-      'title': title,
-      'content': content,
-      'created_at': createdAt,
-      'from_user_id': fromUserId,
-      'to_user_id': toUserId,
-      'type': type,
-      'post_id': postId,
-      'room_id': roomID,
-      'sender': sender?.toMap(),
+      "id": id,
+      "title": title,
+      "content": content,
+      "created_at": createdAt,
+      "from_user_id": fromUserId,
+      "to_user_id": toUserId,
+      "type": type,
+      "post_id": postId,
+      "room_id": roomID,
+      "sender": sender?.toMap(),
     };
   }
 
   factory NewsItem.fromMap(Map<String, dynamic> map) {
     return NewsItem(
-      id: map['id']?.toInt(),
-      title: map['title'],
-      content: map['content'],
-      createdAt: map['created_at'],
-      fromUserId: map['from_user_id']?.toInt(),
-      toUserId: map['to_user_id']?.toInt(),
-      type: map['type'],
-      postId: map['post_id']?.toInt(),
-      roomID: map['room_id']?.toInt(),
-      sender: map['sender'] != null ? Sender.fromMap(map['sender']) : null,
+      id: map["id"]?.toInt(),
+      title: map["title"],
+      content: map["content"],
+      createdAt: map["created_at"],
+      fromUserId: map["from_user_id"]?.toInt(),
+      toUserId: map["to_user_id"]?.toInt(),
+      type: map["type"],
+      postId: map["post_id"]?.toInt(),
+      roomID: map["room_id"]?.toInt(),
+      sender: map["sender"] != null ? Sender.fromMap(map["sender"]) : null,
     );
   }
 
@@ -87,7 +87,7 @@ class NewsItem {
 
   @override
   String toString() {
-    return 'NewsItem(id: $id, title: $title, content: $content, created_at: $createdAt, from_user_id: $fromUserId, to_user_id: $toUserId, type: $type, post_id: $postId, room_id: $roomID, sender: $sender)';
+    return "NewsItem(id: $id, title: $title, content: $content, created_at: $createdAt, from_user_id: $fromUserId, to_user_id: $toUserId, type: $type, post_id: $postId, room_id: $roomID, sender: $sender)";
   }
 
   @override
@@ -142,15 +142,15 @@ class Sender {
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
-      'name': name,
+      "id": id,
+      "name": name,
     };
   }
 
   factory Sender.fromMap(Map<String, dynamic> map) {
     return Sender(
-      id: map['id']?.toInt(),
-      name: map['name'],
+      id: map["id"]?.toInt(),
+      name: map["name"],
     );
   }
 
@@ -159,7 +159,7 @@ class Sender {
   factory Sender.fromJson(String source) => Sender.fromMap(json.decode(source));
 
   @override
-  String toString() => 'Sender(id: $id, name: $name)';
+  String toString() => "Sender(id: $id, name: $name)";
 
   @override
   bool operator ==(Object other) {

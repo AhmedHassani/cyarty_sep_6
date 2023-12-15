@@ -1,10 +1,10 @@
 class NewPasswordRequest {
-  String newPassowrd;
+  String newPassword;
   String phone;
   String otp;
-  
+
   NewPasswordRequest({
-    required this.newPassowrd,
+    required this.newPassword,
     required this.phone,
     required this.otp,
   });

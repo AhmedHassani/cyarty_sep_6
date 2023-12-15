@@ -1,8 +1,8 @@
-import 'package:cyarty/controller/comments_controller.dart';
+import "package:cyarty/controller/comments_controller.dart";
 
-import 'package:get/instance_manager.dart';
+import "package:get/instance_manager.dart";
 
-import 'posts_controller.dart';
+import "posts_controller.dart";
 
 class MyBinding extends Bindings {
   @override

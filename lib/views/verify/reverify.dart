@@ -1,11 +1,11 @@
-import 'dart:async';
+import "dart:async";
 
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/controller/verify_controller.dart';
-import 'package:cyarty/views/login/login.dart';
-import 'package:flutter/material.dart';
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/controller/verify_controller.dart";
+import "package:cyarty/views/login/login.dart";
+import "package:flutter/material.dart";
 
-import 'package:get/get.dart';
+import "package:get/get.dart";
 
 class ReverifyPage extends StatefulWidget {
   const ReverifyPage({
@@ -59,54 +59,58 @@ class _ReverifyPageState extends State<ReverifyPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'Verify',
+                    "Verify",
                     style: TextStyle(fontSize: 32, color: Colors.white),
                   ),
                   const SizedBox.square(dimension: 50),
                   const Center(
                     child: Text(
-                      'We have sent a 6 digit OTP to your phone',
+                      "We have sent a 6 digit OTP to your phone",
                       style: TextStyle(fontSize: 14, color: Colors.white),
                     ),
                   ),
                   const SizedBox.square(dimension: 20),
                   TextFormField(
-                      focusNode: focusNode,
-                      controller: verifyController.otpController.value,
-                      validator: (String? value) {
-                        if (value!.length < 6 || value.length > 6) {
-                          return "otp should be 6 digits";
-                        }
-                        return null;
-                      },
-                      style: const TextStyle(color: Colors.grey, fontSize: 16),
-                      decoration: InputDecoration(
-                        filled: true, //<
-                        fillColor: Colors.white,
-                        hintText: 'OTP',
-                        hintStyle: const TextStyle(color: Colors.grey),
-                        border: outline,
-                        enabledBorder: outline,
-                        errorBorder: outline,
-                        focusedBorder: outline,
-                        disabledBorder: outline,
-                      ),
-                      onEditingComplete: () {
-                        focusNode.unfocus();
-                      },
-                      onFieldSubmitted: (value) {
-                        focusNode.unfocus();
-                      },
-                      onSaved: (newValue) {
-                        focusNode.unfocus();
-                      }),
+                    focusNode: focusNode,
+                    controller: verifyController.otpController.value,
+                    validator: (String? value) {
+                      if (value!.length < 6 || value.length > 6) {
+                        return "otp should be 6 digits";
+                      }
+                      return null;
+                    },
+                    style: const TextStyle(color: Colors.grey, fontSize: 16),
+                    decoration: InputDecoration(
+                      filled: true, //<
+                      fillColor: Colors.white,
+                      hintText: "OTP",
+                      hintStyle: const TextStyle(color: Colors.grey),
+                      border: outline,
+                      enabledBorder: outline,
+                      errorBorder: outline,
+                      focusedBorder: outline,
+                      disabledBorder: outline,
+                    ),
+                    onEditingComplete: () {
+                      focusNode.unfocus();
+                    },
+                    onFieldSubmitted: (value) {
+                      focusNode.unfocus();
+                    },
+                    onSaved: (newValue) {
+                      focusNode.unfocus();
+                    },
+                  ),
                   const SizedBox.square(dimension: 10),
                   Center(
-                      child: Text(
-                    '00:${myDuration.inSeconds}',
-                    style:
-                        const TextStyle(color: Color(0xff999999), fontSize: 14),
-                  )),
+                    child: Text(
+                      "00:${myDuration.inSeconds}",
+                      style: const TextStyle(
+                        color: Color(0xff999999),
+                        fontSize: 14,
+                      ),
+                    ),
+                  ),
                   const SizedBox.square(dimension: 10),
                   const Spacer(),
                   SizedBox(
@@ -116,8 +120,10 @@ class _ReverifyPageState extends State<ReverifyPage> {
                       style: btnStyle,
                       onPressed: enabled
                           ? () async {
-                              bool success =
-                                  await verifyController.verify(widget.phone);
+                              bool success = await verifyController.verify(
+                                context,
+                                widget.phone,
+                              );
                               if (success) {
                                 _timer.cancel();
                                 Get.offAll(const LoginPage());
@@ -125,7 +131,7 @@ class _ReverifyPageState extends State<ReverifyPage> {
                             }
                           : null,
                       child: const Text(
-                        'Verify',
+                        "Verify",
                         style: TextStyle(fontSize: 16, color: Colors.black),
                       ),
                     ),
@@ -135,8 +141,10 @@ class _ReverifyPageState extends State<ReverifyPage> {
                     child: GestureDetector(
                       onTap: () async {
                         if (!enabled) {
-                          bool success =
-                              await verifyController.resendOtp(widget.phone);
+                          bool success = await verifyController.resendOtp(
+                            context,
+                            widget.phone,
+                          );
                           if (success) {
                             setState(() {
                               enabled = true;
@@ -160,14 +168,15 @@ class _ReverifyPageState extends State<ReverifyPage> {
                         }
                       },
                       child: Text(
-                        'Resend',
+                        "Resend",
                         style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: enabled ? Colors.grey : Colors.white),
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: enabled ? Colors.grey : Colors.white,
+                        ),
                       ),
                     ),
-                  )
+                  ),
                 ],
               ),
             ),

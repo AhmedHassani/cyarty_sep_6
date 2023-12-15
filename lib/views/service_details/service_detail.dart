@@ -1,10 +1,10 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:carousel_slider/carousel_slider.dart';
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/model/response/services.dart';
-import 'package:cyarty/views/widgets/custom_drawer.dart';
-import 'package:cyarty/views/widgets/top_bar.dart';
-import 'package:flutter/material.dart';
+import "package:cached_network_image/cached_network_image.dart";
+import "package:carousel_slider/carousel_slider.dart";
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/model/response/services.dart";
+import "package:cyarty/views/widgets/custom_drawer.dart";
+import "package:cyarty/views/widgets/top_bar.dart";
+import "package:flutter/material.dart";
 
 class ServiceDetail extends StatelessWidget {
   final Services service;
@@ -16,7 +16,7 @@ class ServiceDetail extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xffE8ECF0),
       drawer: const CustomDrawer(
-        active: 'Services',
+        active: "Services",
       ),
       body: SafeArea(
         child: Padding(
@@ -30,7 +30,7 @@ class ServiceDetail extends StatelessWidget {
                 service.name,
                 style: TextStyle(
                   fontSize: size.height * 0.018,
-                  color: const Color(0xff004ABC),
+                  color: secondaryColor,
                 ),
               ),
               Expanded(
@@ -45,9 +45,9 @@ class ServiceDetail extends StatelessWidget {
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(5),
                               child: e.imagePath == null ||
-                                      e.imagePath!.contains('png') ||
-                                      e.imagePath!.contains('jpg') ||
-                                      e.imagePath!.contains('jpeg')
+                                      e.imagePath!.contains("png") ||
+                                      e.imagePath!.contains("jpg") ||
+                                      e.imagePath!.contains("jpeg")
                                   ? CachedNetworkImage(
                                       imageUrl: getImage(
                                         e.imagePath!,
@@ -57,7 +57,7 @@ class ServiceDetail extends StatelessWidget {
                                   : SizedBox(
                                       width: size.width,
                                       child: Image.asset(
-                                        'assets/images/car_parts.png',
+                                        "assets/images/car_parts.png",
                                         fit: BoxFit.fill,
                                         width: size.width,
                                       ),
@@ -75,80 +75,81 @@ class ServiceDetail extends StatelessWidget {
                 ),
               ),
               Expanded(
-                  flex: 1,
-                  child: Wrap(
-                    runSpacing: 5,
-                    children: [
-                      Container(
-                        width: size.width * 0.3,
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          color: const Color(0xffEFF3F8),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          service.serviceType.name,
-                          style: TextStyle(
-                            fontSize: size.height * 0.012,
-                            color: const Color(0xff004ABC),
-                          ),
+                flex: 1,
+                child: Wrap(
+                  runSpacing: 5,
+                  children: [
+                    Container(
+                      width: size.width * 0.3,
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: const Color(0xffEFF3F8),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        service.serviceType.name,
+                        style: TextStyle(
+                          fontSize: size.height * 0.012,
+                          color: secondaryColor,
                         ),
                       ),
-                      Container(
-                        width: size.width * 0.3,
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          color: const Color(0xffEFF3F8),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          service.governorate.name,
-                          style: TextStyle(
-                            fontSize: size.height * 0.012,
-                            color: const Color(0xff004ABC),
-                          ),
+                    ),
+                    Container(
+                      width: size.width * 0.3,
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: const Color(0xffEFF3F8),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        service.governorate.name,
+                        style: TextStyle(
+                          fontSize: size.height * 0.012,
+                          color: secondaryColor,
                         ),
                       ),
-                      Container(
-                        width: size.width * 0.3,
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          color: const Color(0xffEFF3F8),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          service.city.name,
-                          style: TextStyle(
-                            fontSize: size.height * 0.012,
-                            color: const Color(0xff004ABC),
-                          ),
+                    ),
+                    Container(
+                      width: size.width * 0.3,
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: const Color(0xffEFF3F8),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        service.city.name,
+                        style: TextStyle(
+                          fontSize: size.height * 0.012,
+                          color: secondaryColor,
                         ),
                       ),
-                      Container(
-                        width: size.width * 0.3,
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          color: const Color(0xffEFF3F8),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          service.phone,
-                          style: TextStyle(
-                            fontSize: size.height * 0.012,
-                            color: const Color(0xff004ABC),
-                          ),
+                    ),
+                    Container(
+                      width: size.width * 0.3,
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: const Color(0xffEFF3F8),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        service.phone,
+                        style: TextStyle(
+                          fontSize: size.height * 0.012,
+                          color: secondaryColor,
                         ),
                       ),
-                    ],
-                  )),
+                    ),
+                  ],
+                ),
+              ),
               Expanded(
                 flex: 3,
                 child: Text(
-                  service.description ?? '',
+                  service.description ?? "",
                   textAlign: TextAlign.justify,
                   maxLines: 8,
                   overflow: TextOverflow.fade,

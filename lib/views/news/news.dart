@@ -1,13 +1,13 @@
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/controller/news_controller.dart';
-import 'package:cyarty/views/chat/chat.dart';
-import 'package:cyarty/views/comment/comments.dart';
-import 'package:cyarty/views/widgets/custom_drawer.dart';
-import 'package:cyarty/views/widgets/top_bar.dart';
-import 'package:flutter/material.dart';
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/controller/news_controller.dart";
+import "package:cyarty/views/chat/chat.dart";
+import "package:cyarty/views/comment/comments.dart";
+import "package:cyarty/views/widgets/custom_drawer.dart";
+import "package:cyarty/views/widgets/top_bar.dart";
+import "package:flutter/material.dart";
 
-import 'package:get/get.dart';
-import 'package:intl/intl.dart';
+import "package:get/get.dart";
+import "package:intl/intl.dart";
 
 class NewsPage extends StatelessWidget {
   const NewsPage({super.key});
@@ -24,7 +24,7 @@ class NewsPage extends StatelessWidget {
       drawer: const Drawer(
           child: CustomDrawer(
         active: "Home",
-      ) // Populate the Drawer in the next step.
+      ), // Populate the Drawer in the next step.
           ),
       body: Obx(() => newsController.isLoading.value
           ? const Center(
@@ -95,14 +95,14 @@ class NewsPage extends StatelessWidget {
                                                       .news[index].title!,
                                                   style: const TextStyle(
                                                       fontSize: 14,
-                                                      color: secondaryColor),
+                                                      color: secondaryColor,),
                                                 ),
                                                 Text(
                                                   outputFormat.format(
                                                       DateTime.parse(
                                                           newsController
                                                               .news[index]
-                                                              .createdAt!)),
+                                                              .createdAt!,),),
                                                   style: const TextStyle(
                                                     fontSize: 12,
                                                     color: Colors.grey,
@@ -113,7 +113,7 @@ class NewsPage extends StatelessWidget {
                                           ),
                                           Padding(
                                             padding: const EdgeInsets.symmetric(
-                                                horizontal: 8, vertical: 4),
+                                                horizontal: 8, vertical: 4,),
                                             child: Text(
                                               newsController
                                                   .news[index].content!,
@@ -124,7 +124,7 @@ class NewsPage extends StatelessWidget {
                                                 color: Colors.grey,
                                               ),
                                             ),
-                                          )
+                                          ),
                                         ],
                                       ),
                                     ),
@@ -132,12 +132,12 @@ class NewsPage extends StatelessWidget {
                                 );
                               },
                             ),
-                          )
-                        ]),
+                          ),
+                        ],),
                   ),
                 ),
               ),
-            )),
+            ),),
     );
   }
 }

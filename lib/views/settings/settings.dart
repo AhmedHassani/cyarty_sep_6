@@ -1,8 +1,8 @@
-import 'package:cyarty/controller/settings_controller.dart';
-import 'package:cyarty/views/widgets/custom_drawer.dart';
-import 'package:cyarty/views/widgets/top_bar.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import "package:cyarty/controller/settings_controller.dart";
+import "package:cyarty/views/widgets/custom_drawer.dart";
+import "package:cyarty/views/widgets/top_bar.dart";
+import "package:flutter/material.dart";
+import "package:get/get.dart";
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -12,7 +12,7 @@ class SettingsPage extends StatefulWidget {
 }
 
 class _SettingsPageState extends State<SettingsPage> {
-  final lang = ['ar', 'en'];
+  final lang = ["ar", "en"];
 
   final settingsController = Get.put(SettingsController());
 
@@ -23,7 +23,7 @@ class _SettingsPageState extends State<SettingsPage> {
         backgroundColor: const Color(0xffE8ECF0),
         drawer: const Drawer(
             child: CustomDrawer(
-                active: "Settings") // Populate the Drawer in the next step.
+                active: "Settings",), // Populate the Drawer in the next step.
             ),
         body: SafeArea(
           child: Padding(
@@ -44,7 +44,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'language_select'.tr,
+                      "language_select".tr,
                       style: const TextStyle(
                         fontSize: 14,
                         color: Colors.grey,
@@ -74,9 +74,9 @@ class _SettingsPageState extends State<SettingsPage> {
                     ),
                   ],
                 ),
-              )
-            ]),
+              ),
+            ],),
           ),
-        ));
+        ),);
   }
 }

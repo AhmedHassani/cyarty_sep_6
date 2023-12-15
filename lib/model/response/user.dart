@@ -1,4 +1,4 @@
-import 'dart:convert';
+import "dart:convert";
 
 // "service_type": {
 //     "id": 2,
@@ -40,19 +40,19 @@ class UserServiceType {
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
-      'name': name,
-      'description': description,
-      'image_path': imagePath,
+      "id": id,
+      "name": name,
+      "description": description,
+      "image_path": imagePath,
     };
   }
 
   factory UserServiceType.fromMap(Map<String, dynamic> map) {
     return UserServiceType(
-      id: map['id']?.toInt() ?? 0,
-      name: map['name'] ?? '',
-      description: map['description'] ?? '',
-      imagePath: map['image_path'] ?? '',
+      id: map["id"]?.toInt() ?? 0,
+      name: map["name"] ?? "",
+      description: map["description"] ?? "",
+      imagePath: map["image_path"] ?? "",
     );
   }
 
@@ -63,7 +63,7 @@ class UserServiceType {
 
   @override
   String toString() {
-    return 'ServiceType(id: $id, name: $name, description: $description, image_path: $imagePath)';
+    return "ServiceType(id: $id, name: $name, description: $description, image_path: $imagePath)";
   }
 
   @override
@@ -113,32 +113,32 @@ class User {
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
-      'token': token,
-      'name': name,
-      'type': type,
-      'phone': phone,
-      'email': email,
-      'storage_prefix': storagePrefix,
-      'images': images,
-      'service': service,
+      "id": id,
+      "token": token,
+      "name": name,
+      "type": type,
+      "phone": phone,
+      "email": email,
+      "storage_prefix": storagePrefix,
+      "images": images,
+      "service": service,
     };
   }
 
   factory User.fromMap(Map<String, dynamic> map) {
     return User(
-        map['id']?.toInt(),
-        map['token'],
-        map['name'],
-        map['type'],
-        map['phone'],
-        map['email'],
-        map['storage_prefix'],
-        map['images'] ?? [],
-        map['service'],
-        map['service_type'] != null
-            ? UserServiceType.fromMap(map['service_type'])
-            : null);
+        map["id"]?.toInt(),
+        map["token"],
+        map["name"],
+        map["type"],
+        map["phone"],
+        map["email"],
+        map["storage_prefix"],
+        map["images"] ?? [],
+        map["service"],
+        map["service_type"] != null
+            ? UserServiceType.fromMap(map["service_type"])
+            : null,);
   }
 
   String toJson() => json.encode(toMap());

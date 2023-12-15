@@ -1,27 +1,31 @@
-import 'dart:convert';
+import "dart:convert";
 
-import 'package:cyarty/core/network_manager.dart';
-import 'package:cyarty/model/request/login_request.dart';
-import 'package:cyarty/model/request/new_password_request.dart';
-import 'package:cyarty/model/response/failure.dart';
-import 'package:dartz/dartz.dart';
-import 'package:dio/dio.dart';
+import "package:cyarty/core/network_manager.dart";
+import "package:cyarty/model/request/login_request.dart";
+import "package:cyarty/model/request/new_password_request.dart";
+import "package:cyarty/model/response/failure.dart";
+import "package:dartz/dartz.dart";
+import "package:dio/dio.dart";
 
 class LoginRepository {
   Future<Either<Failure, Response>> login(LoginRequest loginRequest) async {
     try {
       var formData = json.encode(
-          {"phone": loginRequest.phone, "password": loginRequest.password});
-      final response = await Network.dio.post('auth/login', data: formData);
+        {"phone": loginRequest.phone, "password": loginRequest.password},
+      );
+      final response = await Network.dio.post("auth/login", data: formData);
 
       return Right(response);
     } on DioError catch (e) {
       print(e.response);
       print(e.error);
-      return Left(Failure(
-          message: e.response!.data['user_message'].toString(),
-          errors: {'error': e.response!.data['message']},
-          statusCode: e.response!.statusCode.toString()));
+      return Left(
+        Failure(
+          message: e.response!.data["user_message"].toString(),
+          errors: {"error": e.response!.data["message"]},
+          statusCode: e.response!.statusCode.toString(),
+        ),
+      );
     }
   }
 
@@ -29,14 +33,17 @@ class LoginRepository {
     try {
       var formData = json.encode({"phone": phone});
       final response =
-          await Network.dio.post('auth/forgetPassword', data: formData);
+          await Network.dio.post("auth/forgetPassword", data: formData);
 
       return Right(response);
     } on DioError catch (e) {
-      return Left(Failure(
-          message: e.response!.data['user_message'],
-          errors: {'error': e.response!.data['message']},
-          statusCode: e.response!.statusCode.toString()));
+      return Left(
+        Failure(
+          message: e.response!.data["user_message"],
+          errors: {"error": e.response!.data["message"]},
+          statusCode: e.response!.statusCode.toString(),
+        ),
+      );
     }
   }
 
@@ -44,35 +51,42 @@ class LoginRepository {
     try {
       var formData = json.encode({"fcm_token": token});
       final response =
-          await Network.dio.put('users/fcm/update', data: formData);
+          await Network.dio.put("users/fcm/update", data: formData);
 
       return Right(response);
     } on DioError catch (e) {
-      return Left(Failure(
-          message: e.response!.data['user_message'],
-          errors: {'error': e.response!.data['message']},
-          statusCode: e.response!.statusCode.toString()));
+      return Left(
+        Failure(
+          message: e.response!.data["user_message"],
+          errors: {"error": e.response!.data["message"]},
+          statusCode: e.response!.statusCode.toString(),
+        ),
+      );
     }
   }
 
   Future<Either<Failure, Response>> resetPassword(
-      NewPasswordRequest newPasswordRequest) async {
+    NewPasswordRequest newPasswordRequest,
+  ) async {
     try {
       var formData = json.encode({
-        "new_password": newPasswordRequest.newPassowrd,
+        "new_password": newPasswordRequest.newPassword,
         "otp": newPasswordRequest.otp,
-        "phone": newPasswordRequest.phone
+        "phone": newPasswordRequest.phone,
       });
       print(formData);
       final response =
-          await Network.dio.post('auth/newPassword', data: formData);
+          await Network.dio.post("auth/newPassword", data: formData);
 
       return Right(response);
     } on DioError catch (e) {
-      return Left(Failure(
-          message: e.response!.data['user_message'],
-          errors: {'error': e.response!.data['message']},
-          statusCode: e.response!.statusCode.toString()));
+      return Left(
+        Failure(
+          message: e.response!.data["user_message"],
+          errors: {"error": e.response!.data["message"]},
+          statusCode: e.response!.statusCode.toString(),
+        ),
+      );
     }
   }
 }

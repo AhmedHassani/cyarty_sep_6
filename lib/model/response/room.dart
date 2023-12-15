@@ -1,4 +1,4 @@
-import 'dart:convert';
+import "dart:convert";
 
 // "room_id": 2,
 // "user_id": 8,
@@ -28,17 +28,17 @@ class Room {
 
   Map<String, dynamic> toMap() {
     return {
-      'room_id': roomID,
-      'user_id': userID,
-      'user_name': userName,
+      "room_id": roomID,
+      "user_id": userID,
+      "user_name": userName,
     };
   }
 
   factory Room.fromMap(Map<String, dynamic> map) {
     return Room(
-      roomID: map['room_id']?.toInt() ?? 0,
-      userID: map['user_id']?.toInt() ?? 0,
-      userName: map['user_name'] ?? '',
+      roomID: map["room_id"]?.toInt() ?? 0,
+      userID: map["user_id"]?.toInt() ?? 0,
+      userName: map["user_name"] ?? "",
     );
   }
 
@@ -48,7 +48,7 @@ class Room {
 
   @override
   String toString() =>
-      'Room(room_id: $roomID, user_id: $userID, user_name: $userName)';
+      "Room(room_id: $roomID, user_id: $userID, user_name: $userName)";
 
   @override
   bool operator ==(Object other) {

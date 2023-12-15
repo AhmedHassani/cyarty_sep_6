@@ -1,5 +1,5 @@
-import 'package:cyarty/model/response/post.dart';
-import 'package:flutter/material.dart';
+import "package:cyarty/model/response/post.dart";
+import "package:flutter/material.dart";
 
 class PostDetail extends StatelessWidget {
   const PostDetail({

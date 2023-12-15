@@ -1,6 +1,6 @@
-import 'dart:convert';
+import "dart:convert";
 
-import 'package:flutter/foundation.dart';
+import "package:flutter/foundation.dart";
 
 // {
 //   "id": 1,
@@ -77,33 +77,33 @@ class Message {
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
-      'user_from_id': userFromID,
-      'user_to_id': userToID,
-      'room_id': roomID,
-      'content_type': contentType,
-      'message': message,
-      'media_path': mediaPath,
-      'created_at': createdAt,
-      'updated_at': updatedAt,
-      'from': from,
-      'to': to,
+      "id": id,
+      "user_from_id": userFromID,
+      "user_to_id": userToID,
+      "room_id": roomID,
+      "content_type": contentType,
+      "message": message,
+      "media_path": mediaPath,
+      "created_at": createdAt,
+      "updated_at": updatedAt,
+      "from": from,
+      "to": to,
     };
   }
 
   factory Message.fromMap(Map<String, dynamic> map) {
     return Message(
-      map['id']?.toInt() ?? 0,
-      map['user_from_id']?.toInt() ?? 0,
-      map['user_to_id']?.toInt() ?? 0,
-      map['room_id']?.toInt() ?? 0,
-      map['content_type'] ?? '',
-      map['message'],
-      map['media_path'],
-      map['created_at'],
-      map['updated_at'],
-      Map<String, dynamic>.from(map['from']),
-      Map<String, dynamic>.from(map['to']),
+      map["id"]?.toInt() ?? 0,
+      map["user_from_id"]?.toInt() ?? 0,
+      map["user_to_id"]?.toInt() ?? 0,
+      map["room_id"]?.toInt() ?? 0,
+      map["content_type"] ?? "",
+      map["message"],
+      map["media_path"],
+      map["created_at"],
+      map["updated_at"],
+      Map<String, dynamic>.from(map["from"]),
+      Map<String, dynamic>.from(map["to"]),
     );
   }
 
@@ -114,7 +114,7 @@ class Message {
 
   @override
   String toString() {
-    return 'Message(id: $id, user_from_id: $userFromID, user_to_id: $userToID, room_id: $roomID, content_type: $contentType, message: $message, media_path: $mediaPath, created_at: $createdAt, updated_at: $updatedAt, from: $from, to: $to)';
+    return "Message(id: $id, user_from_id: $userFromID, user_to_id: $userToID, room_id: $roomID, content_type: $contentType, message: $message, media_path: $mediaPath, created_at: $createdAt, updated_at: $updatedAt, from: $from, to: $to)";
   }
 
   @override

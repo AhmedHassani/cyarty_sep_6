@@ -1,12 +1,12 @@
-import 'dart:io';
+import "dart:io";
 
-import 'package:cyarty/config/functions.dart';
-import 'package:cyarty/l10n/extension.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_native_image/flutter_native_image.dart';
-import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
+import "package:cyarty/config/functions.dart";
+import "package:cyarty/l10n/extension.dart";
+import "package:flutter/material.dart";
+import "package:flutter/services.dart";
+import "package:flutter_native_image/flutter_native_image.dart";
+import "package:get/get.dart";
+import "package:image_picker/image_picker.dart";
 
 mixin ControllerSharedMixin {
   Future<void> uploadImagesBase({
@@ -36,7 +36,7 @@ mixin ControllerSharedMixin {
         Get.back();
       }
     } on PlatformException catch (e) {
-      print('Failed to pick image: $e');
+      print("Failed to pick image: $e");
       Get.back();
     }
   }

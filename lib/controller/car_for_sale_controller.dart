@@ -1,28 +1,27 @@
-import 'dart:io';
+import "dart:io";
 
-import 'package:cyarty/config/functions.dart';
-import 'package:cyarty/controller/controller_shared.dart';
-import 'package:cyarty/l10n/l10n.dart';
-import 'package:cyarty/model/response/brand.dart';
-import 'package:cyarty/repository/brand_repository.dart';
-import 'package:cyarty/repository/post_repository.dart';
-import 'package:cyarty/views/tabs/tabs.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_native_image/flutter_native_image.dart';
-import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
+import "package:cyarty/config/functions.dart";
+import "package:cyarty/controller/controller_shared.dart";
+import "package:cyarty/l10n/l10n.dart";
+import "package:cyarty/model/response/brand.dart";
+import "package:cyarty/repository/brand_repository.dart";
+import "package:cyarty/repository/post_repository.dart";
+import "package:cyarty/views/tabs/tabs.dart";
+import "package:flutter/material.dart";
+import "package:flutter/services.dart";
+import "package:get/get.dart";
+import "package:image_picker/image_picker.dart";
 
 class CarForSaleController extends GetxController with ControllerSharedMixin {
-  RxList<File> files = <File>[].obs;
+  final files = <File>[].obs;
 
-  RxList<Brand> brands = <Brand>[].obs;
-  RxList<Models> models = <Models>[].obs;
-  Rx<Brand> activeBrand = Brand().obs;
-  Rx<Models> activeModel = Models().obs;
+  final brands = <Brand>[].obs;
+  final models = <Models>[].obs;
+  final activeBrand = Brand().obs;
+  final activeModel = Models().obs;
 
-  Rx<DateTime> selectedYear = DateTime.now().obs;
-  RxString selectedYearString = ''.obs;
+  final selectedYear = DateTime.now().obs;
+  final selectedYearString = "".obs;
 
   RxBool sending = false.obs;
   @override
@@ -31,7 +30,7 @@ class CarForSaleController extends GetxController with ControllerSharedMixin {
     super.onInit();
   }
 
-  fetchBrands() async {
+  Future<void> fetchBrands() async {
     final result = await brandRepository.fetchBrands();
 
     result.fold((l) {}, (r) {
@@ -44,13 +43,13 @@ class CarForSaleController extends GetxController with ControllerSharedMixin {
     });
   }
 
-  setBrand(Brand? brand) {
+  void setBrand(Brand? brand) {
     print(brand);
     models.value = brand!.models!;
     activeBrand.value = brand;
   }
 
-  setModels(Models? model) {
+  void setModels(Models? model) {
     activeModel.value = model!;
   }
 
@@ -60,7 +59,7 @@ class CarForSaleController extends GetxController with ControllerSharedMixin {
       Get.back();
       selectedFiles(context, images);
     } on PlatformException catch (e) {
-      print('Failed to pick image: $e');
+      print("Failed to pick image: $e");
       Get.back();
     }
   }
@@ -73,7 +72,7 @@ class CarForSaleController extends GetxController with ControllerSharedMixin {
     return selectedFilesBase(context, images, files);
   }
 
-  postData(
+  Future<void> postData(
     BuildContext context,
     String content,
     int price,
@@ -90,14 +89,15 @@ class CarForSaleController extends GetxController with ControllerSharedMixin {
       sending.value = false;
     } else {
       final result = await postRepository.postCarForSale(
-          content,
-          price,
-          activeBrand.value.id!,
-          activeModel.value.id!,
-          year,
-          color,
-          distance,
-          files);
+        content,
+        price,
+        activeBrand.value.id!,
+        activeModel.value.id!,
+        year,
+        color,
+        distance,
+        files,
+      );
       result.fold((l) {
         sending.value = false;
         showError(context: context, message: l.message);
@@ -113,12 +113,12 @@ class CarForSaleController extends GetxController with ControllerSharedMixin {
     }
   }
 
-  selectToYear(DateTime dateTime) {
+  void selectToYear(DateTime dateTime) {
     selectedYear.value = dateTime;
     selectedYearString.value = dateTime.year.toString();
   }
 
-  removeImage(int index) {
+  void removeImage(int index) {
     files.removeAt(index);
     Get.back();
   }

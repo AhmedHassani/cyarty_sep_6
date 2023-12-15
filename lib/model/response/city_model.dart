@@ -1,4 +1,4 @@
-import 'dart:convert';
+import "dart:convert";
 
 class CityModel {
   int id;
@@ -20,15 +20,15 @@ class CityModel {
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
-      'name': name,
+      "id": id,
+      "name": name,
     };
   }
 
   factory CityModel.fromMap(Map<String, dynamic> map) {
     return CityModel(
-      id: map['id']?.toInt() ?? 0,
-      name: map['name'] ?? '',
+      id: map["id"]?.toInt() ?? 0,
+      name: map["name"] ?? "",
     );
   }
 
@@ -37,7 +37,7 @@ class CityModel {
   factory CityModel.fromJson(String source) => CityModel.fromMap(json.decode(source));
 
   @override
-  String toString() => 'CityModel(id: $id, name: $name)';
+  String toString() => "CityModel(id: $id, name: $name)";
 
   @override
   bool operator ==(Object other) {

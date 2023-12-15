@@ -1,18 +1,18 @@
-import 'package:adaptive_action_sheet/adaptive_action_sheet.dart';
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/config/functions.dart';
-import 'package:cyarty/controller/sparepart_controller.dart';
-import 'package:cyarty/model/response/brand.dart';
-import 'package:cyarty/views/widgets/custom_drawer.dart';
-import 'package:cyarty/views/widgets/input.dart';
-import 'package:cyarty/views/widgets/top_bar.dart';
-import 'package:dropdown_search/dropdown_search.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/config/functions.dart";
+import "package:cyarty/controller/sparepart_controller.dart";
+import "package:cyarty/model/response/brand.dart";
+import "package:cyarty/views/widgets/custom_drawer.dart";
+import "package:cyarty/views/widgets/input.dart";
+import "package:cyarty/views/widgets/top_bar.dart";
+import "package:dropdown_search/dropdown_search.dart";
+import "package:flutter/material.dart";
+import "package:flutter/services.dart";
 
-import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
-import 'package:quickalert/quickalert.dart';
+import "package:get/get.dart";
+import "package:iconsax/iconsax.dart";
+import "package:quickalert/quickalert.dart";
 
 class SpareParts extends StatelessWidget {
   final _formKey = GlobalKey<FormState>();
@@ -25,12 +25,12 @@ class SpareParts extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    SparePartController sparePartController =
-        Get.put<SparePartController>(SparePartController());
+    final c = Get.put(SparePartController());
     final size = MediaQuery.sizeOf(context);
+
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      drawer: const CustomDrawer(active: 'Home'),
+      drawer: const CustomDrawer(active: "Home"),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(
@@ -45,7 +45,7 @@ class SpareParts extends StatelessWidget {
                   CustomInput(
                     maxLines: 4,
                     iconData: Iconsax.info_circle,
-                    hint: 'Write a brief description'.tr,
+                    hint: "Write a brief description".tr,
                     myFunction: (String? z) {
                       return null;
                     },
@@ -55,7 +55,7 @@ class SpareParts extends StatelessWidget {
                   const SizedBox.square(dimension: 10),
                   CustomInput(
                     iconData: Iconsax.info_circle,
-                    hint: 'Price'.tr,
+                    hint: "Price".tr,
                     inputFormatters: [
                       FilteringTextInputFormatter.allow(RegExp("[0-9]")),
                     ],
@@ -83,7 +83,7 @@ class SpareParts extends StatelessWidget {
                       );
                     },
                     itemAsString: (item) => item.toString().tr,
-                    onChanged: sparePartController.setStatus,
+                    onChanged: c.setStatus,
                     dropdownDecoratorProps: DropDownDecoratorProps(
                       baseStyle: const TextStyle(color: Colors.grey),
                       dropdownSearchDecoration: InputDecoration(
@@ -108,7 +108,7 @@ class SpareParts extends StatelessWidget {
                   ),
                   const SizedBox.square(dimension: 10),
                   DropdownSearch<Brand>(
-                    items: sparePartController.brands,
+                    items: c.brands,
                     dropdownBuilder: (context, selectedItem) {
                       return Text(
                         selectedItem == null
@@ -118,7 +118,7 @@ class SpareParts extends StatelessWidget {
                       );
                     },
                     itemAsString: (item) => item.name.toString(),
-                    onChanged: sparePartController.setBrand,
+                    onChanged: c.setBrand,
                     dropdownDecoratorProps: DropDownDecoratorProps(
                       baseStyle: const TextStyle(color: Colors.grey),
                       dropdownSearchDecoration: InputDecoration(
@@ -143,7 +143,7 @@ class SpareParts extends StatelessWidget {
                   ),
                   const SizedBox.square(dimension: 10),
                   DropdownSearch<Models>(
-                    items: sparePartController.models,
+                    items: c.models,
                     dropdownBuilder: (context, selectedItem) {
                       return Text(
                         selectedItem == null
@@ -174,78 +174,11 @@ class SpareParts extends StatelessWidget {
                         backgroundColor: Colors.white,
                       ),
                     ),
-                    onChanged: sparePartController.setModels,
+                    onChanged: c.setModels,
                   ),
                   const SizedBox.square(dimension: 10),
                   Row(
                     children: [
-                      Expanded(
-                          child: GestureDetector(
-                        onTap: () {
-                          showDialog(
-                            context: context,
-                            builder: (BuildContext context) {
-                              return AlertDialog(
-                                title: Text("Select Year".tr),
-                                content: SizedBox(
-                                  width: 300,
-                                  height: 300,
-                                  child: YearPicker(
-                                    firstDate:
-                                        DateTime(DateTime.now().year - 13, 1),
-                                    // lastDate: DateTime.now(),
-                                    lastDate: DateTime(2100),
-                                    initialDate: DateTime.now(),
-                                    selectedDate:
-                                        sparePartController.selectedYear.value,
-                                    onChanged: (DateTime dateTime) {
-                                      sparePartController
-                                          .selectFromYear(dateTime);
-
-                                      Navigator.pop(context);
-                                    },
-                                  ),
-                                ),
-                              );
-                            },
-                          );
-                        },
-                        child: Container(
-                          height: context.height * 0.07,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                            color: Colors.white,
-                            border: Border.all(color: Colors.grey),
-                          ),
-                          padding: const EdgeInsets.all(8),
-                          child: Row(
-                            children: [
-                              const Icon(
-                                Icons.calendar_month,
-                                color: Colors.grey,
-                                size: 24,
-                              ),
-                              const SizedBox.square(dimension: 10),
-                              Obx(() => Visibility(
-                                    visible: sparePartController
-                                        .selectedYearString.value.isNotEmpty,
-                                    replacement: Text(
-                                      'Year From'.tr,
-                                      style: const TextStyle(
-                                          color: Colors.grey, fontSize: 16),
-                                    ),
-                                    child: Text(
-                                      sparePartController
-                                          .selectedYearString.value,
-                                      style: const TextStyle(
-                                          color: Colors.grey, fontSize: 16),
-                                    ),
-                                  ))
-                            ],
-                          ),
-                        ),
-                      )),
-                      const SizedBox.square(dimension: 10),
                       Expanded(
                         child: GestureDetector(
                           onTap: () {
@@ -263,11 +196,9 @@ class SpareParts extends StatelessWidget {
                                       // lastDate: DateTime.now(),
                                       lastDate: DateTime(2100),
                                       initialDate: DateTime.now(),
-                                      selectedDate: sparePartController
-                                          .selectedToYear.value,
+                                      selectedDate: c.selectedYear.value,
                                       onChanged: (DateTime dateTime) {
-                                        sparePartController
-                                            .selectToYear(dateTime);
+                                        c.selectFromYear(dateTime);
 
                                         Navigator.pop(context);
                                       },
@@ -293,23 +224,97 @@ class SpareParts extends StatelessWidget {
                                   size: 24,
                                 ),
                                 const SizedBox.square(dimension: 10),
-                                Obx(() => Visibility(
-                                      visible: sparePartController
-                                          .selectedToYearString
-                                          .value
-                                          .isNotEmpty,
-                                      replacement: Text(
-                                        'Year To'.tr,
-                                        style: const TextStyle(
-                                            color: Colors.grey, fontSize: 16),
+                                Obx(
+                                  () => Visibility(
+                                    visible:
+                                        c.selectedYearString.value.isNotEmpty,
+                                    replacement: Text(
+                                      "Year From".tr,
+                                      style: const TextStyle(
+                                        color: Colors.grey,
+                                        fontSize: 16,
                                       ),
-                                      child: Text(
-                                        sparePartController
-                                            .selectedToYearString.value,
-                                        style: const TextStyle(
-                                            color: Colors.grey, fontSize: 16),
+                                    ),
+                                    child: Text(
+                                      c.selectedYearString.value,
+                                      style: const TextStyle(
+                                        color: Colors.grey,
+                                        fontSize: 16,
                                       ),
-                                    ))
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox.square(dimension: 10),
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {
+                            showDialog(
+                              context: context,
+                              builder: (BuildContext context) {
+                                return AlertDialog(
+                                  title: Text("Select Year".tr),
+                                  content: SizedBox(
+                                    width: 300,
+                                    height: 300,
+                                    child: YearPicker(
+                                      firstDate:
+                                          DateTime(DateTime.now().year - 13, 1),
+                                      // lastDate: DateTime.now(),
+                                      lastDate: DateTime(2100),
+                                      initialDate: DateTime.now(),
+                                      selectedDate: c.selectedToYear.value,
+                                      onChanged: (DateTime dateTime) {
+                                        c.selectToYear(dateTime);
+
+                                        Navigator.pop(context);
+                                      },
+                                    ),
+                                  ),
+                                );
+                              },
+                            );
+                          },
+                          child: Container(
+                            height: context.height * 0.07,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              color: Colors.white,
+                              border: Border.all(color: Colors.grey),
+                            ),
+                            padding: const EdgeInsets.all(8),
+                            child: Row(
+                              children: [
+                                const Icon(
+                                  Icons.calendar_month,
+                                  color: Colors.grey,
+                                  size: 24,
+                                ),
+                                const SizedBox.square(dimension: 10),
+                                Obx(
+                                  () => Visibility(
+                                    visible:
+                                        c.selectedToYearString.value.isNotEmpty,
+                                    replacement: Text(
+                                      "Year To".tr,
+                                      style: const TextStyle(
+                                        color: Colors.grey,
+                                        fontSize: 16,
+                                      ),
+                                    ),
+                                    child: Text(
+                                      c.selectedToYearString.value,
+                                      style: const TextStyle(
+                                        color: Colors.grey,
+                                        fontSize: 16,
+                                      ),
+                                    ),
+                                  ),
+                                ),
                               ],
                             ),
                           ),
@@ -319,7 +324,7 @@ class SpareParts extends StatelessWidget {
                   ),
                   const SizedBox.square(dimension: 10),
                   Obx(
-                    () => sparePartController.files.isEmpty
+                    () => c.files.isEmpty
                         ? SizedBox(
                             width: size.width,
                             height: size.height * 0.050,
@@ -332,29 +337,33 @@ class SpareParts extends StatelessWidget {
                               onPressed: () {
                                 showAdaptiveActionSheet(
                                   context: context,
-                                  title: const Text('Share Image'),
+                                  title: const Text("Share Image"),
                                   androidBorderRadius: 30,
                                   actions: <BottomSheetAction>[
                                     BottomSheetAction(
-                                        title: const Text(
-                                          'Gallery',
-                                          style: TextStyle(fontSize: 14),
-                                        ),
-                                        onPressed: (context) {
-                                          sparePartController.uploadImages();
-                                        }),
+                                      title: const Text(
+                                        "Gallery",
+                                        style: TextStyle(fontSize: 14),
+                                      ),
+                                      onPressed: (context) {
+                                        c.uploadImages(context);
+                                      },
+                                    ),
                                     BottomSheetAction(
-                                        title: const Text(
-                                          'Take Picture',
-                                          style: TextStyle(fontSize: 14),
-                                        ),
-                                        onPressed: (context) {
-                                          sparePartController.uploadImages2();
-                                        }),
+                                      title: const Text(
+                                        "Take Picture",
+                                        style: TextStyle(fontSize: 14),
+                                      ),
+                                      onPressed: (context) {
+                                        c.uploadImages2(context);
+                                      },
+                                    ),
                                   ],
                                   cancelAction: CancelAction(
-                                      title: const Text(
-                                          'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                                    title: const Text(
+                                      "Cancel",
+                                    ),
+                                  ), // onPressed parameter is optional by default will dismiss the ActionSheet
                                 );
                               },
                               child: Row(
@@ -368,7 +377,7 @@ class SpareParts extends StatelessWidget {
                                   ),
                                   const SizedBox.square(dimension: 10),
                                   Text(
-                                    'UPLOAD IMAGES'.tr,
+                                    "UPLOAD IMAGES".tr,
                                     style: const TextStyle(
                                       color: Colors.black,
                                       fontSize: 14,
@@ -388,22 +397,21 @@ class SpareParts extends StatelessWidget {
                                       const SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: 3,
                                   ),
-                                  itemCount:
-                                      sparePartController.files.length + 1,
+                                  itemCount: c.files.length + 1,
                                   itemBuilder: (BuildContext ctx, index) {
-                                    return index !=
-                                            sparePartController.files.length
+                                    return index != c.files.length
                                         ? Padding(
                                             padding: const EdgeInsets.symmetric(
-                                                horizontal: 6, vertical: 4),
+                                              horizontal: 6,
+                                              vertical: 4,
+                                            ),
                                             child: Stack(
                                               children: [
                                                 ClipRRect(
                                                   borderRadius:
                                                       BorderRadius.circular(5),
                                                   child: Image.file(
-                                                    sparePartController
-                                                        .files[index],
+                                                    c.files[index],
                                                     fit: BoxFit.fill,
                                                   ),
                                                 ),
@@ -412,24 +420,25 @@ class SpareParts extends StatelessWidget {
                                                   child: Padding(
                                                     padding:
                                                         const EdgeInsets.all(
-                                                            8.0),
+                                                      8.0,
+                                                    ),
                                                     child: GestureDetector(
                                                       onTap: () {
                                                         QuickAlert.show(
                                                           context: context,
                                                           type: QuickAlertType
                                                               .confirm,
-                                                          text: 'delete_img'.tr,
+                                                          text: "delete_img".tr,
                                                           confirmBtnText:
-                                                              'yes'.tr,
+                                                              "yes".tr,
                                                           cancelBtnText:
-                                                              'no'.tr,
+                                                              "no".tr,
                                                           confirmBtnColor:
                                                               Colors.green,
                                                           onConfirmBtnTap: () {
-                                                            sparePartController
-                                                                .removeImage(
-                                                                    index);
+                                                            c.removeImage(
+                                                              index,
+                                                            );
                                                           },
                                                         );
                                                       },
@@ -440,53 +449,63 @@ class SpareParts extends StatelessWidget {
                                                       ),
                                                     ),
                                                   ),
-                                                )
+                                                ),
                                               ],
                                             ),
                                           )
                                         : Padding(
                                             padding: const EdgeInsets.symmetric(
-                                                horizontal: 6, vertical: 4),
+                                              horizontal: 6,
+                                              vertical: 4,
+                                            ),
                                             child: GestureDetector(
                                               onTap: () {
                                                 showAdaptiveActionSheet(
                                                   context: context,
                                                   title:
-                                                      const Text('Share Image'),
+                                                      const Text("Share Image"),
                                                   androidBorderRadius: 30,
                                                   actions: <BottomSheetAction>[
                                                     BottomSheetAction(
-                                                        title: const Text(
-                                                          'Gallery',
-                                                          style: TextStyle(
-                                                              fontSize: 14),
+                                                      title: const Text(
+                                                        "Gallery",
+                                                        style: TextStyle(
+                                                          fontSize: 14,
                                                         ),
-                                                        onPressed: (context) {
-                                                          sparePartController
-                                                              .uploadImages();
-                                                        }),
+                                                      ),
+                                                      onPressed: (context) {
+                                                        c.uploadImages(context);
+                                                      },
+                                                    ),
                                                     BottomSheetAction(
-                                                        title: const Text(
-                                                          'Take Picture',
-                                                          style: TextStyle(
-                                                              fontSize: 14),
+                                                      title: const Text(
+                                                        "Take Picture",
+                                                        style: TextStyle(
+                                                          fontSize: 14,
                                                         ),
-                                                        onPressed: (context) {
-                                                          sparePartController
-                                                              .uploadImages2();
-                                                        }),
+                                                      ),
+                                                      onPressed: (context) {
+                                                        c.uploadImages2(
+                                                          context,
+                                                        );
+                                                      },
+                                                    ),
                                                   ],
                                                   cancelAction: CancelAction(
-                                                      title: const Text(
-                                                          'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                                                    title: const Text(
+                                                      "Cancel",
+                                                    ),
+                                                  ), // onPressed parameter is optional by default will dismiss the ActionSheet
                                                 );
                                               },
                                               child: Container(
                                                 decoration: BoxDecoration(
-                                                    color: Colors.white,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            15)),
+                                                  color: Colors.white,
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                    15,
+                                                  ),
+                                                ),
                                                 child: const Center(
                                                   child: Icon(
                                                     Iconsax.add,
@@ -507,82 +526,88 @@ class SpareParts extends StatelessWidget {
                   SizedBox(
                     width: size.width,
                     height: size.height * 0.050,
-                    child: Obx(() => sparePartController.sending.value
-                        ? const Center(
-                            child: CircularProgressIndicator(
-                              color: secondaryColor,
-                            ),
-                          )
-                        : ElevatedButton(
-                            style: btnStyle.copyWith(
-                              backgroundColor: MaterialStateProperty.all(
-                                const Color(0xff004ABC),
+                    child: Obx(
+                      () => c.sending.value
+                          ? const Center(
+                              child: CircularProgressIndicator(
+                                color: secondaryColor,
+                              ),
+                            )
+                          : ElevatedButton(
+                              style: btnStyle.copyWith(
+                                backgroundColor: MaterialStateProperty.all(
+                                  secondaryColor,
+                                ),
+                              ),
+                              onPressed: () {
+                                if (_formKey.currentState!.validate()) {
+                                  if (_desc.text.isEmpty) {
+                                    showError(
+                                      context: context,
+                                      message: "err_description".tr,
+                                    );
+                                  } else if (_price.text.isEmpty) {
+                                    showError(
+                                      context: context,
+                                      message: "err_price".tr,
+                                    );
+                                  } else if (c.activeBrand.value.id == null) {
+                                    showError(
+                                      context: context,
+                                      message: "select brand".tr,
+                                    );
+                                  } else if (c.activeModel.value.id == null) {
+                                    showError(
+                                      context: context,
+                                      message: "select model".tr,
+                                    );
+                                  } else if (c.selectedYearString.isEmpty) {
+                                    showError(
+                                      context: context,
+                                      message: "check input".tr,
+                                    );
+                                  } else if (c.selectedToYearString.isEmpty) {
+                                    showError(
+                                      context: context,
+                                      message: "check input".tr,
+                                    );
+                                  } else if (c.files.isEmpty) {
+                                    showError(
+                                      context: context,
+                                      message: "image_upload_err".tr,
+                                    );
+                                  } else {
+                                    c.postData(
+                                      context,
+                                      _desc.text,
+                                      int.parse(_price.text),
+                                      int.parse(
+                                        c.selectedYearString.value,
+                                      ),
+                                      int.parse(
+                                        c.selectedToYearString.value,
+                                      ),
+                                    );
+                                  }
+                                }
+                              },
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                textBaseline: TextBaseline.ideographic,
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  Text(
+                                    "POST".tr,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 18,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                            onPressed: () {
-                              if (_formKey.currentState!.validate()) {
-                                if (_desc.text.isEmpty) {
-                                  showError(
-                                      context: context,
-                                      message: 'err_description'.tr);
-                                } else if (_price.text.isEmpty) {
-                                  showError(
-                                      context: context,
-                                      message: 'err_price'.tr);
-                                } else if (sparePartController
-                                        .activeBrand.value.id ==
-                                    null) {
-                                  showError(
-                                      context: context,
-                                      message: 'select brand'.tr);
-                                } else if (sparePartController
-                                        .activeModel.value.id ==
-                                    null) {
-                                  showError(
-                                      context: context,
-                                      message: 'select model'.tr);
-                                } else if (sparePartController
-                                    .selectedYearString.isEmpty) {
-                                  showError(
-                                      context: context,
-                                      message: 'check input'.tr);
-                                } else if (sparePartController
-                                    .selectedToYearString.isEmpty) {
-                                  showError(
-                                      context: context,
-                                      message: 'check input'.tr);
-                                } else if (sparePartController.files.isEmpty) {
-                                  showError(
-                                      context: context,
-                                      message: 'image_upload_err'.tr);
-                                } else {
-                                  sparePartController.postData(
-                                    _desc.text,
-                                    int.parse(_price.text),
-                                    int.parse(sparePartController
-                                        .selectedYearString.value),
-                                    int.parse(sparePartController
-                                        .selectedToYearString.value),
-                                  );
-                                }
-                              }
-                            },
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              textBaseline: TextBaseline.ideographic,
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Text(
-                                  'POST'.tr,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 18,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          )),
-                  )
+                    ),
+                  ),
                 ],
               ),
             ),

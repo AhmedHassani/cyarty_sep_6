@@ -1,7 +1,7 @@
-import 'package:cyarty/views/login/login.dart';
-import 'package:flutter/material.dart';
+import "package:cyarty/views/login/login.dart";
+import "package:flutter/material.dart";
 
-import 'package:get/get.dart';
+import "package:get/get.dart";
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -18,7 +18,7 @@ class HomePage extends StatelessWidget {
             children: [
               const SizedBox.square(dimension: 30),
               Text(
-                'WELCOME \nTO'.tr,
+                "WELCOME \nTO".tr,
                 style: const TextStyle(fontSize: 44, color: Colors.white),
               ),
               const SizedBox.square(dimension: 30),
@@ -26,19 +26,19 @@ class HomePage extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Image.asset(
-                      'assets/images/logo.png',
+                      "assets/images/logo.png",
                     ),
                   ),
                   const SizedBox.square(dimension: 20),
                   Expanded(
                     child: Column(
                       children: [
-                        Image.asset('assets/images/cyarty.png'),
+                        Image.asset("assets/images/cyarty.png"),
                         const SizedBox.square(dimension: 15),
-                        Image.asset('assets/images/cyarty2.png'),
+                        Image.asset("assets/images/cyarty2.png"),
                       ],
                     ),
-                  )
+                  ),
                 ],
               ),
               const Spacer(),
@@ -53,14 +53,14 @@ class HomePage extends StatelessWidget {
                     Get.offAll(const LoginPage());
                   },
                   child: Text(
-                    'GET STARTED'.tr,
+                    "GET STARTED".tr,
                     style: const TextStyle(
                         fontSize: 18,
                         color: Colors.black,
-                        fontWeight: FontWeight.normal),
+                        fontWeight: FontWeight.normal,),
                   ),
                 ),
-              )
+              ),
             ],
           ),
         ),

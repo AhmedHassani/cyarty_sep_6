@@ -1,20 +1,20 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/model/response/post.dart';
-import 'package:cyarty/views/chat/chat.dart';
-import 'package:cyarty/views/comment/comments.dart';
-import 'package:cyarty/views/widgets/custom_drawer.dart';
-import 'package:cyarty/views/widgets/top_bar.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_swiper_plus/flutter_swiper_plus.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import "package:cached_network_image/cached_network_image.dart";
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/model/response/post.dart";
+import "package:cyarty/views/chat/chat.dart";
+import "package:cyarty/views/comment/comments.dart";
+import "package:cyarty/views/widgets/custom_drawer.dart";
+import "package:cyarty/views/widgets/top_bar.dart";
+import "package:flutter/material.dart";
+import "package:flutter_swiper_plus/flutter_swiper_plus.dart";
+import "package:font_awesome_flutter/font_awesome_flutter.dart";
 
-import 'package:get/get.dart';
-import 'package:hive/hive.dart';
-import 'package:iconsax/iconsax.dart';
+import "package:get/get.dart";
+import "package:hive/hive.dart";
+import "package:iconsax/iconsax.dart";
 
-import '../../config/functions.dart';
-import '../../controller/settings_controller.dart';
+import "../../config/functions.dart";
+import "../../controller/settings_controller.dart";
 
 class PostComment extends StatefulWidget {
   const PostComment({
@@ -64,7 +64,7 @@ class _PostCommentState extends State<PostComment> {
                           CircleAvatar(
                             backgroundColor: secondaryColor,
                             backgroundImage: const AssetImage(
-                              'assets/images/user.png',
+                              "assets/images/user.png",
                             ),
                             radius: size.height * 0.02,
                           ),
@@ -150,9 +150,10 @@ class _PostCommentState extends State<PostComment> {
                                                     ),
                                                   ),
                                                   colorFilter: ColorFilter.mode(
-                                                      Colors.black
-                                                          .withOpacity(0.2),
-                                                      BlendMode.darken),
+                                                    Colors.black
+                                                        .withOpacity(0.2),
+                                                    BlendMode.darken,
+                                                  ),
                                                   fit: BoxFit.cover,
                                                 ),
                                               ),
@@ -174,7 +175,8 @@ class _PostCommentState extends State<PostComment> {
                                           },
                                           loop: true,
                                           pagination: const SwiperPagination(
-                                              builder: SwiperPagination.rect),
+                                            builder: SwiperPagination.rect,
+                                          ),
                                           index: 2,
                                           control: SwiperControl(
                                             key:
@@ -206,8 +208,9 @@ class _PostCommentState extends State<PostComment> {
                                           ),
                                         )} \$',
                                         style: TextStyle(
-                                            fontSize: size.height * 0.012,
-                                            color: Colors.green),
+                                          fontSize: size.height * 0.012,
+                                          color: Colors.green,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -233,10 +236,10 @@ class _PostCommentState extends State<PostComment> {
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          widget.post.serviceType!.name ?? '',
+                          widget.post.serviceType!.name ?? "",
                           style: TextStyle(
                             fontSize: size.height * 0.012,
-                            color: const Color(0xff004ABC),
+                            color: secondaryColor,
                           ),
                         ),
                       ),
@@ -251,10 +254,10 @@ class _PostCommentState extends State<PostComment> {
                           ),
                           alignment: Alignment.center,
                           child: Text(
-                            widget.post.service?.name ?? '',
+                            widget.post.service?.name ?? "",
                             style: TextStyle(
                               fontSize: size.height * 0.012,
-                              color: const Color(0xff004ABC),
+                              color: secondaryColor,
                             ),
                           ),
                         ),
@@ -270,10 +273,10 @@ class _PostCommentState extends State<PostComment> {
                           ),
                           alignment: Alignment.center,
                           child: Text(
-                            widget.post.service?.address ?? '',
+                            widget.post.service?.address ?? "",
                             style: TextStyle(
                               fontSize: size.height * 0.012,
-                              color: const Color(0xff004ABC),
+                              color: secondaryColor,
                             ),
                           ),
                         ),
@@ -287,19 +290,19 @@ class _PostCommentState extends State<PostComment> {
                         ),
                         alignment: Alignment.center,
                         // ignore: unrelated_type_equality_checks
-                        child: langController.activeLang == 'ar'
+                        child: langController.activeLang == "ar"
                             ? Text(
-                                '${widget.post.user?.phone} +'.substring(1),
+                                "${widget.post.user?.phone} +".substring(1),
                                 style: TextStyle(
                                   fontSize: size.height * 0.012,
-                                  color: const Color(0xff004ABC),
+                                  color: secondaryColor,
                                 ),
                               )
                             : Text(
-                                widget.post.user?.phone ?? '',
+                                widget.post.user?.phone ?? "",
                                 style: TextStyle(
                                   fontSize: size.height * 0.012,
-                                  color: const Color(0xff004ABC),
+                                  color: secondaryColor,
                                 ),
                               ),
                       ),
@@ -352,11 +355,13 @@ class _PostCommentState extends State<PostComment> {
                               Get.offAll(CommentsPage(id: widget.post.id!));
                             },
                             decoration: InputDecoration(
-                                hintText: "Leave a comment".tr,
-                                hintStyle: TextStyle(
-                                    color: Colors.grey,
-                                    fontSize: size.height * 0.013),
-                                border: InputBorder.none),
+                              hintText: "Leave a comment".tr,
+                              hintStyle: TextStyle(
+                                color: Colors.grey,
+                                fontSize: size.height * 0.013,
+                              ),
+                              border: InputBorder.none,
+                            ),
                           ),
                         ),
                       ),
@@ -391,7 +396,9 @@ class _PostCommentState extends State<PostComment> {
             Container(
               padding: const EdgeInsets.all(15.0),
               decoration: const BoxDecoration(
-                  color: secondaryColor, shape: BoxShape.circle),
+                color: secondaryColor,
+                shape: BoxShape.circle,
+              ),
               child: InkWell(
                 child: Icon(
                   Iconsax.call,
@@ -409,7 +416,9 @@ class _PostCommentState extends State<PostComment> {
             Container(
               padding: const EdgeInsets.all(15.0),
               decoration: const BoxDecoration(
-                  color: secondaryColor, shape: BoxShape.circle),
+                color: secondaryColor,
+                shape: BoxShape.circle,
+              ),
               child: InkWell(
                 child: Icon(
                   FontAwesomeIcons.solidCommentDots,
@@ -421,12 +430,13 @@ class _PostCommentState extends State<PostComment> {
                       ? showDialogUser()
                       : Get.to(
                           () => ChatScreen(
-                              recipientId: widget.post.userId!,
-                              name: widget.post.user!.name!),
+                            recipientId: widget.post.userId!,
+                            name: widget.post.user!.name!,
+                          ),
                         );
                 },
               ),
-            )
+            ),
           ],
         ),
       ),

@@ -1,13 +1,13 @@
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/config/functions.dart';
-import 'package:cyarty/controller/comments_controller.dart';
-import 'package:cyarty/views/widgets/top_bar.dart';
-import 'package:flutter/material.dart';
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/config/functions.dart";
+import "package:cyarty/controller/comments_controller.dart";
+import "package:cyarty/views/widgets/top_bar.dart";
+import "package:flutter/material.dart";
 
-import 'package:get/get.dart';
-import 'package:hive/hive.dart';
+import "package:get/get.dart";
+import "package:hive/hive.dart";
 
-import '../widgets/custom_drawer.dart';
+import "../widgets/custom_drawer.dart";
 
 class CommentsPage extends StatefulWidget {
   const CommentsPage({
@@ -36,7 +36,7 @@ class _CommentsPageState extends State<CommentsPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       resizeToAvoidBottomInset: true,
-      drawer: const CustomDrawer(active: 'Home'),
+      drawer: const CustomDrawer(active: "Home"),
       body: SafeArea(
         child: Obx(
           () => commentsController.isLoading.value
@@ -69,7 +69,7 @@ class _CommentsPageState extends State<CommentsPage> {
                                       width: 35,
                                       height: 35,
                                       child: Image.asset(
-                                        'assets/images/user.png',
+                                        "assets/images/user.png",
                                         fit: BoxFit.cover,
                                       ),
                                     ),
@@ -88,7 +88,7 @@ class _CommentsPageState extends State<CommentsPage> {
                                             decoration: BoxDecoration(
                                                 color: const Color(0xffEFF3F8),
                                                 borderRadius:
-                                                    BorderRadius.circular(5)),
+                                                    BorderRadius.circular(5),),
                                             child: Text(
                                               comment.content!,
                                               style:
@@ -102,16 +102,16 @@ class _CommentsPageState extends State<CommentsPage> {
                                               Text(
                                                 outputFormat.format(
                                                   DateTime.parse(
-                                                      comment.commentedAt!),
+                                                      comment.commentedAt!,),
                                                 ),
                                                 style: const TextStyle(
-                                                    fontSize: 11),
+                                                    fontSize: 11,),
                                               ),
                                             ],
-                                          )
+                                          ),
                                         ],
                                       ),
-                                    )
+                                    ),
                                   ],
                                 );
                               },
@@ -126,7 +126,7 @@ class _CommentsPageState extends State<CommentsPage> {
                                 Expanded(
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(
-                                        horizontal: 6),
+                                        horizontal: 6,),
                                     decoration: BoxDecoration(
                                       color: const Color(0xffEFF3F8),
                                       borderRadius: BorderRadius.circular(6.0),
@@ -137,8 +137,8 @@ class _CommentsPageState extends State<CommentsPage> {
                                       decoration: InputDecoration(
                                           hintText: "Leave a comment".tr,
                                           hintStyle: const TextStyle(
-                                              color: Colors.grey, fontSize: 13),
-                                          border: InputBorder.none),
+                                              color: Colors.grey, fontSize: 13,),
+                                          border: InputBorder.none,),
                                     ),
                                   ),
                                 ),
@@ -153,19 +153,19 @@ class _CommentsPageState extends State<CommentsPage> {
                                     ),
                                     onTap: () async {
                                       tokenBox.get(tokenTag,
-                                                  defaultValue: null) ==
+                                                  defaultValue: null,) ==
                                               null
                                           ? showDialogUser()
                                           : _commentController.text.isNotEmpty
                                               ? commentsController
                                                   .postComment(
-                                                      _commentController.text)
+                                                      _commentController.text,)
                                                   .then((value) =>
                                                       _commentController.text =
-                                                          '')
+                                                          "",)
                                               : showError(
                                                   context: context,
-                                                  message: 'comment_empty'.tr);
+                                                  message: "comment_empty".tr,);
                                     },
                                   ),
                                 ),

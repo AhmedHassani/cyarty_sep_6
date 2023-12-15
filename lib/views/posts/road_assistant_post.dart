@@ -1,33 +1,36 @@
-import 'package:adaptive_action_sheet/adaptive_action_sheet.dart';
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/config/functions.dart';
-import 'package:cyarty/controller/road_assistant_controller.dart';
-import 'package:cyarty/views/widgets/custom_drawer.dart';
-import 'package:cyarty/views/widgets/input.dart';
-import 'package:cyarty/views/widgets/top_bar.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/config/functions.dart";
+import "package:cyarty/controller/road_assistant_controller.dart";
+import "package:cyarty/views/widgets/custom_drawer.dart";
+import "package:cyarty/views/widgets/input.dart";
+import "package:cyarty/views/widgets/top_bar.dart";
+import "package:flutter/material.dart";
+import "package:flutter/services.dart";
+import "package:get/get.dart";
+import "package:iconsax/iconsax.dart";
+import "package:quickalert/quickalert.dart";
 
-import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
-import 'package:quickalert/quickalert.dart';
+class RoadAssistant extends StatefulWidget {
+  const RoadAssistant({super.key});
 
-class RoadAssistant extends StatelessWidget {
+  @override
+  State<RoadAssistant> createState() => _RoadAssistantState();
+}
+
+class _RoadAssistantState extends State<RoadAssistant> {
   final FocusNode _descNode = FocusNode();
   final TextEditingController _desc = TextEditingController();
   final FocusNode _priceNode = FocusNode();
   final TextEditingController _price = TextEditingController();
 
-  RoadAssistant({super.key});
-
   @override
   Widget build(BuildContext context) {
-    RoadAssistantController roadAssistantController =
-        Get.put<RoadAssistantController>(RoadAssistantController());
+    final c = Get.put(RoadAssistantController());
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      drawer: const CustomDrawer(active: 'Home'),
+      drawer: const CustomDrawer(active: "Home"),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(
@@ -40,7 +43,7 @@ class RoadAssistant extends StatelessWidget {
                 CustomInput(
                   maxLines: 4,
                   iconData: Iconsax.info_circle,
-                  hint: 'Write a brief description'.tr,
+                  hint: "Write a brief description".tr,
                   myFunction: (String? z) {
                     return null;
                   },
@@ -50,7 +53,7 @@ class RoadAssistant extends StatelessWidget {
                 const SizedBox.square(dimension: 10),
                 CustomInput(
                   iconData: Iconsax.info_circle,
-                  hint: 'Price'.tr,
+                  hint: "Price".tr,
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(RegExp("[0-9]")),
                   ],
@@ -63,7 +66,7 @@ class RoadAssistant extends StatelessWidget {
                 ),
                 const SizedBox.square(dimension: 20),
                 Obx(
-                  () => roadAssistantController.files.isEmpty
+                  () => c.files.isEmpty
                       ? SizedBox(
                           width: size.width,
                           height: size.height * 0.050,
@@ -76,29 +79,31 @@ class RoadAssistant extends StatelessWidget {
                             onPressed: () {
                               showAdaptiveActionSheet(
                                 context: context,
-                                title: const Text('Share Image'),
+                                title: const Text("Share Image"),
                                 androidBorderRadius: 30,
                                 actions: <BottomSheetAction>[
                                   BottomSheetAction(
-                                      title: const Text(
-                                        'Gallery',
-                                        style: TextStyle(fontSize: 14),
-                                      ),
-                                      onPressed: (context) {
-                                        roadAssistantController.uploadImages();
-                                      }),
+                                    title: const Text(
+                                      "Gallery",
+                                      style: TextStyle(fontSize: 14),
+                                    ),
+                                    onPressed: (context) {
+                                      c.uploadImages(context);
+                                    },
+                                  ),
                                   BottomSheetAction(
-                                      title: const Text(
-                                        'Take Picture',
-                                        style: TextStyle(fontSize: 14),
-                                      ),
-                                      onPressed: (context) {
-                                        roadAssistantController.uploadImages2();
-                                      }),
+                                    title: const Text(
+                                      "Take Picture",
+                                      style: TextStyle(fontSize: 14),
+                                    ),
+                                    onPressed: (context) {
+                                      c.uploadImages2(context);
+                                    },
+                                  ),
                                 ],
                                 cancelAction: CancelAction(
-                                    title: const Text(
-                                        'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                                  title: const Text("Cancel"),
+                                ),
                               );
                             },
                             child: Row(
@@ -112,7 +117,7 @@ class RoadAssistant extends StatelessWidget {
                                 ),
                                 const SizedBox.square(dimension: 10),
                                 Text(
-                                  'UPLOAD IMAGES'.tr,
+                                  "UPLOAD IMAGES".tr,
                                   style: const TextStyle(
                                     color: Colors.black,
                                     fontSize: 14,
@@ -132,22 +137,21 @@ class RoadAssistant extends StatelessWidget {
                                     const SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 3,
                                 ),
-                                itemCount:
-                                    roadAssistantController.files.length + 1,
+                                itemCount: c.files.length + 1,
                                 itemBuilder: (BuildContext ctx, index) {
-                                  return index !=
-                                          roadAssistantController.files.length
+                                  return index != c.files.length
                                       ? Padding(
                                           padding: const EdgeInsets.symmetric(
-                                              horizontal: 6, vertical: 4),
+                                            horizontal: 6,
+                                            vertical: 4,
+                                          ),
                                           child: Stack(
                                             children: [
                                               ClipRRect(
                                                 borderRadius:
                                                     BorderRadius.circular(5),
                                                 child: Image.file(
-                                                  roadAssistantController
-                                                      .files[index],
+                                                  c.files[index],
                                                   fit: BoxFit.fill,
                                                 ),
                                               ),
@@ -162,16 +166,16 @@ class RoadAssistant extends StatelessWidget {
                                                         context: context,
                                                         type: QuickAlertType
                                                             .confirm,
-                                                        text: 'delete_img'.tr,
+                                                        text: "delete_img".tr,
                                                         confirmBtnText:
-                                                            'yes'.tr,
-                                                        cancelBtnText: 'no'.tr,
+                                                            "yes".tr,
+                                                        cancelBtnText: "no".tr,
                                                         confirmBtnColor:
                                                             Colors.green,
                                                         onConfirmBtnTap: () {
-                                                          roadAssistantController
-                                                              .removeImage(
-                                                                  index);
+                                                          c.removeImage(
+                                                            index,
+                                                          );
                                                         },
                                                       );
                                                     },
@@ -182,53 +186,59 @@ class RoadAssistant extends StatelessWidget {
                                                     ),
                                                   ),
                                                 ),
-                                              )
+                                              ),
                                             ],
                                           ),
                                         )
                                       : Padding(
                                           padding: const EdgeInsets.symmetric(
-                                              horizontal: 6, vertical: 4),
+                                            horizontal: 6,
+                                            vertical: 4,
+                                          ),
                                           child: GestureDetector(
                                             onTap: () {
                                               showAdaptiveActionSheet(
                                                 context: context,
                                                 title:
-                                                    const Text('Share Image'),
+                                                    const Text("Share Image"),
                                                 androidBorderRadius: 30,
                                                 actions: <BottomSheetAction>[
                                                   BottomSheetAction(
-                                                      title: const Text(
-                                                        'Gallery',
-                                                        style: TextStyle(
-                                                            fontSize: 14),
+                                                    title: const Text(
+                                                      "Gallery",
+                                                      style: TextStyle(
+                                                        fontSize: 14,
                                                       ),
-                                                      onPressed: (context) {
-                                                        roadAssistantController
-                                                            .uploadImages();
-                                                      }),
+                                                    ),
+                                                    onPressed: (context) {
+                                                      c.uploadImages(context);
+                                                    },
+                                                  ),
                                                   BottomSheetAction(
-                                                      title: const Text(
-                                                        'Take Picture',
-                                                        style: TextStyle(
-                                                            fontSize: 14),
+                                                    title: const Text(
+                                                      "Take Picture",
+                                                      style: TextStyle(
+                                                        fontSize: 14,
                                                       ),
-                                                      onPressed: (context) {
-                                                        roadAssistantController
-                                                            .uploadImages2();
-                                                      }),
+                                                    ),
+                                                    onPressed: (context) {
+                                                      c.uploadImages2(context);
+                                                    },
+                                                  ),
                                                 ],
                                                 cancelAction: CancelAction(
-                                                    title: const Text(
-                                                        'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                                                  title: const Text("Cancel"),
+                                                ), // onPressed parameter is optional by default will dismiss the ActionSheet
                                               );
                                             },
                                             child: Container(
                                               decoration: BoxDecoration(
-                                                  color: Colors.white,
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          15)),
+                                                color: Colors.white,
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                  15,
+                                                ),
+                                              ),
                                               child: const Center(
                                                 child: Icon(
                                                   Iconsax.add,
@@ -249,43 +259,50 @@ class RoadAssistant extends StatelessWidget {
                 SizedBox(
                   width: size.width,
                   height: size.height * 0.050,
-                  child: Obx(() => roadAssistantController.sending.value
-                      ? const Center(
-                          child:
-                              CircularProgressIndicator(color: secondaryColor),
-                        )
-                      : ElevatedButton(
-                          style: btnStyle.copyWith(
-                            backgroundColor: MaterialStateProperty.all(
-                              const Color(0xff004ABC),
+                  child: Obx(
+                    () => c.sending.value
+                        ? const Center(
+                            child: CircularProgressIndicator(
+                              color: secondaryColor,
+                            ),
+                          )
+                        : ElevatedButton(
+                            style: btnStyle.copyWith(
+                              backgroundColor: MaterialStateProperty.all(
+                                secondaryColor,
+                              ),
+                            ),
+                            onPressed: () {
+                              if (c.files.isEmpty) {
+                                showError(
+                                  context: context,
+                                  message: "image_upload_err".tr,
+                                );
+                              } else {
+                                c.postData(
+                                  context,
+                                  _desc.text,
+                                  int.parse(_price.text),
+                                );
+                              }
+                            },
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              textBaseline: TextBaseline.ideographic,
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Text(
+                                  "POST".tr,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 18,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                          onPressed: () {
-                            if (roadAssistantController.files.isEmpty) {
-                              showError(
-                                  context: context,
-                                  message: 'image_upload_err'.tr);
-                            } else {
-                              roadAssistantController.postData(
-                                  _desc.text, int.parse(_price.text));
-                            }
-                          },
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            textBaseline: TextBaseline.ideographic,
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              Text(
-                                'POST'.tr,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 18,
-                                ),
-                              ),
-                            ],
-                          ),
-                        )),
-                )
+                  ),
+                ),
               ],
             ),
           ),

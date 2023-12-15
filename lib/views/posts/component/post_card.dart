@@ -1,19 +1,19 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:carousel_slider/carousel_slider.dart';
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/controller/posts_controller.dart';
-import 'package:cyarty/model/response/post.dart';
-import 'package:cyarty/views/comment/comments.dart';
-import 'package:cyarty/views/posts/component/post_detail.dart';
-import 'package:cyarty/views/posts/component/post_header.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_swiper_plus/flutter_swiper_plus.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import "package:cached_network_image/cached_network_image.dart";
+import "package:carousel_slider/carousel_slider.dart";
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/controller/posts_controller.dart";
+import "package:cyarty/model/response/post.dart";
+import "package:cyarty/views/comment/comments.dart";
+import "package:cyarty/views/posts/component/post_detail.dart";
+import "package:cyarty/views/posts/component/post_header.dart";
+import "package:flutter/material.dart";
+import "package:flutter_swiper_plus/flutter_swiper_plus.dart";
+import "package:font_awesome_flutter/font_awesome_flutter.dart";
 
-import 'package:get/get.dart';
-import 'package:hive/hive.dart';
+import "package:get/get.dart";
+import "package:hive/hive.dart";
 
-import '../../../config/functions.dart';
+import "../../../config/functions.dart";
 
 class PostCard extends StatefulWidget {
   const PostCard({
@@ -88,7 +88,7 @@ class _PostCardState extends State<PostCard> {
                                 physics: const BouncingScrollPhysics(),
                                 controller: SwiperController(),
                                 itemBuilder: (context, index) {
-                                  print('ali $index ${post.images!.length}');
+                                  print("ali $index ${post.images!.length}");
                                   return CachedNetworkImage(
                                     imageUrl: getImage(
                                       post.images![index].imagePath!,
@@ -102,7 +102,7 @@ class _PostCardState extends State<PostCard> {
                                 },
                                 loop: true,
                                 pagination: const SwiperPagination(
-                                    builder: SwiperPagination.rect),
+                                    builder: SwiperPagination.rect,),
                                 control: SwiperControl(
                                   key: Key(post.id!.toString()),
                                 ),
@@ -164,14 +164,14 @@ class _PostCardState extends State<PostCard> {
                                 ),
                                 alignment: Alignment.center,
                                 child: Text(
-                                  '${oCcy.format(
+                                  "${oCcy.format(
                                     double.parse(
                                       post.price!,
                                     ),
-                                  )} \$',
+                                  )} \$",
                                   style: TextStyle(
                                       fontSize: widget.size.height * 0.012,
-                                      color: Colors.green),
+                                      color: Colors.green,),
                                 ),
                               ),
                             ),
@@ -227,7 +227,7 @@ class _PostCardState extends State<PostCard> {
                                           print(post.user!.phone);
 
                                           tokenBox.get(tokenTag,
-                                                      defaultValue: null) ==
+                                                      defaultValue: null,) ==
                                                   null
                                               ? showDialogUser()
                                               : callNumber(post.user!.phone!);
@@ -272,7 +272,7 @@ class _PostCardState extends State<PostCard> {
                           ),
                         ],
                       ),
-                    )),
+                    ),),
               ],
             ),
           );

@@ -1,15 +1,15 @@
-import 'package:adaptive_action_sheet/adaptive_action_sheet.dart';
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/config/functions.dart';
-import 'package:cyarty/controller/workshop_controller.dart';
-import 'package:cyarty/views/widgets/custom_drawer.dart';
-import 'package:cyarty/views/widgets/input.dart';
-import 'package:cyarty/views/widgets/top_bar.dart';
-import 'package:flutter/material.dart';
+import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/config/functions.dart";
+import "package:cyarty/controller/workshop_controller.dart";
+import "package:cyarty/views/widgets/custom_drawer.dart";
+import "package:cyarty/views/widgets/input.dart";
+import "package:cyarty/views/widgets/top_bar.dart";
+import "package:flutter/material.dart";
 
-import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
-import 'package:quickalert/quickalert.dart';
+import "package:get/get.dart";
+import "package:iconsax/iconsax.dart";
+import "package:quickalert/quickalert.dart";
 
 class WorkshopPostPage extends StatefulWidget {
   const WorkshopPostPage({super.key});
@@ -19,22 +19,18 @@ class WorkshopPostPage extends StatefulWidget {
 }
 
 class _WorkshopPostPageState extends State<WorkshopPostPage> {
-  FocusNode descNode = FocusNode();
-
-  TextEditingController desc = TextEditingController();
-
-  FocusNode priceNode = FocusNode();
-
-  TextEditingController price = TextEditingController();
+  final descNode = FocusNode();
+  final desc = TextEditingController();
+  final priceNode = FocusNode();
+  final price = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
-    WorkshopController workshopController =
-        Get.put<WorkshopController>(WorkshopController());
+    final c = Get.put(WorkshopController());
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      drawer: const CustomDrawer(active: 'Home'),
+      drawer: const CustomDrawer(active: "Home"),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(
@@ -47,7 +43,7 @@ class _WorkshopPostPageState extends State<WorkshopPostPage> {
                 CustomInput(
                   maxLines: 4,
                   iconData: Iconsax.info_circle,
-                  hint: 'Write a brief description'.tr,
+                  hint: "Write a brief description".tr,
                   myFunction: (String? z) {
                     return null;
                   },
@@ -57,7 +53,7 @@ class _WorkshopPostPageState extends State<WorkshopPostPage> {
                 const SizedBox.square(dimension: 10),
                 const SizedBox.square(dimension: 20),
                 Obx(
-                  () => workshopController.files.isEmpty
+                  () => c.files.isEmpty
                       ? SizedBox(
                           width: size.width,
                           height: size.height * 0.050,
@@ -70,58 +66,64 @@ class _WorkshopPostPageState extends State<WorkshopPostPage> {
                             onPressed: () {
                               showAdaptiveActionSheet(
                                 context: context,
-                                title: const Text('Share Image'),
+                                title: const Text("Share Image"),
                                 androidBorderRadius: 30,
                                 actions: <BottomSheetAction>[
                                   BottomSheetAction(
-                                      title: const Text(
-                                        'Gallery',
-                                        style: TextStyle(fontSize: 14),
-                                      ),
-                                      onPressed: (context) {
-                                        showAdaptiveActionSheet(
-                                          context: context,
-                                          title: const Text('Share Image'),
-                                          androidBorderRadius: 30,
-                                          actions: <BottomSheetAction>[
-                                            BottomSheetAction(
-                                                title: const Text(
-                                                  'Gallery',
-                                                  style:
-                                                      TextStyle(fontSize: 14),
-                                                ),
-                                                onPressed: (context) {
-                                                  workshopController
-                                                      .uploadImages();
-                                                }),
-                                            BottomSheetAction(
-                                                title: const Text(
-                                                  'Take Picture',
-                                                  style:
-                                                      TextStyle(fontSize: 14),
-                                                ),
-                                                onPressed: (context) {
-                                                  workshopController
-                                                      .uploadImages2();
-                                                }),
-                                          ],
-                                          cancelAction: CancelAction(
-                                              title: const Text(
-                                                  'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
-                                        );
-                                      }),
+                                    title: const Text(
+                                      "Gallery",
+                                      style: TextStyle(fontSize: 14),
+                                    ),
+                                    onPressed: (context) {
+                                      showAdaptiveActionSheet(
+                                        context: context,
+                                        title: const Text("Share Image"),
+                                        androidBorderRadius: 30,
+                                        actions: <BottomSheetAction>[
+                                          BottomSheetAction(
+                                            title: const Text(
+                                              "Gallery",
+                                              style: TextStyle(fontSize: 14),
+                                            ),
+                                            onPressed: (context) {
+                                              c.uploadImages(
+                                                context,
+                                              );
+                                            },
+                                          ),
+                                          BottomSheetAction(
+                                            title: const Text(
+                                              "Take Picture",
+                                              style: TextStyle(fontSize: 14),
+                                            ),
+                                            onPressed: (context) {
+                                              c.uploadImages2(context);
+                                            },
+                                          ),
+                                        ],
+                                        cancelAction: CancelAction(
+                                          title: const Text(
+                                            "Cancel",
+                                          ),
+                                        ), // onPressed parameter is optional by default will dismiss the ActionSheet
+                                      );
+                                    },
+                                  ),
                                   BottomSheetAction(
-                                      title: const Text(
-                                        'Take Picture',
-                                        style: TextStyle(fontSize: 14),
-                                      ),
-                                      onPressed: (context) {
-                                        workshopController.uploadImages2();
-                                      }),
+                                    title: const Text(
+                                      "Take Picture",
+                                      style: TextStyle(fontSize: 14),
+                                    ),
+                                    onPressed: (context) {
+                                      c.uploadImages2(context);
+                                    },
+                                  ),
                                 ],
                                 cancelAction: CancelAction(
-                                    title: const Text(
-                                        'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                                  title: const Text(
+                                    "Cancel",
+                                  ),
+                                ), // onPressed parameter is optional by default will dismiss the ActionSheet
                               );
                             },
                             child: Row(
@@ -135,7 +137,7 @@ class _WorkshopPostPageState extends State<WorkshopPostPage> {
                                 ),
                                 const SizedBox.square(dimension: 10),
                                 Text(
-                                  'UPLOAD IMAGES'.tr,
+                                  "UPLOAD IMAGES".tr,
                                   style: const TextStyle(
                                     color: Colors.black,
                                     fontSize: 14,
@@ -155,21 +157,21 @@ class _WorkshopPostPageState extends State<WorkshopPostPage> {
                                     const SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 3,
                                 ),
-                                itemCount: workshopController.files.length + 1,
+                                itemCount: c.files.length + 1,
                                 itemBuilder: (BuildContext ctx, index) {
-                                  return index !=
-                                          workshopController.files.length
+                                  return index != c.files.length
                                       ? Padding(
                                           padding: const EdgeInsets.symmetric(
-                                              horizontal: 6, vertical: 4),
+                                            horizontal: 6,
+                                            vertical: 4,
+                                          ),
                                           child: Stack(
                                             children: [
                                               ClipRRect(
                                                 borderRadius:
                                                     BorderRadius.circular(5),
                                                 child: Image.file(
-                                                  workshopController
-                                                      .files[index],
+                                                  c.files[index],
                                                   fit: BoxFit.fill,
                                                 ),
                                               ),
@@ -184,16 +186,16 @@ class _WorkshopPostPageState extends State<WorkshopPostPage> {
                                                         context: context,
                                                         type: QuickAlertType
                                                             .confirm,
-                                                        text: 'delete_img'.tr,
+                                                        text: "delete_img".tr,
                                                         confirmBtnText:
-                                                            'yes'.tr,
-                                                        cancelBtnText: 'no'.tr,
+                                                            "yes".tr,
+                                                        cancelBtnText: "no".tr,
                                                         confirmBtnColor:
                                                             Colors.green,
                                                         onConfirmBtnTap: () {
-                                                          workshopController
-                                                              .removeImage(
-                                                                  index);
+                                                          c.removeImage(
+                                                            index,
+                                                          );
                                                         },
                                                       );
                                                     },
@@ -204,23 +206,27 @@ class _WorkshopPostPageState extends State<WorkshopPostPage> {
                                                     ),
                                                   ),
                                                 ),
-                                              )
+                                              ),
                                             ],
                                           ),
                                         )
                                       : Padding(
                                           padding: const EdgeInsets.symmetric(
-                                              horizontal: 6, vertical: 4),
+                                            horizontal: 6,
+                                            vertical: 4,
+                                          ),
                                           child: GestureDetector(
                                             onTap: () {
-                                              workshopController.uploadImages();
+                                              c.uploadImages(context);
                                             },
                                             child: Container(
                                               decoration: BoxDecoration(
-                                                  color: Colors.white,
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          15)),
+                                                color: Colors.white,
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                  15,
+                                                ),
+                                              ),
                                               child: const Center(
                                                 child: Icon(
                                                   Iconsax.add,
@@ -241,43 +247,46 @@ class _WorkshopPostPageState extends State<WorkshopPostPage> {
                 SizedBox(
                   width: size.width,
                   height: size.height * 0.050,
-                  child: Obx(() => workshopController.sending.value
-                      ? const Center(
-                          child: CircularProgressIndicator(
-                            color: secondaryColor,
-                          ),
-                        )
-                      : ElevatedButton(
-                          style: btnStyle.copyWith(
-                            backgroundColor: MaterialStateProperty.all(
-                              const Color(0xff004ABC),
+                  child: Obx(
+                    () => c.sending.value
+                        ? const Center(
+                            child: CircularProgressIndicator(
+                              color: secondaryColor,
+                            ),
+                          )
+                        : ElevatedButton(
+                            style: btnStyle.copyWith(
+                              backgroundColor: MaterialStateProperty.all(
+                                secondaryColor,
+                              ),
+                            ),
+                            onPressed: () {
+                              if (c.files.isEmpty) {
+                                showError(
+                                  context: context,
+                                  message: "image_upload_err".tr,
+                                );
+                              } else {
+                                c.postData(context, desc.text);
+                              }
+                            },
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              textBaseline: TextBaseline.ideographic,
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Text(
+                                  "POST".tr,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 18,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                          onPressed: () {
-                            if (workshopController.files.isEmpty) {
-                              showError(
-                                  context: context,
-                                  message: 'image_upload_err'.tr);
-                            } else {
-                              workshopController.postData(desc.text);
-                            }
-                          },
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            textBaseline: TextBaseline.ideographic,
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              Text(
-                                'POST'.tr,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 18,
-                                ),
-                              ),
-                            ],
-                          ),
-                        )),
-                )
+                  ),
+                ),
               ],
             ),
           ),

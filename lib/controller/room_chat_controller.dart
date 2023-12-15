@@ -1,13 +1,13 @@
-import 'dart:io';
+import "dart:io";
 
-import 'package:cyarty/config/functions.dart';
-import 'package:cyarty/model/response/message.dart';
-import 'package:cyarty/model/response/room.dart';
-import 'package:cyarty/repository/chat_repository.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
+import "package:cyarty/config/functions.dart";
+import "package:cyarty/model/response/message.dart";
+import "package:cyarty/model/response/room.dart";
+import "package:cyarty/repository/chat_repository.dart";
+import "package:flutter/material.dart";
+import "package:flutter/services.dart";
+import "package:get/get.dart";
+import "package:image_picker/image_picker.dart";
 
 class RoomChatController extends GetxController {
   final Room room;
@@ -16,13 +16,13 @@ class RoomChatController extends GetxController {
 
   RxList<Message> messages = <Message>[].obs;
 
-  Rx<File> image = File('').obs;
+  Rx<File> image = File("").obs;
   RxBool loading = true.obs;
   ScrollController scrollController = ScrollController();
   @override
   void onInit() {
     fetchMessages().then((value) {
-      print('aa');
+      print("aa");
 
       if (scrollController.hasClients) {
       } else {
@@ -58,7 +58,7 @@ class RoomChatController extends GetxController {
     }, (r) {
       loading.value = false;
       messages.clear();
-      final resultData = r.data['data'];
+      final resultData = r.data["data"];
       for (var element in resultData) {
         if (!messages.contains(Message.fromMap(element))) {
           messages.add(Message.fromMap(element));
@@ -85,27 +85,31 @@ class RoomChatController extends GetxController {
     return result.isRight();
   }
 
-  Future uploadImage() async {
+  Future uploadImage(BuildContext context) async {
     try {
-      XFile? imageSource =
+      final imageSource =
           await ImagePicker().pickImage(source: ImageSource.gallery);
       image.value = File(imageSource!.path);
       showSuccess(
-          context: context, message: 'تم اضافه الصورة ب امكانك ارسالها الان');
+        context: context,
+        message: "تم اضافه الصورة ب امكانك ارسالها الان",
+      );
     } on PlatformException catch (e) {
-      print('Failed to pick image: $e');
+      print("Failed to pick image: $e");
     }
   }
 
-  Future uploadImage2() async {
+  Future uploadImage2(BuildContext context) async {
     try {
-      XFile? imageSource =
+      final imageSource =
           await ImagePicker().pickImage(source: ImageSource.camera);
       image.value = File(imageSource!.path);
       showSuccess(
-          context: context, message: 'تم اضافه الصورة ب امكانك ارسالها الان');
+        context: context,
+        message: "تم اضافه الصورة ب امكانك ارسالها الان",
+      );
     } on PlatformException catch (e) {
-      print('Failed to pick image: $e');
+      print("Failed to pick image: $e");
     }
   }
 }

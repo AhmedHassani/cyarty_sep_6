@@ -1,33 +1,28 @@
-import 'dart:io';
+import "dart:io";
 
-import 'package:cyarty/config/functions.dart';
-import 'package:cyarty/controller/controller_shared.dart';
-import 'package:cyarty/l10n/extension.dart';
-import 'package:cyarty/model/response/brand.dart';
-import 'package:cyarty/repository/brand_repository.dart';
-import 'package:cyarty/repository/post_repository.dart';
-import 'package:cyarty/views/tabs/tabs.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_native_image/flutter_native_image.dart';
-import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
+import "package:cyarty/config/functions.dart";
+import "package:cyarty/controller/controller_shared.dart";
+import "package:cyarty/l10n/extension.dart";
+import "package:cyarty/model/response/brand.dart";
+import "package:cyarty/repository/brand_repository.dart";
+import "package:cyarty/repository/post_repository.dart";
+import "package:cyarty/views/tabs/tabs.dart";
+import "package:flutter/material.dart";
+import "package:flutter/services.dart";
+import "package:get/get.dart";
+import "package:image_picker/image_picker.dart";
 
 class CarsForRentalController extends GetxController
     with ControllerSharedMixin {
-  RxList<File> files = <File>[].obs;
-
-  RxList<Brand> brands = <Brand>[].obs;
-  RxList<Models> models = <Models>[].obs;
-  Rx<Brand> activeBrand = Brand().obs;
-  Rx<Models> activeModel = Models().obs;
-
-  RxString per = ''.obs;
-
-  RxBool sending = false.obs;
-
-  Rx<DateTime> selectedYear = DateTime.now().obs;
-  RxString selectedYearString = ''.obs;
+  final files = <File>[].obs;
+  final brands = <Brand>[].obs;
+  final models = <Models>[].obs;
+  final activeBrand = Brand().obs;
+  final activeModel = Models().obs;
+  final per = "".obs;
+  final sending = false.obs;
+  final selectedYear = DateTime.now().obs;
+  final selectedYearString = "".obs;
 
   @override
   void onInit() {
@@ -35,7 +30,7 @@ class CarsForRentalController extends GetxController
     super.onInit();
   }
 
-  fetchBrands() async {
+  Future<void> fetchBrands() async {
     final result = await brandRepository.fetchBrands();
 
     result.fold((l) {}, (r) {
@@ -48,28 +43,28 @@ class CarsForRentalController extends GetxController
     });
   }
 
-  setBrand(Brand? brand) {
+  void setBrand(Brand? brand) {
     print(brand);
     models.value = brand!.models!;
     activeBrand.value = brand;
   }
 
-  setPer(String? value) {
+  void setPer(String? value) {
     per.value = value!;
     print(value);
   }
 
-  setModels(Models? model) {
+  void setModels(Models? model) {
     activeModel.value = model!;
   }
 
-  Future uploadImages() async {
+  Future uploadImages(BuildContext context) async {
     try {
-      List<XFile> images = await ImagePicker().pickMultiImage();
+      final images = await ImagePicker().pickMultiImage();
       Get.back();
-      selectedFiles(images);
+      selectedFiles(context, images);
     } on PlatformException catch (e) {
-      print('Failed to pick image: $e');
+      print("Failed to pick image: $e");
       Get.back();
     }
   }
@@ -78,7 +73,7 @@ class CarsForRentalController extends GetxController
     return uploadImagesBase(context: context, files: files);
   }
 
-  Future<List<File>> selectedFiles(BuildContext context, List<XFile> images) {
+  Future<void> selectedFiles(BuildContext context, List<XFile> images) {
     return selectedFilesBase(context, images, files);
   }
 
@@ -92,7 +87,10 @@ class CarsForRentalController extends GetxController
     sending.value = true;
 
     if (files.isEmpty) {
-      showError(context: context, message: context.l10n.uploadOneImageValidation,);
+      showError(
+        context: context,
+        message: context.l10n.uploadOneImageValidation,
+      );
       sending.value = false;
     } else {
       final result = await postRepository.postCarForRent(
@@ -116,17 +114,17 @@ class CarsForRentalController extends GetxController
           context: context,
           message: context.l10n.postAddedSuccessfully,
         );
-        Get.offAll(() => const TapsPage());
+        Get.offAll(TapsPage.new);
       });
     }
   }
 
-  removeImage(int index) {
+  void removeImage(int index) {
     files.removeAt(index);
     Get.back();
   }
 
-  selectToYear(DateTime dateTime) {
+  void selectToYear(DateTime dateTime) {
     selectedYear.value = dateTime;
     selectedYearString.value = dateTime.year.toString();
   }

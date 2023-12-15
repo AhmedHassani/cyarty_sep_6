@@ -1,8 +1,8 @@
-import 'package:cyarty/model/response/comments.dart';
-import 'package:cyarty/repository/post_repository.dart';
+import "package:cyarty/model/response/comments.dart";
+import "package:cyarty/repository/post_repository.dart";
 
-import 'package:cyarty/repository/comments_repository.dart';
-import 'package:get/state_manager.dart';
+import "package:cyarty/repository/comments_repository.dart";
+import "package:get/state_manager.dart";
 
 class CommentsController extends GetxController {
   int postId;
@@ -19,14 +19,14 @@ class CommentsController extends GetxController {
     super.onInit();
   }
 
-  fetchComment() async {
+  Future<void> fetchComment() async {
     final result = await commentsRepository.fetchItems(postId);
     comments.clear();
     result.fold((l) {
       isLoading.value = false;
       print(l);
     }, (r) {
-      final result = r.data['data'];
+      final result = r.data["data"];
       print(result.length);
       isLoading.value = false;
 
@@ -36,7 +36,7 @@ class CommentsController extends GetxController {
     });
   }
 
-  Future postComment(String comment) async {
+  Future<void> postComment(String comment) async {
     final result = await postRepository.postComment(comment, postId);
 
     result.fold((l) {

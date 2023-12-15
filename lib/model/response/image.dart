@@ -1,4 +1,4 @@
-import 'dart:convert';
+import "dart:convert";
 
 class Image {
   int? serviceID;
@@ -21,15 +21,15 @@ class Image {
 
   Map<String, dynamic> toMap() {
     return {
-      'service_id': serviceID,
-      'image_path': imagePath,
+      "service_id": serviceID,
+      "image_path": imagePath,
     };
   }
 
   factory Image.fromMap(Map<String, dynamic> map) {
     return Image(
-      serviceID: map['service_id']?.toInt(),
-      imagePath: map['image_path'],
+      serviceID: map["service_id"]?.toInt(),
+      imagePath: map["image_path"],
     );
   }
 
@@ -38,7 +38,7 @@ class Image {
   factory Image.fromJson(String source) => Image.fromMap(json.decode(source));
 
   @override
-  String toString() => 'Image(service_id: $serviceID, image_path: $imagePath)';
+  String toString() => "Image(service_id: $serviceID, image_path: $imagePath)";
 
   @override
   bool operator ==(Object other) {

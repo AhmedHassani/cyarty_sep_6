@@ -1,10 +1,10 @@
-import 'package:adaptive_action_sheet/adaptive_action_sheet.dart';
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/controller/my_post_controller.dart';
-import 'package:cyarty/model/response/post.dart';
-import 'package:flutter/material.dart';
+import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
+import "package:cyarty/config/constant.dart";
+import "package:cyarty/controller/my_post_controller.dart";
+import "package:cyarty/model/response/post.dart";
+import "package:flutter/material.dart";
 
-import 'package:get/get.dart';
+import "package:get/get.dart";
 
 class PostUserHeader extends StatelessWidget {
   const PostUserHeader({
@@ -35,7 +35,7 @@ class PostUserHeader extends StatelessWidget {
                   CircleAvatar(
                     backgroundColor: secondaryColor,
                     backgroundImage: const AssetImage(
-                      'assets/images/user.png',
+                      "assets/images/user.png",
                     ),
                     radius: size.height * 0.02,
                   ),
@@ -72,24 +72,25 @@ class PostUserHeader extends StatelessWidget {
                     if (myPost) {
                       showAdaptiveActionSheet(
                         context: context,
-                        title: const Text('منشوراتي'),
+                        title: const Text("منشوراتي"),
                         androidBorderRadius: 30,
                         actions: <BottomSheetAction>[
                           BottomSheetAction(
-                              title: const Text(
-                                'حذف المنشور',
-                                style: TextStyle(fontSize: 14),
-                              ),
-                              onPressed: (context) {
-                                MyPostsController postsController =
-                                    Get.put<MyPostsController>(
-                                        MyPostsController());
-                                postsController.deletePost(post.id!);
-                              }),
+                            title: const Text(
+                              "حذف المنشور",
+                              style: TextStyle(fontSize: 14),
+                            ),
+                            onPressed: (context) {
+                              final c = Get.put(MyPostsController());
+                              c.deletePost(context, post.id!);
+                            },
+                          ),
                         ],
                         cancelAction: CancelAction(
-                            title: const Text(
-                                'Cancel')), // onPressed parameter is optional by default will dismiss the ActionSheet
+                          title: const Text(
+                            "Cancel",
+                          ),
+                        ), // onPressed parameter is optional by default will dismiss the ActionSheet
                       );
                     }
                   },
@@ -118,8 +119,9 @@ class PostUserHeader extends StatelessWidget {
                   child: Text(
                     post.serviceType!.name!,
                     style: TextStyle(
-                        fontSize: size.height * 0.01,
-                        color: const Color(0xff252B32)),
+                      fontSize: size.height * 0.01,
+                      color: const Color(0xff252B32),
+                    ),
                   ),
                 ),
               ],

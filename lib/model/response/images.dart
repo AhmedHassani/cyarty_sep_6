@@ -1,8 +1,8 @@
-import 'dart:convert';
+import "dart:convert";
 
-import 'package:flutter/foundation.dart';
+import "package:flutter/foundation.dart";
 
-import 'package:cyarty/model/response/image.dart';
+import "package:cyarty/model/response/image.dart";
 
 class Images {
   List<Image> images;
@@ -20,13 +20,13 @@ class Images {
 
   Map<String, dynamic> toMap() {
     return {
-      'images': images.map((x) => x.toMap()).toList(),
+      "images": images.map((x) => x.toMap()).toList(),
     };
   }
 
   factory Images.fromMap(Map<String, dynamic> map) {
     return Images(
-      images: List<Image>.from(map['images']?.map((x) => Image.fromMap(x))),
+      images: List<Image>.from(map["images"]?.map((x) => Image.fromMap(x))),
     );
   }
 
@@ -35,7 +35,7 @@ class Images {
   factory Images.fromJson(String source) => Images.fromMap(json.decode(source));
 
   @override
-  String toString() => 'Images(images: $images)';
+  String toString() => "Images(images: $images)";
 
   @override
   bool operator ==(Object other) {

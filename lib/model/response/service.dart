@@ -1,4 +1,4 @@
-import 'dart:convert';
+import "dart:convert";
 
 // "id": 15,
 // "name": "hubby",
@@ -59,29 +59,29 @@ class Service {
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
-      'name': name,
-      'address': address,
-      'phone': phone,
-      'governorate_id': governorateID,
-      'city_id': cityID,
-      'user_id': userID,
-      'service_type_id': serviceTypeID,
-      'description': description,
+      "id": id,
+      "name": name,
+      "address": address,
+      "phone": phone,
+      "governorate_id": governorateID,
+      "city_id": cityID,
+      "user_id": userID,
+      "service_type_id": serviceTypeID,
+      "description": description,
     };
   }
 
   factory Service.fromMap(Map<String, dynamic> map) {
     return Service(
-      map['id']?.toInt(),
-      map['name'],
-      map['address'],
-      map['phone'],
-      map['governorate_id']?.toInt(),
-      map['city_id']?.toInt(),
-      map['user_id']?.toInt(),
-      map['service_type_id']?.toInt(),
-      map['description'],
+      map["id"]?.toInt(),
+      map["name"],
+      map["address"],
+      map["phone"],
+      map["governorate_id"]?.toInt(),
+      map["city_id"]?.toInt(),
+      map["user_id"]?.toInt(),
+      map["service_type_id"]?.toInt(),
+      map["description"],
     );
   }
 
@@ -92,7 +92,7 @@ class Service {
 
   @override
   String toString() {
-    return 'Service(id: $id, name: $name, address: $address, phone: $phone, governorate_id: $governorateID, city_id: $cityID, user_id: $userID, service_type_id: $serviceTypeID, description: $description)';
+    return "Service(id: $id, name: $name, address: $address, phone: $phone, governorate_id: $governorateID, city_id: $cityID, user_id: $userID, service_type_id: $serviceTypeID, description: $description)";
   }
 
   @override
