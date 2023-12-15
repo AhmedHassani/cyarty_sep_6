@@ -1,19 +1,19 @@
 import 'dart:convert';
 
-
-class GovernateModel {
+class GovernorateModel {
   int id;
-  String name; 
-  GovernateModel({
+  String name;
+
+  GovernorateModel({
     required this.id,
     required this.name,
   });
 
-  GovernateModel copyWith({
+  GovernorateModel copyWith({
     int? id,
     String? name,
   }) {
-    return GovernateModel(
+    return GovernorateModel(
       id: id ?? this.id,
       name: name ?? this.name,
     );
@@ -26,8 +26,8 @@ class GovernateModel {
     };
   }
 
-  factory GovernateModel.fromMap(Map<String, dynamic> map) {
-    return GovernateModel(
+  factory GovernorateModel.fromMap(Map<String, dynamic> map) {
+    return GovernorateModel(
       id: map['id']?.toInt() ?? 0,
       name: map['name'] ?? '',
     );
@@ -35,7 +35,8 @@ class GovernateModel {
 
   String toJson() => json.encode(toMap());
 
-  factory GovernateModel.fromJson(String source) => GovernateModel.fromMap(json.decode(source));
+  factory GovernorateModel.fromJson(String source) =>
+      GovernorateModel.fromMap(json.decode(source));
 
   @override
   String toString() => 'GovernateModel(id: $id, name: $name)';
@@ -43,10 +44,8 @@ class GovernateModel {
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-  
-    return other is GovernateModel &&
-      other.id == id &&
-      other.name == name;
+
+    return other is GovernorateModel && other.id == id && other.name == name;
   }
 
   @override

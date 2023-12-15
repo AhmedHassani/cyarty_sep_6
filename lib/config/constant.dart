@@ -9,7 +9,7 @@ const scaffoldBackgroundColor = Color(0xffE8ECF0);
 var outputFormat = DateFormat(DateFormat.YEAR_MONTH_DAY);
 final oCcy = NumberFormat("#,##0.00", "en_US");
 
-const image_url = 'https://cyarty.com/storage/';
+const storageApiURL = 'https://cyarty.com/storage/';
 var outline = const OutlineInputBorder(
   borderRadius: BorderRadius.all(Radius.circular(10)),
   borderSide: BorderSide(
@@ -17,23 +17,21 @@ var outline = const OutlineInputBorder(
     color: Colors.grey,
   ), //<-- SEE HERE
 );
-Alice alice = Alice(
-
-);
+Alice alice = Alice();
 
 final btnStyle = ElevatedButton.styleFrom(
   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
   backgroundColor: Colors.black,
 );
 
-const TOKEN = 'token';
-const USER = 'user';
-const ID = 'id';
-const TYPE = 'type';
-const SETTINGS = 'settings';
+const tokenPrefKey = 'token';
+const userPrefKey = 'user';
+const idPrefKey = 'id';
+const typePrefKey = 'type';
+const settingsPrefKey = 'settings';
 
 String getImage(String path) {
-  return image_url + path;
+  return storageApiURL + path;
 }
 
 callNumber(String number) async {

@@ -8,7 +8,7 @@ import '../../config/constant.dart';
 import '../../config/functions.dart';
 
 class TopBar extends StatelessWidget {
-  Box tokenBox = Get.find<Box>(tag: TOKEN);
+  Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
 
   TopBar({super.key});
   @override
@@ -46,7 +46,7 @@ class TopBar extends StatelessWidget {
           children: [
             InkWell(
               onTap: () {
-                if (tokenBox.get(TOKEN, defaultValue: null) == null) {
+                if (tokenBox.get(tokenPrefKey, defaultValue: null) == null) {
                   showDialogUser();
                 } else {
                   Get.to(() => RoomScreen());

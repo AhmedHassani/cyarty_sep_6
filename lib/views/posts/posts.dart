@@ -27,8 +27,8 @@ import 'component/post_card.dart';
 
 class PostsPage extends StatelessWidget {
   PostsController postsController = Get.put<PostsController>(PostsController());
-  Box users = Get.find<Box>(tag: USER);
-  final Box tokenBox = Get.find<Box>(tag: TOKEN);
+  Box users = Get.find<Box>(tag: userPrefKey);
+  final Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
   PostsPage({super.key});
   @override
   Widget build(BuildContext context) {
@@ -313,7 +313,7 @@ class PostsPage extends StatelessWidget {
                                                           child: Padding(
                                                             padding:
                                                                 const EdgeInsets
-                                                                        .symmetric(
+                                                                    .symmetric(
                                                                     horizontal:
                                                                         6),
                                                             child: Row(
@@ -361,7 +361,7 @@ class PostsPage extends StatelessWidget {
                                                                 ),
                                                                 GestureDetector(
                                                                   onTap: () {
-                                                                    tokenBox.get(TOKEN, defaultValue: null) ==
+                                                                    tokenBox.get(tokenPrefKey, defaultValue: null) ==
                                                                             null
                                                                         ? showDialogUser()
                                                                         : callNumber(postsController
@@ -392,7 +392,7 @@ class PostsPage extends StatelessWidget {
                                                                 ),
                                                                 GestureDetector(
                                                                   onTap: () {
-                                                                    tokenBox.get(TOKEN,
+                                                                    tokenBox.get(tokenPrefKey,
                                                                                 defaultValue: null) ==
                                                                             null
                                                                         ? showDialogUser()

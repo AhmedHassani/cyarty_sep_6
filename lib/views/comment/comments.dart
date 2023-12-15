@@ -9,17 +9,29 @@ import 'package:hive/hive.dart';
 
 import '../widgets/custom_drawer.dart';
 
-class CommentsPage extends StatelessWidget {
+class CommentsPage extends StatefulWidget {
+  const CommentsPage({
+    super.key,
+    required this.id,
+  });
+
   final int id;
-  Box tokenBox = Get.find<Box>(tag: TOKEN);
+
+  @override
+  State<CommentsPage> createState() => _CommentsPageState();
+}
+
+class _CommentsPageState extends State<CommentsPage> {
+  Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
+
   final TextEditingController _commentController = TextEditingController();
+
   final FocusNode _focusNode = FocusNode();
 
-  CommentsPage({super.key, required this.id});
   @override
   Widget build(BuildContext context) {
     CommentsController commentsController =
-        Get.put(CommentsController(postId: id));
+        Get.put(CommentsController(postId: widget.id));
     final size = MediaQuery.of(context).size;
     return Scaffold(
       backgroundColor: Colors.white,
@@ -140,7 +152,8 @@ class CommentsPage extends StatelessWidget {
                                       size: 32,
                                     ),
                                     onTap: () async {
-                                      tokenBox.get(TOKEN, defaultValue: null) ==
+                                      tokenBox.get(tokenPrefKey,
+                                                  defaultValue: null) ==
                                               null
                                           ? showDialogUser()
                                           : _commentController.text.isNotEmpty

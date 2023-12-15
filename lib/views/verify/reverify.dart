@@ -7,17 +7,19 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
-class RevirefyPage extends StatefulWidget {
-  final String phone;
-  const RevirefyPage({
-    Key? key,
+class ReverifyPage extends StatefulWidget {
+  const ReverifyPage({
+    super.key,
     required this.phone,
-  }) : super(key: key);
+  });
+
+  final String phone;
+
   @override
-  State<RevirefyPage> createState() => _RevirefyPageState();
+  State<ReverifyPage> createState() => _ReverifyPageState();
 }
 
-class _RevirefyPageState extends State<RevirefyPage> {
+class _ReverifyPageState extends State<ReverifyPage> {
   VerifyController verifyController =
       Get.put<VerifyController>(VerifyController());
   FocusNode focusNode = FocusNode();
@@ -81,7 +83,7 @@ class _RevirefyPageState extends State<RevirefyPage> {
                       decoration: InputDecoration(
                         filled: true, //<
                         fillColor: Colors.white,
-                      hintText: 'OTP',
+                        hintText: 'OTP',
                         hintStyle: const TextStyle(color: Colors.grey),
                         border: outline,
                         enabledBorder: outline,

@@ -25,7 +25,7 @@ class RegisterController extends GetxController {
   Rx<RegisterResponse> registerResponse =
       RegisterResponse(name: '', otp: '', phone: '').obs;
   Rx<OtpFieldController> otpFieldController = OtpFieldController().obs;
-  Box tokenBox = Get.find<Box>(tag: TOKEN);
+  Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
   register() async {
     EasyLoading.show();
 

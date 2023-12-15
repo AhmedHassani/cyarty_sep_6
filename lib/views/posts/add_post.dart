@@ -13,10 +13,15 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 
-class AddPost extends StatelessWidget {
-  Box users = Get.find<Box>(tag: USER);
+class AddPost extends StatefulWidget {
+  const AddPost({super.key});
 
-  AddPost({super.key});
+  @override
+  State<AddPost> createState() => _AddPostState();
+}
+
+class _AddPostState extends State<AddPost> {
+  Box users = Get.find<Box>(tag: userPrefKey);
 
   @override
   Widget build(BuildContext context) {

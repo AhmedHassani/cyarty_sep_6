@@ -546,7 +546,7 @@ class EditProfile extends StatelessWidget {
                                                         .files.length
                                                 ? Padding(
                                                     padding: const EdgeInsets
-                                                            .symmetric(
+                                                        .symmetric(
                                                         horizontal: 6,
                                                         vertical: 4),
                                                     child: ClipRRect(
@@ -562,7 +562,7 @@ class EditProfile extends StatelessWidget {
                                                   )
                                                 : Padding(
                                                     padding: const EdgeInsets
-                                                            .symmetric(
+                                                        .symmetric(
                                                         horizontal: 6,
                                                         vertical: 4),
                                                     child: GestureDetector(
@@ -573,8 +573,7 @@ class EditProfile extends StatelessWidget {
                                                               'share Image'),
                                                           androidBorderRadius:
                                                               30,
-                                                          actions: <
-                                                              BottomSheetAction>[
+                                                          actions: <BottomSheetAction>[
                                                             BottomSheetAction(
                                                                 title:
                                                                     const Text(

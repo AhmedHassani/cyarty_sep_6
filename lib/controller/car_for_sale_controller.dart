@@ -6,7 +6,6 @@ import 'package:cyarty/repository/brand_repository.dart';
 import 'package:cyarty/repository/post_repository.dart';
 import 'package:cyarty/views/tabs/tabs.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:flutter_native_image/flutter_native_image.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -78,7 +77,7 @@ class CarForSaleController extends GetxController {
         // Create output file path
         // eg:- "Volume/VM/abcd_out.jpeg"
 
-        ImageProperties properties =
+        final properties =
             await FlutterNativeImage.getImageProperties(filePath);
         File compressedFile = await FlutterNativeImage.compressImage(
           filePath,
@@ -102,8 +101,8 @@ class CarForSaleController extends GetxController {
       for (var element in images) {
         File image = File(element.path);
         final filePath = image.absolute.path;
- 
-        ImageProperties properties =
+
+        final properties =
             await FlutterNativeImage.getImageProperties(filePath);
         File compressedFile = await FlutterNativeImage.compressImage(
           filePath,

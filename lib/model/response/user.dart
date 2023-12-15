@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-
 // "service_type": {
 //     "id": 2,
 //     "name": "Cars Rental",
@@ -17,25 +16,25 @@ class UserServiceType {
   final int id;
   final String name;
   final String description;
-  final String image_path;
+  final String imagePath;
   UserServiceType({
     required this.id,
     required this.name,
     required this.description,
-    required this.image_path,
+    required this.imagePath,
   });
 
   UserServiceType copyWith({
     int? id,
     String? name,
     String? description,
-    String? image_path,
+    String? imagePath,
   }) {
     return UserServiceType(
       id: id ?? this.id,
       name: name ?? this.name,
       description: description ?? this.description,
-      image_path: image_path ?? this.image_path,
+      imagePath: imagePath ?? this.imagePath,
     );
   }
 
@@ -44,7 +43,7 @@ class UserServiceType {
       'id': id,
       'name': name,
       'description': description,
-      'image_path': image_path,
+      'image_path': imagePath,
     };
   }
 
@@ -53,7 +52,7 @@ class UserServiceType {
       id: map['id']?.toInt() ?? 0,
       name: map['name'] ?? '',
       description: map['description'] ?? '',
-      image_path: map['image_path'] ?? '',
+      imagePath: map['image_path'] ?? '',
     );
   }
 
@@ -64,7 +63,7 @@ class UserServiceType {
 
   @override
   String toString() {
-    return 'ServiceType(id: $id, name: $name, description: $description, image_path: $image_path)';
+    return 'ServiceType(id: $id, name: $name, description: $description, image_path: $imagePath)';
   }
 
   @override
@@ -75,7 +74,7 @@ class UserServiceType {
         other.id == id &&
         other.name == name &&
         other.description == description &&
-        other.image_path == image_path;
+        other.imagePath == imagePath;
   }
 
   @override
@@ -83,7 +82,7 @@ class UserServiceType {
     return id.hashCode ^
         name.hashCode ^
         description.hashCode ^
-        image_path.hashCode;
+        imagePath.hashCode;
   }
 }
 
@@ -94,22 +93,23 @@ class User {
   String? type;
   String? phone;
   String? email;
-  String? storage_prefix;
+  String? storagePrefix;
   List? images;
   UserServiceType? serviceType;
 
   Map<String, dynamic>? service;
-  User(
-      [this.id,
-      this.token,
-      this.name,
-      this.type,
-      this.phone,
-      this.email,
-      this.storage_prefix,
-      this.images,
-      this.service,
-      this.serviceType]);
+  User([
+    this.id,
+    this.token,
+    this.name,
+    this.type,
+    this.phone,
+    this.email,
+    this.storagePrefix,
+    this.images,
+    this.service,
+    this.serviceType,
+  ]);
 
   Map<String, dynamic> toMap() {
     return {
@@ -119,7 +119,7 @@ class User {
       'type': type,
       'phone': phone,
       'email': email,
-      'storage_prefix': storage_prefix,
+      'storage_prefix': storagePrefix,
       'images': images,
       'service': service,
     };
@@ -156,7 +156,7 @@ class User {
         other.type == type &&
         other.phone == phone &&
         other.email == email &&
-        other.storage_prefix == storage_prefix &&
+        other.storagePrefix == storagePrefix &&
         other.images == images &&
         other.service == service;
   }
@@ -169,7 +169,7 @@ class User {
         type.hashCode ^
         phone.hashCode ^
         email.hashCode ^
-        storage_prefix.hashCode ^
+        storagePrefix.hashCode ^
         images.hashCode ^
         service.hashCode;
   }

@@ -32,7 +32,7 @@ class LoginController extends GetxController {
 
   RxBool isLoading = false.obs;
 
-  Box tokenBox = Get.find<Box>(tag: TOKEN);
+  Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
   InitializeController initializeController = InitializeController();
 
   RxString phone = ''.obs;
@@ -70,7 +70,7 @@ class LoginController extends GetxController {
         print(value.first['error']);
         if (value.first['error'] == "Verify your account") {
           Get.offAll(
-            () => RevirefyPage(
+            () => ReverifyPage(
               phone: phone,
             ),
           );
@@ -89,12 +89,12 @@ class LoginController extends GetxController {
       otpResetController.value.clear();
       await Network.initializeInterceptors().then((value) async {
         isLoading.value = false;
-        
-        Box users = Get.find<Box>(tag: USER);
+
+        Box users = Get.find<Box>(tag: userPrefKey);
         user.value = User.fromMap(r.data['data']);
-        tokenBox.put(TOKEN, user.value.token);
-        tokenBox.put(ID, user.value.id);
-        tokenBox.put(TYPE, user.value.type);
+        tokenBox.put(tokenPrefKey, user.value.token);
+        tokenBox.put(idPrefKey, user.value.id);
+        tokenBox.put(typePrefKey, user.value.type);
         if (User.fromMap(r.data['data']).type == "vendor") {
           users.put(
             'user',
@@ -174,7 +174,7 @@ class LoginController extends GetxController {
         print(value.first['error']);
         if (value.first['error'] == "Verify your account") {
           Get.offAll(
-            () => RevirefyPage(
+            () => ReverifyPage(
               phone: phone,
             ),
           );
@@ -189,11 +189,11 @@ class LoginController extends GetxController {
       tokenBox.delete('register');
       tokenBox.delete('password');
       await Network.initializeInterceptors().then((value) async {
-        Box users = Get.find<Box>(tag: USER);
+        Box users = Get.find<Box>(tag: userPrefKey);
         user.value = User.fromMap(r.data['data']);
-        tokenBox.put(TOKEN, user.value.token);
-        tokenBox.put(ID, user.value.id);
-        tokenBox.put(TYPE, user.value.type);
+        tokenBox.put(tokenPrefKey, user.value.token);
+        tokenBox.put(idPrefKey, user.value.id);
+        tokenBox.put(typePrefKey, user.value.type);
         if (User.fromMap(r.data['data']).type == "vendor") {
           users.put(
             'user',

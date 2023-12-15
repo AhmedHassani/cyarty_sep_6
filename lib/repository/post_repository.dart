@@ -13,7 +13,7 @@ import 'package:hive/hive.dart';
 import '../config/functions.dart';
 
 class PostRepository {
-  Box users = Get.Get.find<Box>(tag: USER);
+  Box users = Get.Get.find<Box>(tag: userPrefKey);
 
   Future<Either<Failure, Response>> fetchPosts(int offset, int limit) async {
     try {
@@ -90,10 +90,13 @@ class PostRepository {
       final response = await Network.dio.post('posts', data: formData);
       return Right(response);
     } on DioError catch (e) {
-      return Left(Failure(
-          message: e.message ?? '',
+      return Left(
+        Failure(
+          message: e.message,
           errors: {'error': e.message},
-          statusCode: ''));
+          statusCode: '',
+        ),
+      );
     }
   }
 
@@ -106,8 +109,6 @@ class PostRepository {
       String color,
       String per,
       List<File> files) async {
-    final UserResult loggedUser = users.get('user');
-
     var formData = FormData.fromMap({
       'type': "supply",
       'content': content,
@@ -131,8 +132,13 @@ class PostRepository {
       final response = await Network.dio.post('posts', data: formData);
       return Right(response);
     } on DioError catch (e) {
-      return Left(Failure(
-          message: e.message ?? '', errors: {'error': ''}, statusCode: ''));
+      return Left(
+        Failure(
+          message: e.message,
+          errors: {'error': ''},
+          statusCode: '',
+        ),
+      );
     }
   }
 
@@ -145,8 +151,6 @@ class PostRepository {
       int yearForm,
       int yearTo,
       List<File> files) async {
-    final UserResult loggedUser = users.get('user');
-
     var formData = FormData.fromMap({
       'type': "supply",
       'content': content,
@@ -171,15 +175,18 @@ class PostRepository {
       final response = await Network.dio.post('posts', data: formData);
       return Right(response);
     } on DioError catch (e) {
-      return Left(Failure(
-          message: e.message ?? '', errors: {'error': ''}, statusCode: ''));
+      return Left(
+        Failure(
+          message: e.message,
+          errors: {'error': ''},
+          statusCode: '',
+        ),
+      );
     }
   }
 
   Future<Either<Failure, Response>> postWorkshops(
       String content, List<File> files) async {
-    final UserResult loggedUser = users.get('user');
-
     var formData = FormData.fromMap({
       'type': "supply",
       'content': content,
@@ -198,15 +205,21 @@ class PostRepository {
       final response = await Network.dio.post('posts', data: formData);
       return Right(response);
     } on DioError catch (e) {
-      return Left(Failure(
-          message: e.message ?? '', errors: {'error': ''}, statusCode: ''));
+      return Left(
+        Failure(
+          message: e.message,
+          errors: {'error': ''},
+          statusCode: '',
+        ),
+      );
     }
   }
 
   Future<Either<Failure, Response>> postRoadAssistant(
-      String content, int price, List<File> files) async {
-    final UserResult loggedUser = users.get('user');
-
+    String content,
+    int price,
+    List<File> files,
+  ) async {
     var formData = FormData.fromMap({
       'type': "supply",
       'content': content,
@@ -226,8 +239,13 @@ class PostRepository {
       final response = await Network.dio.post('posts', data: formData);
       return Right(response);
     } on DioError catch (e) {
-      return Left(Failure(
-          message: e.message ?? '', errors: {'error': ''}, statusCode: ''));
+      return Left(
+        Failure(
+          message: e.message,
+          errors: {'error': ''},
+          statusCode: '',
+        ),
+      );
     }
   }
 

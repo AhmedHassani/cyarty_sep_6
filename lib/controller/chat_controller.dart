@@ -8,11 +8,9 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
 class ChatController extends GetxController {
-  final receptientId;
+  final recipientId;
 
-  ChatController(
-    {this.receptientId}
-    );
+  ChatController({this.recipientId});
 
   RxList<Message> messages = <Message>[].obs;
 
@@ -33,7 +31,7 @@ class ChatController extends GetxController {
   }
 
   Future<bool> sendMessage(String text) async {
-    final result = await chatRepository.sendTextMessage(receptientId, text);
+    final result = await chatRepository.sendTextMessage(recipientId, text);
 
     result.fold((l) {
       print(l);
@@ -53,7 +51,7 @@ class ChatController extends GetxController {
   }
 
   Future<void> fetchMessages() async {
-    final result = await chatRepository.fetchChatMessages(receptientId);
+    final result = await chatRepository.fetchChatMessages(recipientId);
 
     result.fold((l) {
       loading.value = false;
@@ -73,7 +71,7 @@ class ChatController extends GetxController {
 
   Future<bool> sendFileMessage() async {
     final result =
-        await chatRepository.sendFileMessage(receptientId, image.value);
+        await chatRepository.sendFileMessage(recipientId, image.value);
 
     result.fold((l) {
       print(l);

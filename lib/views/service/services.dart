@@ -145,7 +145,7 @@ class ServicesPage extends StatelessWidget {
                                                         child: Text(
                                                           servicesController
                                                               .services[index]
-                                                              .service_type
+                                                              .serviceType
                                                               .name,
                                                           style: TextStyle(
                                                             fontSize:

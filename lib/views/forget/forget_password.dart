@@ -6,13 +6,22 @@ import 'package:get/get.dart';
 
 import '../../controller/settings_controller.dart';
 
-class ForgetPassword extends StatelessWidget {
-  final mykey = GlobalKey<FormState>();
+class ForgetPassword extends StatefulWidget {
+  const ForgetPassword({super.key});
+
+  @override
+  State<ForgetPassword> createState() => _ForgetPasswordState();
+}
+
+class _ForgetPasswordState extends State<ForgetPassword> {
+  final myKey = GlobalKey<FormState>();
+
   FocusNode phoneNode = FocusNode();
+
   LoginController loginController = Get.find<LoginController>();
+
   SettingsController langController = Get.put(SettingsController());
 
-  ForgetPassword({super.key});
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -25,7 +34,7 @@ class ForgetPassword extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(14.0),
               child: Form(
-                key: mykey,
+                key: myKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -123,7 +132,7 @@ class ForgetPassword extends StatelessWidget {
                       child: ElevatedButton(
                         style: btnStyle,
                         onPressed: () {
-                          if (mykey.currentState!.validate()) {
+                          if (myKey.currentState!.validate()) {
                             loginController.resetPassword();
                           }
                         },

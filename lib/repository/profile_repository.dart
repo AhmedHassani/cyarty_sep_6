@@ -1,4 +1,3 @@
-
 import 'package:cyarty/core/network_manager.dart';
 import 'package:cyarty/model/request/profile_request.dart';
 import 'package:cyarty/model/response/failure.dart';
@@ -6,12 +5,6 @@ import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 
 class ProfileRepository {
-
-
-
-
-
-  
   Future<Either<Failure, Response>> fetchFields() async {
     try {
       final response = await Network.dio.get('service-types');

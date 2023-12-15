@@ -34,7 +34,7 @@ class ProfileController extends GetxController {
   RxInt activeServiceGovernante = 0.obs;
   RxInt activeServiceCity = 0.obs;
   RxInt active = 0.obs;
-  Box users = Get.find<Box>(tag: USER);
+  Box users = Get.find<Box>(tag: userPrefKey);
 
   @override
   void onInit() {
@@ -138,7 +138,7 @@ class ProfileController extends GetxController {
             service_governorate_id: activeServiceGovernante.value.toString(),
             service_city_id: activeServiceCity.value.toString(),
             service_address: addressController.value.text,
-            service_description: descriptionController.value.text ?? "",
+            service_description: descriptionController.value.text,
             service_type_id: activeServiceType.value.toString(),
             service_phone: phoneController.value.text,
             service_images: files),

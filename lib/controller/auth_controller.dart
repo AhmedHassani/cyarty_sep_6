@@ -6,28 +6,26 @@ import 'package:cyarty/views/login/login.dart';
 import 'package:cyarty/views/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 class AuthController extends GetxController {
-  Box tokenBox = Get.find<Box>(tag: TOKEN);
+  Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
 
   InitializeController initializeController = Get.find<InitializeController>();
 
   Widget getFirst() {
-    String type = tokenBox.get(TYPE, defaultValue: '') ?? '';
-    return tokenBox.get(TOKEN, defaultValue: null) == null
+    return tokenBox.get(tokenPrefKey, defaultValue: null) == null
         ? const HomePage()
         : const SplashScreen();
   }
 
   logout() {
-    tokenBox.put(TYPE, null);
-    tokenBox.put(ID, null);
-    tokenBox.put(TOKEN, null);
-    tokenBox.delete(TYPE);
-    tokenBox.delete(ID);
-    tokenBox.delete(TOKEN);
+    tokenBox.put(typePrefKey, null);
+    tokenBox.put(idPrefKey, null);
+    tokenBox.put(tokenPrefKey, null);
+    tokenBox.delete(typePrefKey);
+    tokenBox.delete(idPrefKey);
+    tokenBox.delete(tokenPrefKey);
     initializeController.user.value = LoggedUser();
     Get.offAll(() => LoginPage());
   }

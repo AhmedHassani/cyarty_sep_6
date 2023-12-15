@@ -1,45 +1,44 @@
 import 'dart:convert';
 
-
 // "room_id": 2,
 // "user_id": 8,
 // "user_name": "hiba jasim",
 // "user_image": null
 class Room {
-  final int room_id;
-  final int user_id;
-  final String user_name;
+  final int roomID;
+  final int userID;
+  final String userName;
   Room({
-    required this.room_id,
-    required this.user_id,
-    required this.user_name,
+    required this.roomID,
+    required this.userID,
+    required this.userName,
   });
 
   Room copyWith({
-    int? room_id,
-    int? user_id,
-    String? user_name,
+    int? roomID,
+    int? userID,
+    String? userName,
   }) {
     return Room(
-      room_id: room_id ?? this.room_id,
-      user_id: user_id ?? this.user_id,
-      user_name: user_name ?? this.user_name,
+      roomID: roomID ?? this.roomID,
+      userID: userID ?? this.userID,
+      userName: userName ?? this.userName,
     );
   }
 
   Map<String, dynamic> toMap() {
     return {
-      'room_id': room_id,
-      'user_id': user_id,
-      'user_name': user_name,
+      'room_id': roomID,
+      'user_id': userID,
+      'user_name': userName,
     };
   }
 
   factory Room.fromMap(Map<String, dynamic> map) {
     return Room(
-      room_id: map['room_id']?.toInt() ?? 0,
-      user_id: map['user_id']?.toInt() ?? 0,
-      user_name: map['user_name'] ?? '',
+      roomID: map['room_id']?.toInt() ?? 0,
+      userID: map['user_id']?.toInt() ?? 0,
+      userName: map['user_name'] ?? '',
     );
   }
 
@@ -49,18 +48,18 @@ class Room {
 
   @override
   String toString() =>
-      'Room(room_id: $room_id, user_id: $user_id, user_name: $user_name)';
+      'Room(room_id: $roomID, user_id: $userID, user_name: $userName)';
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
 
     return other is Room &&
-        other.room_id == room_id &&
-        other.user_id == user_id &&
-        other.user_name == user_name;
+        other.roomID == roomID &&
+        other.userID == userID &&
+        other.userName == userName;
   }
 
   @override
-  int get hashCode => room_id.hashCode ^ user_id.hashCode ^ user_name.hashCode;
+  int get hashCode => roomID.hashCode ^ userID.hashCode ^ userName.hashCode;
 }

@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 
 class InitializeController extends GetxController {
-  Box tokenBox = Get.find<Box>(tag: TOKEN);
+  Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
   Rx<LoggedUser> user = LoggedUser().obs;
   @override
   void onInit() {
@@ -15,8 +15,8 @@ class InitializeController extends GetxController {
   }
 
   fetchUserProfile() async {
-    int id = tokenBox.get(ID, defaultValue: 0) ?? 0;
-    String token = tokenBox.get(TOKEN, defaultValue: '') ?? '';
+    int id = tokenBox.get(idPrefKey, defaultValue: 0) ?? 0;
+    String token = tokenBox.get(tokenPrefKey, defaultValue: '') ?? '';
     if (token != '') {
       if (id != 0) {
         final result = await profileRepository.fetchUser(id);
@@ -26,7 +26,6 @@ class InitializeController extends GetxController {
         }, (r) {
           print(r);
           user.value = LoggedUser.fromMap(r.data['data']);
-          
         });
       }
     }
@@ -37,7 +36,7 @@ class InitializeController extends GetxController {
   }
 
   fetchUserProfileById(int id) async {
-    String token = tokenBox.get(TOKEN, defaultValue: '') ?? '';
+    String token = tokenBox.get(tokenPrefKey, defaultValue: '') ?? '';
     if (token != '') {
       if (id != 0) {
         final result = await profileRepository.fetchUser(id);

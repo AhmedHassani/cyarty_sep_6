@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 
 class PostSearchComponent extends StatelessWidget {
   const PostSearchComponent({
-    Key? key,
+    super.key,
     required this.size,
     required GlobalKey<State<StatefulWidget>> formKey,
     required TextEditingController searchEditingController,
@@ -13,8 +13,7 @@ class PostSearchComponent extends StatelessWidget {
     required this.postsController,
   })  : _formKey = formKey,
         _searchEditingController = searchEditingController,
-        _border = border,
-        super(key: key);
+        _border = border;
 
   final Size size;
   final GlobalKey<State<StatefulWidget>> _formKey;
@@ -96,7 +95,7 @@ class PostSearchComponent extends StatelessWidget {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12)),
                 child: Icon(
-                  FontAwesomeIcons.search,
+                  FontAwesomeIcons.magnifyingGlass,
                   size: size.height * 0.02,
                 ),
               ),

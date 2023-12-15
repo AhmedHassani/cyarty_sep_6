@@ -22,11 +22,10 @@ class CustomDrawer extends StatelessWidget {
 
   InitializeController initializeController = Get.find<InitializeController>();
   AuthController authController = Get.find<AuthController>();
-  Box users = Get.find<Box>(tag: USER);
+  Box users = Get.find<Box>(tag: userPrefKey);
 
-  SettingsController langController =
-  Get.put(SettingsController());
-  final Box tokenBox = Get.find<Box>(tag: TOKEN);
+  SettingsController langController = Get.put(SettingsController());
+  final Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
 
   fetchUser() async {}
 
@@ -73,7 +72,7 @@ class CustomDrawer extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        tokenBox.get(TOKEN, defaultValue: null) == null
+                        tokenBox.get(tokenPrefKey, defaultValue: null) == null
                             ? const Text('')
                             : Text(
                                 userResult!.name.toUpperCase(),
@@ -83,7 +82,7 @@ class CustomDrawer extends StatelessWidget {
                                 ),
                               ),
                         const Gap(3),
-                        tokenBox.get(TOKEN, defaultValue: null) == null
+                        tokenBox.get(tokenPrefKey, defaultValue: null) == null
                             ? Text(
                                 'Guest'.tr,
                                 // userResult.name.toUpperCase(),
@@ -93,23 +92,24 @@ class CustomDrawer extends StatelessWidget {
                                 ),
                               )
                             :
-                        // ignore: unrelated_type_equality_checks
-                        langController.active_lang == 'ar' ? Text(
-                          '${userResult!.phone}+'.substring(1),
-                          style: TextStyle(
-
-                            fontSize: size.height * 0.012,
-                            color: Colors.white,
-                          ),
-                        ) : Text(
-                                userResult!.phone,
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: size.height * 0.012,
-                                ),
-                              ),
+                            // ignore: unrelated_type_equality_checks
+                            langController.active_lang == 'ar'
+                                ? Text(
+                                    '${userResult!.phone}+'.substring(1),
+                                    style: TextStyle(
+                                      fontSize: size.height * 0.012,
+                                      color: Colors.white,
+                                    ),
+                                  )
+                                : Text(
+                                    userResult!.phone,
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: size.height * 0.012,
+                                    ),
+                                  ),
                         const Gap(3),
-                        tokenBox.get(TOKEN, defaultValue: null) == null
+                        tokenBox.get(tokenPrefKey, defaultValue: null) == null
                             ? const Text('')
                             : Text(
                                 '@${userResult!.type}',
@@ -198,9 +198,9 @@ class CustomDrawer extends StatelessWidget {
             active != "Profile"
                 ? ListTile(
                     onTap: () {
-                      tokenBox.get(TOKEN, defaultValue: null) == null
+                      tokenBox.get(tokenPrefKey, defaultValue: null) == null
                           ? showDialogUser()
-                          : Get.offAll(() =>  EditProfile());
+                          : Get.offAll(() => EditProfile());
                     },
                     title: Text(
                       'Profile'.tr,
@@ -212,7 +212,7 @@ class CustomDrawer extends StatelessWidget {
                   )
                 : GestureDetector(
                     onTap: () {
-                      Get.offAll(() =>  EditProfile());
+                      Get.offAll(() => EditProfile());
                       // EditProfile
                     },
                     child: Container(
@@ -315,11 +315,10 @@ class CustomDrawer extends StatelessWidget {
                   borderRadius: BorderRadius.circular(25),
                 ),
                 child: Center(
-                  child: tokenBox.get(TOKEN, defaultValue: null) == null
+                  child: tokenBox.get(tokenPrefKey, defaultValue: null) == null
                       ? Text(
                           'SIGN IN'.tr,
                           style: TextStyle(
-                            
                             color: const Color(0xff004ABC),
                             fontSize: size.height * 0.016,
                           ),

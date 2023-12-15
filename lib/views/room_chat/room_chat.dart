@@ -60,7 +60,7 @@ class RoomChatScreen extends StatelessWidget {
                                     10,
                                   ),
                                   Text(
-                                    room.user_name,
+                                    room.userName,
                                     style: const TextStyle(
                                       fontSize: 12,
                                       color: Colors.white,
@@ -93,7 +93,8 @@ class RoomChatScreen extends StatelessWidget {
                             physics: const NeverScrollableScrollPhysics(),
                             itemCount: roomChatController.messages.length,
                             itemBuilder: (BuildContext context, index) {
-                              Future.delayed(const Duration(milliseconds: 500), () {
+                              Future.delayed(const Duration(milliseconds: 500),
+                                  () {
                                 Scrollable.ensureVisible(context,
                                     alignment: 1,
                                     duration:
@@ -115,7 +116,7 @@ class RoomChatScreen extends StatelessWidget {
                               //       '${room.user_from_id} ${message.user_from_id}'),
                               // );
 
-                              return room.user_id == message.user_from_id
+                              return room.userID == message.user_from_id
                                   ? Row(
                                       mainAxisAlignment:
                                           MainAxisAlignment.start,

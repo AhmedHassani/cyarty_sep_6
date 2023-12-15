@@ -46,7 +46,7 @@ class RoomController extends GetxController {
     } else {
       rooms.value = rooms
           .where(
-              (p0) => p0.user_name.toLowerCase().contains(query.toLowerCase()))
+              (p0) => p0.userName.toLowerCase().contains(query.toLowerCase()))
           .toList();
     }
   }

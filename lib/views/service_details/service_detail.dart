@@ -89,7 +89,7 @@ class ServiceDetail extends StatelessWidget {
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          service.service_type.name,
+                          service.serviceType.name,
                           style: TextStyle(
                             fontSize: size.height * 0.012,
                             color: const Color(0xff004ABC),

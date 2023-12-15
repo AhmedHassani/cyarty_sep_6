@@ -26,7 +26,7 @@ class EditProfileController extends GetxController {
   InitializeController initializeController = Get.find<InitializeController>();
   FocusNode fullNameNode = FocusNode();
 
-  Box users = Get.find<Box>(tag: USER);
+  Box users = Get.find<Box>(tag: userPrefKey);
 
   Rx<Profile.Profile> profile = Profile.Profile().obs;
 

@@ -3,9 +3,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/controller/posts_controller.dart';
 import 'package:cyarty/model/response/post.dart';
-import 'package:cyarty/views/chat/chat.dart';
 import 'package:cyarty/views/comment/comments.dart';
-import 'package:cyarty/views/comment/post_comment.dart';
 import 'package:cyarty/views/posts/component/post_detail.dart';
 import 'package:cyarty/views/posts/component/post_header.dart';
 import 'package:flutter/material.dart';
@@ -31,7 +29,7 @@ class PostCard extends StatelessWidget {
   CarouselController carouselController = CarouselController();
 
   //final UserResult userResult;
-  final Box tokenBox = Get.find<Box>(tag: TOKEN);
+  final Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
 
   @override
   Widget build(BuildContext context) {
@@ -222,7 +220,7 @@ class PostCard extends StatelessWidget {
                                         onTap: () {
                                           print(post.user!.phone);
 
-                                          tokenBox.get(TOKEN,
+                                          tokenBox.get(tokenPrefKey,
                                                       defaultValue: null) ==
                                                   null
                                               ? showDialogUser()

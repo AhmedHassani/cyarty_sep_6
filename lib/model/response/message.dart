@@ -30,8 +30,8 @@ class Message {
   final String? media_path;
   final String? created_at;
   final String? updated_at;
-  final Map<String,dynamic>? from;
-  final Map<String,dynamic>? to;
+  final Map<String, dynamic>? from;
+  final Map<String, dynamic>? to;
 
   Message(
     this.id,
@@ -57,8 +57,8 @@ class Message {
     String? media_path,
     String? created_at,
     String? updated_at,
-    Map<String,dynamic>? from,
-    Map<String,dynamic>? to,
+    Map<String, dynamic>? from,
+    Map<String, dynamic>? to,
   }) {
     return Message(
       id ?? this.id,
@@ -102,14 +102,15 @@ class Message {
       map['media_path'],
       map['created_at'],
       map['updated_at'],
-      Map<String,dynamic>.from(map['from']),
-      Map<String,dynamic>.from(map['to']),
+      Map<String, dynamic>.from(map['from']),
+      Map<String, dynamic>.from(map['to']),
     );
   }
 
   String toJson() => json.encode(toMap());
 
-  factory Message.fromJson(String source) => Message.fromMap(json.decode(source));
+  factory Message.fromJson(String source) =>
+      Message.fromMap(json.decode(source));
 
   @override
   String toString() {
@@ -119,33 +120,33 @@ class Message {
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-  
+
     return other is Message &&
-      other.id == id &&
-      other.user_from_id == user_from_id &&
-      other.user_to_id == user_to_id &&
-      other.room_id == room_id &&
-      other.content_type == content_type &&
-      other.message == message &&
-      other.media_path == media_path &&
-      other.created_at == created_at &&
-      other.updated_at == updated_at &&
-      mapEquals(other.from, from) &&
-      mapEquals(other.to, to);
+        other.id == id &&
+        other.user_from_id == user_from_id &&
+        other.user_to_id == user_to_id &&
+        other.room_id == room_id &&
+        other.content_type == content_type &&
+        other.message == message &&
+        other.media_path == media_path &&
+        other.created_at == created_at &&
+        other.updated_at == updated_at &&
+        mapEquals(other.from, from) &&
+        mapEquals(other.to, to);
   }
 
   @override
   int get hashCode {
     return id.hashCode ^
-      user_from_id.hashCode ^
-      user_to_id.hashCode ^
-      room_id.hashCode ^
-      content_type.hashCode ^
-      message.hashCode ^
-      media_path.hashCode ^
-      created_at.hashCode ^
-      updated_at.hashCode ^
-      from.hashCode ^
-      to.hashCode;
+        user_from_id.hashCode ^
+        user_to_id.hashCode ^
+        room_id.hashCode ^
+        content_type.hashCode ^
+        message.hashCode ^
+        media_path.hashCode ^
+        created_at.hashCode ^
+        updated_at.hashCode ^
+        from.hashCode ^
+        to.hashCode;
   }
 }

@@ -11,10 +11,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:path_provider/path_provider.dart';
 
 class InitApp {
-  static init_db() async {
+  static initDB() async {
     WidgetsFlutterBinding.ensureInitialized();
 
     await Firebase.initializeApp();
@@ -54,12 +53,12 @@ class InitApp {
     });
 
     Hive.registerAdapter(UserResultAdapter());
-    final Box settingsBox = await Hive.openBox(SETTINGS);
-    final Box tokenBox = await Hive.openBox(TOKEN);
-    final Box userBox = await Hive.openBox(USER);
-    Get.put<Box>(settingsBox, tag: SETTINGS);
-    Get.put<Box>(tokenBox, tag: TOKEN);
-    Get.put<Box>(userBox, tag: USER);
+    final Box settingsBox = await Hive.openBox(settingsPrefKey);
+    final Box tokenBox = await Hive.openBox(tokenPrefKey);
+    final Box userBox = await Hive.openBox(userPrefKey);
+    Get.put<Box>(settingsBox, tag: settingsPrefKey);
+    Get.put<Box>(tokenBox, tag: tokenPrefKey);
+    Get.put<Box>(userBox, tag: userPrefKey);
     await Hive.openBox('persons');
 
     Network.initializeInterceptors();

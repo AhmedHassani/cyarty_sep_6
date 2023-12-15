@@ -9,16 +9,23 @@ import 'package:iconsax/iconsax.dart';
 
 import '../../controller/settings_controller.dart';
 
-class LoginPage extends StatelessWidget {
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
+
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
   final formKey = GlobalKey<FormState>();
 
   FocusNode phoneNode = FocusNode();
+
   FocusNode passNode = FocusNode();
+
   LoginController controller = Get.put<LoginController>(LoginController());
 
   SettingsController langController = Get.put(SettingsController());
-
-  LoginPage({super.key});
 
   @override
   Widget build(BuildContext context) {

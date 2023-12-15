@@ -56,7 +56,7 @@ class NewsPage extends StatelessWidget {
                                       Get.offAll(
                                         () => CommentsPage(
                                           id: newsController
-                                              .news[index].post_id!,
+                                              .news[index].postId!,
                                         ),
                                       );
                                     } else {
@@ -101,7 +101,7 @@ class NewsPage extends StatelessWidget {
                                                       DateTime.parse(
                                                           newsController
                                                               .news[index]
-                                                              .created_at!)),
+                                                              .createdAt!)),
                                                   style: const TextStyle(
                                                     fontSize: 12,
                                                     color: Colors.grey,

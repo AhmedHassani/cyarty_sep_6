@@ -1,14 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:carousel_slider/carousel_slider.dart';
-import 'package:cyarty/controller/posts_controller.dart';
+import 'package:cyarty/config/constant.dart';
+import 'package:cyarty/model/response/post.dart';
 import 'package:cyarty/views/chat/chat.dart';
 import 'package:cyarty/views/comment/comments.dart';
 import 'package:cyarty/views/widgets/custom_drawer.dart';
 import 'package:cyarty/views/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
-
-import 'package:cyarty/config/constant.dart';
-import 'package:cyarty/model/response/post.dart';
 import 'package:flutter_swiper_plus/flutter_swiper_plus.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
@@ -19,20 +16,25 @@ import 'package:iconsax/iconsax.dart';
 import '../../config/functions.dart';
 import '../../controller/settings_controller.dart';
 
-class PostComment extends StatelessWidget {
-  TextEditingController commentController = TextEditingController();
-  Post post;
-  PostComment({
-    Key? key,
+class PostComment extends StatefulWidget {
+  const PostComment({
+    super.key,
     required this.post,
-  }) : super(key: key);
+  });
+
+  final Post post;
+
+  @override
+  State<PostComment> createState() => _PostCommentState();
+}
+
+class _PostCommentState extends State<PostComment> {
+  TextEditingController commentController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
-    final Box tokenBox = Get.find<Box>(tag: TOKEN);
-    PostsController postsController =
-        Get.put<PostsController>(PostsController());
-    SettingsController langController = Get.put(SettingsController());
+    final Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
+    final langController = Get.put(SettingsController());
 
     final size = MediaQuery.of(context).size;
     return Scaffold(
@@ -71,9 +73,9 @@ class PostComment extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Visibility(
-                                visible: post.user!.userType != "vendor",
+                                visible: widget.post.user!.userType != "vendor",
                                 child: Text(
-                                  post.user!.name!.toUpperCase(),
+                                  widget.post.user!.name!.toUpperCase(),
                                   style: TextStyle(
                                     fontSize: size.height * 0.015,
                                     color: Colors.grey,
@@ -81,11 +83,12 @@ class PostComment extends StatelessWidget {
                                 ),
                               ),
                               Visibility(
-                                visible: post.user!.userType == "vendor",
+                                visible: widget.post.user!.userType == "vendor",
                                 child: Text(
-                                  post.service == null
-                                      ? post.user!.name!
-                                      : post.service!.name!.toUpperCase(),
+                                  widget.post.service == null
+                                      ? widget.post.user!.name!
+                                      : widget.post.service!.name!
+                                          .toUpperCase(),
                                   style: TextStyle(
                                     fontSize: size.height * 0.015,
                                     color: Colors.grey,
@@ -93,7 +96,7 @@ class PostComment extends StatelessWidget {
                                 ),
                               ),
                               Text(
-                                post.postedAgo!,
+                                widget.post.postedAgo!,
                                 style: TextStyle(
                                   fontSize: size.height * 0.01,
                                   color: Colors.grey.withOpacity(0.8),
@@ -120,17 +123,18 @@ class PostComment extends StatelessWidget {
                               children: [
                                 Container(
                                   color: Colors.black,
-                                  child: post.images!.length == 1
+                                  child: widget.post.images!.length == 1
                                       ? CachedNetworkImage(
                                           imageUrl: getImage(
-                                            post.images!.first.imagePath!,
+                                            widget
+                                                .post.images!.first.imagePath!,
                                           ),
                                           fit: BoxFit.fill,
                                         )
                                       : Swiper(
                                           layout: SwiperLayout.DEFAULT,
                                           itemWidth: context.width,
-                                          itemCount: post.images!.length,
+                                          itemCount: widget.post.images!.length,
                                           physics:
                                               const BouncingScrollPhysics(),
                                           itemBuilder:
@@ -141,7 +145,7 @@ class PostComment extends StatelessWidget {
                                                   image:
                                                       CachedNetworkImageProvider(
                                                     getImage(
-                                                      post.images![a]
+                                                      widget.post.images![a]
                                                           .imagePath!,
                                                     ),
                                                   ),
@@ -173,7 +177,8 @@ class PostComment extends StatelessWidget {
                                               builder: SwiperPagination.rect),
                                           index: 2,
                                           control: SwiperControl(
-                                            key: Key(post.id!.toString()),
+                                            key:
+                                                Key(widget.post.id!.toString()),
                                           ),
                                         ),
                                 ),
@@ -183,7 +188,7 @@ class PostComment extends StatelessWidget {
                                     alignment: Alignment.topRight,
                                     child: Container(
                                       height: size.height * 0.03,
-                                      width: (post.price?.length ?? 0) *
+                                      width: (widget.post.price?.length ?? 0) *
                                           size.width *
                                           0.024,
                                       padding: const EdgeInsets.all(7),
@@ -197,7 +202,7 @@ class PostComment extends StatelessWidget {
                                       child: Text(
                                         '${oCcy.format(
                                           double.parse(
-                                            post.price ?? '0',
+                                            widget.post.price ?? '0',
                                           ),
                                         )} \$',
                                         style: TextStyle(
@@ -228,7 +233,7 @@ class PostComment extends StatelessWidget {
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          post.serviceType!.name ?? '',
+                          widget.post.serviceType!.name ?? '',
                           style: TextStyle(
                             fontSize: size.height * 0.012,
                             color: const Color(0xff004ABC),
@@ -236,7 +241,7 @@ class PostComment extends StatelessWidget {
                         ),
                       ),
                       Visibility(
-                        visible: post.service?.name != null,
+                        visible: widget.post.service?.name != null,
                         child: Container(
                           width: size.width * 0.3,
                           padding: const EdgeInsets.all(8),
@@ -246,7 +251,7 @@ class PostComment extends StatelessWidget {
                           ),
                           alignment: Alignment.center,
                           child: Text(
-                            post.service?.name ?? '',
+                            widget.post.service?.name ?? '',
                             style: TextStyle(
                               fontSize: size.height * 0.012,
                               color: const Color(0xff004ABC),
@@ -255,7 +260,7 @@ class PostComment extends StatelessWidget {
                         ),
                       ),
                       Visibility(
-                        visible: post.service?.address != null,
+                        visible: widget.post.service?.address != null,
                         child: Container(
                           width: size.width * 0.3,
                           padding: const EdgeInsets.all(8),
@@ -265,7 +270,7 @@ class PostComment extends StatelessWidget {
                           ),
                           alignment: Alignment.center,
                           child: Text(
-                            post.service?.address ?? '',
+                            widget.post.service?.address ?? '',
                             style: TextStyle(
                               fontSize: size.height * 0.012,
                               color: const Color(0xff004ABC),
@@ -284,14 +289,14 @@ class PostComment extends StatelessWidget {
                         // ignore: unrelated_type_equality_checks
                         child: langController.active_lang == 'ar'
                             ? Text(
-                                '${post.user?.phone} +'.substring(1) ?? '',
+                                '${widget.post.user?.phone} +'.substring(1),
                                 style: TextStyle(
                                   fontSize: size.height * 0.012,
                                   color: const Color(0xff004ABC),
                                 ),
                               )
                             : Text(
-                                post.user?.phone ?? '',
+                                widget.post.user?.phone ?? '',
                                 style: TextStyle(
                                   fontSize: size.height * 0.012,
                                   color: const Color(0xff004ABC),
@@ -302,7 +307,7 @@ class PostComment extends StatelessWidget {
                   ),
                   const Gap(10),
                   Text(
-                    post.content!,
+                    widget.post.content!,
                     maxLines: 6,
                     textAlign: TextAlign.justify,
                     style: TextStyle(
@@ -330,7 +335,7 @@ class PostComment extends StatelessWidget {
                 ),
                 child: GestureDetector(
                   onTap: () {
-                    Get.offAll(CommentsPage(id: post.id!));
+                    Get.offAll(CommentsPage(id: widget.post.id!));
                   },
                   child: Row(
                     children: [
@@ -344,7 +349,7 @@ class PostComment extends StatelessWidget {
                           child: TextField(
                             controller: commentController,
                             onTap: () {
-                              Get.offAll(CommentsPage(id: post.id!));
+                              Get.offAll(CommentsPage(id: widget.post.id!));
                             },
                             decoration: InputDecoration(
                                 hintText: "Leave a comment".tr,
@@ -394,9 +399,9 @@ class PostComment extends StatelessWidget {
                   size: size.height * 0.02,
                 ),
                 onTap: () {
-                  tokenBox.get(TOKEN, defaultValue: null) == null
+                  tokenBox.get(tokenPrefKey, defaultValue: null) == null
                       ? showDialogUser()
-                      : callNumber(post.user!.phone!);
+                      : callNumber(widget.post.user!.phone!);
                 },
               ),
             ),
@@ -412,12 +417,12 @@ class PostComment extends StatelessWidget {
                   size: size.height * 0.02,
                 ),
                 onTap: () {
-                  tokenBox.get(TOKEN, defaultValue: null) == null
+                  tokenBox.get(tokenPrefKey, defaultValue: null) == null
                       ? showDialogUser()
                       : Get.to(
                           () => ChatScreen(
-                              recipientId: post.userId!,
-                              name: post.user!.name!),
+                              recipientId: widget.post.userId!,
+                              name: widget.post.user!.name!),
                         );
                 },
               ),

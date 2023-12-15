@@ -223,10 +223,11 @@ class MyPosts extends StatelessWidget {
                                                             alignment: Alignment
                                                                 .center,
                                                             child: Padding(
-                                                              padding: const EdgeInsets
+                                                              padding:
+                                                                  const EdgeInsets
                                                                       .symmetric(
-                                                                  horizontal:
-                                                                      6),
+                                                                      horizontal:
+                                                                          6),
                                                               child: Row(
                                                                 mainAxisAlignment:
                                                                     MainAxisAlignment

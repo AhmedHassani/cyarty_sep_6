@@ -4,7 +4,6 @@ import 'package:cyarty/config/functions.dart';
 import 'package:cyarty/repository/post_repository.dart';
 import 'package:cyarty/views/tabs/tabs.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:flutter_native_image/flutter_native_image.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -24,7 +23,7 @@ class RoadAssistantController extends GetxController {
     }
   }
 
- Future uploadImages2() async {
+  Future uploadImages2() async {
     try {
       XFile? element =
           await ImagePicker().pickImage(source: ImageSource.camera);
@@ -85,6 +84,7 @@ class RoadAssistantController extends GetxController {
     }
     return files;
   }
+
   postData(String content, int price) async {
     sending.value = true;
     if (files.isEmpty) {

@@ -13,20 +13,32 @@ import 'package:intl/intl.dart';
 
 import '../../config/functions.dart';
 
-class ChatScreen extends StatelessWidget {
+class ChatScreen extends StatefulWidget {
+  const ChatScreen({
+    super.key,
+    required this.recipientId,
+    required this.name,
+  });
+
   final int recipientId;
   final String name;
 
-  ChatScreen({super.key, required this.recipientId, required this.name});
+  @override
+  State<ChatScreen> createState() => _ChatScreenState();
+}
 
+class _ChatScreenState extends State<ChatScreen> {
   TextEditingController messageTextEditingController = TextEditingController();
+
   final f = DateFormat('yyyy-MM-dd hh:mm a');
-  Box tokenBox = Get.find<Box>(tag: TOKEN);
+
+  Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
 
   @override
   Widget build(BuildContext context) {
-    ChatController chatController =
-        Get.put<ChatController>(ChatController(receptientId: recipientId));
+    final chatController = Get.put<ChatController>(
+      ChatController(recipientId: widget.recipientId),
+    );
     final size = MediaQuery.of(context).size;
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
@@ -65,7 +77,7 @@ class ChatScreen extends StatelessWidget {
                                     10,
                                   ),
                                   Text(
-                                    name,
+                                    widget.name,
                                     style: TextStyle(
                                       fontSize: size.height * 0.015,
                                       color: Colors.white,
@@ -120,7 +132,7 @@ class ChatScreen extends StatelessWidget {
                               //       '${room.user_from_id} ${message.user_from_id}'),
                               // );
 
-                              return recipientId == message.user_from_id
+                              return widget.recipientId == message.user_from_id
                                   ? Row(
                                       mainAxisAlignment:
                                           MainAxisAlignment.start,
@@ -366,7 +378,8 @@ class ChatScreen extends StatelessWidget {
               Expanded(
                 child: GestureDetector(
                   onTap: () {
-                    if (tokenBox.get(TOKEN, defaultValue: null) == null) {
+                    if (tokenBox.get(tokenPrefKey, defaultValue: null) ==
+                        null) {
                       showDialogUser();
                     } else {
                       showAdaptiveActionSheet(
@@ -431,7 +444,8 @@ class ChatScreen extends StatelessWidget {
               Expanded(
                 child: GestureDetector(
                   onTap: () async {
-                    if (tokenBox.get(TOKEN, defaultValue: null) == null) {
+                    if (tokenBox.get(tokenPrefKey, defaultValue: null) ==
+                        null) {
                       showDialogUser();
                     } else {
                       if (messageTextEditingController.text.isNotEmpty) {

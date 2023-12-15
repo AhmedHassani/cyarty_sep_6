@@ -8,11 +8,12 @@ import 'package:get/get.dart';
 
 class PostUserHeader extends StatelessWidget {
   const PostUserHeader({
-    Key? key,
+    super.key,
     required this.myPost,
     required this.size,
     required this.post,
-  }) : super(key: key);
+  });
+
   final bool myPost;
   final Size size;
   final Post post;
@@ -117,7 +118,8 @@ class PostUserHeader extends StatelessWidget {
                   child: Text(
                     post.serviceType!.name!,
                     style: TextStyle(
-                        fontSize: size.height * 0.01, color: const Color(0xff252B32)),
+                        fontSize: size.height * 0.01,
+                        color: const Color(0xff252B32)),
                   ),
                 ),
               ],

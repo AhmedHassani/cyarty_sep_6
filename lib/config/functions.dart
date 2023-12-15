@@ -107,8 +107,6 @@ showDialogUser() {
   );
 }
 
-
-
 bool validateImage(File image) {
   final bytes = image.readAsBytesSync().lengthInBytes;
   final kb = bytes / 1024;

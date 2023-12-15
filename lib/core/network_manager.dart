@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/config/functions.dart';
 import 'package:dio/dio.dart';
@@ -18,11 +16,11 @@ class Network {
     dio.interceptors.add(alice.getDioInterceptor());
     dio.interceptors.add(InterceptorsWrapper(
       onRequest: (request, handler) async {
-        Box tokenBox = Get.find<Box>(tag: TOKEN);
-        Box settingBox = Get.find<Box>(tag: SETTINGS);
+        Box tokenBox = Get.find<Box>(tag: tokenPrefKey);
+        Box settingBox = Get.find<Box>(tag: settingsPrefKey);
 
         // var token = await GetStorage().read('login_token');
-        var token = tokenBox.get(TOKEN) ?? '';
+        var token = tokenBox.get(tokenPrefKey) ?? '';
 
         if (token != '') {
           request.headers['Authorization'] = 'Bearer $token';

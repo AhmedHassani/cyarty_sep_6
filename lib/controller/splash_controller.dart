@@ -9,7 +9,7 @@ import 'package:cyarty/model/response/profile.dart' as Profile;
 import 'package:hive_flutter/hive_flutter.dart';
 
 class SplashController extends GetxController {
-  Box users = Get.find<Box>(tag: USER);
+  Box users = Get.find<Box>(tag: userPrefKey);
 
   Rx<Profile.Profile> profile = Profile.Profile().obs;
   RxBool loading = true.obs;

@@ -2,9 +2,7 @@ import 'package:cyarty/config/constant.dart';
 import 'package:cyarty/model/response/post.dart';
 import 'package:cyarty/repository/post_repository.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:unique_identifier/unique_identifier.dart';
 
 class PostsController extends GetxController {
   RxList<Post> posts = <Post>[].obs;

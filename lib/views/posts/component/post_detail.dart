@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 
 class PostDetail extends StatelessWidget {
   const PostDetail({
-    Key? key,
+    super.key,
     required this.post,
     required this.size,
-  }) : super(key: key);
+  });
 
   final Post post;
   final Size size;

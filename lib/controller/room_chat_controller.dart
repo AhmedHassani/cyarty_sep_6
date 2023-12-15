@@ -33,7 +33,7 @@ class RoomChatController extends GetxController {
   }
 
   Future<bool> sendMessage(String text) async {
-    final result = await chatRepository.sendTextMessage(room.user_id, text);
+    final result = await chatRepository.sendTextMessage(room.userID, text);
 
     result.fold((l) {
       print(l);
@@ -50,7 +50,7 @@ class RoomChatController extends GetxController {
   }
 
   Future<void> fetchMessages() async {
-    final result = await chatRepository.fetchChatMessages(room.user_id);
+    final result = await chatRepository.fetchChatMessages(room.userID);
 
     result.fold((l) {
       loading.value = false;
@@ -70,7 +70,7 @@ class RoomChatController extends GetxController {
 
   Future<bool> sendFileMessage() async {
     final result =
-        await chatRepository.sendFileMessage(room.user_id, image.value);
+        await chatRepository.sendFileMessage(room.userID, image.value);
 
     result.fold((l) {
       print(l);

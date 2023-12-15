@@ -13,9 +13,9 @@ class Services {
   String? address;
   String phone;
   String? description;
-  ServiceType service_type;
+  ServiceType serviceType;
   List<Image> images;
-  GovernateModel governorate;
+  GovernorateModel governorate;
   CityModel city;
   Services({
     required this.id,
@@ -23,14 +23,11 @@ class Services {
     this.address,
     required this.phone,
     this.description,
-    required this.service_type,
+    required this.serviceType,
     required this.images,
     required this.governorate,
     required this.city,
   });
-
-
-
 
   factory Services.fromMap(Map<String, dynamic> map) {
     return Services(
@@ -39,20 +36,19 @@ class Services {
       address: map['address'],
       phone: map['phone'] ?? '',
       description: map['description'],
-      service_type: ServiceType.fromMap(map['service_type']),
+      serviceType: ServiceType.fromMap(map['service_type']),
       images: List<Image>.from(map['images']?.map((x) => Image.fromMap(x))),
-      governorate: GovernateModel.fromMap(map['governorate']),
+      governorate: GovernorateModel.fromMap(map['governorate']),
       city: CityModel.fromMap(map['city']),
     );
   }
-
 
   factory Services.fromJson(String source) =>
       Services.fromMap(json.decode(source));
 
   @override
   String toString() {
-    return 'Services(id: $id, address: $address, phone: $phone, description: $description, service_type: $service_type, images: $images, governorate: $governorate, city: $city)';
+    return 'Services(id: $id, address: $address, phone: $phone, description: $description, service_type: $serviceType, images: $images, governorate: $governorate, city: $city)';
   }
 
   @override
@@ -64,7 +60,7 @@ class Services {
         other.address == address &&
         other.phone == phone &&
         other.description == description &&
-        other.service_type == service_type &&
+        other.serviceType == serviceType &&
         listEquals(other.images, images) &&
         other.governorate == governorate &&
         other.city == city;
@@ -76,7 +72,7 @@ class Services {
         address.hashCode ^
         phone.hashCode ^
         description.hashCode ^
-        service_type.hashCode ^
+        serviceType.hashCode ^
         images.hashCode ^
         governorate.hashCode ^
         city.hashCode;

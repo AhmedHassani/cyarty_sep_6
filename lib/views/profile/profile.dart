@@ -23,7 +23,7 @@ class ProfilePage extends StatelessWidget {
   FocusNode addressNode = FocusNode();
   FocusNode descriptionNode = FocusNode();
 
-  Box users = Get.find<Box>(tag: USER);
+  Box users = Get.find<Box>(tag: userPrefKey);
 
   ProfilePage({super.key});
 
@@ -391,7 +391,7 @@ class ProfilePage extends StatelessWidget {
                                                           .files.length
                                                   ? Padding(
                                                       padding: const EdgeInsets
-                                                              .symmetric(
+                                                          .symmetric(
                                                           horizontal: 6,
                                                           vertical: 4),
                                                       child: ClipRRect(
@@ -407,7 +407,7 @@ class ProfilePage extends StatelessWidget {
                                                     )
                                                   : Padding(
                                                       padding: const EdgeInsets
-                                                              .symmetric(
+                                                          .symmetric(
                                                           horizontal: 6,
                                                           vertical: 4),
                                                       child: GestureDetector(
@@ -418,8 +418,7 @@ class ProfilePage extends StatelessWidget {
                                                                 'share Image'),
                                                             androidBorderRadius:
                                                                 30,
-                                                            actions: <
-                                                                BottomSheetAction>[
+                                                            actions: <BottomSheetAction>[
                                                               BottomSheetAction(
                                                                   title:
                                                                       const Text(

@@ -4,23 +4,23 @@ class NewsItem {
   int? id;
   String? title;
   String? content;
-  String? created_at;
-  int? from_user_id;
-  int? to_user_id;
+  String? createdAt;
+  int? fromUserId;
+  int? toUserId;
   String? type;
-  int? post_id;
-  int? room_id;
+  int? postId;
+  int? roomID;
   Sender? sender;
   NewsItem({
     this.id,
     this.title,
     this.content,
-    this.created_at,
-    this.from_user_id,
-    this.to_user_id,
+    this.createdAt,
+    this.fromUserId,
+    this.toUserId,
     this.type,
-    this.post_id,
-    this.room_id,
+    this.postId,
+    this.roomID,
     this.sender,
   });
 
@@ -28,24 +28,24 @@ class NewsItem {
     int? id,
     String? title,
     String? content,
-    String? created_at,
-    int? from_user_id,
-    int? to_user_id,
+    String? createdAt,
+    int? fromUserID,
+    int? toUserID,
     String? type,
-    int? post_id,
-    int? room_id,
+    int? postID,
+    int? roomID,
     Sender? sender,
   }) {
     return NewsItem(
       id: id ?? this.id,
       title: title ?? this.title,
       content: content ?? this.content,
-      created_at: created_at ?? this.created_at,
-      from_user_id: from_user_id ?? this.from_user_id,
-      to_user_id: to_user_id ?? this.to_user_id,
+      createdAt: createdAt ?? this.createdAt,
+      fromUserId: fromUserID ?? fromUserId,
+      toUserId: toUserID ?? toUserId,
       type: type ?? this.type,
-      post_id: post_id ?? this.post_id,
-      room_id: room_id ?? this.room_id,
+      postId: postID ?? postId,
+      roomID: roomID ?? this.roomID,
       sender: sender ?? this.sender,
     );
   }
@@ -55,12 +55,12 @@ class NewsItem {
       'id': id,
       'title': title,
       'content': content,
-      'created_at': created_at,
-      'from_user_id': from_user_id,
-      'to_user_id': to_user_id,
+      'created_at': createdAt,
+      'from_user_id': fromUserId,
+      'to_user_id': toUserId,
       'type': type,
-      'post_id': post_id,
-      'room_id': room_id,
+      'post_id': postId,
+      'room_id': roomID,
       'sender': sender?.toMap(),
     };
   }
@@ -70,12 +70,12 @@ class NewsItem {
       id: map['id']?.toInt(),
       title: map['title'],
       content: map['content'],
-      created_at: map['created_at'],
-      from_user_id: map['from_user_id']?.toInt(),
-      to_user_id: map['to_user_id']?.toInt(),
+      createdAt: map['created_at'],
+      fromUserId: map['from_user_id']?.toInt(),
+      toUserId: map['to_user_id']?.toInt(),
       type: map['type'],
-      post_id: map['post_id']?.toInt(),
-      room_id: map['room_id']?.toInt(),
+      postId: map['post_id']?.toInt(),
+      roomID: map['room_id']?.toInt(),
       sender: map['sender'] != null ? Sender.fromMap(map['sender']) : null,
     );
   }
@@ -87,7 +87,7 @@ class NewsItem {
 
   @override
   String toString() {
-    return 'NewsItem(id: $id, title: $title, content: $content, created_at: $created_at, from_user_id: $from_user_id, to_user_id: $to_user_id, type: $type, post_id: $post_id, room_id: $room_id, sender: $sender)';
+    return 'NewsItem(id: $id, title: $title, content: $content, created_at: $createdAt, from_user_id: $fromUserId, to_user_id: $toUserId, type: $type, post_id: $postId, room_id: $roomID, sender: $sender)';
   }
 
   @override
@@ -98,12 +98,12 @@ class NewsItem {
         other.id == id &&
         other.title == title &&
         other.content == content &&
-        other.created_at == created_at &&
-        other.from_user_id == from_user_id &&
-        other.to_user_id == to_user_id &&
+        other.createdAt == createdAt &&
+        other.fromUserId == fromUserId &&
+        other.toUserId == toUserId &&
         other.type == type &&
-        other.post_id == post_id &&
-        other.room_id == room_id &&
+        other.postId == postId &&
+        other.roomID == roomID &&
         other.sender == sender;
   }
 
@@ -112,12 +112,12 @@ class NewsItem {
     return id.hashCode ^
         title.hashCode ^
         content.hashCode ^
-        created_at.hashCode ^
-        from_user_id.hashCode ^
-        to_user_id.hashCode ^
+        createdAt.hashCode ^
+        fromUserId.hashCode ^
+        toUserId.hashCode ^
         type.hashCode ^
-        post_id.hashCode ^
-        room_id.hashCode ^
+        postId.hashCode ^
+        roomID.hashCode ^
         sender.hashCode;
   }
 }

@@ -7,7 +7,7 @@ import '../core/network_manager.dart';
 
 class SettingsController extends GetxController {
   RxString active_lang = 'ar'.obs;
-  Box settingBox = Get.find<Box>(tag: SETTINGS);
+  Box settingBox = Get.find<Box>(tag: settingsPrefKey);
 
   @override
   void onInit() {

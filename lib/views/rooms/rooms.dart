@@ -106,7 +106,7 @@ class RoomScreen extends StatelessWidget {
                                                 children: [
                                                   Text(
                                                     roomController
-                                                        .rooms[index].user_name
+                                                        .rooms[index].userName
                                                         .toString()
                                                         .toUpperCase(),
                                                     style: const TextStyle(
@@ -138,7 +138,7 @@ class RoomScreen extends StatelessWidget {
                                                       roomController.deleteRoom(
                                                           roomController
                                                               .rooms[index]
-                                                              .room_id,
+                                                              .roomID,
                                                           index);
                                                     },
                                                   );

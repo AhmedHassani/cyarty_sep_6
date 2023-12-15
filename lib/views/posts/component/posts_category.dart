@@ -4,10 +4,10 @@ import 'package:get/get.dart';
 
 class PostsCategory extends StatelessWidget {
   const PostsCategory({
-    Key? key,
+    super.key,
     required this.size,
     required this.postsController,
-  }) : super(key: key);
+  });
 
   final Size size;
   final PostsController postsController;

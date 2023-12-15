@@ -31,7 +31,7 @@ class ServicesController extends GetxController {
       default:
         services.value = filteredservices;
         services.value =
-            services.where((p0) => p0.service_type.name == m).toList();
+            services.where((p0) => p0.serviceType.name == m).toList();
     }
   }
 
