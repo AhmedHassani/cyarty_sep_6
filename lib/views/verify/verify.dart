@@ -3,7 +3,7 @@ import "dart:async";
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/controller/login_controller.dart";
 import "package:cyarty/controller/register_controller.dart";
-import "package:cyarty/views/login/login.dart";
+import 'package:cyarty/views/login/login_page.dart';
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 

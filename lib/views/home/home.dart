@@ -1,4 +1,4 @@
-import "package:cyarty/views/login/login.dart";
+import 'package:cyarty/views/login/login_page.dart';
 import "package:flutter/material.dart";
 
 import "package:get/get.dart";
