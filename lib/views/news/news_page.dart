@@ -21,7 +21,7 @@ class NewsPage extends StatelessWidget {
       drawer: const Drawer(
         child: CustomDrawer(
           active: "Home",
-        ), // Populate the Drawer in the next step.
+        ),
       ),
       body: Obx(
         () => newsController.isLoading.value

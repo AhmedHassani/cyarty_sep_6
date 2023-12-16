@@ -2,14 +2,14 @@ import "package:cyarty/config/constant.dart";
 import "package:cyarty/controller/auth_controller.dart";
 import "package:cyarty/controller/initialize_controller.dart";
 import "package:cyarty/views/my_posts/my_posts.dart";
+import "package:cyarty/views/posts/authentication_guard.dart";
 import "package:cyarty/views/profile/edit_profile.dart";
-import 'package:cyarty/views/settings/settings_page.dart';
+import "package:cyarty/views/settings/settings_page.dart";
 import "package:cyarty/views/tabs/tabs.dart";
 import "package:flutter/material.dart";
 import "package:get/get.dart";
 import "package:hive/hive.dart";
 
-import "../../config/functions.dart";
 import "../../controller/settings_controller.dart";
 import "../../database/user.dart";
 import "../service/services.dart";
@@ -136,7 +136,7 @@ class _CustomDrawerState extends State<CustomDrawer> {
             widget.active != "Home"
                 ? ListTile(
                     onTap: () {
-                      Get.offAll(() => const TapsPage());
+                      Get.offAll(() => const MainPage());
                     },
                     title: Text(
                       "Home".tr,
@@ -148,7 +148,7 @@ class _CustomDrawerState extends State<CustomDrawer> {
                   )
                 : GestureDetector(
                     onTap: () {
-                      Get.offAll(() => const TapsPage());
+                      Get.offAll(() => const MainPage());
                     },
                     child: Container(
                       decoration: BoxDecoration(
@@ -212,9 +212,10 @@ class _CustomDrawerState extends State<CustomDrawer> {
             widget.active != "Profile"
                 ? ListTile(
                     onTap: () {
-                      tokenBox.get(tokenTag, defaultValue: null) == null
-                          ? showDialogUser()
-                          : Get.offAll(() => const EditProfilePage());
+                      runIfAuthenticated(
+                        context: context,
+                        () => Get.offAll(() => const EditProfilePage()),
+                      );
                     },
                     title: Text(
                       "Profile".tr,

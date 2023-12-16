@@ -113,13 +113,13 @@ class LoginController extends GetxController {
         await _firebaseMessaging.getToken().then((value) async {
           await loginRepository.updateToken(value!);
         });
-        Get.offAll(() => const TapsPage());
+        Get.offAll(() => const MainPage());
       } else if (user.value.service != null) {
         await _firebaseMessaging.getToken().then((value) async {
           await loginRepository.updateToken(value!);
         });
         print(user.value.service);
-        Get.offAll(() => const TapsPage());
+        Get.offAll(() => const MainPage());
       } else {
         await _firebaseMessaging.getToken().then((value) async {
           await loginRepository.updateToken(value!);

@@ -2,18 +2,14 @@ import "package:cached_network_image/cached_network_image.dart";
 import "package:carousel_slider/carousel_slider.dart";
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/controller/posts_controller.dart";
-import "package:cyarty/model/response/post.dart";
+import "package:cyarty/model/response/post_model.dart";
 import "package:cyarty/views/comment/comments.dart";
-import "package:cyarty/views/posts/component/post_detail.dart";
-import "package:cyarty/views/posts/component/post_header.dart";
+import "package:cyarty/views/posts/authentication_guard.dart";
 import "package:flutter/material.dart";
 import "package:flutter_swiper_plus/flutter_swiper_plus.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
-
 import "package:get/get.dart";
 import "package:hive/hive.dart";
-
-import "../../../config/functions.dart";
 
 class PostCard extends StatefulWidget {
   const PostCard({
@@ -43,7 +39,7 @@ class _PostCardState extends State<PostCard> {
         shrinkWrap: true,
         primary: true,
         itemBuilder: (context, int index) {
-          Post post = widget.postsController.posts[index];
+          PostModel post = widget.postsController.posts[index] as PostModel;
 
           return Container(
             width: widget.size.width,
@@ -56,13 +52,13 @@ class _PostCardState extends State<PostCard> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox.square(dimension: widget.size.height * 0.013),
-                PostUserHeader(
-                  size: widget.size,
-                  post: post,
-                  myPost: false,
-                ),
-                const SizedBox.square(dimension: 10),
-                PostDetail(post: post, size: widget.size),
+                // PostUserHeader(
+                //   size: widget.size,
+                //   post: post,
+                //   myPost: false,
+                // ),
+                // const SizedBox.square(dimension: 10),
+                // PostDetail(post: post, size: widget.size),
                 const SizedBox.square(dimension: 5),
                 Expanded(
                   flex: 7,
@@ -76,7 +72,7 @@ class _PostCardState extends State<PostCard> {
                           child: Visibility(
                             visible: post.images!.length > 1,
                             replacement: CachedNetworkImage(
-                              imageUrl: getImage(
+                              imageUrl: getFullImageURL(
                                 post.images!.first.imagePath!,
                               ),
                               fit: BoxFit.cover,
@@ -90,7 +86,7 @@ class _PostCardState extends State<PostCard> {
                               itemBuilder: (context, index) {
                                 print("ali $index ${post.images!.length}");
                                 return CachedNetworkImage(
-                                  imageUrl: getImage(
+                                  imageUrl: getFullImageURL(
                                     post.images![index].imagePath!,
                                   ),
                                   fit: BoxFit.cover,
@@ -165,7 +161,7 @@ class _PostCardState extends State<PostCard> {
                               ),
                               alignment: Alignment.center,
                               child: Text(
-                                "${oCcy.format(
+                                "${priceFormatter.format(
                                   double.parse(
                                     post.price!,
                                   ),
@@ -225,15 +221,11 @@ class _PostCardState extends State<PostCard> {
                                     ),
                                     GestureDetector(
                                       onTap: () {
-                                        print(post.user!.phone);
-
-                                        tokenBox.get(
-                                                  tokenTag,
-                                                  defaultValue: null,
-                                                ) ==
-                                                null
-                                            ? showDialogUser()
-                                            : callNumber(post.user!.phone!);
+                                        runIfAuthenticated(
+                                          context: context,
+                                          () =>
+                                              launchPhoneCall(post.user!.phone),
+                                        );
                                       },
                                       child: Icon(
                                         FontAwesomeIcons.phone,

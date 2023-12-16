@@ -15,22 +15,23 @@ class Post {
   Service? serviceType;
   List<Images>? images;
 
-  Post(
-      {this.id,
-      this.content,
-      this.userId,
-      this.status,
-      this.price,
-      this.per,
-      this.serviceTypeId,
-      this.serviceId,
-      this.modelToLoad,
-      this.createdAt,
-      this.postedAgo,
-      this.user,
-      this.service,
-      this.serviceType,
-      this.images,});
+  Post({
+    this.id,
+    this.content,
+    this.userId,
+    this.status,
+    this.price,
+    this.per,
+    this.serviceTypeId,
+    this.serviceId,
+    this.modelToLoad,
+    this.createdAt,
+    this.postedAgo,
+    this.user,
+    this.service,
+    this.serviceType,
+    this.images,
+  });
 
   Post.fromJson(Map<String, dynamic> json) {
     id = json["id"];

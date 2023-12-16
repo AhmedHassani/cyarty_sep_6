@@ -34,7 +34,7 @@ class _MainAppState extends State<MainApp> {
       debugShowCheckedModeBanner: false,
       themeMode: ThemeMode.light,
       theme: theme.buildLight(),
-      home: const TapsPage(),
+      home: const MainPage(),
       builder: EasyLoading.init(),
     );
   }

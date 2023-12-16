@@ -346,7 +346,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                                     25,
                                                   ),
                                                   child: Image.network(
-                                                    getImage(
+                                                    getFullImageURL(
                                                       c.images[index]
                                                           .imagePath!,
                                                     ),

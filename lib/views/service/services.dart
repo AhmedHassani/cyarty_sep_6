@@ -269,7 +269,7 @@ class _ServicesPageState extends State<ServicesPage> {
                                                     .images
                                                     .isNotEmpty
                                                 ? CachedNetworkImage(
-                                                    imageUrl: getImage(
+                                                    imageUrl: getFullImageURL(
                                                       servicesController
                                                           .services[index]
                                                           .images

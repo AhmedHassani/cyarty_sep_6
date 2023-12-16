@@ -11,7 +11,7 @@ import "package:cyarty/model/response/governorate.dart";
 import "package:cyarty/model/response/profile.dart";
 import "package:cyarty/model/response/service_type.dart";
 import "package:cyarty/repository/profile_repository.dart";
-import "package:cyarty/views/posts/posts.dart";
+import "package:cyarty/views/posts/posts_page.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:get/get.dart";

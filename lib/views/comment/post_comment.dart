@@ -1,19 +1,18 @@
 import "package:cached_network_image/cached_network_image.dart";
 import "package:cyarty/config/constant.dart";
-import "package:cyarty/model/response/post.dart";
+import "package:cyarty/config/user_type.dart";
+import "package:cyarty/model/response/post_model.dart";
 import "package:cyarty/views/chat/chat.dart";
 import "package:cyarty/views/comment/comments.dart";
+import "package:cyarty/views/posts/authentication_guard.dart";
 import "package:cyarty/views/widgets/custom_drawer.dart";
 import "package:cyarty/views/widgets/top_bar.dart";
 import "package:flutter/material.dart";
 import "package:flutter_swiper_plus/flutter_swiper_plus.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
-
 import "package:get/get.dart";
-import "package:hive/hive.dart";
 import "package:iconsax/iconsax.dart";
 
-import "../../config/functions.dart";
 import "../../controller/settings_controller.dart";
 
 class PostComment extends StatefulWidget {
@@ -22,7 +21,7 @@ class PostComment extends StatefulWidget {
     required this.post,
   });
 
-  final Post post;
+  final PostModel post;
 
   @override
   State<PostComment> createState() => _PostCommentState();
@@ -33,7 +32,6 @@ class _PostCommentState extends State<PostComment> {
 
   @override
   Widget build(BuildContext context) {
-    final Box tokenBox = Get.find<Box>(tag: tokenTag);
     final langController = Get.put(SettingsController());
 
     final size = MediaQuery.sizeOf(context);
@@ -73,9 +71,10 @@ class _PostCommentState extends State<PostComment> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Visibility(
-                                visible: widget.post.user!.userType != "vendor",
+                                visible: widget.post.user!.userType !=
+                                    UserType.vendor,
                                 child: Text(
-                                  widget.post.user!.name!.toUpperCase(),
+                                  widget.post.user!.name.toUpperCase(),
                                   style: TextStyle(
                                     fontSize: size.height * 0.015,
                                     color: Colors.grey,
@@ -83,12 +82,12 @@ class _PostCommentState extends State<PostComment> {
                                 ),
                               ),
                               Visibility(
-                                visible: widget.post.user!.userType == "vendor",
+                                visible: widget.post.user!.userType ==
+                                    UserType.vendor,
                                 child: Text(
                                   widget.post.service == null
-                                      ? widget.post.user!.name!
-                                      : widget.post.service!.name!
-                                          .toUpperCase(),
+                                      ? widget.post.user!.name
+                                      : widget.post.service!.name.toUpperCase(),
                                   style: TextStyle(
                                     fontSize: size.height * 0.015,
                                     color: Colors.grey,
@@ -96,7 +95,7 @@ class _PostCommentState extends State<PostComment> {
                                 ),
                               ),
                               Text(
-                                widget.post.postedAgo!,
+                                widget.post.postedAgo,
                                 style: TextStyle(
                                   fontSize: size.height * 0.01,
                                   color: Colors.grey.withOpacity(0.8),
@@ -123,18 +122,17 @@ class _PostCommentState extends State<PostComment> {
                               children: [
                                 Container(
                                   color: Colors.black,
-                                  child: widget.post.images!.length == 1
+                                  child: widget.post.images.length == 1
                                       ? CachedNetworkImage(
-                                          imageUrl: getImage(
-                                            widget
-                                                .post.images!.first.imagePath!,
+                                          imageUrl: getFullImageURL(
+                                            widget.post.images.first.imagePath,
                                           ),
                                           fit: BoxFit.fill,
                                         )
                                       : Swiper(
                                           layout: SwiperLayout.DEFAULT,
                                           itemWidth: context.width,
-                                          itemCount: widget.post.images!.length,
+                                          itemCount: widget.post.images.length,
                                           physics:
                                               const BouncingScrollPhysics(),
                                           itemBuilder:
@@ -144,9 +142,9 @@ class _PostCommentState extends State<PostComment> {
                                                 image: DecorationImage(
                                                   image:
                                                       CachedNetworkImageProvider(
-                                                    getImage(
-                                                      widget.post.images![a]
-                                                          .imagePath!,
+                                                    getFullImageURL(
+                                                      widget.post.images[a]
+                                                          .imagePath,
                                                     ),
                                                   ),
                                                   colorFilter: ColorFilter.mode(
@@ -179,8 +177,7 @@ class _PostCommentState extends State<PostComment> {
                                           ),
                                           index: 2,
                                           control: SwiperControl(
-                                            key:
-                                                Key(widget.post.id!.toString()),
+                                            key: Key(widget.post.id.toString()),
                                           ),
                                         ),
                                 ),
@@ -202,7 +199,7 @@ class _PostCommentState extends State<PostComment> {
                                       ),
                                       alignment: Alignment.center,
                                       child: Text(
-                                        '${oCcy.format(
+                                        '${priceFormatter.format(
                                           double.parse(
                                             widget.post.price ?? '0',
                                           ),
@@ -236,7 +233,7 @@ class _PostCommentState extends State<PostComment> {
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          widget.post.serviceType!.name ?? "",
+                          widget.post.serviceType.name,
                           style: TextStyle(
                             fontSize: size.height * 0.012,
                             color: secondaryColor,
@@ -310,7 +307,7 @@ class _PostCommentState extends State<PostComment> {
                   ),
                   const SizedBox.square(dimension: 10),
                   Text(
-                    widget.post.content!,
+                    widget.post.content,
                     maxLines: 6,
                     textAlign: TextAlign.justify,
                     style: TextStyle(
@@ -338,7 +335,7 @@ class _PostCommentState extends State<PostComment> {
                 ),
                 child: GestureDetector(
                   onTap: () {
-                    Get.offAll(CommentsPage(id: widget.post.id!));
+                    Get.offAll(CommentsPage(id: widget.post.id));
                   },
                   child: Row(
                     children: [
@@ -352,7 +349,7 @@ class _PostCommentState extends State<PostComment> {
                           child: TextField(
                             controller: commentController,
                             onTap: () {
-                              Get.offAll(CommentsPage(id: widget.post.id!));
+                              Get.offAll(CommentsPage(id: widget.post.id));
                             },
                             decoration: InputDecoration(
                               hintText: "Leave a comment".tr,
@@ -406,9 +403,10 @@ class _PostCommentState extends State<PostComment> {
                   size: size.height * 0.02,
                 ),
                 onTap: () {
-                  tokenBox.get(tokenTag, defaultValue: null) == null
-                      ? showDialogUser()
-                      : callNumber(widget.post.user!.phone!);
+                  runIfAuthenticated(
+                    context: context,
+                    () => launchPhoneCall(widget.post.user!.phone),
+                  );
                 },
               ),
             ),
@@ -426,14 +424,15 @@ class _PostCommentState extends State<PostComment> {
                   size: size.height * 0.02,
                 ),
                 onTap: () {
-                  tokenBox.get(tokenTag, defaultValue: null) == null
-                      ? showDialogUser()
-                      : Get.to(
-                          () => ChatScreen(
-                            recipientId: widget.post.userId!,
-                            name: widget.post.user!.name!,
-                          ),
-                        );
+                  runIfAuthenticated(
+                    context: context,
+                    () => Get.to(
+                      () => ChatScreen(
+                        recipientId: widget.post.userId,
+                        name: widget.post.user!.name,
+                      ),
+                    ),
+                  );
                 },
               ),
             ),

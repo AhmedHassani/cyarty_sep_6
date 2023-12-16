@@ -43,11 +43,7 @@ class Authenticator extends Interceptor {
     }
 
     options.headers.addAll({
-      "Accept": "application/json",
-      "Content-Type": "application/json",
-      "Connection": "keep-alive",
       "Accept-Language": settingBox.get("lang", defaultValue: "en"),
-      "CY-API-Key": "zO7bIz1PJeqqq74W6XPSDzuADQZtLU3X",
     });
 
     return handler.next(options);
@@ -55,19 +51,32 @@ class Authenticator extends Interceptor {
 }
 
 class Network {
+  static const int firstPageValue = 0;
+  static const int perPageSize = 15;
+
   static Dio get dio {
     final dio = Dio(
       BaseOptions(
         baseUrl: "https://cyarty.com/api/v1/",
-        // receiveDataWhenStatusError: true,
-        contentType: "application/json",
-        sendTimeout: const Duration(seconds: 20),
-        receiveTimeout: const Duration(seconds: 20),
-        connectTimeout: const Duration(seconds: 20),
+        sendTimeout: const Duration(seconds: 10),
+        receiveTimeout: const Duration(seconds: 10),
+        connectTimeout: const Duration(seconds: 10),
+        headers: {
+          // "Accept": "*/*",
+          // "Content-Type": "application/json",
+          // "CY-API-Key": "zO7bIz1PJeqqq74W6XPSDzuADQZtLU3X",
+          "Cache-Control": "no-cache",
+          "Content-Type": "application/json",
+          "Authorization": "Bearer 93|59Sz5Y7L62q7LOG6BLvx0NZbo4AfOAdARbWuFX2c",
+          "Accept-Language": "en",
+          "Accept": "application/json",
+          "CY-API-KEY": "zO7bIz1PJeqqq74W6XPSDzuADQZtLU3X",
+          "Device-UID": "UID001",
+        },
       ),
     );
 
-    // dio.interceptors.add(alice.getDioInterceptor());
+    // dio.interceptors.add(Authenticator());
     dio.interceptors.add(
       AwesomeDioInterceptor(
         logRequestTimeout: true,
@@ -76,14 +85,6 @@ class Network {
         logger: debugPrint,
       ),
     );
-
-    dio.interceptors.add(Authenticator());
-
-    // dio.interceptors.add(
-    //   InterceptorsWrapper(
-    //     onRequest: (options, handler) {},
-    //   ),
-    // );
 
     return dio;
   }

@@ -1,9 +1,10 @@
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/config/functions.dart";
 import "package:cyarty/controller/comments_controller.dart";
+import "package:cyarty/l10n/extension.dart";
+import "package:cyarty/views/posts/authentication_guard.dart";
 import "package:cyarty/views/widgets/top_bar.dart";
 import "package:flutter/material.dart";
-
 import "package:get/get.dart";
 import "package:hive/hive.dart";
 
@@ -24,13 +25,13 @@ class CommentsPage extends StatefulWidget {
 class _CommentsPageState extends State<CommentsPage> {
   Box tokenBox = Get.find<Box>(tag: tokenTag);
 
-  final TextEditingController _commentController = TextEditingController();
+  final TextEditingController comment = TextEditingController();
 
   final FocusNode _focusNode = FocusNode();
 
   @override
   Widget build(BuildContext context) {
-    CommentsController commentsController =
+    CommentsController comments =
         Get.put(CommentsController(postId: widget.id));
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
@@ -39,7 +40,7 @@ class _CommentsPageState extends State<CommentsPage> {
       drawer: const CustomDrawer(active: "Home"),
       body: SafeArea(
         child: Obx(
-          () => commentsController.isLoading.value
+          () => comments.isLoading.value
               ? const Center(
                   child: CircularProgressIndicator(color: secondaryColor),
                 )
@@ -58,10 +59,9 @@ class _CommentsPageState extends State<CommentsPage> {
                             child: ListView.builder(
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),
-                              itemCount: commentsController.comments.length,
+                              itemCount: comments.comments.length,
                               itemBuilder: (context, index) {
-                                final comment =
-                                    commentsController.comments[index];
+                                final comment = comments.comments[index];
 
                                 return Row(
                                   children: [
@@ -136,7 +136,7 @@ class _CommentsPageState extends State<CommentsPage> {
                                       borderRadius: BorderRadius.circular(6.0),
                                     ),
                                     child: TextField(
-                                      controller: _commentController,
+                                      controller: comment,
                                       focusNode: _focusNode,
                                       decoration: InputDecoration(
                                         hintText: "Leave a comment".tr,
@@ -159,26 +159,24 @@ class _CommentsPageState extends State<CommentsPage> {
                                       size: 32,
                                     ),
                                     onTap: () async {
-                                      tokenBox.get(
-                                                tokenTag,
-                                                defaultValue: null,
-                                              ) ==
-                                              null
-                                          ? showDialogUser()
-                                          : _commentController.text.isNotEmpty
-                                              ? commentsController
-                                                  .postComment(
-                                                    _commentController.text,
-                                                  )
-                                                  .then(
-                                                    (value) =>
-                                                        _commentController
-                                                            .text = "",
-                                                  )
-                                              : showError(
-                                                  context: context,
-                                                  message: "comment_empty".tr,
+                                      runIfAuthenticated(
+                                        context: context,
+                                        () {
+                                          if (comment.text.isNotEmpty) {
+                                            comments
+                                                .postComment(comment.text)
+                                                .then(
+                                                  (value) => comment.text = "",
                                                 );
+                                          } else {
+                                            showError(
+                                              context: context,
+                                              message:
+                                                  context.l10n.commentEmpty,
+                                            );
+                                          }
+                                        },
+                                      );
                                     },
                                   ),
                                 ),

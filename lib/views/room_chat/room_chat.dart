@@ -221,7 +221,7 @@ class _RoomChatPageState extends State<RoomChatPage> {
                                                             ),
                                                             child:
                                                                 Image.network(
-                                                              getImage(
+                                                              getFullImageURL(
                                                                 message
                                                                     .mediaPath!,
                                                               ),
@@ -345,7 +345,7 @@ class _RoomChatPageState extends State<RoomChatPage> {
                                                             ),
                                                             child:
                                                                 Image.network(
-                                                              getImage(
+                                                              getFullImageURL(
                                                                 message
                                                                     .mediaPath!,
                                                               ),

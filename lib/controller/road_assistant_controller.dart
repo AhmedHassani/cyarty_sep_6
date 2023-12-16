@@ -100,7 +100,7 @@ class RoadAssistantController extends GetxController {
       }, (r) {
         sending.value = false;
         showSuccess(context: context, message: "تم اضافة المنشور بنجاح ");
-        Get.offAll(() => const TapsPage());
+        Get.offAll(() => const MainPage());
       });
     }
   }

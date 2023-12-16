@@ -7,9 +7,8 @@ const Color primaryColor = Color(0xff252B32);
 const Color secondaryColor = Color(0xff004ABC);
 const Color scaffoldBackgroundColor = Color(0xffE8ECF0);
 final DateFormat outputFormat = DateFormat(DateFormat.YEAR_MONTH_DAY);
-final NumberFormat oCcy = NumberFormat("#,##0.00", "en_US");
+final NumberFormat priceFormatter = NumberFormat("#,##0.00", "en_US");
 
-const storageApiURL = "https://cyarty.com/storage/";
 var outline = const OutlineInputBorder(
   borderRadius: BorderRadius.all(Radius.circular(10)),
   borderSide: BorderSide(
@@ -29,11 +28,11 @@ const String idTag = "id";
 const String typeTag = "type";
 const String settingsTag = "settings";
 
-String getImage(String path) {
-  return storageApiURL + path;
+String getFullImageURL(String path) {
+  return "https://cyarty.com/storage/$path";
 }
 
-Future<void> callNumber(String number) async {
+Future<void> launchPhoneCall(String number) async {
   await FlutterPhoneDirectCaller.callNumber(number);
 }
 

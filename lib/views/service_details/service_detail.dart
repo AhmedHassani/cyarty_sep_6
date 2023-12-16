@@ -49,7 +49,7 @@ class ServiceDetail extends StatelessWidget {
                                       e.imagePath!.contains("jpg") ||
                                       e.imagePath!.contains("jpeg")
                                   ? CachedNetworkImage(
-                                      imageUrl: getImage(
+                                      imageUrl: getFullImageURL(
                                         e.imagePath!,
                                       ),
                                       fit: BoxFit.cover,

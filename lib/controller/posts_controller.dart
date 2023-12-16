@@ -18,6 +18,7 @@ class PostsController extends GetxController {
     "Spare parts",
     "Workshops",
   ].obs;
+
   RxString filter = "All".obs;
 
   RxInt offset = 0.obs;

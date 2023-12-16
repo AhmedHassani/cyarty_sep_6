@@ -1,41 +1,47 @@
-import "package:cyarty/views/news/news.dart";
+import "package:cyarty/l10n/l10n.dart";
+import "package:cyarty/views/news/news_page.dart";
 import "package:cyarty/views/posts/add_post.dart";
-import "package:cyarty/views/posts/posts.dart";
+import "package:cyarty/views/posts/authentication_guard.dart";
+import "package:cyarty/views/posts/posts_page.dart";
 import "package:flutter/material.dart";
+import "package:flutter_hooks/flutter_hooks.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:get/get.dart";
-import "package:hive/hive.dart";
+import "package:hooks_riverpod/hooks_riverpod.dart";
+import "package:useful_hook/useful_hook.dart";
 
 import "../../config/constant.dart";
-import "../../config/functions.dart";
 
-class TapsPage extends StatefulWidget {
-  const TapsPage({super.key});
-
-  @override
-  State<TapsPage> createState() => _TapsPageState();
-}
-
-class _TapsPageState extends State<TapsPage> {
-  Box tokenBox = Get.find<Box>(tag: tokenTag);
-
-  Box users = Get.find<Box>(tag: userTag);
-  int active = 0;
-  List<Widget> pages = [
-    const PostsPage(),
-    const NewsPage(),
-  ];
+class MainPage extends HookConsumerWidget {
+  const MainPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final index = useState(0);
+    final l10n = context.l10n;
+
+    final pages = [
+      (
+        widget: const PostsPage(),
+        icon: Icons.house,
+        title: l10n.home,
+      ),
+      (
+        widget: const NewsPage(),
+        icon: FontAwesomeIcons.bell,
+        title: l10n.notifications,
+      ),
+    ];
+
     return Scaffold(
-      body: pages[active],
+      body: pages[index.value].widget,
       floatingActionButton: FloatingActionButton(
         backgroundColor: secondaryColor,
         onPressed: () {
-          tokenBox.get(tokenTag, defaultValue: null) == null
-              ? showDialogUser()
-              : Get.offAll(() => const AddPost());
+          runIfAuthenticated(
+            context: context,
+            () => Get.offAll(AddPost.new),
+          );
         },
         child: const Icon(
           Icons.add,
@@ -43,25 +49,20 @@ class _TapsPageState extends State<TapsPage> {
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: active,
+        currentIndex: index.value,
         type: BottomNavigationBarType.fixed,
         showSelectedLabels: false,
         showUnselectedLabels: false,
-        selectedItemColor: Colors.black,
-        onTap: (value) {
-          setState(() {
-            active = value;
-          });
-        },
-        unselectedItemColor: Colors.grey,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.house), label: "HOME"),
-          BottomNavigationBarItem(
-            icon: Icon(
-              FontAwesomeIcons.bell,
+        selectedItemColor: Theme.of(context).colorScheme.onSurface,
+        onTap: index.update,
+        unselectedItemColor: Theme.of(context).colorScheme.onSurfaceVariant,
+        items: [
+          for (final page in pages)
+            BottomNavigationBarItem(
+              icon: Icon(page.icon),
+              activeIcon: Icon(page.icon),
+              label: page.title,
             ),
-            label: "HOME",
-          ),
         ],
       ),
     );

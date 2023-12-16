@@ -108,7 +108,7 @@ class CarForSaleController extends GetxController with ControllerSharedMixin {
           context: context,
           message: context.l10n.postAddedSuccessfully,
         );
-        Get.offAll(() => const TapsPage());
+        Get.offAll(() => const MainPage());
       });
     }
   }

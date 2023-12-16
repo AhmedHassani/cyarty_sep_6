@@ -1,11 +1,8 @@
 import "package:cyarty/gen/assets.gen.dart";
+import "package:cyarty/views/posts/authentication_guard.dart";
 import "package:cyarty/views/rooms/rooms.dart";
 import "package:flutter/material.dart";
 import "package:get/get.dart";
-import "package:hive/hive.dart";
-
-import "../../config/constant.dart";
-import "../../config/functions.dart";
 
 class DefaultAppBar extends StatefulWidget implements PreferredSizeWidget {
   const DefaultAppBar({super.key});
@@ -20,8 +17,6 @@ class DefaultAppBar extends StatefulWidget implements PreferredSizeWidget {
 class _DefaultAppBarState extends State<DefaultAppBar> {
   @override
   Widget build(BuildContext context) {
-    final tokenBox = Get.find<Box>(tag: tokenTag);
-
     return Theme(
       data: Theme.of(context).copyWith(
         appBarTheme: AppBarTheme(
@@ -35,11 +30,10 @@ class _DefaultAppBarState extends State<DefaultAppBar> {
         actions: [
           IconButton(
             onPressed: () {
-              if (tokenBox.get(tokenTag, defaultValue: null) == null) {
-                showDialogUser();
-              } else {
-                Get.to(() => const RoomPage());
-              }
+              runIfAuthenticated(
+                context: context,
+                () => Get.to(() => const RoomPage()),
+              );
             },
             icon: const Icon(Icons.chat),
           ),

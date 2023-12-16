@@ -5,12 +5,35 @@ import "package:cyarty/config/constant.dart";
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/database/user.dart";
 import "package:cyarty/model/response/failure.dart";
+import "package:cyarty/model/response/post_model.dart";
 import "package:dartz/dartz.dart";
 import "package:dio/dio.dart";
 import "package:get/get.dart" as getx;
 import "package:hive/hive.dart";
 
 import "../config/functions.dart";
+
+class PostsRepository2 {
+  final Dio _dio;
+
+  PostsRepository2(this._dio);
+
+  static PostsRepository2 get _instance => PostsRepository2(Network.dio);
+  static PostsRepository2 get instance => _instance;
+
+  Future<List<PostModel>> getAll(int offset, int limit) async {
+    final response = await _dio.get(
+      "posts?offset=$offset&limit=$limit",
+      options: Options(
+        headers: {"Device-UID": deviceIdentifier},
+      ),
+    );
+
+    return (response.data["data"] as List)
+        .map((item) => PostModel.fromJson(item))
+        .toList();
+  }
+}
 
 class PostRepository {
   Box users = getx.Get.find<Box>(tag: userTag);

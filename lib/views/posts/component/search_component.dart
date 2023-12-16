@@ -1,108 +1,92 @@
-import "package:cyarty/controller/posts_controller.dart";
+import "package:cyarty/l10n/extension.dart";
 import "package:flutter/material.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
-import "package:get/get.dart";
+import "package:useful_hook/useful_hook.dart";
 
-class PostSearchComponent extends StatelessWidget {
-  const PostSearchComponent({
+class PostSearchField extends StatelessWidget {
+  const PostSearchField({
     super.key,
-    required this.size,
-    required GlobalKey<State<StatefulWidget>> formKey,
-    required TextEditingController searchEditingController,
-    required OutlineInputBorder border,
-    required this.postsController,
-  })  : _formKey = formKey,
-        _searchEditingController = searchEditingController,
-        _border = border;
+    required this.controller,
+    required this.onClearPressed,
+    required this.onSearchPressed,
+  });
 
-  final Size size;
-  final GlobalKey<State<StatefulWidget>> _formKey;
-  final TextEditingController _searchEditingController;
-  final OutlineInputBorder _border;
-  final PostsController postsController;
+  final TextEditingController controller;
+  final VoidCallback onClearPressed;
+  final VoidCallback onSearchPressed;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: size.width,
-      child: Row(
-        children: [
-          Expanded(
-            flex: 5,
-            child: Form(
-              key: _formKey,
-              child: Padding(
-                padding: EdgeInsets.all(size.height * 0.012),
-                child: SizedBox(
-                  height: size.height * 0.05,
-                  child: TextFormField(
-                    textAlignVertical: TextAlignVertical.center,
-                    controller: _searchEditingController,
-                    decoration: InputDecoration(
-                      border: _border,
-                      filled: true,
-                      fillColor: Colors.white,
-                      enabledBorder: _border,
-                      errorBorder: _border,
-                      focusedBorder: _border,
-                      disabledBorder: _border,
-                      hintText: "Search".tr,
-                      alignLabelWithHint: true,
-                      prefixIcon: Icon(
-                        // ignore: deprecated_member_use
-                        FontAwesomeIcons.search,
-                        size: size.height * 0.02,
-                      ),
-                      suffixIcon: Obx(
-                        () => postsController.searchClose.value
-                            ? const SizedBox(
-                                width: 0,
-                                height: 0,
-                              )
-                            : IconButton(
-                                onPressed: () {
-                                  postsController.clearSearch();
-                                  _searchEditingController.text = "";
-                                },
-                                icon: Icon(
-                                  // ignore: deprecated_member_use
-                                  FontAwesomeIcons.close,
-                                  size: size.height * 0.02,
-                                ),
-                              ),
-                      ),
-                      hintStyle: TextStyle(
-                        color: Colors.grey,
-                        fontSize: size.height * 0.015,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Expanded(
-            child: GestureDetector(
-              onTap: () {
-                postsController.searchPost(_searchEditingController.text);
+    final colorScheme = Theme.of(context).colorScheme;
+    final border = OutlineInputBorder(
+      borderSide: const BorderSide(width: 0, color: Colors.transparent),
+      borderRadius: BorderRadius.circular(16),
+    );
 
-                print(_searchEditingController.text);
+    return RowPadded(
+      gap: 12,
+      children: [
+        Expanded(
+          child: SizedBox(
+            height: 48,
+            child: ValueListenableBuilder(
+              valueListenable: controller,
+              builder: (context, value, child) {
+                return TextFormField(
+                  textAlignVertical: TextAlignVertical.center,
+                  controller: controller,
+                  style: TextStyle(fontSize: 12, color: colorScheme.onSurface),
+                  decoration: InputDecoration(
+                    hintText: context.l10n.search,
+                    alignLabelWithHint: true,
+                    hintStyle: TextStyle(
+                      fontSize: 12,
+                      color: colorScheme.onSurface,
+                    ),
+                    filled: true,
+                    fillColor: colorScheme.surface,
+                    border: border,
+                    enabledBorder: border,
+                    errorBorder: border,
+                    focusedBorder: border,
+                    disabledBorder: border,
+                    prefixIcon: Icon(
+                      size: 12,
+                      FontAwesomeIcons.magnifyingGlass,
+                      color: colorScheme.onSurface,
+                    ),
+                    suffixIcon: value.text.isEmpty
+                        ? null
+                        : IconButton(
+                            onPressed: onClearPressed,
+                            icon: const Icon(
+                              size: 12,
+                              FontAwesomeIcons.xmark,
+                            ),
+                          ),
+                  ),
+                );
               },
-              child: Container(
-                height: size.height * 0.05,
-                width: size.width * 0.006,
-                decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),),
-                child: Icon(
-                  FontAwesomeIcons.magnifyingGlass,
-                  size: size.height * 0.02,
-                ),
-              ),
             ),
           ),
-        ],
-      ),
+        ),
+        InkWell(
+          onTap: onSearchPressed,
+          child: Container(
+            width: 64,
+            height: 48,
+            decoration: BoxDecoration(
+              color: colorScheme.surface,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(
+              FontAwesomeIcons.magnifyingGlass,
+              size: 12,
+              color: colorScheme.onSurface,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

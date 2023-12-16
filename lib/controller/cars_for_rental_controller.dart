@@ -114,7 +114,7 @@ class CarsForRentalController extends GetxController
           context: context,
           message: context.l10n.postAddedSuccessfully,
         );
-        Get.offAll(TapsPage.new);
+        Get.offAll(MainPage.new);
       });
     }
   }

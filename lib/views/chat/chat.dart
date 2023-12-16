@@ -3,15 +3,14 @@ import "dart:io";
 import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/controller/chat_controller.dart";
+import "package:cyarty/l10n/extension.dart";
 import "package:cyarty/model/response/message.dart";
+import "package:cyarty/views/posts/authentication_guard.dart";
 import "package:flutter/material.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
-
 import "package:get/get.dart";
 import "package:hive/hive.dart";
 import "package:intl/intl.dart";
-
-import "../../config/functions.dart";
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({
@@ -28,7 +27,7 @@ class ChatScreen extends StatefulWidget {
 }
 
 class _ChatScreenState extends State<ChatScreen> {
-  TextEditingController messageTextEditingController = TextEditingController();
+  TextEditingController controller = TextEditingController();
 
   final f = DateFormat("yyyy-MM-dd hh:mm a");
 
@@ -228,10 +227,11 @@ class _ChatScreenState extends State<ChatScreen> {
                                                             borderRadius:
                                                                 BorderRadius
                                                                     .circular(
-                                                                        15,),
+                                                              15,
+                                                            ),
                                                             child:
                                                                 Image.network(
-                                                              getImage(
+                                                              getFullImageURL(
                                                                 message
                                                                     .mediaPath!,
                                                               ),
@@ -352,10 +352,11 @@ class _ChatScreenState extends State<ChatScreen> {
                                                             borderRadius:
                                                                 BorderRadius
                                                                     .circular(
-                                                                        15,),
+                                                              15,
+                                                            ),
                                                             child:
                                                                 Image.network(
-                                                              getImage(
+                                                              getFullImageURL(
                                                                 message
                                                                     .mediaPath!,
                                                               ),
@@ -412,44 +413,43 @@ class _ChatScreenState extends State<ChatScreen> {
               Expanded(
                 child: GestureDetector(
                   onTap: () {
-                    if (tokenBox.get(tokenTag, defaultValue: null) == null) {
-                      showDialogUser();
-                    } else {
-                      showAdaptiveActionSheet(
-                        context: context,
-                        title: const Text("Share Image"),
-                        androidBorderRadius: 30,
-                        actions: <BottomSheetAction>[
-                          BottomSheetAction(
-                            title: const Text(
-                              "Gallery",
-                              style: TextStyle(fontSize: 14),
+                    runIfAuthenticated(
+                      context: context,
+                      () {
+                        showAdaptiveActionSheet(
+                          context: context,
+                          title: const Text("Share Image"),
+                          androidBorderRadius: 30,
+                          actions: <BottomSheetAction>[
+                            BottomSheetAction(
+                              title: const Text(
+                                "Gallery",
+                                style: TextStyle(fontSize: 14),
+                              ),
+                              onPressed: (context) {
+                                chatController.uploadImage();
+                              },
                             ),
-                            onPressed: (context) {
-                              chatController.uploadImage();
-                            },
-                          ),
-                          BottomSheetAction(
-                            title: const Text(
-                              "Take Picture",
-                              style: TextStyle(fontSize: 14),
+                            BottomSheetAction(
+                              title: const Text(
+                                "Take Picture",
+                                style: TextStyle(fontSize: 14),
+                              ),
+                              onPressed: (context) {
+                                chatController.uploadImage2();
+                              },
                             ),
-                            onPressed: (context) {
-                              chatController.uploadImage2();
-                            },
+                          ],
+                          cancelAction: CancelAction(
+                            title: Text(
+                              context.l10n.cancel,
+                            ),
                           ),
-                        ],
-                        cancelAction: CancelAction(
-                          title: const Text(
-                            "Cancel",
-                          ),
-                        ), // onPressed parameter is optional by default will dismiss the ActionSheet
-                      );
-                    }
+                        );
+                      },
+                    );
                   },
-                  child: const Icon(
-                    FontAwesomeIcons.newspaper,
-                  ),
+                  child: const Icon(FontAwesomeIcons.newspaper),
                 ),
               ),
               Expanded(
@@ -465,7 +465,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       color: Colors.white,
                     ),
                     child: TextFormField(
-                      controller: messageTextEditingController,
+                      controller: controller,
                       decoration: InputDecoration(
                         border: InputBorder.none,
                         hintText: "Send a message".tr,
@@ -480,23 +480,24 @@ class _ChatScreenState extends State<ChatScreen> {
               ),
               Expanded(
                 child: GestureDetector(
-                  onTap: () async {
-                    if (tokenBox.get(tokenTag, defaultValue: null) == null) {
-                      showDialogUser();
-                    } else {
-                      if (messageTextEditingController.text.isNotEmpty) {
-                        bool success = await chatController
-                            .sendMessage(messageTextEditingController.text);
-                        if (success) {
-                          messageTextEditingController.clear();
+                  onTap: () {
+                    runIfAuthenticated(
+                      context: context,
+                      () async {
+                        if (controller.text.isNotEmpty) {
+                          final success = await chatController.sendMessage(
+                            controller.text,
+                          );
+                          if (success) controller.clear();
+                        } else if (chatController.image.value.path.isNotEmpty) {
+                          final success =
+                              await chatController.sendFileMessage();
+                          if (success) {
+                            chatController.image.value = File("");
+                          }
                         }
-                      } else if (chatController.image.value.path.isNotEmpty) {
-                        bool success = await chatController.sendFileMessage();
-                        if (success) {
-                          chatController.image.value = File("");
-                        }
-                      }
-                    }
+                      },
+                    );
                   },
                   child: Icon(
                     size: size.height * 0.04,
