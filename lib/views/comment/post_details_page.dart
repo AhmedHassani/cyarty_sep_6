@@ -3,7 +3,7 @@ import "package:cyarty/config/constant.dart";
 import "package:cyarty/gen/assets.gen.dart";
 import "package:cyarty/l10n/extension.dart";
 import "package:cyarty/model/response/post_model.dart";
-import "package:cyarty/views/chat/chat.dart";
+import 'package:cyarty/views/chat/chat_page.dart';
 import "package:cyarty/views/comment/comments.dart";
 import "package:cyarty/views/posts/authentication_guard.dart";
 import "package:cyarty/views/widgets/top_bar.dart";
@@ -209,49 +209,49 @@ class PostDetailsPage extends HookWidget {
                 ),
               ),
             ),
-            Container(
-              padding: const EdgeInsets.all(16.0),
-              decoration: BoxDecoration(
-                color: colorScheme.secondary,
-                shape: BoxShape.circle,
-              ),
-              child: InkWell(
+            InkResponse(
+              onTap: () {
+                runIfAuthenticated(
+                  context: context,
+                  () => launchPhoneCall(post.user!.phone),
+                );
+              },
+              child: Container(
+                padding: const EdgeInsets.all(16.0),
+                decoration: BoxDecoration(
+                  color: colorScheme.secondary,
+                  shape: BoxShape.circle,
+                ),
                 child: Icon(
                   size: 18,
                   Iconsax.call,
                   color: colorScheme.onSecondary,
                 ),
-                onTap: () {
-                  runIfAuthenticated(
-                    context: context,
-                    () => launchPhoneCall(post.user!.phone),
-                  );
-                },
               ),
             ),
-            Container(
-              padding: const EdgeInsets.all(16.0),
-              decoration: BoxDecoration(
-                color: colorScheme.secondary,
-                shape: BoxShape.circle,
-              ),
-              child: InkWell(
+            InkResponse(
+              onTap: () {
+                runIfAuthenticated(
+                  context: context,
+                  () => Get.to(
+                    () => ChatPage(
+                      recipientId: post.userId,
+                      name: post.user!.name,
+                    ),
+                  ),
+                );
+              },
+              child: Container(
+                padding: const EdgeInsets.all(16.0),
+                decoration: BoxDecoration(
+                  color: colorScheme.secondary,
+                  shape: BoxShape.circle,
+                ),
                 child: Icon(
                   size: 18,
                   FontAwesomeIcons.solidCommentDots,
                   color: colorScheme.onSecondary,
                 ),
-                onTap: () {
-                  runIfAuthenticated(
-                    context: context,
-                    () => Get.to(
-                      () => ChatScreen(
-                        recipientId: post.userId,
-                        name: post.user!.name,
-                      ),
-                    ),
-                  );
-                },
               ),
             ),
           ],
@@ -266,10 +266,7 @@ class PostDetailsPage extends HookWidget {
   }) {
     final colorScheme = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 14.0,
-        vertical: 8.0,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 8.0),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
         color: colorScheme.surfaceVariant,

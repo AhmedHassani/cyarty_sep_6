@@ -1,6 +1,6 @@
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/controller/news_controller.dart";
-import "package:cyarty/views/chat/chat.dart";
+import 'package:cyarty/views/chat/chat_page.dart';
 import "package:cyarty/views/comment/comments.dart";
 import "package:cyarty/views/widgets/custom_drawer.dart";
 import "package:cyarty/views/widgets/top_bar.dart";
@@ -60,7 +60,7 @@ class NewsPage extends StatelessWidget {
                                       );
                                     } else {
                                       Get.to(
-                                        () => ChatScreen(
+                                        () => ChatPage(
                                           recipientId: newsController
                                               .news[index].sender!.id!,
                                           name: newsController

@@ -12,8 +12,8 @@ import "package:get/get.dart";
 import "package:hive/hive.dart";
 import "package:intl/intl.dart";
 
-class ChatScreen extends StatefulWidget {
-  const ChatScreen({
+class ChatPage extends StatefulWidget {
+  const ChatPage({
     super.key,
     required this.recipientId,
     required this.name,
@@ -23,10 +23,10 @@ class ChatScreen extends StatefulWidget {
   final String name;
 
   @override
-  State<ChatScreen> createState() => _ChatScreenState();
+  State<ChatPage> createState() => _ChatPageState();
 }
 
-class _ChatScreenState extends State<ChatScreen> {
+class _ChatPageState extends State<ChatPage> {
   TextEditingController controller = TextEditingController();
 
   final f = DateFormat("yyyy-MM-dd hh:mm a");

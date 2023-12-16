@@ -10,7 +10,7 @@ import "package:cyarty/model/response/post_model.dart";
 import "package:cyarty/pagination/pagination.dart";
 import "package:cyarty/pagination/pagination_model.dart";
 import "package:cyarty/repository/post_repository.dart";
-import "package:cyarty/views/chat/chat.dart";
+import 'package:cyarty/views/chat/chat_page.dart';
 import "package:cyarty/views/comment/comments.dart";
 import "package:cyarty/views/comment/post_details_page.dart";
 import "package:cyarty/views/posts/authentication_guard.dart";
@@ -373,7 +373,7 @@ class PostListTile1 extends StatelessWidget {
                             runIfAuthenticated(
                               context: context,
                               () => Get.to(
-                                () => ChatScreen(
+                                () => ChatPage(
                                   recipientId: post.userId,
                                   name: post.user!.name,
                                 ),
