@@ -3,12 +3,14 @@ import "package:cached_network_image/cached_network_image.dart";
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/controller/my_post_controller.dart";
 import "package:cyarty/controller/posts_controller.dart";
+import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/gen/assets.gen.dart";
 import "package:cyarty/l10n/extension.dart";
 import "package:cyarty/model/response/post_model.dart";
 import "package:cyarty/pagination/pagination.dart";
 import "package:cyarty/pagination/pagination_model.dart";
 import "package:cyarty/repository/post_repository.dart";
+import "package:cyarty/views/chat/chat.dart";
 import "package:cyarty/views/comment/comments.dart";
 import "package:cyarty/views/comment/post_comment.dart";
 import "package:cyarty/views/posts/authentication_guard.dart";
@@ -35,11 +37,12 @@ class PostsPage extends HookWidget {
     final category = useState(PostsCategory.all);
 
     final pagingController = usePagingController<PostModel>(
-      listen: (page) async {
-        final result = await PostsRepository2.instance.getAll(page, 10);
-        print(result);
-        return PaginationModel(data: result);
-      },
+      listen: (page) async => PaginationModel(
+        data: await PostsRepository2.instance.getAll(
+          offset: page,
+          limit: Network.limit,
+        ),
+      ),
     );
 
     return Scaffold(
@@ -106,7 +109,6 @@ class PostListTile1 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final size = MediaQuery.sizeOf(context);
     final images = post.images;
     final price = post.price;
 
@@ -242,6 +244,10 @@ class PostListTile1 extends StatelessWidget {
                                   image: CachedNetworkImageProvider(
                                     getFullImageURL(images.first.imagePath),
                                   ),
+                                  colorFilter: ColorFilter.mode(
+                                    Colors.black.withOpacity(0.1),
+                                    BlendMode.darken,
+                                  ),
                                 ),
                               ),
                             ),
@@ -261,6 +267,10 @@ class PostListTile1 extends StatelessWidget {
                                 image: CachedNetworkImageProvider(
                                   getFullImageURL(images[index].imagePath),
                                 ),
+                                colorFilter: ColorFilter.mode(
+                                  Colors.black.withOpacity(0.1),
+                                  BlendMode.darken,
+                                ),
                               ),
                             ),
                           );
@@ -269,124 +279,98 @@ class PostListTile1 extends StatelessWidget {
                     ),
                   ),
                   if (price != null)
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Align(
-                        alignment: Alignment.topRight,
-                        child: Container(
-                          height: size.height * 0.035,
-                          width: price.length * size.width * 0.022,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(
-                              16.0,
-                            ),
-                          ),
-                          alignment: Alignment.center,
-                          child: Text(
-                            "${priceFormatter.format(double.parse(price))} \$",
-                            style: TextStyle(
-                              fontSize: size.height * 0.012,
-                              color: Colors.green,
-                            ),
-                          ),
+                    Container(
+                      margin: const EdgeInsets.all(8.0),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10.0,
+                        vertical: 8.0,
+                      ),
+                      decoration: BoxDecoration(
+                        color: colorScheme.surface,
+                        borderRadius: BorderRadius.circular(16.0),
+                      ),
+                      child: Text(
+                        "${priceFormatter.format(double.parse(price))} \$",
+                        style: const TextStyle(
+                          fontSize: 10,
+                          color: Colors.green,
                         ),
                       ),
                     ),
                   Positioned(
                     bottom: 0,
-                    child: Padding(
-                      padding: const EdgeInsets.all(16.0),
-                      child: Align(
-                        alignment: Alignment.bottomCenter,
-                        child: Container(
-                          height: size.height * 0.04,
-                          width: size.width * 0.8,
-                          decoration: const BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.only(
-                              bottomLeft: Radius.circular(16.0),
-                              bottomRight: Radius.circular(16.0),
-                            ),
-                          ),
-                          alignment: Alignment.center,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 6,
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                const SizedBox.square(dimension: 5),
-                                InkWell(
-                                  onTap: () {
-                                    Get.offAll(
-                                      () => CommentsPage(
-                                        id: post.id,
-                                      ),
-                                    );
-                                  },
-                                  child: Icon(
-                                    FontAwesomeIcons.solidMessage,
-                                    color: const Color(0xff252B32),
-                                    size: size.height * 0.025,
-                                  ),
-                                ),
-                                const Padding(
-                                  padding: EdgeInsets.all(6.0),
-                                  child: VerticalDivider(
-                                    color: Colors.black,
-                                    thickness: 2,
-                                  ),
-                                ),
-                                InkWell(
-                                  onTap: () {
-                                    runIfAuthenticated(
-                                      context: context,
-                                      () => launchPhoneCall(post.user!.phone),
-                                    );
-                                  },
-                                  child: Icon(
-                                    FontAwesomeIcons.phone,
-                                    size: size.height * 0.025,
-                                  ),
-                                ),
-                                const Padding(
-                                  padding: EdgeInsets.all(6.0),
-                                  child: VerticalDivider(
-                                    color: Colors.black,
-                                    thickness: 2,
-                                  ),
-                                ),
-                                InkWell(
-                                  onTap: () {
-                                    // tokenBox.get(
-                                    //           tokenTag,
-                                    //           defaultValue: null,
-                                    //         ) ==
-                                    //         null
-                                    //     ? showDialogUser()
-                                    //     : Get.to(
-                                    //         () => ChatScreen(
-                                    //           recipientId: post.userId!,
-                                    //           name: post.user!.name!,
-                                    //         ),
-                                    //       );
-                                  },
-                                  child: Icon(
-                                    FontAwesomeIcons.solidCommentDots,
-                                    color: const Color(0xff252B32),
-                                    size: size.height * 0.025,
-                                  ),
-                                ),
-                                const SizedBox.square(
-                                  dimension: 5,
-                                ),
-                              ],
-                            ),
-                          ),
+                    left: 0,
+                    right: 0,
+                    child: Container(
+                      margin: const EdgeInsets.all(16.0),
+                      padding: const EdgeInsets.symmetric(vertical: 4.0),
+                      decoration: BoxDecoration(
+                        color: colorScheme.surface,
+                        border: Border.all(
+                          color: colorScheme.outline,
+                          width: 1,
                         ),
+                        borderRadius: const BorderRadius.vertical(
+                          bottom: Radius.circular(16.0),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.max,
+                        children: [
+                          const SizedBox.square(dimension: 4),
+                          InkResponse(
+                            onTap: () {
+                              Get.offAll(
+                                () => CommentsPage(
+                                  id: post.id,
+                                ),
+                              );
+                            },
+                            child: const Icon(
+                              FontAwesomeIcons.solidMessage,
+                            ),
+                          ),
+                          Container(
+                            height: 24,
+                            width: 2,
+                            color: colorScheme.outline,
+                          ),
+                          InkResponse(
+                            onTap: () {
+                              runIfAuthenticated(
+                                context: context,
+                                () => launchPhoneCall(post.user!.phone),
+                              );
+                            },
+                            child: const Icon(
+                              FontAwesomeIcons.phone,
+                            ),
+                          ),
+                          Container(
+                            height: 24,
+                            width: 2,
+                            color: colorScheme.outline,
+                          ),
+                          InkResponse(
+                            onTap: () {
+                              runIfAuthenticated(
+                                context: context,
+                                () => Get.to(
+                                  () => ChatScreen(
+                                    recipientId: post.userId,
+                                    name: post.user!.name,
+                                  ),
+                                ),
+                              );
+                            },
+                            child: const Icon(
+                              FontAwesomeIcons.solidCommentDots,
+                            ),
+                          ),
+                          const SizedBox.square(dimension: 4),
+                        ],
                       ),
                     ),
                   ),

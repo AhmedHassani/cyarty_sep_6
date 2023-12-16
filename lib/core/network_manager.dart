@@ -51,8 +51,8 @@ class Authenticator extends Interceptor {
 }
 
 class Network {
-  static const int firstPageValue = 0;
-  static const int perPageSize = 15;
+  static const int offset = 0;
+  static const int limit = 15;
 
   static Dio get dio {
     final dio = Dio(

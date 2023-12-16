@@ -21,7 +21,10 @@ class PostsRepository2 {
   static PostsRepository2 get _instance => PostsRepository2(Network.dio);
   static PostsRepository2 get instance => _instance;
 
-  Future<List<PostModel>> getAll(int offset, int limit) async {
+  Future<List<PostModel>> getAll({
+    required int offset,
+    required int limit,
+  }) async {
     final response = await _dio.get(
       "posts?offset=$offset&limit=$limit",
       options: Options(
