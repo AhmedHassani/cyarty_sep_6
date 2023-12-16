@@ -218,7 +218,7 @@ ApiDataResponse<T> _$ApiDataResponseFromJson<T>(
 /// @nodoc
 mixin _$ApiDataResponse<T> {
   bool get success => throw _privateConstructorUsedError;
-  T get data => throw _privateConstructorUsedError;
+  T? get data => throw _privateConstructorUsedError;
   String get message => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson(Object? Function(T) toJsonT) =>
@@ -234,7 +234,7 @@ abstract class $ApiDataResponseCopyWith<T, $Res> {
           ApiDataResponse<T> value, $Res Function(ApiDataResponse<T>) then) =
       _$ApiDataResponseCopyWithImpl<T, $Res, ApiDataResponse<T>>;
   @useResult
-  $Res call({bool success, T data, String message});
+  $Res call({bool success, T? data, String message});
 }
 
 /// @nodoc
@@ -262,7 +262,7 @@ class _$ApiDataResponseCopyWithImpl<T, $Res, $Val extends ApiDataResponse<T>>
       data: freezed == data
           ? _value.data
           : data // ignore: cast_nullable_to_non_nullable
-              as T,
+              as T?,
       message: null == message
           ? _value.message
           : message // ignore: cast_nullable_to_non_nullable
@@ -279,7 +279,7 @@ abstract class _$$ApiDataResponseImplCopyWith<T, $Res>
       __$$ApiDataResponseImplCopyWithImpl<T, $Res>;
   @override
   @useResult
-  $Res call({bool success, T data, String message});
+  $Res call({bool success, T? data, String message});
 }
 
 /// @nodoc
@@ -305,7 +305,7 @@ class __$$ApiDataResponseImplCopyWithImpl<T, $Res>
       data: freezed == data
           ? _value.data
           : data // ignore: cast_nullable_to_non_nullable
-              as T,
+              as T?,
       message: null == message
           ? _value.message
           : message // ignore: cast_nullable_to_non_nullable
@@ -334,7 +334,7 @@ class _$ApiDataResponseImpl<T> implements _ApiDataResponse<T> {
   @override
   final bool success;
   @override
-  final T data;
+  final T? data;
   @override
   final String message;
 
@@ -374,7 +374,7 @@ class _$ApiDataResponseImpl<T> implements _ApiDataResponse<T> {
 abstract class _ApiDataResponse<T> implements ApiDataResponse<T> {
   const factory _ApiDataResponse(
       {required final bool success,
-      required final T data,
+      required final T? data,
       required final String message}) = _$ApiDataResponseImpl<T>;
 
   factory _ApiDataResponse.fromJson(
@@ -384,7 +384,7 @@ abstract class _ApiDataResponse<T> implements ApiDataResponse<T> {
   @override
   bool get success;
   @override
-  T get data;
+  T? get data;
   @override
   String get message;
   @override

@@ -53,7 +53,7 @@ class ApiDataResponse<T> with _$ApiDataResponse<T> {
   )
   const factory ApiDataResponse({
     required bool success,
-    required T data,
+    required T? data,
     required String message,
   }) = _ApiDataResponse<T>;
 

@@ -61,7 +61,7 @@ class LoginRepository2 {
       data: data,
     );
 
-    return response.data;
+    return ApiDataResponse.fromJson(response.data, (p0) => null);
   }
 }
 

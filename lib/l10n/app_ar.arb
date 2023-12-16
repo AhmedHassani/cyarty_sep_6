@@ -32,6 +32,7 @@
   "fullName": "الاسم كامل",
   "defaultErrorMessage": "حدث خطأ ما",
   "registeredSuccessfully": "تم التسجيل بنجاح",
+  "passwordResetSuccessfully": "تم اعادة تعيين كلمة المرور بنجاح",
   "phoneNumber": "رقم الهاتف",
   "phoneNumberShouldBeAtLeast_10Number": "يجب ان يتكون رقم الهاتف على الاقل من ١٠ ارقام",
   "password": "كلمة المرور",

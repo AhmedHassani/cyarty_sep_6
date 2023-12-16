@@ -114,6 +114,7 @@ class ResetPasswordPage extends HookWidget {
 
                 state.value.whenOrNull(
                   data: (data) {
+                    EasyLoading.showSuccess(l10n.passwordResetSuccessfully);
                     Get.offAll(() => const LoginPage());
                   },
                   error: (error, stackTrace) {

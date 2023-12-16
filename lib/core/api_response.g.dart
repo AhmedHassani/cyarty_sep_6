@@ -41,7 +41,8 @@ _$ApiDataResponseImpl<T> _$$ApiDataResponseImplFromJson<T>(
       ($checkedConvert) {
         final val = _$ApiDataResponseImpl<T>(
           success: $checkedConvert('success', (v) => v as bool),
-          data: $checkedConvert('data', (v) => fromJsonT(v)),
+          data: $checkedConvert(
+              'data', (v) => _$nullableGenericFromJson(v, fromJsonT)),
           message: $checkedConvert('message', (v) => v as String),
         );
         return val;
@@ -54,6 +55,18 @@ Map<String, dynamic> _$$ApiDataResponseImplToJson<T>(
 ) =>
     <String, dynamic>{
       'success': instance.success,
-      'data': toJsonT(instance.data),
+      'data': _$nullableGenericToJson(instance.data, toJsonT),
       'message': instance.message,
     };
+
+T? _$nullableGenericFromJson<T>(
+  Object? input,
+  T Function(Object? json) fromJson,
+) =>
+    input == null ? null : fromJson(input);
+
+Object? _$nullableGenericToJson<T>(
+  T? input,
+  Object? Function(T value) toJson,
+) =>
+    input == null ? null : toJson(input);
