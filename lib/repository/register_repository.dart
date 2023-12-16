@@ -16,15 +16,7 @@ class RegisterRepository2 {
   static RegisterRepository2 get _instance => RegisterRepository2(Network.dio);
   static RegisterRepository2 get instance => _instance;
   Future<Map<String, dynamic>> register(RegisterRequest body) async {
-    final Map<String, dynamic> data = {
-      "name": body.name,
-      "email": "",
-      "password": body.password,
-      "c_password": body.cPassword,
-      "phone": body.phone,
-      "user_type": body.userType,
-      "device_id": identifier,
-    };
+    final Map<String, dynamic> data = body.toJson();
 
     final response = await _dio.post(
       "auth/register",
@@ -86,7 +78,7 @@ class RegisterRepository {
         "c_password": registerRequest.cPassword,
         "phone": registerRequest.phone,
         "user_type": registerRequest.userType,
-        "device_id": identifier,
+        "device_id": deviceIdentifier,
       });
 
       var response = await Network.dio.post("auth/register", data: formData);

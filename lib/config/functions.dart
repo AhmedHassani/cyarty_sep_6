@@ -20,13 +20,13 @@ void showError({
   );
 }
 
-String? identifier;
+String? deviceIdentifier;
 Future<void> initUniqueIdentifierState() async {
   try {
-    identifier = await UniqueIdentifier.serial;
-    print("=========id ===$identifier");
+    deviceIdentifier = await UniqueIdentifier.serial;
+    print("=========id ===$deviceIdentifier");
   } on PlatformException {
-    identifier = "Failed to get Unique Identifier";
+    deviceIdentifier = "Failed to get Unique Identifier";
   }
 }
 

@@ -6,9 +6,11 @@ class PhoneFormField extends StatelessWidget {
   const PhoneFormField({
     super.key,
     required this.controller,
+    this.errorText,
   });
 
   final TextEditingController controller;
+  final String? errorText;
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +27,7 @@ class PhoneFormField extends StatelessWidget {
         color: Theme.of(context).colorScheme.onSurface,
       ),
       decoration: InputDecoration(
+        errorText: errorText,
         hintText: context.l10n.phoneNumber,
         prefixIcon: Padding(
           padding: const EdgeInsets.only(left: 10, right: 10),

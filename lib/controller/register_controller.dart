@@ -36,7 +36,9 @@ class RegisterController extends GetxController {
         phone: phone,
         password: passwordController.value.text,
         cPassword: passwordController.value.text,
-        userType: userType.value == UserType.customer ? "customer" : "vendor",
+        userType: userType.value,
+        email: "",
+        deviceId: "",
       ),
     );
     response.fold((l) {

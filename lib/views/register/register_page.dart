@@ -1,4 +1,6 @@
+import "package:cyarty/config/functions.dart";
 import "package:cyarty/config/user_type.dart";
+import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/l10n/extension.dart";
 import "package:cyarty/model/request/register_request.dart";
 import "package:cyarty/repository/register_repository.dart";
@@ -6,7 +8,6 @@ import "package:cyarty/views/login/faker.dart";
 import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/login/login_page.dart";
-import "package:cyarty/views/verify/verify.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
@@ -22,6 +23,7 @@ class RegisterPage extends HookWidget {
   Widget build(BuildContext context) {
     final state = useAsyncState<Map<String, dynamic>>();
     final formKey = useFormKey();
+    final errorMessages = useState<Map<String, List<String>>>({});
 
     final userType = useState(UserType.customer);
     final fullName = useTextEditingController();
@@ -60,9 +62,9 @@ class RegisterPage extends HookWidget {
                     },
               child: Text(
                 l10n.signUp,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 44,
-                  color: Colors.black,
+                  color: colorScheme.onBackground,
                 ),
               ),
             ),
@@ -80,57 +82,54 @@ class RegisterPage extends HookWidget {
                 color: colorScheme.onSurface,
               ),
               decoration: InputDecoration(
-                hintText: l10n.fullname,
+                errorText: errorMessages.value["name"]?.firstOrNull,
+                hintText: l10n.fullName,
                 prefixIcon: const Icon(Iconsax.user),
               ),
             ),
             PhoneFormField(
               controller: phone,
+              errorText: errorMessages.value["phone"]?.firstOrNull,
             ),
             PasswordFormField(
               controller: password,
             ),
             PasswordFormField(
+              errorText: errorMessages.value["name"]?.firstOrNull,
               controller: confirmPassword,
               mainPasswordController: password,
               labelText: l10n.confirmPassword,
             ),
-            Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: RowPadded(
-                gap: 15,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  for (final type in UserType.values)
-                    Expanded(
-                      child: Row(
-                        children: [
-                          Radio(
-                            activeColor: colorScheme.secondary,
-                            value: type,
-                            groupValue: userType.value,
-                            onChanged: userType.updateNullable,
+            RowPadded(
+              gap: 15,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (final type in UserType.values)
+                  Expanded(
+                    child: Row(
+                      children: [
+                        Radio(
+                          activeColor: colorScheme.secondary,
+                          value: type,
+                          groupValue: userType.value,
+                          onChanged: userType.updateNullable,
+                        ),
+                        Text(
+                          switch (type) {
+                            UserType.customer => l10n.customer,
+                            UserType.vendor => l10n.serviceProvider,
+                          },
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: userType.value == type
+                                ? colorScheme.onSurface
+                                : colorScheme.onSurfaceVariant,
                           ),
-                          Text(
-                            switch (type) {
-                              UserType.customer => l10n.customer,
-                              UserType.vendor => l10n.serviceProvider,
-                            },
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: userType.value == type
-                                  ? colorScheme.onSurface
-                                  : colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                ],
-              ),
+                  ),
+              ],
             ),
             FilledButton(
               onPressed: () async {
@@ -141,10 +140,12 @@ class RegisterPage extends HookWidget {
 
                 final body = RegisterRequest(
                   name: fullName.text,
+                  email: null,
+                  deviceId: deviceIdentifier,
                   phone: toCountryPhoneNumber(phone.text),
                   password: password.text,
                   cPassword: password.text,
-                  userType: userType.value.toJson(),
+                  userType: userType.value,
                 );
 
                 await state(RegisterRepository2.instance.register(body));
@@ -152,9 +153,16 @@ class RegisterPage extends HookWidget {
                 state.value.whenOrNull(
                   data: (data) {
                     print(data);
-                    Get.offAll(VerifyPage.new);
+                    // Get.offAll(VerifyPage.new);
                   },
-                  error: (error, stackTrace) {},
+                  error: (error, stackTrace) => castDioException(
+                    error: error,
+                    stackTrace: stackTrace,
+                    apiError: (response) {
+                      errorMessages.value = response.message;
+                    },
+                    orElse: () {},
+                  ),
                 );
               },
               child: Text(l10n.signUp),

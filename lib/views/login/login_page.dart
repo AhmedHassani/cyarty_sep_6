@@ -24,6 +24,7 @@ class LoginPage extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = useAsyncState<LoginResponse>();
     final formKey = useFormKey();
+    final errorMessages = useState<Map<String, List<String>>>({});
 
     final phone = useTextEditingController();
     final password = useTextEditingController();
@@ -145,8 +146,9 @@ class LoginPage extends HookConsumerWidget {
                           error: (error, stackTrace) => castDioException(
                             error: error,
                             stackTrace: stackTrace,
-                            apiError: (userMessage, message) {
-                              EasyLoading.showError(userMessage);
+                            apiError: (response) {
+                              errorMessages.value = response.message;
+                              EasyLoading.showError(response.userMessage);
                             },
                             orElse: () {
                               EasyLoading.showError("userMessage");
@@ -177,11 +179,13 @@ class PasswordFormField extends HookWidget {
     required this.controller,
     this.mainPasswordController,
     this.labelText,
+    this.errorText,
   });
 
   final TextEditingController controller;
   final TextEditingController? mainPasswordController;
   final String? labelText;
+  final String? errorText;
   @override
   Widget build(BuildContext context) {
     final obscure = useState(false);
@@ -206,6 +210,7 @@ class PasswordFormField extends HookWidget {
             color: Theme.of(context).colorScheme.onSurface,
           ),
           decoration: InputDecoration(
+            errorText: errorText,
             hintText: labelText ?? context.l10n.password,
             prefixIcon: const Icon(Iconsax.password_check),
             suffixIcon: IconButton(

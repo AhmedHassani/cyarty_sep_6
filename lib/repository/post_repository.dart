@@ -22,7 +22,7 @@ class PostRepository {
         "posts?offset=$offset&limit=$limit",
         options: Options(
           headers: {
-            "Device-UID": identifier,
+            "Device-UID": deviceIdentifier,
           },
         ),
       );
@@ -47,7 +47,7 @@ class PostRepository {
         "posts?offset=$offset&limit=$limit&keyword=$word",
         options: Options(
           headers: {
-            "Device-UID": identifier,
+            "Device-UID": deviceIdentifier,
           },
         ),
       );

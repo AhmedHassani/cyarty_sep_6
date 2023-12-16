@@ -26,7 +26,7 @@
   "passwordShouldBeAtLeast_6Digits": "password should be at least 6 digits",
   "newPassword": "NEW PASSWORD",
   "fullNameShouldNotBeEmpty": "full name should be at least 6 char",
-  "fullname": "FULLNAME",
+  "fullName": "FULL NAME",
   "phoneNumber": "PHONE NUMBER",
   "phoneNumberShouldBeAtLeast_10Number": "phone number should be at least 10 number",
   "password": "PASSWORD",

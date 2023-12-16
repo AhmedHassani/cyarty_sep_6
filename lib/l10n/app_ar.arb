@@ -29,7 +29,7 @@
   "passwordShouldBeAtLeast_6Digits": "يجب ان تتكون كلمة المرور على الاقل من ٦ احرف او ارقام",
   "newPassword": "كلمة مرور جديدة",
   "fullNameShouldNotBeEmpty": "صيغة الاسم غير صحيحة",
-  "fullname": "الاسم كامل",
+  "fullName": "الاسم كامل",
   "phoneNumber": "رقم الهاتف",
   "phoneNumberShouldBeAtLeast_10Number": "يجب ان يتكون رقم الهاتف على الاقل من ١٠ ارقام",
   "password": "كلمة المرور",
