@@ -57,6 +57,7 @@ class FormBody extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget current = ColumnPadded(
       crossAxisAlignment: CrossAxisAlignment.stretch,
+      gap: gap,
       children: [
         ...children,
         if (actionsType == FormBodyActionsType.normal) ...actions,

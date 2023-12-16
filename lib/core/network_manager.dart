@@ -5,6 +5,29 @@ import "package:flutter/material.dart";
 import "package:get/get.dart";
 import "package:hive_flutter/hive_flutter.dart";
 
+R castDioException<R>({
+  required Object? error,
+  required StackTrace? stackTrace,
+  required R Function(String userMessage, String message) apiError,
+  required R Function() orElse,
+}) {
+  if (error is DioException) {
+    final response = error.response;
+    if (response == null) {
+      return orElse();
+    } else if (response.data) {
+      return apiError(
+        response.data["user_message"],
+        response.data["message"],
+      );
+    } else {
+      return orElse();
+    }
+  } else {
+    return orElse();
+  }
+}
+
 class Authenticator extends Interceptor {
   @override
   Future<void> onRequest(

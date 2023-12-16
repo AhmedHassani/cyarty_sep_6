@@ -7,6 +7,58 @@ import "package:cyarty/model/response/failure.dart";
 import "package:dartz/dartz.dart";
 import "package:dio/dio.dart";
 
+class LoginRepository2 {
+  final Dio _dio;
+
+  LoginRepository2(this._dio);
+
+  static LoginRepository2 get _instance => LoginRepository2(Network.dio);
+  static LoginRepository2 get instance => _instance;
+
+  Future<LoginResponse> login(LoginRequest body) async {
+    final Map<String, dynamic> data = body.toJson();
+    final response = await _dio.post(
+      "auth/login",
+      data: data,
+    );
+    return LoginResponse.fromJson(response.data);
+  }
+
+  Future<Map<String, dynamic>> forgetPassword(String phone) async {
+    final Map<String, dynamic> data = {"phone": phone};
+    final response = await _dio.post(
+      "auth/forgetPassword",
+      data: data,
+    );
+    return response.data;
+  }
+
+  Future<Map<String, dynamic>> updateToken(String token) async {
+    final Map<String, dynamic> data = {"fcm_token": token};
+    final response = await _dio.put(
+      "users/fcm/update",
+      data: data,
+    );
+
+    return response.data;
+  }
+
+  Future<Map<String, dynamic>> resetPassword(NewPasswordRequest body) async {
+    final Map<String, dynamic> data = {
+      "new_password": body.newPassword,
+      "otp": body.otp,
+      "phone": body.phone,
+    };
+
+    final response = await _dio.post(
+      "auth/newPassword",
+      data: data,
+    );
+
+    return response.data;
+  }
+}
+
 class LoginRepository {
   Future<Either<Failure, Response>> login(LoginRequest loginRequest) async {
     try {

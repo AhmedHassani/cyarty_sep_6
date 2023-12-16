@@ -1,14 +1,13 @@
-import "dart:convert";
-
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/gen/assets.gen.dart";
 import "package:cyarty/l10n/extension.dart";
 import "package:cyarty/model/request/login_request.dart";
-import "package:cyarty/model/request/new_password_request.dart";
-import 'package:cyarty/views/forget/forgot_password_page.dart';
+import "package:cyarty/repository/login_repository.dart";
+import "package:cyarty/views/forget/forgot_password_page.dart";
+import "package:cyarty/views/login/faker.dart";
+import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/login/form_body.dart";
-import "package:cyarty/views/register/register.dart";
-import "package:dio/dio.dart";
+import "package:cyarty/views/register/register_page.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
@@ -18,92 +17,16 @@ import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
 import "package:useful_hook/useful_hook.dart";
 
-R castDioException<R>({
-  required Object? error,
-  required StackTrace? stackTrace,
-  required R Function(String userMessage, String message) apiError,
-  required R Function() orElse,
-}) {
-  if (error is DioException) {
-    final response = error.response;
-    if (response == null) {
-      return orElse();
-    } else if (response.data) {
-      return apiError(
-        response.data["user_message"],
-        response.data["message"],
-      );
-    } else {
-      return orElse();
-    }
-  } else {
-    return orElse();
-  }
-}
-
-class LoginRepository2 {
-  final Dio _dio;
-
-  LoginRepository2({required Dio dio}) : _dio = dio;
-
-  static LoginRepository2 get _instance => LoginRepository2(dio: Network.dio);
-  static LoginRepository2 get instance => _instance;
-
-  Future<LoginResponse> login(LoginRequest body) async {
-    final data = body.toJson();
-    final response = await _dio.post(
-      "auth/login",
-      data: data,
-    );
-    return LoginResponse.fromJson(response.data);
-  }
-
-  Future<Map<String, dynamic>> forgetPassword(String phone) async {
-    var formData = json.encode({"phone": phone});
-    final response = await _dio.post(
-      "auth/forgetPassword",
-      data: formData,
-    );
-    return response.data;
-  }
-
-  Future<Map<String, dynamic>> updateToken(String token) async {
-    var formData = json.encode({"fcm_token": token});
-    final response = await _dio.put(
-      "users/fcm/update",
-      data: formData,
-    );
-
-    return response.data;
-  }
-
-  Future<Map<String, dynamic>> resetPassword(NewPasswordRequest body) async {
-    final formData = json.encode({
-      "new_password": body.newPassword,
-      "otp": body.otp,
-      "phone": body.phone,
-    });
-
-    final response = await _dio.post(
-      "auth/newPassword",
-      data: formData,
-    );
-
-    return response.data;
-  }
-}
-
 class LoginPage extends HookConsumerWidget {
   const LoginPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final loginState = useAsyncState<LoginResponse>();
+    final state = useAsyncState<LoginResponse>();
     final formKey = useFormKey();
 
     final phone = useTextEditingController();
     final password = useTextEditingController();
-    final obscure = useState(false);
 
     final l10n = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
@@ -122,8 +45,8 @@ class LoginPage extends HookConsumerWidget {
               onTap: !kDebugMode
                   ? null
                   : () {
-                      phone.text = "07713456677";
-                      password.text = "123!@#Aa";
+                      phone.text = Faker.phone;
+                      password.text = Faker.password;
                     },
               child: Padding(
                 padding: padding,
@@ -156,32 +79,7 @@ class LoginPage extends HookConsumerWidget {
             const SizedBox.square(dimension: 14),
             Padding(
               padding: padding,
-              child: TextFormField(
-                obscureText: obscure.value,
-                controller: password,
-                validator: (value) {
-                  if (value == null || value.length < 6) {
-                    return l10n.passwordShouldBeAtLeast_6Digits;
-                  }
-                  return null;
-                },
-                style: TextStyle(
-                  fontSize: 16,
-                  color: colorScheme.onSurface,
-                ),
-                decoration: InputDecoration(
-                  hintText: l10n.password,
-                  prefixIcon: const Icon(Iconsax.password_check),
-                  suffixIcon: IconButton(
-                    onPressed: () {
-                      obscure.value = !obscure.value;
-                    },
-                    icon: Icon(
-                      obscure.value ? Iconsax.eye : Iconsax.eye_slash,
-                    ),
-                  ),
-                ),
-              ),
+              child: PasswordFormField(controller: password),
             ),
             const SizedBox.square(dimension: 14),
             Padding(
@@ -223,13 +121,13 @@ class LoginPage extends HookConsumerWidget {
             Padding(
               padding: padding,
               child: FilledButton(
-                onPressed: loginState.value.isLoading
+                onPressed: state.value.isLoading
                     ? null
                     : () async {
                         if (!formKey.currentState!.validate()) return;
 
                         EasyLoading.show();
-                        await loginState(
+                        await state(
                           LoginRepository2.instance.login(
                             LoginRequest(
                               phone: toCountryPhoneNumber(phone.text),
@@ -240,7 +138,7 @@ class LoginPage extends HookConsumerWidget {
 
                         EasyLoading.dismiss();
 
-                        loginState.value.whenOrNull(
+                        state.value.whenOrNull(
                           data: (data) {
                             print(data);
                           },
@@ -273,52 +171,54 @@ class LoginPage extends HookConsumerWidget {
   }
 }
 
-class PhoneFormField extends StatelessWidget {
-  const PhoneFormField({
+class PasswordFormField extends HookWidget {
+  const PasswordFormField({
     super.key,
     required this.controller,
+    this.mainPasswordController,
+    this.labelText,
   });
 
   final TextEditingController controller;
-
+  final TextEditingController? mainPasswordController;
+  final String? labelText;
   @override
   Widget build(BuildContext context) {
-    return TextFormField(
-      controller: controller,
-      validator: (value) {
-        if (value == null || value.length < 10) {
-          return context.l10n.phoneNumberShouldBeAtLeast_10Number;
-        }
-        return null;
-      },
-      style: TextStyle(
-        fontSize: 16,
-        color: Theme.of(context).colorScheme.onSurface,
-      ),
-      decoration: InputDecoration(
-        hintText: context.l10n.phoneNumber,
-        prefixIcon: Padding(
-          padding: const EdgeInsets.only(left: 10, right: 10),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Assets.images.iraq.image(width: 30),
-              const SizedBox.square(dimension: 10),
-              const Text("+964"),
-            ],
+    final obscure = useState(false);
+    return ValueListenableBuilder(
+      valueListenable: mainPasswordController ?? controller,
+      builder: (context, value, child) {
+        return TextFormField(
+          obscureText: obscure.value,
+          controller: controller,
+          validator: (value) {
+            if (value == null || value.length < 6) {
+              return context.l10n.passwordShouldBeAtLeast_6Digits;
+            }
+            if (mainPasswordController != null &&
+                value != mainPasswordController!.text) {
+              return context.l10n.passwordMustBeSameAsAbove;
+            }
+            return null;
+          },
+          style: TextStyle(
+            fontSize: 16,
+            color: Theme.of(context).colorScheme.onSurface,
           ),
-        ),
-      ),
+          decoration: InputDecoration(
+            hintText: labelText ?? context.l10n.password,
+            prefixIcon: const Icon(Iconsax.password_check),
+            suffixIcon: IconButton(
+              onPressed: () {
+                obscure.value = !obscure.value;
+              },
+              icon: Icon(
+                obscure.value ? Iconsax.eye : Iconsax.eye_slash,
+              ),
+            ),
+          ),
+        );
+      },
     );
-  }
-}
-
-String toCountryPhoneNumber(String phone) {
-  if (phone.startsWith("0")) {
-    return phone.replaceFirst("0", "+964");
-  } else if (phone.startsWith("+964")) {
-    return phone;
-  } else {
-    return "+964$phone";
   }
 }
