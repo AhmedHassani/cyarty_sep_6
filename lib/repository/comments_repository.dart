@@ -1,17 +1,27 @@
 import "package:cyarty/core/network_manager.dart";
-import "package:cyarty/model/response/failure.dart";
-import "package:dartz/dartz.dart";
 import "package:dio/dio.dart";
 
 class CommentsRepository {
-  Future<Either<Failure, Response>> fetchItems(int id) async {
-    try {
-      final response = await Network.dio.get("posts/$id/comments");
-      return Right(response);
-    } on DioException {
-      return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
-    }
+  final Dio _dio;
+
+  const CommentsRepository._(this._dio);
+
+  static CommentsRepository get _instance => CommentsRepository._(Network.dio);
+  static CommentsRepository get instance => _instance;
+
+  Future<Map<String, dynamic>> getAll({
+    required int chatID,
+  }) async {
+    final response = await _dio.get("posts/$chatID/comments");
+    return response.data["data"];
+  }
+
+  Future<Map<String, dynamic>> add({
+    required int postID,
+    required String content,
+  }) async {
+    final Map<String, dynamic> data = {"content": content};
+    final response = await _dio.post("posts/$postID/comments", data: data);
+    return response.data["data"];
   }
 }
-
-final commentsRepository = CommentsRepository();

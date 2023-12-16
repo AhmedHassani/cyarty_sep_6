@@ -3,7 +3,7 @@ import "package:carousel_slider/carousel_slider.dart";
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/controller/posts_controller.dart";
 import "package:cyarty/model/response/post_model.dart";
-import "package:cyarty/views/comment/comments.dart";
+import 'package:cyarty/views/comment/comments_page.dart';
 import "package:cyarty/views/posts/authentication_guard.dart";
 import "package:flutter/material.dart";
 import "package:flutter_swiper_plus/flutter_swiper_plus.dart";

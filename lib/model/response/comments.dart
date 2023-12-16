@@ -1,59 +1,35 @@
-class Comment {
-  int? id;
-  String? content;
+import "package:cyarty/config/user_type.dart";
+import "package:cyarty/model/request/json_serializable.dart";
+import "package:cyarty/model/response/post_model.dart";
+import "package:freezed_annotation/freezed_annotation.dart";
 
-  String? commentedAt;
+part "comments.freezed.dart";
+part "comments.g.dart";
 
-  User? user;
+@freezed
+class CommentModel with _$CommentModel {
+  @jsonSerializable
+  const factory CommentModel({
+    required ID? id,
+    required String? content,
+    required DateTime commentedAt,
+    required CommentUserModel? user,
+  }) = _CommentModel;
 
-  Comment({this.id, this.content, this.commentedAt, this.user});
-
-  Comment.fromJson(Map<String, dynamic> json) {
-    id = json["id"];
-    content = json["content"];
-
-    commentedAt = json["commented_at"];
-
-    user = json["user"] != null ? User.fromJson(json["user"]) : null;
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data["id"] = id;
-    data["content"] = content;
-
-    data["commented_at"] = commentedAt;
-
-    if (user != null) {
-      data["user"] = user!.toJson();
-    }
-    return data;
-  }
+  factory CommentModel.fromJson(Map<String, dynamic> json) =>
+      _$CommentModelFromJson(json);
 }
 
-class User {
-  int? id;
-  String? name;
-  String? userType;
-  List? images;
+@freezed
+class CommentUserModel with _$CommentUserModel {
+  @jsonSerializable
+  factory CommentUserModel({
+    required int? id,
+    required String? name,
+    required UserType? userType,
+    required List? images,
+  }) = _CommentUserModel;
 
-  User({this.id, this.name, this.userType, this.images});
-
-  User.fromJson(Map<String, dynamic> json) {
-    id = json["id"];
-    name = json["name"];
-    userType = json["user_type"];
-    images = json["images"];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data["id"] = id;
-    data["name"] = name;
-    data["user_type"] = userType;
-    if (images != null) {
-      data["images"] = images!.map((v) => v.toJson()).toList();
-    }
-    return data;
-  }
+  factory CommentUserModel.fromJson(Map<String, dynamic> json) =>
+      _$CommentUserModelFromJson(json);
 }

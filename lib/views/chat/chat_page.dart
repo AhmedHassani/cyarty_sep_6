@@ -7,12 +7,12 @@ import "package:cyarty/l10n/extension.dart";
 import "package:cyarty/model/response/message.dart";
 import "package:cyarty/views/posts/authentication_guard.dart";
 import "package:flutter/material.dart";
+import "package:flutter_hooks/flutter_hooks.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:get/get.dart";
-import "package:hive/hive.dart";
 import "package:intl/intl.dart";
 
-class ChatPage extends StatefulWidget {
+class ChatPage extends HookWidget {
   const ChatPage({
     super.key,
     required this.recipientId,
@@ -23,20 +23,11 @@ class ChatPage extends StatefulWidget {
   final String name;
 
   @override
-  State<ChatPage> createState() => _ChatPageState();
-}
-
-class _ChatPageState extends State<ChatPage> {
-  TextEditingController controller = TextEditingController();
-
-  final f = DateFormat("yyyy-MM-dd hh:mm a");
-
-  Box tokenBox = Get.find<Box>(tag: tokenTag);
-
-  @override
   Widget build(BuildContext context) {
-    final chatController = Get.put<ChatController>(
-      ChatController(recipientId: widget.recipientId),
+    final controller = TextEditingController();
+    final f = DateFormat("yyyy-MM-dd hh:mm a");
+    final chatController = Get.put(
+      ChatController(recipientId: recipientId),
     );
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
@@ -77,7 +68,7 @@ class _ChatPageState extends State<ChatPage> {
                                       dimension: 10,
                                     ),
                                     Text(
-                                      widget.name,
+                                      name,
                                       style: TextStyle(
                                         fontSize: size.height * 0.015,
                                         color: Colors.white,
@@ -135,7 +126,7 @@ class _ChatPageState extends State<ChatPage> {
                                 //       '${room.user_from_id} ${message.user_from_id}'),
                                 // );
 
-                                return widget.recipientId == message.userFromID
+                                return recipientId == message.userFromID
                                     ? Row(
                                         mainAxisAlignment:
                                             MainAxisAlignment.start,

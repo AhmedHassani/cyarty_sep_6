@@ -6,7 +6,7 @@ import "package:intl/intl.dart";
 const Color primaryColor = Color(0xff252B32);
 const Color secondaryColor = Color(0xff004ABC);
 const Color scaffoldBackgroundColor = Color(0xffE8ECF0);
-final DateFormat outputFormat = DateFormat(DateFormat.YEAR_MONTH_DAY);
+final DateFormat dateFormatYMD = DateFormat(DateFormat.YEAR_MONTH_DAY);
 final NumberFormat priceFormatter = NumberFormat("#,##0.00", "en_US");
 
 var outline = const OutlineInputBorder(

@@ -3,8 +3,8 @@ import "package:cyarty/config/constant.dart";
 import "package:cyarty/gen/assets.gen.dart";
 import "package:cyarty/l10n/extension.dart";
 import "package:cyarty/model/response/post_model.dart";
-import 'package:cyarty/views/chat/chat_page.dart';
-import "package:cyarty/views/comment/comments.dart";
+import "package:cyarty/views/chat/chat_page.dart";
+import "package:cyarty/views/comment/comments_page.dart";
 import "package:cyarty/views/posts/authentication_guard.dart";
 import "package:cyarty/views/widgets/top_bar.dart";
 import "package:flutter/material.dart";
@@ -198,6 +198,7 @@ class PostDetailsPage extends HookWidget {
                     color: colorScheme.onSurfaceVariant,
                     fontSize: 12,
                   ),
+                  readOnly: true,
                   onTap: () => Get.offAll(CommentsPage(id: post.id)),
                   decoration: InputDecoration(
                     hintText: l10n.leaveAComment,
