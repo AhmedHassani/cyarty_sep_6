@@ -8,7 +8,7 @@ part "register_request.g.dart";
 @freezed
 class RegisterRequest with _$RegisterRequest {
   @jsonSerializable
-  factory RegisterRequest({
+  const factory RegisterRequest({
     required String name,
     required String? email,
     required String password,
@@ -20,4 +20,18 @@ class RegisterRequest with _$RegisterRequest {
 
   factory RegisterRequest.fromJson(Map<String, dynamic> json) =>
       _$RegisterRequestFromJson(json);
+}
+
+@freezed
+class RegisterResponse with _$RegisterResponse {
+  @jsonSerializable
+  const factory RegisterResponse({
+    required int id,
+    required String phone,
+    required String? email,
+    required String otp,
+  }) = _RegisterResponse;
+
+  factory RegisterResponse.fromJson(Map<String, dynamic> json) =>
+      _$RegisterResponseFromJson(json);
 }

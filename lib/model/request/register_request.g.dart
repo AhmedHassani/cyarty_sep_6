@@ -47,3 +47,28 @@ const _$UserTypeEnumMap = {
   UserType.customer: 'customer',
   UserType.vendor: 'vendor',
 };
+
+_$RegisterResponseImpl _$$RegisterResponseImplFromJson(
+        Map<String, dynamic> json) =>
+    $checkedCreate(
+      r'_$RegisterResponseImpl',
+      json,
+      ($checkedConvert) {
+        final val = _$RegisterResponseImpl(
+          id: $checkedConvert('id', (v) => v as int),
+          phone: $checkedConvert('phone', (v) => v as String),
+          email: $checkedConvert('email', (v) => v as String?),
+          otp: $checkedConvert('otp', (v) => v as String),
+        );
+        return val;
+      },
+    );
+
+Map<String, dynamic> _$$RegisterResponseImplToJson(
+        _$RegisterResponseImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'phone': instance.phone,
+      'email': instance.email,
+      'otp': instance.otp,
+    };

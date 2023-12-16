@@ -15,7 +15,8 @@ class RegisterRepository2 {
 
   static RegisterRepository2 get _instance => RegisterRepository2(Network.dio);
   static RegisterRepository2 get instance => _instance;
-  Future<Map<String, dynamic>> register(RegisterRequest body) async {
+
+  Future<RegisterResponse> register(RegisterRequest body) async {
     final Map<String, dynamic> data = body.toJson();
 
     final response = await _dio.post(
@@ -23,7 +24,7 @@ class RegisterRepository2 {
       data: data,
     );
 
-    return response.data;
+    return RegisterResponse.fromJson(response.data["data"]);
   }
 
   Future<Either<Failure, Response>> verify(VerifyRequest verifyRequest) async {

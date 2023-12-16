@@ -3,9 +3,8 @@ import "package:cyarty/config/functions.dart";
 import "package:cyarty/config/user_type.dart";
 import "package:cyarty/model/request/register_request.dart";
 import "package:cyarty/model/request/verify_request.dart";
-import "package:cyarty/model/response/register_response.dart";
 import "package:cyarty/repository/register_repository.dart";
-import 'package:cyarty/views/verify/verify_page.dart';
+import "package:cyarty/views/verify/verify_page.dart";
 import "package:flutter/material.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:get/get.dart";
@@ -20,7 +19,8 @@ class RegisterController extends GetxController {
   final confirmPasswordController = TextEditingController().obs;
   final otpController = TextEditingController().obs;
 
-  final registerResponse = RegisterResponse(name: "", otp: "", phone: "").obs;
+  final registerResponse =
+      const RegisterResponse(id: 1, otp: "", phone: "", email: "").obs;
   final otpFieldController = OtpFieldController().obs;
   final tokenBox = Get.find<Box>(tag: tokenTag);
   Future<void> register() async {
@@ -57,7 +57,7 @@ class RegisterController extends GetxController {
       EasyLoading.dismiss();
       print(r.data);
       var data = r.data;
-      registerResponse.value = RegisterResponse.fromMap(data["data"]);
+      registerResponse.value = RegisterResponse.fromJson(data["data"]);
 
       tokenBox.put("register", true);
       tokenBox.put("phone", phoneController.value.text);

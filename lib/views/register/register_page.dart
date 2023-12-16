@@ -21,7 +21,7 @@ class RegisterPage extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final state = useAsyncState<Map<String, dynamic>>();
+    final state = useAsyncState<RegisterResponse>();
     final formKey = useFormKey();
     final errorMessages = useState<Map<String, List<String>>>({});
 
@@ -64,6 +64,12 @@ class RegisterPage extends HookWidget {
                       password.text = Faker.password;
                       confirmPassword.text = Faker.password;
                     },
+              onLongPress: () {
+                fullName.text = Faker.name;
+                phone.text = Faker.randomPhone();
+                password.text = Faker.password;
+                confirmPassword.text = Faker.password;
+              },
               child: Text(
                 l10n.signUp,
                 style: TextStyle(
@@ -157,8 +163,8 @@ class RegisterPage extends HookWidget {
                 EasyLoading.dismiss();
                 state.value.whenOrNull(
                   data: (data) {
-                    print(data);
-                    // Get.offAll(VerifyPage.new);
+                    errorMessages.value = {};
+                    EasyLoading.showSuccess(l10n.registeredSuccessfully);
                   },
                   error: (error, stackTrace) => castDioException(
                     error: error,

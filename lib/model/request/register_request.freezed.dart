@@ -178,7 +178,7 @@ class __$$RegisterRequestImplCopyWithImpl<$Res>
 
 @jsonSerializable
 class _$RegisterRequestImpl implements _RegisterRequest {
-  _$RegisterRequestImpl(
+  const _$RegisterRequestImpl(
       {required this.name,
       required this.email,
       required this.password,
@@ -249,7 +249,7 @@ class _$RegisterRequestImpl implements _RegisterRequest {
 }
 
 abstract class _RegisterRequest implements RegisterRequest {
-  factory _RegisterRequest(
+  const factory _RegisterRequest(
       {required final String name,
       required final String? email,
       required final String password,
@@ -278,5 +278,199 @@ abstract class _RegisterRequest implements RegisterRequest {
   @override
   @JsonKey(ignore: true)
   _$$RegisterRequestImplCopyWith<_$RegisterRequestImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+RegisterResponse _$RegisterResponseFromJson(Map<String, dynamic> json) {
+  return _RegisterResponse.fromJson(json);
+}
+
+/// @nodoc
+mixin _$RegisterResponse {
+  int get id => throw _privateConstructorUsedError;
+  String get phone => throw _privateConstructorUsedError;
+  String? get email => throw _privateConstructorUsedError;
+  String get otp => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $RegisterResponseCopyWith<RegisterResponse> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $RegisterResponseCopyWith<$Res> {
+  factory $RegisterResponseCopyWith(
+          RegisterResponse value, $Res Function(RegisterResponse) then) =
+      _$RegisterResponseCopyWithImpl<$Res, RegisterResponse>;
+  @useResult
+  $Res call({int id, String phone, String? email, String otp});
+}
+
+/// @nodoc
+class _$RegisterResponseCopyWithImpl<$Res, $Val extends RegisterResponse>
+    implements $RegisterResponseCopyWith<$Res> {
+  _$RegisterResponseCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? phone = null,
+    Object? email = freezed,
+    Object? otp = null,
+  }) {
+    return _then(_value.copyWith(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      phone: null == phone
+          ? _value.phone
+          : phone // ignore: cast_nullable_to_non_nullable
+              as String,
+      email: freezed == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String?,
+      otp: null == otp
+          ? _value.otp
+          : otp // ignore: cast_nullable_to_non_nullable
+              as String,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$RegisterResponseImplCopyWith<$Res>
+    implements $RegisterResponseCopyWith<$Res> {
+  factory _$$RegisterResponseImplCopyWith(_$RegisterResponseImpl value,
+          $Res Function(_$RegisterResponseImpl) then) =
+      __$$RegisterResponseImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({int id, String phone, String? email, String otp});
+}
+
+/// @nodoc
+class __$$RegisterResponseImplCopyWithImpl<$Res>
+    extends _$RegisterResponseCopyWithImpl<$Res, _$RegisterResponseImpl>
+    implements _$$RegisterResponseImplCopyWith<$Res> {
+  __$$RegisterResponseImplCopyWithImpl(_$RegisterResponseImpl _value,
+      $Res Function(_$RegisterResponseImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? phone = null,
+    Object? email = freezed,
+    Object? otp = null,
+  }) {
+    return _then(_$RegisterResponseImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      phone: null == phone
+          ? _value.phone
+          : phone // ignore: cast_nullable_to_non_nullable
+              as String,
+      email: freezed == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String?,
+      otp: null == otp
+          ? _value.otp
+          : otp // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+@jsonSerializable
+class _$RegisterResponseImpl implements _RegisterResponse {
+  const _$RegisterResponseImpl(
+      {required this.id,
+      required this.phone,
+      required this.email,
+      required this.otp});
+
+  factory _$RegisterResponseImpl.fromJson(Map<String, dynamic> json) =>
+      _$$RegisterResponseImplFromJson(json);
+
+  @override
+  final int id;
+  @override
+  final String phone;
+  @override
+  final String? email;
+  @override
+  final String otp;
+
+  @override
+  String toString() {
+    return 'RegisterResponse(id: $id, phone: $phone, email: $email, otp: $otp)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$RegisterResponseImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.phone, phone) || other.phone == phone) &&
+            (identical(other.email, email) || other.email == email) &&
+            (identical(other.otp, otp) || other.otp == otp));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, phone, email, otp);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$RegisterResponseImplCopyWith<_$RegisterResponseImpl> get copyWith =>
+      __$$RegisterResponseImplCopyWithImpl<_$RegisterResponseImpl>(
+          this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$RegisterResponseImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _RegisterResponse implements RegisterResponse {
+  const factory _RegisterResponse(
+      {required final int id,
+      required final String phone,
+      required final String? email,
+      required final String otp}) = _$RegisterResponseImpl;
+
+  factory _RegisterResponse.fromJson(Map<String, dynamic> json) =
+      _$RegisterResponseImpl.fromJson;
+
+  @override
+  int get id;
+  @override
+  String get phone;
+  @override
+  String? get email;
+  @override
+  String get otp;
+  @override
+  @JsonKey(ignore: true)
+  _$$RegisterResponseImplCopyWith<_$RegisterResponseImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
