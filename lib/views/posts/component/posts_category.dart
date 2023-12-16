@@ -33,6 +33,7 @@ class PostsCategoryPicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
       scrollDirection: Axis.horizontal,
       child: RowPadded(
         gap: 8,

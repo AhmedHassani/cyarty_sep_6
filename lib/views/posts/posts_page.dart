@@ -51,13 +51,13 @@ class PostsPage extends HookWidget {
       drawer: const Drawer(child: CustomDrawer(active: "Home")),
       body: RefreshIndicator(
         onRefresh: () async => pagingController.refresh(),
-        child: Padding(
-          padding: const EdgeInsets.all(8),
-          child: ColumnPadded(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            gap: 12,
-            children: [
-              PostSearchField(
+        child: ColumnPadded(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          gap: 8,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: PostSearchField(
                 controller: controller,
                 onSearchPressed: () {
                   postsController.searchPost(controller.text);
@@ -67,30 +67,34 @@ class PostsPage extends HookWidget {
                   controller.text = "";
                 },
               ),
-              Text(
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Text(
                 context.l10n.services,
                 style: const TextStyle(fontSize: 12),
               ),
-              PostsCategoryPicker(
-                value: category.value,
-                onChanged: category.update,
-              ),
-              Expanded(
-                child: PagedListView<int, PostModel>.separated(
-                  pagingController: pagingController,
-                  builderDelegate: defaultPagedChildBuilderDelegate(
-                    context,
-                    itemBuilder: (context, item, index) {
-                      return PostListTile1(post: item);
-                    },
-                  ),
-                  separatorBuilder: (BuildContext context, int index) {
-                    return const SizedBox.square(dimension: 16);
+            ),
+            PostsCategoryPicker(
+              value: category.value,
+              onChanged: category.update,
+            ),
+            Expanded(
+              child: PagedListView<int, PostModel>.separated(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                pagingController: pagingController,
+                builderDelegate: defaultPagedChildBuilderDelegate(
+                  context,
+                  itemBuilder: (context, item, index) {
+                    return PostListTile1(post: item);
                   },
                 ),
+                separatorBuilder: (BuildContext context, int index) {
+                  return const SizedBox.square(dimension: 16);
+                },
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -108,164 +112,149 @@ class PostListTile1 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
     final images = post.images;
     final price = post.price;
 
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Card(
       elevation: 0,
+      margin: const EdgeInsets.all(0),
       color: colorScheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
       ),
       child: InkWell(
         onTap: () => Get.to(() => PostComment(post: post)),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            vertical: 16,
-            horizontal: 10,
-          ),
-          child: ColumnPadded(
-            gap: 12,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: ColumnPadded(
+          gap: 12,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                vertical: 16,
+                horizontal: 10,
+              ),
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: RowPadded(
-                      gap: 12,
-                      children: [
-                        Assets.images.user.image(
-                          height: 38,
-                          width: 38,
-                          fit: BoxFit.cover,
-                        ),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                post.service == null
-                                    ? post.user!.name.toUpperCase()
-                                    : post.service!.name.toUpperCase(),
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color: colorScheme.onSurfaceVariant,
-                                ),
-                              ),
-                              Text(
-                                post.postedAgo,
-                                style: TextStyle(
-                                  fontSize: 10,
-                                  color: colorScheme.onSurfaceVariant,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      InkResponse(
-                        onTap: () {
-                          if (currentUserPost) {
-                            showAdaptiveActionSheet(
-                              context: context,
-                              title: Text(context.l10n.myPosts),
-                              androidBorderRadius: 30,
-                              actions: [
-                                BottomSheetAction(
-                                  title: Text(
-                                    context.l10n.deletePost,
-                                    style: const TextStyle(fontSize: 14),
+                      Expanded(
+                        child: RowPadded(
+                          gap: 12,
+                          children: [
+                            Assets.images.user.image(
+                              height: 38,
+                              width: 38,
+                              fit: BoxFit.cover,
+                            ),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    post.service == null
+                                        ? post.user!.name.toUpperCase()
+                                        : post.service!.name.toUpperCase(),
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      color: colorScheme.onSurfaceVariant,
+                                    ),
                                   ),
-                                  onPressed: (context) {
-                                    final c = Get.put(MyPostsController());
-                                    c.deletePost(context, post.id);
-                                  },
-                                ),
-                              ],
-                              cancelAction: CancelAction(
-                                title: Text(context.l10n.cancel),
+                                  Text(
+                                    post.postedAgo,
+                                    style: TextStyle(
+                                      fontSize: 10,
+                                      color: colorScheme.onSurfaceVariant,
+                                    ),
+                                  ),
+                                ],
                               ),
-                            );
-                          }
-                        },
-                        child: Icon(Icons.adaptive.more, size: 20),
+                            ),
+                          ],
+                        ),
                       ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 24,
-                          vertical: 8,
-                        ),
-                        decoration: BoxDecoration(
-                          color: const Color(0xffEFF3F8),
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          post.serviceType.name,
-                          style: TextStyle(
-                            fontSize: 8,
-                            color: colorScheme.onSurface,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          InkResponse(
+                            onTap: () {
+                              if (currentUserPost) {
+                                showAdaptiveActionSheet(
+                                  context: context,
+                                  title: Text(context.l10n.myPosts),
+                                  androidBorderRadius: 30,
+                                  actions: [
+                                    BottomSheetAction(
+                                      title: Text(
+                                        context.l10n.deletePost,
+                                        style: const TextStyle(fontSize: 14),
+                                      ),
+                                      onPressed: (context) {
+                                        final c = Get.put(MyPostsController());
+                                        c.deletePost(context, post.id);
+                                      },
+                                    ),
+                                  ],
+                                  cancelAction: CancelAction(
+                                    title: Text(context.l10n.cancel),
+                                  ),
+                                );
+                              }
+                            },
+                            child: Icon(Icons.adaptive.more, size: 20),
                           ),
-                        ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 24,
+                              vertical: 8,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xffEFF3F8),
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            alignment: Alignment.center,
+                            child: Text(
+                              post.serviceType.name,
+                              style: TextStyle(
+                                fontSize: 8,
+                                color: colorScheme.onSurface,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
+                  Text(
+                    post.content,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                  ),
                 ],
               ),
-              Text(
-                post.content,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: colorScheme.onSurfaceVariant,
-                ),
-              ),
-              Stack(
-                children: [
-                  AspectRatio(
-                    aspectRatio: 1 / 1,
-                    child: Visibility(
-                      visible: images.length > 1,
-                      replacement: images.isEmpty
-                          ? const SizedBox.shrink()
-                          : Container(
-                              decoration: BoxDecoration(
-                                image: DecorationImage(
-                                  fit: BoxFit.cover,
-                                  image: CachedNetworkImageProvider(
-                                    getFullImageURL(images.first.imagePath),
-                                  ),
-                                  colorFilter: ColorFilter.mode(
-                                    Colors.black.withOpacity(0.1),
-                                    BlendMode.darken,
-                                  ),
-                                ),
-                              ),
-                            ),
-                      child: Swiper(
-                        layout: SwiperLayout.DEFAULT,
-                        itemCount: images.length,
-                        physics: const BouncingScrollPhysics(),
-                        autoplay: false,
-                        loop: true,
-                        index: 2,
-                        control: SwiperControl(key: Key(post.id.toString())),
-                        itemBuilder: (context, index) {
-                          return Container(
+            ),
+            Stack(
+              children: [
+                AspectRatio(
+                  aspectRatio: 1 / 1,
+                  child: Visibility(
+                    visible: images.length > 1,
+                    replacement: images.isEmpty
+                        ? const SizedBox.shrink()
+                        : Container(
                             decoration: BoxDecoration(
                               image: DecorationImage(
                                 fit: BoxFit.cover,
                                 image: CachedNetworkImageProvider(
-                                  getFullImageURL(images[index].imagePath),
+                                  getFullImageURL(images.first.imagePath),
                                 ),
                                 colorFilter: ColorFilter.mode(
                                   Colors.black.withOpacity(0.1),
@@ -273,111 +262,133 @@ class PostListTile1 extends StatelessWidget {
                                 ),
                               ),
                             ),
-                          );
-                        },
+                          ),
+                    child: Swiper(
+                      layout: SwiperLayout.DEFAULT,
+                      itemCount: images.length,
+                      physics: const BouncingScrollPhysics(),
+                      autoplay: false,
+                      loop: true,
+                      index: 2,
+                      control: SwiperControl(key: Key(post.id.toString())),
+                      itemBuilder: (context, index) {
+                        return Container(
+                          decoration: BoxDecoration(
+                            image: DecorationImage(
+                              fit: BoxFit.cover,
+                              image: CachedNetworkImageProvider(
+                                getFullImageURL(images[index].imagePath),
+                              ),
+                              colorFilter: ColorFilter.mode(
+                                Colors.black.withOpacity(0.1),
+                                BlendMode.darken,
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+                if (price != null)
+                  Container(
+                    margin: const EdgeInsets.all(8.0),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10.0,
+                      vertical: 8.0,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colorScheme.surface,
+                      borderRadius: BorderRadius.circular(16.0),
+                    ),
+                    child: Text(
+                      "${priceFormatter.format(double.parse(price))} \$",
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: Colors.green,
                       ),
                     ),
                   ),
-                  if (price != null)
-                    Container(
-                      margin: const EdgeInsets.all(8.0),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10.0,
-                        vertical: 8.0,
+                Positioned(
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: Container(
+                    margin: const EdgeInsets.all(16.0),
+                    padding: const EdgeInsets.symmetric(vertical: 4.0),
+                    decoration: BoxDecoration(
+                      color: colorScheme.surface,
+                      border: Border.all(
+                        color: colorScheme.outline,
+                        width: 1,
                       ),
-                      decoration: BoxDecoration(
-                        color: colorScheme.surface,
-                        borderRadius: BorderRadius.circular(16.0),
-                      ),
-                      child: Text(
-                        "${priceFormatter.format(double.parse(price))} \$",
-                        style: const TextStyle(
-                          fontSize: 10,
-                          color: Colors.green,
-                        ),
+                      borderRadius: const BorderRadius.vertical(
+                        bottom: Radius.circular(16.0),
                       ),
                     ),
-                  Positioned(
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    child: Container(
-                      margin: const EdgeInsets.all(16.0),
-                      padding: const EdgeInsets.symmetric(vertical: 4.0),
-                      decoration: BoxDecoration(
-                        color: colorScheme.surface,
-                        border: Border.all(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.max,
+                      children: [
+                        const SizedBox.square(dimension: 4),
+                        InkResponse(
+                          onTap: () {
+                            Get.offAll(
+                              () => CommentsPage(
+                                id: post.id,
+                              ),
+                            );
+                          },
+                          child: const Icon(
+                            FontAwesomeIcons.solidMessage,
+                          ),
+                        ),
+                        Container(
+                          height: 24,
+                          width: 2,
                           color: colorScheme.outline,
-                          width: 1,
                         ),
-                        borderRadius: const BorderRadius.vertical(
-                          bottom: Radius.circular(16.0),
+                        InkResponse(
+                          onTap: () {
+                            runIfAuthenticated(
+                              context: context,
+                              () => launchPhoneCall(post.user!.phone),
+                            );
+                          },
+                          child: const Icon(
+                            FontAwesomeIcons.phone,
+                          ),
                         ),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisSize: MainAxisSize.max,
-                        children: [
-                          const SizedBox.square(dimension: 4),
-                          InkResponse(
-                            onTap: () {
-                              Get.offAll(
-                                () => CommentsPage(
-                                  id: post.id,
+                        Container(
+                          height: 24,
+                          width: 2,
+                          color: colorScheme.outline,
+                        ),
+                        InkResponse(
+                          onTap: () {
+                            runIfAuthenticated(
+                              context: context,
+                              () => Get.to(
+                                () => ChatScreen(
+                                  recipientId: post.userId,
+                                  name: post.user!.name,
                                 ),
-                              );
-                            },
-                            child: const Icon(
-                              FontAwesomeIcons.solidMessage,
-                            ),
+                              ),
+                            );
+                          },
+                          child: const Icon(
+                            FontAwesomeIcons.solidCommentDots,
                           ),
-                          Container(
-                            height: 24,
-                            width: 2,
-                            color: colorScheme.outline,
-                          ),
-                          InkResponse(
-                            onTap: () {
-                              runIfAuthenticated(
-                                context: context,
-                                () => launchPhoneCall(post.user!.phone),
-                              );
-                            },
-                            child: const Icon(
-                              FontAwesomeIcons.phone,
-                            ),
-                          ),
-                          Container(
-                            height: 24,
-                            width: 2,
-                            color: colorScheme.outline,
-                          ),
-                          InkResponse(
-                            onTap: () {
-                              runIfAuthenticated(
-                                context: context,
-                                () => Get.to(
-                                  () => ChatScreen(
-                                    recipientId: post.userId,
-                                    name: post.user!.name,
-                                  ),
-                                ),
-                              );
-                            },
-                            child: const Icon(
-                              FontAwesomeIcons.solidCommentDots,
-                            ),
-                          ),
-                          const SizedBox.square(dimension: 4),
-                        ],
-                      ),
+                        ),
+                        const SizedBox.square(dimension: 4),
+                      ],
                     ),
                   ),
-                ],
-              ),
-            ],
-          ),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );
