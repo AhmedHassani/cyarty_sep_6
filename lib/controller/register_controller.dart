@@ -5,7 +5,7 @@ import "package:cyarty/model/request/register_request.dart";
 import "package:cyarty/model/request/verify_request.dart";
 import "package:cyarty/model/response/register_response.dart";
 import "package:cyarty/repository/register_repository.dart";
-import "package:cyarty/views/verify/verify.dart";
+import 'package:cyarty/views/verify/verify_page.dart';
 import "package:flutter/material.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:get/get.dart";

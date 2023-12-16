@@ -32,7 +32,7 @@ class FormBody extends StatelessWidget {
     super.key,
     required this.formKey,
     this.gap = 16,
-    this.padding = const EdgeInsetsDirectional.all(16),
+    this.padding = const EdgeInsetsDirectional.symmetric(vertical: 14),
     this.actions = const [],
     this.actionsType = FormBodyActionsType.normal,
     this.center = false,

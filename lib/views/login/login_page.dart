@@ -8,6 +8,7 @@ import "package:cyarty/views/login/faker.dart";
 import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/register/register_page.dart";
+import 'package:cyarty/views/verify/verify_page.dart';
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
@@ -49,6 +50,10 @@ class LoginPage extends HookConsumerWidget {
                       phone.text = Faker.phone;
                       password.text = Faker.password;
                     },
+              onLongPress: () {
+                phone.text = Faker.myPhone;
+                password.text = Faker.password;
+              },
               child: Padding(
                 padding: padding,
                 child: Text(
@@ -75,14 +80,13 @@ class LoginPage extends HookConsumerWidget {
               padding: padding,
               child: PhoneFormField(
                 controller: phone,
+                errorText: errorMessages.value["phone"]?.firstOrNull,
               ),
             ),
-            const SizedBox.square(dimension: 14),
             Padding(
               padding: padding,
               child: PasswordFormField(controller: password),
             ),
-            const SizedBox.square(dimension: 14),
             Padding(
               padding: padding,
               child: InkWell(
@@ -107,7 +111,7 @@ class LoginPage extends HookConsumerWidget {
                 ),
               ),
             ),
-            const SizedBox.square(dimension: 5),
+            const SizedBox.square(),
             Padding(
               padding: padding,
               child: InkWell(
@@ -118,7 +122,7 @@ class LoginPage extends HookConsumerWidget {
                 ),
               ),
             ),
-            const SizedBox.square(dimension: 25),
+            const SizedBox.square(),
             Padding(
               padding: padding,
               child: FilledButton(
@@ -149,9 +153,13 @@ class LoginPage extends HookConsumerWidget {
                             apiError: (response) {
                               errorMessages.value = response.message;
                               EasyLoading.showError(response.userMessage);
+                              if (response.userMessage ==
+                                  "Verify your account") {
+                                Get.to(VerifyPage.new);
+                              }
                             },
                             orElse: () {
-                              EasyLoading.showError("userMessage");
+                              EasyLoading.showError(l10n.defaultErrorMessage);
                             },
                           ),
                         );
@@ -165,7 +173,6 @@ class LoginPage extends HookConsumerWidget {
                 ),
               ),
             ),
-            const SizedBox.square(dimension: 14),
           ],
         ),
       ),

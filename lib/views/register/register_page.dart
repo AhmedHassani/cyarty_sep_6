@@ -49,6 +49,10 @@ class RegisterPage extends HookWidget {
       body: SafeArea(
         child: FormBody(
           formKey: formKey,
+          padding: const EdgeInsets.symmetric(
+            vertical: 12.0,
+            horizontal: 14,
+          ),
           gap: 20,
           children: [
             InkWell(
@@ -93,9 +97,10 @@ class RegisterPage extends HookWidget {
             ),
             PasswordFormField(
               controller: password,
+              errorText: errorMessages.value["password"]?.firstOrNull,
             ),
             PasswordFormField(
-              errorText: errorMessages.value["name"]?.firstOrNull,
+              errorText: errorMessages.value["c_password"]?.firstOrNull,
               controller: confirmPassword,
               mainPasswordController: password,
               labelText: l10n.confirmPassword,
@@ -160,8 +165,11 @@ class RegisterPage extends HookWidget {
                     stackTrace: stackTrace,
                     apiError: (response) {
                       errorMessages.value = response.message;
+                      EasyLoading.showError(response.userMessage);
                     },
-                    orElse: () {},
+                    orElse: () {
+                      EasyLoading.showError(l10n.defaultErrorMessage);
+                    },
                   ),
                 );
               },
