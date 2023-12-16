@@ -1,19 +1,21 @@
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/config/functions.dart";
-import "package:cyarty/config/user_type.dart";
+import "package:cyarty/core/api_response.dart";
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/gen/assets.gen.dart";
 import "package:cyarty/l10n/extension.dart";
+import "package:cyarty/model/request/comment_add.dart";
 import "package:cyarty/model/response/comments.dart";
 import "package:cyarty/model/response/post_model.dart";
+import "package:cyarty/pagination/pagination.dart";
+import "package:cyarty/pagination/pagination_model.dart";
 import "package:cyarty/repository/comments_repository.dart";
 import "package:cyarty/views/posts/authentication_guard.dart";
 import "package:cyarty/views/widgets/top_bar.dart";
 import "package:flutter/material.dart";
 import "package:flutter_hooks/flutter_hooks.dart";
+import "package:infinite_scroll_pagination/infinite_scroll_pagination.dart";
 import "package:useful_hook/useful_hook.dart";
-
-import "../widgets/custom_drawer.dart";
 
 class CommentsPage extends HookWidget {
   const CommentsPage({
@@ -25,42 +27,49 @@ class CommentsPage extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final state = useAsyncState();
+    final state = useAsyncState<ApiDataResponse<CommentAddResponse>>();
     final controller = useTextEditingController();
     final focusNode = useFocusNode();
 
     final colorScheme = Theme.of(context).colorScheme;
-    final comments = <CommentModel>[
-      CommentModel(
-        id: id,
-        content: "This is a comment",
-        commentedAt: DateTime.now(),
-        user: CommentUserModel(
-          id: 1,
-          name: "Haider",
-          userType: UserType.vendor,
-          images: [],
-        ),
+
+    final pagingController = usePagingController<CommentModel>(
+      listen: (page) async => PaginationModel(
+        data: await CommentsRepository.instance.getAll(postID: id),
       ),
-    ];
+    );
 
     return Scaffold(
       resizeToAvoidBottomInset: true,
       appBar: const DefaultAppBar(),
-      drawer: const CustomDrawer(active: "Home"),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Expanded(
-            child: ListView.builder(
-              itemCount: comments.length,
-              itemBuilder: (context, index) {
-                final comment = comments[index];
-
-                return CommentListTile(comment: comment);
+            child: RefreshIndicator(
+              onRefresh: () async {
+                pagingController.refresh();
               },
+              child: PagedListView<int, CommentModel>.separated(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12.0,
+                  vertical: 12.0,
+                ),
+                pagingController: pagingController,
+                builderDelegate: defaultPagedChildBuilderDelegate(
+                  context,
+                  itemBuilder: (context, item, index) {
+                    return CommentListTile(comment: item);
+                  },
+                ),
+                separatorBuilder: (context, index) {
+                  return const SizedBox(height: 12);
+                },
+              ),
             ),
           ),
+          if (state.value.isLoading)
+            LinearProgressIndicator(color: colorScheme.secondary),
           Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: 24.0,
@@ -73,6 +82,9 @@ class CommentsPage extends HookWidget {
                   child: TextField(
                     controller: controller,
                     focusNode: focusNode,
+                    maxLines: 4,
+                    minLines: 1,
+                    style: const TextStyle(fontSize: 12),
                     decoration: InputDecoration(
                       hintText: context.l10n.leaveAComment,
                       hintStyle: TextStyle(
@@ -97,17 +109,22 @@ class CommentsPage extends HookWidget {
                     }
                     runIfAuthenticated(
                       context: context,
+                      ignoreInDebugMode: true,
                       () async {
                         await state(
                           CommentsRepository.instance.add(
                             postID: id,
-                            content: controller.text,
+                            body: CommentAddRequest(
+                              content: controller.text,
+                            ),
                           ),
                         );
 
                         state.value.whenOrNull(
                           data: (data) {
                             controller.clear();
+                            pagingController.refresh();
+                            focusNode.unfocus();
                           },
                           error: (error, stackTrace) {
                             castDioException(

@@ -1,4 +1,8 @@
+import "package:cyarty/core/api_response.dart";
 import "package:cyarty/core/network_manager.dart";
+import "package:cyarty/model/request/comment_add.dart";
+import "package:cyarty/model/response/comments.dart";
+import "package:cyarty/model/response/post_model.dart";
 import "package:dio/dio.dart";
 
 class CommentsRepository {
@@ -9,19 +13,25 @@ class CommentsRepository {
   static CommentsRepository get _instance => CommentsRepository._(Network.dio);
   static CommentsRepository get instance => _instance;
 
-  Future<Map<String, dynamic>> getAll({
-    required int chatID,
+  Future<List<CommentModel>> getAll({
+    required ID postID,
   }) async {
-    final response = await _dio.get("posts/$chatID/comments");
-    return response.data["data"];
+    final response = await _dio.get("posts/$postID/comments");
+    return (response.data["data"] as List)
+        .map((item) => CommentModel.fromJson(item))
+        .toList();
   }
 
-  Future<Map<String, dynamic>> add({
-    required int postID,
-    required String content,
+  Future<ApiDataResponse<CommentAddResponse>> add({
+    required ID postID,
+    required CommentAddRequest body,
   }) async {
-    final Map<String, dynamic> data = {"content": content};
+    final Map<String, dynamic> data = body.toJson();
     final response = await _dio.post("posts/$postID/comments", data: data);
-    return response.data["data"];
+
+    return ApiDataResponse.fromJson(
+      response.data,
+      (p0) => CommentAddResponse.fromJson(p0 as Map<String, dynamic>),
+    );
   }
 }

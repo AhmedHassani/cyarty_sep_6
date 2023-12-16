@@ -67,16 +67,18 @@ class Network {
           // "CY-API-Key": "zO7bIz1PJeqqq74W6XPSDzuADQZtLU3X",
           "Cache-Control": "no-cache",
           "Content-Type": "application/json",
-          "Authorization": "Bearer 93|59Sz5Y7L62q7LOG6BLvx0NZbo4AfOAdARbWuFX2c",
           "Accept-Language": "en",
           "Accept": "application/json",
           "CY-API-KEY": "zO7bIz1PJeqqq74W6XPSDzuADQZtLU3X",
           "Device-UID": "UID001",
+          //
+          "Authorization":
+              "Bearer 1|MECs21jNwZXV6Nt0seg2z9wx1cum3ft8RPPpTH9uaa5dae57",
         },
       ),
     );
 
-    // dio.interceptors.add(Authenticator());
+    dio.interceptors.add(Authenticator());
     dio.interceptors.add(
       AwesomeDioInterceptor(
         logRequestTimeout: true,

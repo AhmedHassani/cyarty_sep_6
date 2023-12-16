@@ -190,22 +190,21 @@ class PostDetailsPage extends HookWidget {
           gap: 8,
           children: [
             Expanded(
-              child: InkWell(
-                onTap: () => Get.offAll(CommentsPage(id: post.id)),
-                child: TextField(
-                  controller: comment,
-                  style: TextStyle(
-                    color: colorScheme.onSurfaceVariant,
-                    fontSize: 12,
-                  ),
-                  readOnly: true,
-                  onTap: () => Get.offAll(CommentsPage(id: post.id)),
-                  decoration: InputDecoration(
-                    hintText: l10n.leaveAComment,
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16.0,
-                      vertical: 24.0,
-                    ),
+              child: TextField(
+                controller: comment,
+                style: TextStyle(
+                  color: colorScheme.onSurfaceVariant,
+                  fontSize: 12,
+                ),
+                readOnly: true,
+                onTap: () {
+                  Get.to(CommentsPage(id: post.id));
+                },
+                decoration: InputDecoration(
+                  hintText: l10n.leaveAComment,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16.0,
+                    vertical: 24.0,
                   ),
                 ),
               ),

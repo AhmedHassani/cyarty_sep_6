@@ -1,18 +1,21 @@
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/l10n/extension.dart";
 import "package:cyarty/views/login/login_page.dart";
+import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:get/get.dart";
 import "package:hive/hive.dart";
 
 R? runIfAuthenticated<R>(
   R Function() callback, {
+  bool ignoreInDebugMode = false,
   required BuildContext context,
   R Function()? orElse,
 }) {
   final tokenBox = Get.find<Box>(tag: tokenTag);
 
-  if (tokenBox.get(tokenTag, defaultValue: null) == null) {
+  if (tokenBox.get(tokenTag, defaultValue: null) == null &&
+      !(ignoreInDebugMode && kDebugMode)) {
     final l10n = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
 
