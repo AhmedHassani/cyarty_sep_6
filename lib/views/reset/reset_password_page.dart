@@ -1,9 +1,12 @@
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/config/functions.dart";
+import "package:cyarty/core/api_response.dart";
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/l10n/l10n.dart";
 import "package:cyarty/model/request/new_password_request.dart";
 import "package:cyarty/repository/login_repository.dart";
+import "package:cyarty/views/login/faker.dart";
+import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/login/login_page.dart";
 import "package:flutter/material.dart";
@@ -25,7 +28,7 @@ class ResetPasswordPage extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final state = useAsyncState<Map<String, dynamic>>();
+    final state = useAsyncState<ApiDataResponse>();
     final formKey = useFormKey();
     final errorMessages = useState<Map<String, List<String>>>({});
 
@@ -50,13 +53,23 @@ class ResetPasswordPage extends HookWidget {
       body: SafeArea(
         child: FormBody(
           formKey: formKey,
-          gap: 35,
+          padding: const EdgeInsets.symmetric(
+            vertical: 12.0,
+            horizontal: 14,
+          ),
+          gap: 14,
           children: [
-            Text(
-              l10n.forgotPassword,
-              style: TextStyle(
-                fontSize: 44,
-                color: colorScheme.onBackground,
+            InkWell(
+              onTap: () {
+                newPassword.text = Faker.password;
+                otpResetController.text = otp;
+              },
+              child: Text(
+                l10n.forgotPassword,
+                style: TextStyle(
+                  fontSize: 44,
+                  color: colorScheme.onBackground,
+                ),
               ),
             ),
             PasswordFormField(
@@ -92,7 +105,7 @@ class ResetPasswordPage extends HookWidget {
                 );
                 final body = ResetPasswordRequest(
                   newPassword: newPassword.value.text,
-                  phone: "+964$phone",
+                  phone: toCountryPhoneNumber(phone),
                   otp: otpResetController.value.text,
                 );
                 await state(LoginRepository2.instance.resetPassword(body));

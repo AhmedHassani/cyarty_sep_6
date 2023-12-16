@@ -1,5 +1,6 @@
 import "dart:convert";
 
+import "package:cyarty/core/api_response.dart";
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/model/request/forgot_password.dart";
 import "package:cyarty/model/request/login_request.dart";
@@ -46,7 +47,9 @@ class LoginRepository2 {
     return response.data;
   }
 
-  Future<Map<String, dynamic>> resetPassword(ResetPasswordRequest body) async {
+  Future<ApiDataResponse> resetPassword(
+    ResetPasswordRequest body,
+  ) async {
     final Map<String, dynamic> data = {
       "new_password": body.newPassword,
       "otp": body.otp,
