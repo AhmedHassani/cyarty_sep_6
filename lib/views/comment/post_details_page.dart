@@ -197,9 +197,7 @@ class PostDetailsPage extends HookWidget {
                   fontSize: 12,
                 ),
                 readOnly: true,
-                onTap: () {
-                  Get.to(CommentsPage(id: post.id));
-                },
+                onTap: () => Get.to(CommentsPage(id: post.id)),
                 decoration: InputDecoration(
                   hintText: l10n.leaveAComment,
                   contentPadding: const EdgeInsets.symmetric(

@@ -18,7 +18,7 @@ class PostsRepository2 {
 
   PostsRepository2(this._dio);
 
-  static PostsRepository2 get _instance => PostsRepository2(Network.dio);
+  static PostsRepository2 get _instance => PostsRepository2(NetworkClient.dio);
   static PostsRepository2 get instance => _instance;
 
   Future<List<PostModel>> getAll({
@@ -44,7 +44,7 @@ class PostRepository {
   Future<Either<Failure, Response>> fetchPosts(int offset, int limit) async {
     try {
       print(offset);
-      final response = await Network.dio.get(
+      final response = await NetworkClient.dio.get(
         "posts?offset=$offset&limit=$limit",
         options: Options(
           headers: {
@@ -69,7 +69,7 @@ class PostRepository {
   ) async {
     try {
       print(offset);
-      final response = await Network.dio.get(
+      final response = await NetworkClient.dio.get(
         "posts?offset=$offset&limit=$limit&keyword=$word",
         options: Options(
           headers: {
@@ -121,7 +121,7 @@ class PostRepository {
           .toList(),
     });
     try {
-      final response = await Network.dio.post("posts", data: formData);
+      final response = await NetworkClient.dio.post("posts", data: formData);
       return Right(response);
     } on DioException catch (e) {
       return Left(
@@ -164,7 +164,7 @@ class PostRepository {
           .toList(),
     });
     try {
-      final response = await Network.dio.post("posts", data: formData);
+      final response = await NetworkClient.dio.post("posts", data: formData);
       return Right(response);
     } on DioException catch (e) {
       return Left(
@@ -208,7 +208,7 @@ class PostRepository {
           .toList(),
     });
     try {
-      final response = await Network.dio.post("posts", data: formData);
+      final response = await NetworkClient.dio.post("posts", data: formData);
       return Right(response);
     } on DioException catch (e) {
       return Left(
@@ -240,7 +240,7 @@ class PostRepository {
           .toList(),
     });
     try {
-      final response = await Network.dio.post("posts", data: formData);
+      final response = await NetworkClient.dio.post("posts", data: formData);
       return Right(response);
     } on DioException catch (e) {
       return Left(
@@ -274,7 +274,7 @@ class PostRepository {
           .toList(),
     });
     try {
-      final response = await Network.dio.post("posts", data: formData);
+      final response = await NetworkClient.dio.post("posts", data: formData);
       return Right(response);
     } on DioException catch (e) {
       return Left(
@@ -290,7 +290,7 @@ class PostRepository {
   Future<Either<Failure, Response>> fetchMyPosts(int offset, int limit) async {
     try {
       final response =
-          await Network.dio.get("users/posts/myPosts?offset:0&limit=10");
+          await NetworkClient.dio.get("users/posts/myPosts?offset:0&limit=10");
       return Right(response);
     } on DioException {
       return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
@@ -302,7 +302,8 @@ class PostRepository {
     int postId,
   ) async {
     try {
-      final response = await Network.dio.delete("users/$userId/posts/$postId");
+      final response =
+          await NetworkClient.dio.delete("users/$userId/posts/$postId");
       return Right(response);
     } on DioException {
       return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
@@ -316,7 +317,7 @@ class PostRepository {
     try {
       final data = jsonEncode({"content": content});
       final response =
-          await Network.dio.post("posts/$postId/comments", data: data);
+          await NetworkClient.dio.post("posts/$postId/comments", data: data);
       return Right(response);
     } on DioException {
       return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));

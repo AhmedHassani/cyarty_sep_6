@@ -6,7 +6,7 @@ import "package:dio/dio.dart";
 class BrandRepository {
   Future<Either<Failure, Response>> fetchBrands() async {
     try {
-      final response = await Network.dio.get("brands");
+      final response = await NetworkClient.dio.get("brands");
       return Right(response);
     } on DioException {
       return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));

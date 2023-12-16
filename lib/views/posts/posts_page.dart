@@ -40,7 +40,7 @@ class PostsPage extends HookWidget {
       listen: (page) async => PaginationModel(
         data: await PostsRepository2.instance.getAll(
           offset: page,
-          limit: Network.limit,
+          limit: NetworkClient.limit,
         ),
       ),
     );
@@ -83,15 +83,15 @@ class PostsPage extends HookWidget {
               child: PagedListView<int, PostModel>.separated(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 pagingController: pagingController,
+                separatorBuilder: (BuildContext context, int index) {
+                  return const SizedBox.square(dimension: 16);
+                },
                 builderDelegate: defaultPagedChildBuilderDelegate(
                   context,
                   itemBuilder: (context, item, index) {
                     return PostListTile1(post: item);
                   },
                 ),
-                separatorBuilder: (BuildContext context, int index) {
-                  return const SizedBox.square(dimension: 16);
-                },
               ),
             ),
           ],

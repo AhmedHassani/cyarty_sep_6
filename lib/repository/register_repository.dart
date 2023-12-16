@@ -13,7 +13,8 @@ class RegisterRepository2 {
 
   RegisterRepository2(this._dio);
 
-  static RegisterRepository2 get _instance => RegisterRepository2(Network.dio);
+  static RegisterRepository2 get _instance =>
+      RegisterRepository2(NetworkClient.dio);
   static RegisterRepository2 get instance => _instance;
 
   Future<RegisterResponse> register(RegisterRequest body) async {
@@ -34,7 +35,8 @@ class RegisterRepository2 {
         "phone": verifyRequest.phone,
       });
       print(formData);
-      var response = await Network.dio.post("auth/verify", data: formData);
+      var response =
+          await NetworkClient.dio.post("auth/verify", data: formData);
       return Right(response);
     } on DioException catch (e) {
       return Left(
@@ -53,7 +55,8 @@ class RegisterRepository2 {
         "phone": phone,
       });
       print(formData);
-      var response = await Network.dio.post("auth/resend", data: formData);
+      var response =
+          await NetworkClient.dio.post("auth/resend", data: formData);
       return Right(response);
     } on DioException catch (e) {
       return Left(
@@ -82,7 +85,8 @@ class RegisterRepository {
         "device_id": deviceIdentifier,
       });
 
-      var response = await Network.dio.post("auth/register", data: formData);
+      var response =
+          await NetworkClient.dio.post("auth/register", data: formData);
 
       return Right(response);
     } on DioException catch (e) {
@@ -105,7 +109,8 @@ class RegisterRepository {
         "phone": verifyRequest.phone,
       });
       print(formData);
-      var response = await Network.dio.post("auth/verify", data: formData);
+      var response =
+          await NetworkClient.dio.post("auth/verify", data: formData);
       return Right(response);
     } on DioException catch (e) {
       return Left(
@@ -124,7 +129,8 @@ class RegisterRepository {
         "phone": phone,
       });
       print(formData);
-      var response = await Network.dio.post("auth/resend", data: formData);
+      var response =
+          await NetworkClient.dio.post("auth/resend", data: formData);
       return Right(response);
     } on DioException catch (e) {
       return Left(

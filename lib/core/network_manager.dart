@@ -50,7 +50,7 @@ class Authenticator extends Interceptor {
   }
 }
 
-class Network {
+class NetworkClient {
   static const int offset = 0;
   static const int limit = 15;
 

@@ -10,7 +10,8 @@ class CommentsRepository {
 
   const CommentsRepository._(this._dio);
 
-  static CommentsRepository get _instance => CommentsRepository._(Network.dio);
+  static CommentsRepository get _instance =>
+      CommentsRepository._(NetworkClient.dio);
   static CommentsRepository get instance => _instance;
 
   Future<List<CommentModel>> getAll({

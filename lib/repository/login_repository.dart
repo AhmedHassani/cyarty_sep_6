@@ -12,9 +12,10 @@ import "package:dio/dio.dart";
 class LoginRepository2 {
   final Dio _dio;
 
-  LoginRepository2(this._dio);
+  LoginRepository2._(this._dio);
 
-  static LoginRepository2 get _instance => LoginRepository2(Network.dio);
+  static LoginRepository2 get _instance =>
+      LoginRepository2._(NetworkClient.dio);
   static LoginRepository2 get instance => _instance;
 
   Future<LoginResponse> login(LoginRequest body) async {
@@ -71,7 +72,8 @@ class LoginRepository {
       var formData = json.encode(
         {"phone": loginRequest.phone, "password": loginRequest.password},
       );
-      final response = await Network.dio.post("auth/login", data: formData);
+      final response =
+          await NetworkClient.dio.post("auth/login", data: formData);
 
       return Right(response);
     } on DioException catch (e) {
@@ -91,7 +93,7 @@ class LoginRepository {
     try {
       var formData = json.encode({"phone": phone});
       final response =
-          await Network.dio.post("auth/forgetPassword", data: formData);
+          await NetworkClient.dio.post("auth/forgetPassword", data: formData);
 
       return Right(response);
     } on DioException catch (e) {
@@ -109,7 +111,7 @@ class LoginRepository {
     try {
       var formData = json.encode({"fcm_token": token});
       final response =
-          await Network.dio.put("users/fcm/update", data: formData);
+          await NetworkClient.dio.put("users/fcm/update", data: formData);
 
       return Right(response);
     } on DioException catch (e) {
@@ -134,7 +136,7 @@ class LoginRepository {
       });
       print(formData);
       final response =
-          await Network.dio.post("auth/newPassword", data: formData);
+          await NetworkClient.dio.post("auth/newPassword", data: formData);
 
       return Right(response);
     } on DioException catch (e) {

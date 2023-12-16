@@ -1,7 +1,6 @@
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/config/functions.dart";
 import "package:cyarty/controller/initialize_controller.dart";
-import "package:cyarty/controller/news_controller.dart";
 import "package:cyarty/controller/posts_controller.dart";
 import "package:cyarty/database/user.dart";
 import "package:cyarty/model/request/login_request.dart";
@@ -19,21 +18,20 @@ import "package:get/get.dart";
 import "package:hive/hive.dart";
 
 class LoginController extends GetxController {
-  Rx<TextEditingController> phoneController = TextEditingController().obs;
-  Rx<TextEditingController> phoneResetController = TextEditingController().obs;
-  Rx<TextEditingController> passwordController = TextEditingController().obs;
-  Rx<TextEditingController> otpResetController = TextEditingController().obs;
-  Rx<TextEditingController> newPasswordController = TextEditingController().obs;
+  final phoneController = TextEditingController().obs;
+  final phoneResetController = TextEditingController().obs;
+  final passwordController = TextEditingController().obs;
+  final otpResetController = TextEditingController().obs;
+  final newPasswordController = TextEditingController().obs;
 
-  Rx<User> user = User().obs;
+  final user = User().obs;
 
-  RxBool isLoading = false.obs;
+  final isLoading = false.obs;
 
-  Box tokenBox = Get.find<Box>(tag: tokenTag);
-  InitializeController initializeController = InitializeController();
+  final tokenBox = Get.find<Box>(tag: tokenTag);
+  final initializeController = InitializeController();
 
-  RxString phone = "".obs;
-  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+  final phone = "".obs;
 
   Future<void> login2(String phone, String pass) async {
     phone =
@@ -102,26 +100,26 @@ class LoginController extends GetxController {
 
       PostsController postsController = PostsController();
       Get.put<PostsController>(postsController);
-      NewsController newsController = NewsController();
-      Get.put<NewsController>(newsController);
+      // NewsController newsController = NewsController();
+      // Get.put<NewsController>(newsController);
 
       initializeController.fetchUserProfileById(user.value.id!);
 
       print(user.value);
 
       if (user.value.type == "customer") {
-        await _firebaseMessaging.getToken().then((value) async {
+        await FirebaseMessaging.instance.getToken().then((value) async {
           await loginRepository.updateToken(value!);
         });
         Get.offAll(() => const MainPage());
       } else if (user.value.service != null) {
-        await _firebaseMessaging.getToken().then((value) async {
+        await FirebaseMessaging.instance.getToken().then((value) async {
           await loginRepository.updateToken(value!);
         });
         print(user.value.service);
         Get.offAll(() => const MainPage());
       } else {
-        await _firebaseMessaging.getToken().then((value) async {
+        await FirebaseMessaging.instance.getToken().then((value) async {
           await loginRepository.updateToken(value!);
         });
         // ProfilePage

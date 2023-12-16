@@ -7,7 +7,7 @@ import "package:dio/dio.dart";
 class ProfileRepository {
   Future<Either<Failure, Response>> fetchFields() async {
     try {
-      final response = await Network.dio.get("service-types");
+      final response = await NetworkClient.dio.get("service-types");
       return Right(response);
     } on DioException catch (e) {
       return Left(
@@ -22,7 +22,7 @@ class ProfileRepository {
 
   Future<Either<Failure, Response>> deleteServiceImage(int id) async {
     try {
-      final response = await Network.dio.delete("services/images/$id");
+      final response = await NetworkClient.dio.delete("services/images/$id");
       return Right(response);
     } on DioException catch (e) {
       return Left(
@@ -37,7 +37,7 @@ class ProfileRepository {
 
   Future<Either<Failure, Response>> fetchUser(int id) async {
     try {
-      final response = await Network.dio.get("users/$id");
+      final response = await NetworkClient.dio.get("users/$id");
       return Right(response);
     } on DioException {
       return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
@@ -46,7 +46,7 @@ class ProfileRepository {
 
   Future<Either<Failure, Response>> fetchGovernorates() async {
     try {
-      final response = await Network.dio.get("cities");
+      final response = await NetworkClient.dio.get("cities");
       return Right(response);
     } on DioException catch (e) {
       return Left(
@@ -90,7 +90,7 @@ class ProfileRepository {
     });
     print(formData.fields);
     try {
-      final response = await Network.dio.post(
+      final response = await NetworkClient.dio.post(
         "users/$id",
         data: formData,
         options: Options(

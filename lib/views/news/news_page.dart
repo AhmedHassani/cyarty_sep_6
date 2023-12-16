@@ -1,146 +1,127 @@
 import "package:cyarty/config/constant.dart";
-import "package:cyarty/controller/news_controller.dart";
+import "package:cyarty/core/network_manager.dart";
+import "package:cyarty/model/response/news_model.dart";
+import "package:cyarty/pagination/pagination.dart";
+import "package:cyarty/pagination/pagination_model.dart";
+import "package:cyarty/repository/news_repository.dart";
 import "package:cyarty/views/chat/chat_page.dart";
 import "package:cyarty/views/comment/comments_page.dart";
 import "package:cyarty/widgets/drawer.dart";
 import "package:cyarty/widgets/top_bar.dart";
 import "package:flutter/material.dart";
+import "package:flutter_hooks/flutter_hooks.dart";
 import "package:get/get.dart";
+import "package:infinite_scroll_pagination/infinite_scroll_pagination.dart";
+import "package:useful_hook/useful_hook.dart";
 
-class NewsPage extends StatelessWidget {
+class NewsPage extends HookWidget {
   const NewsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final newsController = Get.put<NewsController>(NewsController());
-
-    final size = MediaQuery.sizeOf(context);
+    final pagingController = usePagingController<NewsModel>(
+      listen: (page) async => PaginationModel(
+        data: await NewsRepository.instance.getAll(
+          offset: page,
+          limit: NetworkClient.limit,
+        ),
+      ),
+    );
 
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      drawer: const Drawer(
-        child: AppDrawer(
-          active: "Home",
+      appBar: const DefaultAppBar(),
+      drawer: const Drawer(child: AppDrawer(active: "Home")),
+      body: PagedListView<int, NewsModel>.separated(
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        pagingController: pagingController,
+        separatorBuilder: (BuildContext context, int index) {
+          return const SizedBox.square(dimension: 16);
+        },
+        builderDelegate: defaultPagedChildBuilderDelegate(
+          context,
+          itemBuilder: (context, item, index) {
+            return NewsListTile(news: item);
+          },
         ),
       ),
-      body: Obx(
-        () => newsController.isLoading.value
-            ? const Center(
-                child: CircularProgressIndicator(
-                  color: secondaryColor,
+    );
+  }
+}
+
+class NewsListTile extends StatelessWidget {
+  const NewsListTile({
+    super.key,
+    required this.news,
+  });
+
+  final NewsModel news;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Card(
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: InkWell(
+        onTap: () {
+          switch (news.type) {
+            case NewsType.comment:
+              Get.offAll(() => CommentsPage(id: news.postId));
+            default:
+              Get.to(
+                () => ChatPage(
+                  recipientId: news.sender.id,
+                  name: news.sender.name,
                 ),
-              )
-            : SingleChildScrollView(
-                child: SafeArea(
-                  child: SizedBox(
-                    width: size.width,
-                    child: Padding(
-                      padding: const EdgeInsets.all(14.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const DefaultAppBar(),
-                          const SizedBox.square(dimension: 10),
-                          SizedBox(
-                            width: size.width,
-                            child: ListView.builder(
-                              itemCount: newsController.news.length,
-                              physics: const NeverScrollableScrollPhysics(),
-                              shrinkWrap: true,
-                              itemBuilder: (context, index) {
-                                return GestureDetector(
-                                  onTap: () {
-                                    if (newsController.news[index].type ==
-                                        "comment") {
-                                      Get.offAll(
-                                        () => CommentsPage(
-                                          id: newsController
-                                              .news[index].postId!,
-                                        ),
-                                      );
-                                    } else {
-                                      Get.to(
-                                        () => ChatPage(
-                                          recipientId: newsController
-                                              .news[index].sender!.id!,
-                                          name: newsController
-                                              .news[index].sender!.name!,
-                                        ),
-                                      );
-                                    }
-                                  },
-                                  child: Container(
-                                    margin: const EdgeInsets.symmetric(
-                                      vertical: 6,
-                                    ),
-                                    padding: const EdgeInsets.all(2),
-                                    child: Material(
-                                      elevation: 1,
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          const SizedBox.square(dimension: 6),
-                                          Padding(
-                                            padding: const EdgeInsets.all(8.0),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Text(
-                                                  newsController
-                                                      .news[index].title!,
-                                                  style: const TextStyle(
-                                                    fontSize: 14,
-                                                    color: secondaryColor,
-                                                  ),
-                                                ),
-                                                Text(
-                                                  dateFormatYMD.format(
-                                                    DateTime.parse(
-                                                      newsController.news[index]
-                                                          .createdAt!,
-                                                    ),
-                                                  ),
-                                                  style: const TextStyle(
-                                                    fontSize: 12,
-                                                    color: Colors.grey,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 8,
-                                              vertical: 4,
-                                            ),
-                                            child: Text(
-                                              newsController
-                                                  .news[index].content!,
-                                              maxLines: 2,
-                                              overflow: TextOverflow.fade,
-                                              style: const TextStyle(
-                                                fontSize: 12,
-                                                color: Colors.grey,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
-                        ],
+              );
+          }
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(12.0),
+          child: ColumnPadded(
+            gap: 6,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              RowPadded(
+                gap: 12,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Text(
+                      news.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: colorScheme.secondary,
                       ),
                     ),
                   ),
+                  Text(
+                    dateFormatYMD.format(news.createdAt),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+              Text(
+                news.content!,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: colorScheme.onSurfaceVariant,
                 ),
               ),
+            ],
+          ),
+        ),
       ),
     );
   }

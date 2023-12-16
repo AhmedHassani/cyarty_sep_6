@@ -6,7 +6,7 @@ import "package:dio/dio.dart";
 class ItemsRepository {
   Future<Either<Failure, Response>> fetchItems(int id) async {
     try {
-      final response = await Network.dio.get("services/$id/items");
+      final response = await NetworkClient.dio.get("services/$id/items");
       return Right(response);
     } on DioException {
       return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));

@@ -16,7 +16,7 @@ class ChatRepository {
     );
 
     try {
-      final result = await Network.dio.post("chat/messages", data: data);
+      final result = await NetworkClient.dio.post("chat/messages", data: data);
 
       return Right(result);
     } on DioException catch (e) {
@@ -32,7 +32,7 @@ class ChatRepository {
 
   Future<Either<Failure, Response>> fetchChatMessages(int userId) async {
     try {
-      final result = await Network.dio.get("chat/user/$userId/messages");
+      final result = await NetworkClient.dio.get("chat/user/$userId/messages");
 
       return Right(result);
     } on DioException catch (e) {
@@ -48,7 +48,7 @@ class ChatRepository {
 
   Future<Either<Failure, Response>> fetchChatRooms() async {
     try {
-      final result = await Network.dio.get("chat/rooms");
+      final result = await NetworkClient.dio.get("chat/rooms");
 
       return Right(result);
     } on DioException catch (e) {
@@ -64,7 +64,7 @@ class ChatRepository {
 
   Future<Either<Failure, Response>> deleteChatRooms(int id) async {
     try {
-      final result = await Network.dio.delete("chat/rooms/$id");
+      final result = await NetworkClient.dio.delete("chat/rooms/$id");
 
       return Right(result);
     } on DioException catch (e) {
@@ -92,7 +92,8 @@ class ChatRepository {
     });
 
     try {
-      final result = await Network.dio.post("chat/messages", data: formData);
+      final result =
+          await NetworkClient.dio.post("chat/messages", data: formData);
 
       return Right(result);
     } on DioException catch (e) {
