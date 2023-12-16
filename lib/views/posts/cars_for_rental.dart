@@ -47,7 +47,7 @@ class _CarsOfRentalPostState extends State<CarsOfRentalPost> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const TopBar(),
+                const DefaultAppBar(),
                 const SizedBox.square(dimension: 25),
                 CustomInput(
                   maxLines: 4,

@@ -51,7 +51,7 @@ class _PostCommentState extends State<PostComment> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const TopBar(),
+                  const DefaultAppBar(),
                   const SizedBox.square(dimension: 15),
                   const BackButton(),
                   const SizedBox.square(dimension: 15),

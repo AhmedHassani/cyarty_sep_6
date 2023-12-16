@@ -3,10 +3,9 @@ import "package:cyarty/controller/auth_controller.dart";
 import "package:cyarty/controller/initialize_controller.dart";
 import "package:cyarty/views/my_posts/my_posts.dart";
 import "package:cyarty/views/profile/edit_profile.dart";
-import "package:cyarty/views/settings/settings.dart";
+import 'package:cyarty/views/settings/settings_page.dart';
 import "package:cyarty/views/tabs/tabs.dart";
 import "package:flutter/material.dart";
-
 import "package:get/get.dart";
 import "package:hive/hive.dart";
 

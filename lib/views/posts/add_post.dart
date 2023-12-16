@@ -47,7 +47,7 @@ class _AddPostState extends State<AddPost> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const TopBar(),
+                      const DefaultAppBar(),
                       const SizedBox.square(dimension: 15),
                       Text(
                         "WHAT DO YOU WANT TO POST?".tr,

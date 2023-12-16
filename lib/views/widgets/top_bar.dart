@@ -1,3 +1,4 @@
+import "package:cyarty/gen/assets.gen.dart";
 import "package:cyarty/views/rooms/rooms.dart";
 import "package:flutter/material.dart";
 import "package:get/get.dart";
@@ -6,65 +7,44 @@ import "package:hive/hive.dart";
 import "../../config/constant.dart";
 import "../../config/functions.dart";
 
-class TopBar extends StatefulWidget {
-  const TopBar({super.key});
+class DefaultAppBar extends StatefulWidget implements PreferredSizeWidget {
+  const DefaultAppBar({super.key});
 
   @override
-  State<TopBar> createState() => _TopBarState();
+  State<DefaultAppBar> createState() => _DefaultAppBarState();
+
+  @override
+  Size get preferredSize => AppBar().preferredSize;
 }
 
-class _TopBarState extends State<TopBar> {
-  final tokenBox = Get.find<Box>(tag: tokenTag);
-
+class _DefaultAppBarState extends State<DefaultAppBar> {
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.sizeOf(context);
+    final tokenBox = Get.find<Box>(tag: tokenTag);
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Row(
-          children: [
-            InkWell(
-              onTap: () {
-                Scaffold.of(context).openDrawer();
-              },
-              child: Icon(
-                Icons.menu,
-                size: size.height * 0.028,
-              ),
-            ),
-            const SizedBox.square(dimension: 20),
-            SizedBox(
-              width: size.width * 0.2,
-              height: size.height * 0.04,
-              child: FittedBox(
-                fit: BoxFit.fill,
-                child: Image.asset(
-                  "assets/images/cyarty_logo.png",
-                ),
-              ),
-            ),
-          ],
+    return Theme(
+      data: Theme.of(context).copyWith(
+        appBarTheme: AppBarTheme(
+          elevation: 0,
+          backgroundColor: Colors.transparent,
+          foregroundColor: Theme.of(context).colorScheme.onBackground,
         ),
-        Row(
-          children: [
-            InkWell(
-              onTap: () {
-                if (tokenBox.get(tokenTag, defaultValue: null) == null) {
-                  showDialogUser();
-                } else {
-                  Get.to(() => const RoomPage());
-                }
-              },
-              child: Icon(
-                Icons.chat,
-                size: size.height * 0.028,
-              ),
-            ),
-          ],
-        ),
-      ],
+      ),
+      child: AppBar(
+        title: FittedBox(child: Assets.images.cyartyLogo.image()),
+        actions: [
+          IconButton(
+            onPressed: () {
+              if (tokenBox.get(tokenTag, defaultValue: null) == null) {
+                showDialogUser();
+              } else {
+                Get.to(() => const RoomPage());
+              }
+            },
+            icon: const Icon(Icons.chat),
+          ),
+        ],
+      ),
     );
   }
 }

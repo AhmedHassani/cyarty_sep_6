@@ -39,7 +39,7 @@ class NewsPage extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const TopBar(),
+                          const DefaultAppBar(),
                           const SizedBox.square(dimension: 10),
                           SizedBox(
                             width: size.width,

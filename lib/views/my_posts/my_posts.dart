@@ -42,7 +42,7 @@ class MyPosts extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const TopBar(),
+                          const DefaultAppBar(),
                           const SizedBox.square(dimension: 25),
                           ListView.separated(
                             physics: const NeverScrollableScrollPhysics(),

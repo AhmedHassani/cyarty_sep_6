@@ -1,6 +1,9 @@
-import "package:cyarty/views/login/login_page.dart";
 import "package:flutter/material.dart";
 import "package:get/get.dart";
+
+import "package:cyarty/gen/assets.gen.dart";
+import "package:cyarty/l10n/extension.dart";
+import "package:cyarty/views/login/login_page.dart";
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -8,6 +11,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
+    final l10n = context.l10n;
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -17,16 +21,14 @@ class HomePage extends StatelessWidget {
             children: [
               const SizedBox.square(dimension: 30),
               Text(
-                "WELCOME \nTO".tr,
+                l10n.welcomeTo,
                 style: const TextStyle(fontSize: 44, color: Colors.white),
               ),
               const SizedBox.square(dimension: 30),
               Row(
                 children: [
                   Expanded(
-                    child: Image.asset(
-                      "assets/images/logo.png",
-                    ),
+                    child: Assets.images.logo.image(),
                   ),
                   const SizedBox.square(dimension: 20),
                   Expanded(

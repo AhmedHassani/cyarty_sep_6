@@ -50,7 +50,7 @@ class _CommentsPageState extends State<CommentsPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const TopBar(),
+                        const DefaultAppBar(),
                         const SizedBox.square(dimension: 20),
                         Expanded(
                           child: SizedBox(
@@ -86,9 +86,10 @@ class _CommentsPageState extends State<CommentsPage> {
                                             width: double.infinity,
                                             padding: const EdgeInsets.all(8),
                                             decoration: BoxDecoration(
-                                                color: const Color(0xffEFF3F8),
-                                                borderRadius:
-                                                    BorderRadius.circular(5),),
+                                              color: const Color(0xffEFF3F8),
+                                              borderRadius:
+                                                  BorderRadius.circular(5),
+                                            ),
                                             child: Text(
                                               comment.content!,
                                               style:
@@ -102,10 +103,12 @@ class _CommentsPageState extends State<CommentsPage> {
                                               Text(
                                                 outputFormat.format(
                                                   DateTime.parse(
-                                                      comment.commentedAt!,),
+                                                    comment.commentedAt!,
+                                                  ),
                                                 ),
                                                 style: const TextStyle(
-                                                    fontSize: 11,),
+                                                  fontSize: 11,
+                                                ),
                                               ),
                                             ],
                                           ),
@@ -126,7 +129,8 @@ class _CommentsPageState extends State<CommentsPage> {
                                 Expanded(
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(
-                                        horizontal: 6,),
+                                      horizontal: 6,
+                                    ),
                                     decoration: BoxDecoration(
                                       color: const Color(0xffEFF3F8),
                                       borderRadius: BorderRadius.circular(6.0),
@@ -135,10 +139,13 @@ class _CommentsPageState extends State<CommentsPage> {
                                       controller: _commentController,
                                       focusNode: _focusNode,
                                       decoration: InputDecoration(
-                                          hintText: "Leave a comment".tr,
-                                          hintStyle: const TextStyle(
-                                              color: Colors.grey, fontSize: 13,),
-                                          border: InputBorder.none,),
+                                        hintText: "Leave a comment".tr,
+                                        hintStyle: const TextStyle(
+                                          color: Colors.grey,
+                                          fontSize: 13,
+                                        ),
+                                        border: InputBorder.none,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -152,20 +159,26 @@ class _CommentsPageState extends State<CommentsPage> {
                                       size: 32,
                                     ),
                                     onTap: () async {
-                                      tokenBox.get(tokenTag,
-                                                  defaultValue: null,) ==
+                                      tokenBox.get(
+                                                tokenTag,
+                                                defaultValue: null,
+                                              ) ==
                                               null
                                           ? showDialogUser()
                                           : _commentController.text.isNotEmpty
                                               ? commentsController
                                                   .postComment(
-                                                      _commentController.text,)
-                                                  .then((value) =>
-                                                      _commentController.text =
-                                                          "",)
+                                                    _commentController.text,
+                                                  )
+                                                  .then(
+                                                    (value) =>
+                                                        _commentController
+                                                            .text = "",
+                                                  )
                                               : showError(
                                                   context: context,
-                                                  message: "comment_empty".tr,);
+                                                  message: "comment_empty".tr,
+                                                );
                                     },
                                   ),
                                 ),

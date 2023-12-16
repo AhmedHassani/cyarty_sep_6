@@ -40,7 +40,7 @@ class CarForSalePost extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const TopBar(),
+                const DefaultAppBar(),
                 const SizedBox.square(dimension: 25),
                 CustomInput(
                   maxLines: 4,

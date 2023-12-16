@@ -38,7 +38,7 @@ class _RoadAssistantState extends State<RoadAssistant> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const TopBar(),
+                const DefaultAppBar(),
                 const SizedBox.square(dimension: 25),
                 CustomInput(
                   maxLines: 4,

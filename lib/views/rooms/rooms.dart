@@ -38,7 +38,7 @@ class _RoomPageState extends State<RoomPage> {
                     padding: const EdgeInsets.all(8.0),
                     child: Column(
                       children: [
-                        const TopBar(),
+                        const DefaultAppBar(),
                         const SizedBox.square(dimension: 25),
                         Padding(
                           padding: const EdgeInsets.all(8.0),

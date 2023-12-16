@@ -61,7 +61,7 @@ class _PostsPageState extends State<PostsPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const TopBar(),
+                          const DefaultAppBar(),
                           SizedBox.square(dimension: size.height * 0.02),
                           PostSearchComponent(
                             size: size,

@@ -24,7 +24,7 @@ class ServiceDetail extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const TopBar(),
+              const DefaultAppBar(),
               SizedBox.square(dimension: size.height * 0.025),
               Text(
                 service.name,

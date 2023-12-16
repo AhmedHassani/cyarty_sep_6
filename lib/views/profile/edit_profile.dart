@@ -50,7 +50,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const TopBar(),
+                        const DefaultAppBar(),
                         const SizedBox.square(dimension: 20),
                         Text(
                           context.l10n.welcomeTo,

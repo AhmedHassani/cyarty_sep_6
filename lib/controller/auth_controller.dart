@@ -1,7 +1,7 @@
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/controller/initialize_controller.dart";
 import "package:cyarty/model/response/logged_user.dart";
-import "package:cyarty/views/home/home.dart";
+import "package:cyarty/views/home/home_page.dart";
 import "package:cyarty/views/login/login_page.dart";
 import "package:cyarty/views/splash/splash_screen.dart";
 import "package:flutter/material.dart";
