@@ -1,9 +1,11 @@
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/l10n/l10n.dart";
+import "package:cyarty/model/request/forgot_password.dart";
 import "package:cyarty/repository/login_repository.dart";
+import "package:cyarty/views/login/faker.dart";
 import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/login/form_body.dart";
-import "package:cyarty/views/reset/reset.dart";
+import "package:cyarty/views/reset/reset_password_page.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
@@ -17,7 +19,7 @@ class ForgotPasswordPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = useAsyncState();
+    final state = useAsyncState<ForgotPasswordResponse>();
     final formKey = useFormKey();
     final errorMessages = useState<Map<String, List<String>>>({});
 
@@ -50,8 +52,11 @@ class ForgotPasswordPage extends HookConsumerWidget {
               onTap: !kDebugMode
                   ? null
                   : () {
-                      phone.text = "07707868927";
+                      phone.text = Faker.phone;
                     },
+              onLongPress: () {
+                phone.text = Faker.myPhone;
+              },
               child: Text(
                 l10n.forgotPassword,
                 style: TextStyle(
@@ -76,21 +81,21 @@ class ForgotPasswordPage extends HookConsumerWidget {
 
                 await state(
                   LoginRepository2.instance.forgetPassword(
-                    toCountryPhoneNumber(phone.text),
+                    ForgotPasswordRequest(
+                      phone: toCountryPhoneNumber(phone.text),
+                    ),
                   ),
                 );
 
                 state.value.whenOrNull(
                   data: (data) {
                     Get.back();
-
-                    if (data["success"]) {
-                      Get.to(
-                        () => ResetPasswordPage(
-                          phone: phone.text,
-                        ),
-                      );
-                    }
+                    Get.to(
+                      () => ResetPasswordPage(
+                        phone: phone.text,
+                        otp: data.otp,
+                      ),
+                    );
                   },
                   error: (error, stackTrace) {
                     Get.back();

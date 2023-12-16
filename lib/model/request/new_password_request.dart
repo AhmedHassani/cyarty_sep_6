@@ -1,11 +1,18 @@
-class NewPasswordRequest {
-  String newPassword;
-  String phone;
-  String otp;
+import "package:cyarty/model/request/json_serializable.dart";
+import "package:freezed_annotation/freezed_annotation.dart";
 
-  NewPasswordRequest({
-    required this.newPassword,
-    required this.phone,
-    required this.otp,
-  });
+part "new_password_request.freezed.dart";
+part "new_password_request.g.dart";
+
+@freezed
+class ResetPasswordRequest with _$ResetPasswordRequest {
+  @jsonSerializable
+  const factory ResetPasswordRequest({
+    required String newPassword,
+    required String phone,
+    required String otp,
+  }) = _ResetPasswordRequest;
+
+  factory ResetPasswordRequest.fromJson(Map<String, dynamic> json) =>
+      _$ResetPasswordRequestFromJson(json);
 }

@@ -10,7 +10,7 @@ import "package:cyarty/model/response/user.dart";
 import "package:cyarty/repository/login_repository.dart";
 import "package:cyarty/views/login/login_page.dart";
 import "package:cyarty/views/profile/profile.dart";
-import "package:cyarty/views/reset/reset.dart";
+import "package:cyarty/views/reset/reset_password_page.dart";
 import "package:cyarty/views/tabs/tabs.dart";
 import "package:cyarty/views/verify/reverify.dart";
 import "package:firebase_messaging/firebase_messaging.dart";
@@ -152,6 +152,7 @@ class LoginController extends GetxController {
         Get.to(
           () => ResetPasswordPage(
             phone: phoneResetController.value.text,
+            otp: "",
           ),
         );
       }
@@ -164,7 +165,7 @@ class LoginController extends GetxController {
       content: const Center(child: CircularProgressIndicator()),
     );
     final result = await loginRepository.resetPassword(
-      NewPasswordRequest(
+      ResetPasswordRequest(
         newPassword: newPasswordController.value.text,
         phone: "+964$phone",
         otp: otpResetController.value.text,

@@ -1,6 +1,7 @@
 import "dart:convert";
 
 import "package:cyarty/core/network_manager.dart";
+import "package:cyarty/model/request/forgot_password.dart";
 import "package:cyarty/model/request/login_request.dart";
 import "package:cyarty/model/request/new_password_request.dart";
 import "package:cyarty/model/response/failure.dart";
@@ -24,13 +25,15 @@ class LoginRepository2 {
     return LoginResponse.fromJson(response.data);
   }
 
-  Future<Map<String, dynamic>> forgetPassword(String phone) async {
-    final Map<String, dynamic> data = {"phone": phone};
+  Future<ForgotPasswordResponse> forgetPassword(
+    ForgotPasswordRequest body,
+  ) async {
+    final Map<String, dynamic> data = body.toJson();
     final response = await _dio.post(
       "auth/forgetPassword",
       data: data,
     );
-    return response.data;
+    return ForgotPasswordResponse.fromJson(response.data["data"]);
   }
 
   Future<Map<String, dynamic>> updateToken(String token) async {
@@ -43,7 +46,7 @@ class LoginRepository2 {
     return response.data;
   }
 
-  Future<Map<String, dynamic>> resetPassword(NewPasswordRequest body) async {
+  Future<Map<String, dynamic>> resetPassword(ResetPasswordRequest body) async {
     final Map<String, dynamic> data = {
       "new_password": body.newPassword,
       "otp": body.otp,
@@ -118,7 +121,7 @@ class LoginRepository {
   }
 
   Future<Either<Failure, Response>> resetPassword(
-    NewPasswordRequest newPasswordRequest,
+    ResetPasswordRequest newPasswordRequest,
   ) async {
     try {
       var formData = json.encode({
