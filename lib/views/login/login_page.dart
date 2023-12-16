@@ -8,7 +8,7 @@ import "package:cyarty/views/login/faker.dart";
 import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/register/register_page.dart";
-import 'package:cyarty/views/verify/verify_page.dart';
+import "package:cyarty/views/verify/verify_page.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";

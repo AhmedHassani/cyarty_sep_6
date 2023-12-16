@@ -28,6 +28,7 @@
   "fullNameShouldNotBeEmpty": "full name should be at least 6 char",
   "fullName": "FULL NAME",
   "defaultErrorMessage": "Something went wrong",
+  "registeredSuccessfully": "Registered successfully",
   "phoneNumber": "PHONE NUMBER",
   "phoneNumberShouldBeAtLeast_10Number": "phone number should be at least 10 number",
   "password": "PASSWORD",
