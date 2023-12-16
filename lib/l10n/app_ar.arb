@@ -25,7 +25,7 @@
   "yes": "نعم",
   "no": "كلا",
   "sendAMessage": "الرسالة",
-  "forgotNPassword": "هل نسيت كلمة المرور؟",
+  "forgotPassword": "هل نسيت كلمة المرور؟",
   "passwordShouldBeAtLeast_6Digits": "يجب ان تتكون كلمة المرور على الاقل من ٦ احرف او ارقام",
   "newPassword": "كلمة مرور جديدة",
   "fullNameShouldNotBeEmpty": "صيغة الاسم غير صحيحة",

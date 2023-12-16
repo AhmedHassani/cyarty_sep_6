@@ -5,7 +5,7 @@ import "package:cyarty/gen/assets.gen.dart";
 import "package:cyarty/l10n/extension.dart";
 import "package:cyarty/model/request/login_request.dart";
 import "package:cyarty/model/request/new_password_request.dart";
-import "package:cyarty/views/forget/forget_password.dart";
+import 'package:cyarty/views/forget/forgot_password_page.dart';
 import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/register/register.dart";
 import "package:dio/dio.dart";
@@ -41,10 +41,13 @@ R castDioException<R>({
   }
 }
 
-class _LoginRepository {
+class LoginRepository2 {
   final Dio _dio;
 
-  _LoginRepository({required Dio dio}) : _dio = dio;
+  LoginRepository2({required Dio dio}) : _dio = dio;
+
+  static LoginRepository2 get _instance => LoginRepository2(dio: Network.dio);
+  static LoginRepository2 get instance => _instance;
 
   Future<LoginResponse> login(LoginRequest body) async {
     final data = body.toJson();
@@ -98,8 +101,8 @@ class LoginPage extends HookConsumerWidget {
     final loginState = useAsyncState<LoginResponse>();
     final formKey = useFormKey();
 
-    final phoneController = useTextEditingController();
-    final passwordController = useTextEditingController();
+    final phone = useTextEditingController();
+    final password = useTextEditingController();
     final obscure = useState(false);
 
     final l10n = context.l10n;
@@ -119,8 +122,8 @@ class LoginPage extends HookConsumerWidget {
               onTap: !kDebugMode
                   ? null
                   : () {
-                      phoneController.text = "07713456677";
-                      passwordController.text = "123!@#Aa";
+                      phone.text = "07713456677";
+                      password.text = "123!@#Aa";
                     },
               child: Padding(
                 padding: padding,
@@ -146,32 +149,8 @@ class LoginPage extends HookConsumerWidget {
             ),
             Padding(
               padding: padding,
-              child: TextFormField(
-                controller: phoneController,
-                validator: (value) {
-                  if (value == null || value.length < 10) {
-                    return l10n.phoneNumberShouldBeAtLeast_10Number;
-                  }
-                  return null;
-                },
-                style: TextStyle(
-                  fontSize: 16,
-                  color: colorScheme.onSurface,
-                ),
-                decoration: InputDecoration(
-                  hintText: l10n.phoneNumber,
-                  prefixIcon: Padding(
-                    padding: const EdgeInsets.only(left: 10, right: 10),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Assets.images.iraq.image(width: 30),
-                        const SizedBox.square(dimension: 10),
-                        const Text("+964"),
-                      ],
-                    ),
-                  ),
-                ),
+              child: PhoneFormField(
+                controller: phone,
               ),
             ),
             const SizedBox.square(dimension: 14),
@@ -179,7 +158,7 @@ class LoginPage extends HookConsumerWidget {
               padding: padding,
               child: TextFormField(
                 obscureText: obscure.value,
-                controller: passwordController,
+                controller: password,
                 validator: (value) {
                   if (value == null || value.length < 6) {
                     return l10n.passwordShouldBeAtLeast_6Digits;
@@ -233,7 +212,7 @@ class LoginPage extends HookConsumerWidget {
             Padding(
               padding: padding,
               child: InkWell(
-                onTap: () => Get.to(ForgetPassword.new),
+                onTap: () => Get.to(ForgotPasswordPage.new),
                 child: Text(
                   l10n.forgetPassword,
                   style: TextStyle(color: colorScheme.secondary),
@@ -244,26 +223,17 @@ class LoginPage extends HookConsumerWidget {
             Padding(
               padding: padding,
               child: FilledButton(
-                style: FilledButton.styleFrom(
-                  padding: const EdgeInsets.all(16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                ),
                 onPressed: loginState.value.isLoading
                     ? null
                     : () async {
                         if (!formKey.currentState!.validate()) return;
 
-                        final phone =
-                            toCountryPhoneNumber(phoneController.text);
-
                         EasyLoading.show();
                         await loginState(
-                          _LoginRepository(dio: Network.dio).login(
+                          LoginRepository2.instance.login(
                             LoginRequest(
-                              phone: phone,
-                              password: passwordController.value.text,
+                              phone: toCountryPhoneNumber(phone.text),
+                              password: password.value.text,
                             ),
                           ),
                         );
@@ -297,6 +267,46 @@ class LoginPage extends HookConsumerWidget {
             ),
             const SizedBox.square(dimension: 14),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class PhoneFormField extends StatelessWidget {
+  const PhoneFormField({
+    super.key,
+    required this.controller,
+  });
+
+  final TextEditingController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      controller: controller,
+      validator: (value) {
+        if (value == null || value.length < 10) {
+          return context.l10n.phoneNumberShouldBeAtLeast_10Number;
+        }
+        return null;
+      },
+      style: TextStyle(
+        fontSize: 16,
+        color: Theme.of(context).colorScheme.onSurface,
+      ),
+      decoration: InputDecoration(
+        hintText: context.l10n.phoneNumber,
+        prefixIcon: Padding(
+          padding: const EdgeInsets.only(left: 10, right: 10),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Assets.images.iraq.image(width: 30),
+              const SizedBox.square(dimension: 10),
+              const Text("+964"),
+            ],
+          ),
         ),
       ),
     );

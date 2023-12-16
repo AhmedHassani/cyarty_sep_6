@@ -22,9 +22,9 @@ class Authenticator extends Interceptor {
 
     options.headers.addAll({
       "Accept": "application/json",
-      "Accept-Language": settingBox.get("lang", defaultValue: "en"),
       "Content-Type": "application/json",
       "Connection": "keep-alive",
+      "Accept-Language": settingBox.get("lang", defaultValue: "en"),
       "CY-API-Key": "zO7bIz1PJeqqq74W6XPSDzuADQZtLU3X",
     });
 
@@ -38,6 +38,7 @@ class Network {
       BaseOptions(
         baseUrl: "https://cyarty.com/api/v1/",
         // receiveDataWhenStatusError: true,
+        contentType: "application/json",
         sendTimeout: const Duration(seconds: 20),
         receiveTimeout: const Duration(seconds: 20),
         connectTimeout: const Duration(seconds: 20),

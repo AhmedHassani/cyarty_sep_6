@@ -64,6 +64,14 @@ class MainTheme {
       scaffoldBackgroundColor: Colors.white,
       fontFamily: "MONTSERRAT",
       brightness: brightness,
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          padding: const EdgeInsets.all(16),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
+      ),
       inputDecorationTheme: inputDecorationTheme(colorScheme),
       colorScheme: colorScheme,
     );

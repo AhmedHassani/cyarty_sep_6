@@ -20,8 +20,7 @@ var outline = const OutlineInputBorder(
 final Alice alice = Alice();
 
 final ButtonStyle buttonStyle = ElevatedButton.styleFrom(
-  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-  backgroundColor: Colors.black,
+  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
 );
 
 const String tokenTag = "token";

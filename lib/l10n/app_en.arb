@@ -22,7 +22,7 @@
   "yes": "yes",
   "no": "no",
   "sendAMessage": "Send a message",
-  "forgotNPassword": "FORGOT \nPASSWORD",
+  "forgotPassword": "FORGOT \nPASSWORD",
   "passwordShouldBeAtLeast_6Digits": "password should be at least 6 digits",
   "newPassword": "NEW PASSWORD",
   "fullNameShouldNotBeEmpty": "full name should be at least 6 char",
