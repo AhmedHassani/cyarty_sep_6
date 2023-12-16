@@ -1,14 +1,14 @@
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/config/functions.dart";
 import "package:cyarty/l10n/extension.dart";
-import "package:cyarty/model/response/post.dart";
+import "package:cyarty/model/response/post_model.dart";
 import "package:cyarty/repository/post_repository.dart";
 import "package:flutter/material.dart";
 import "package:get/get.dart";
 import "package:hive/hive.dart";
 
 class MyPostsController extends GetxController {
-  RxList<Post> posts = <Post>[].obs;
+  RxList<PostModel> posts = <PostModel>[].obs;
   RxInt offset = 0.obs;
   RxInt limit = 10.obs;
 
@@ -30,7 +30,7 @@ class MyPostsController extends GetxController {
 
       if ((res as List).isNotEmpty) {
         for (var element in res) {
-          posts.add(Post.fromJson(element));
+          posts.add(PostModel.fromJson(element));
         }
       }
     });

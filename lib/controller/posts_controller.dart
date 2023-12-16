@@ -1,12 +1,12 @@
 import "package:cyarty/config/constant.dart";
-import "package:cyarty/model/response/post.dart";
+import "package:cyarty/model/response/post_model.dart";
 import "package:cyarty/repository/post_repository.dart";
 import "package:flutter/material.dart";
 import "package:get/get.dart";
 
 class PostsController extends GetxController {
-  RxList<Post> posts = <Post>[].obs;
-  RxList<Post> filteredPosts = <Post>[].obs;
+  final posts = <PostModel>[].obs;
+  final filteredPosts = <PostModel>[].obs;
 
   RxString keyword = "".obs;
 
@@ -60,7 +60,7 @@ class PostsController extends GetxController {
         break;
       default:
         posts.value = filteredPosts;
-        posts.value = posts.where((p0) => p0.serviceType!.name == m).toList();
+        posts.value = posts.where((p0) => p0.serviceType.name == m).toList();
     }
   }
 
@@ -83,8 +83,8 @@ class PostsController extends GetxController {
       if (!stopFetch.value) {
         if ((res).isNotEmpty) {
           for (var element in res) {
-            posts.add(Post.fromJson(element));
-            filteredPosts.add(Post.fromJson(element));
+            posts.add(PostModel.fromJson(element));
+            filteredPosts.add(PostModel.fromJson(element));
           }
         }
       }
@@ -131,8 +131,8 @@ class PostsController extends GetxController {
 
       if ((res as List).isNotEmpty) {
         for (var element in res) {
-          posts.add(Post.fromJson(element));
-          filteredPosts.add(Post.fromJson(element));
+          posts.add(PostModel.fromJson(element));
+          filteredPosts.add(PostModel.fromJson(element));
         }
       }
     });
@@ -174,8 +174,8 @@ class PostsController extends GetxController {
 
       if ((res as List).isNotEmpty) {
         for (var element in res) {
-          posts.add(Post.fromJson(element));
-          filteredPosts.add(Post.fromJson(element));
+          posts.add(PostModel.fromJson(element));
+          filteredPosts.add(PostModel.fromJson(element));
         }
       }
     });
@@ -203,8 +203,8 @@ class PostsController extends GetxController {
       if (!stopFetch.value) {
         if ((res).isNotEmpty) {
           for (var element in res) {
-            posts.add(Post.fromJson(element));
-            filteredPosts.add(Post.fromJson(element));
+            posts.add(PostModel.fromJson(element));
+            filteredPosts.add(PostModel.fromJson(element));
           }
         }
       }
