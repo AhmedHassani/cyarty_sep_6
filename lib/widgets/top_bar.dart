@@ -1,5 +1,5 @@
 import "package:cyarty/gen/assets.gen.dart";
-import "package:cyarty/views/posts/authentication_guard.dart";
+import "package:cyarty/src/authentication_guard.dart";
 import "package:cyarty/views/rooms/rooms.dart";
 import "package:flutter/material.dart";
 import "package:get/get.dart";

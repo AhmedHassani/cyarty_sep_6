@@ -1,8 +1,8 @@
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/controller/room_controller.dart";
 import "package:cyarty/views/room_chat/room_chat.dart";
-import "package:cyarty/views/widgets/custom_drawer.dart";
-import "package:cyarty/views/widgets/top_bar.dart";
+import "package:cyarty/widgets/drawer.dart";
+import "package:cyarty/widgets/top_bar.dart";
 import "package:flutter/material.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 
@@ -24,7 +24,7 @@ class _RoomPageState extends State<RoomPage> {
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      drawer: const CustomDrawer(
+      drawer: const AppDrawer(
         active: "Home",
       ),
       body: Obx(

@@ -2,9 +2,9 @@ import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/config/functions.dart";
 import "package:cyarty/controller/road_assistant_controller.dart";
-import "package:cyarty/views/widgets/custom_drawer.dart";
-import "package:cyarty/views/widgets/input.dart";
-import "package:cyarty/views/widgets/top_bar.dart";
+import "package:cyarty/widgets/drawer.dart";
+import "package:cyarty/widgets/input.dart";
+import "package:cyarty/widgets/top_bar.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:get/get.dart";
@@ -30,7 +30,7 @@ class _RoadAssistantState extends State<RoadAssistant> {
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      drawer: const CustomDrawer(active: "Home"),
+      drawer: const AppDrawer(active: "Home"),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(

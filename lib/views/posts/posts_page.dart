@@ -13,11 +13,11 @@ import "package:cyarty/repository/post_repository.dart";
 import "package:cyarty/views/chat/chat_page.dart";
 import "package:cyarty/views/comment/comments_page.dart";
 import "package:cyarty/views/comment/post_details_page.dart";
-import "package:cyarty/views/posts/authentication_guard.dart";
+import "package:cyarty/src/authentication_guard.dart";
 import "package:cyarty/views/posts/component/posts_category.dart";
 import "package:cyarty/views/posts/component/search_component.dart";
-import "package:cyarty/views/widgets/custom_drawer.dart";
-import "package:cyarty/views/widgets/top_bar.dart";
+import "package:cyarty/widgets/drawer.dart";
+import "package:cyarty/widgets/top_bar.dart";
 import "package:flutter/material.dart";
 import "package:flutter_hooks/flutter_hooks.dart";
 import "package:flutter_swiper_plus/flutter_swiper_plus.dart";
@@ -48,7 +48,7 @@ class PostsPage extends HookWidget {
     return Scaffold(
       backgroundColor: const Color(0xffE8ECF0),
       appBar: const DefaultAppBar(),
-      drawer: const Drawer(child: CustomDrawer(active: "Home")),
+      drawer: const Drawer(child: AppDrawer(active: "Home")),
       body: RefreshIndicator(
         onRefresh: () async => pagingController.refresh(),
         child: ColumnPadded(

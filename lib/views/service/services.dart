@@ -1,8 +1,8 @@
 import "package:cached_network_image/cached_network_image.dart";
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/controller/services_controller.dart";
-import "package:cyarty/views/widgets/custom_drawer.dart";
-import "package:cyarty/views/widgets/top_bar.dart";
+import "package:cyarty/widgets/drawer.dart";
+import "package:cyarty/widgets/top_bar.dart";
 import "package:flutter/material.dart";
 
 import "package:get/get.dart";
@@ -26,7 +26,7 @@ class _ServicesPageState extends State<ServicesPage> {
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
       drawer: const Drawer(
-        child: CustomDrawer(
+        child: AppDrawer(
           active: "Services",
         ), // Populate the Drawer in the next step.
       ),

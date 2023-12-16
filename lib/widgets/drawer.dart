@@ -1,8 +1,8 @@
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/controller/auth_controller.dart";
 import "package:cyarty/controller/initialize_controller.dart";
+import "package:cyarty/src/authentication_guard.dart";
 import "package:cyarty/views/my_posts/my_posts.dart";
-import "package:cyarty/views/posts/authentication_guard.dart";
 import "package:cyarty/views/profile/edit_profile.dart";
 import "package:cyarty/views/settings/settings_page.dart";
 import "package:cyarty/views/tabs/tabs.dart";
@@ -10,23 +10,23 @@ import "package:flutter/material.dart";
 import "package:get/get.dart";
 import "package:hive/hive.dart";
 
-import "../../controller/settings_controller.dart";
-import "../../database/user.dart";
-import "../service/services.dart";
+import "../controller/settings_controller.dart";
+import "../database/user.dart";
+import "../views/service/services.dart";
 
-class CustomDrawer extends StatefulWidget {
+class AppDrawer extends StatefulWidget {
   final String active;
 
-  const CustomDrawer({
+  const AppDrawer({
     super.key,
     required this.active,
   });
 
   @override
-  State<CustomDrawer> createState() => _CustomDrawerState();
+  State<AppDrawer> createState() => _AppDrawerState();
 }
 
-class _CustomDrawerState extends State<CustomDrawer> {
+class _AppDrawerState extends State<AppDrawer> {
   final initializeController = Get.find<InitializeController>();
   final authController = Get.find<AuthController>();
   final users = Get.find<Box>(tag: userTag);

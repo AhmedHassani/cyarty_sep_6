@@ -1,10 +1,10 @@
+import "package:cyarty/app.dart";
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/config/functions.dart";
 import "package:cyarty/controller/auth_controller.dart";
 import "package:cyarty/controller/initialize_controller.dart";
 import "package:cyarty/controller/login_controller.dart";
 import "package:cyarty/database/user.dart";
-import "package:cyarty/app.dart";
 import "package:firebase_core/firebase_core.dart";
 import "package:firebase_messaging/firebase_messaging.dart";
 import "package:flutter/material.dart";
@@ -53,6 +53,7 @@ Future<void> main() async {
 
   Get.put<Box>(await Hive.openBox(settingsTag), tag: settingsTag);
   Get.put<Box>(await Hive.openBox(tokenTag), tag: tokenTag);
+
   Get.put<Box>(await Hive.openBox(userTag), tag: userTag);
   await Hive.openBox("persons");
 

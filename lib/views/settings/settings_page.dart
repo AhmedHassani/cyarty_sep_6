@@ -1,7 +1,7 @@
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/l10n/l10n.dart";
-import "package:cyarty/views/widgets/custom_drawer.dart";
-import "package:cyarty/views/widgets/top_bar.dart";
+import "package:cyarty/widgets/drawer.dart";
+import "package:cyarty/widgets/top_bar.dart";
 import "package:flutter/material.dart";
 import "package:flutter_hooks/flutter_hooks.dart";
 
@@ -15,7 +15,7 @@ class SettingsPage extends HookWidget {
       backgroundColor: scaffoldBackgroundColor,
       appBar: const DefaultAppBar(),
       drawer: const Drawer(
-        child: CustomDrawer(
+        child: AppDrawer(
           active: "Settings",
         ),
       ),

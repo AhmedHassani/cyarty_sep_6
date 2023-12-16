@@ -7,7 +7,7 @@ import "package:cyarty/database/user.dart";
 import "package:cyarty/model/response/city.dart";
 import "package:cyarty/model/response/governorate.dart";
 import "package:cyarty/model/response/service_type.dart";
-import "package:cyarty/views/widgets/input.dart";
+import "package:cyarty/widgets/input.dart";
 import "package:dropdown_search/dropdown_search.dart";
 import "package:flutter/material.dart";
 import "package:get/get.dart";

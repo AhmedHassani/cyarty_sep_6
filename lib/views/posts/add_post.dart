@@ -6,8 +6,8 @@ import "package:cyarty/views/posts/cars_for_sale_post.dart";
 import "package:cyarty/views/posts/road_assistant_post.dart";
 import "package:cyarty/views/posts/spare_parts_post.dart";
 import "package:cyarty/views/posts/workshop_post.dart";
-import "package:cyarty/views/widgets/custom_drawer.dart";
-import "package:cyarty/views/widgets/top_bar.dart";
+import "package:cyarty/widgets/drawer.dart";
+import "package:cyarty/widgets/top_bar.dart";
 import "package:flutter/material.dart";
 
 import "package:get/get.dart";
@@ -33,7 +33,7 @@ class _AddPostState extends State<AddPost> {
 
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      drawer: const CustomDrawer(
+      drawer: const AppDrawer(
         active: "Home",
       ),
       body: Obx(

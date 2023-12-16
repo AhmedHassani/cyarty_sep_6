@@ -4,10 +4,10 @@ import "package:flutter/material.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:get/get.dart";
 
-class CustomBottom extends StatelessWidget {
+class AppBottomNavigationBar extends StatelessWidget {
   final int active;
 
-  const CustomBottom({super.key, required this.active});
+  const AppBottomNavigationBar({super.key, required this.active});
   @override
   Widget build(BuildContext context) {
     return BottomNavigationBar(
@@ -27,10 +27,11 @@ class CustomBottom extends StatelessWidget {
       items: const [
         BottomNavigationBarItem(icon: Icon(Icons.house), label: "HOME"),
         BottomNavigationBarItem(
-            icon: Icon(
-              FontAwesomeIcons.newspaper,
-            ),
-            label: "HOME",),
+          icon: Icon(
+            FontAwesomeIcons.newspaper,
+          ),
+          label: "HOME",
+        ),
       ],
     );
   }

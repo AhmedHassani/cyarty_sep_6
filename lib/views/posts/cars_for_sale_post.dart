@@ -3,9 +3,9 @@ import "package:cyarty/config/constant.dart";
 import "package:cyarty/config/functions.dart";
 import "package:cyarty/controller/car_for_sale_controller.dart";
 import "package:cyarty/model/response/brand.dart";
-import "package:cyarty/views/widgets/custom_drawer.dart";
-import "package:cyarty/views/widgets/input.dart";
-import "package:cyarty/views/widgets/top_bar.dart";
+import "package:cyarty/widgets/drawer.dart";
+import "package:cyarty/widgets/input.dart";
+import "package:cyarty/widgets/top_bar.dart";
 import "package:dropdown_search/dropdown_search.dart";
 import "package:flutter/material.dart";
 
@@ -32,7 +32,7 @@ class CarForSalePost extends StatelessWidget {
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      drawer: const CustomDrawer(active: "Home"),
+      drawer: const AppDrawer(active: "Home"),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(

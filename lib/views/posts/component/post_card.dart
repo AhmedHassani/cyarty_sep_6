@@ -3,8 +3,8 @@ import "package:carousel_slider/carousel_slider.dart";
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/controller/posts_controller.dart";
 import "package:cyarty/model/response/post_model.dart";
-import 'package:cyarty/views/comment/comments_page.dart';
-import "package:cyarty/views/posts/authentication_guard.dart";
+import "package:cyarty/views/comment/comments_page.dart";
+import "package:cyarty/src/authentication_guard.dart";
 import "package:flutter/material.dart";
 import "package:flutter_swiper_plus/flutter_swiper_plus.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
@@ -39,7 +39,7 @@ class _PostCardState extends State<PostCard> {
         shrinkWrap: true,
         primary: true,
         itemBuilder: (context, int index) {
-          PostModel post = widget.postsController.posts[index] as PostModel;
+          PostModel post = widget.postsController.posts[index];
 
           return Container(
             width: widget.size.width,
@@ -70,24 +70,24 @@ class _PostCardState extends State<PostCard> {
                         SizedBox(
                           width: double.infinity,
                           child: Visibility(
-                            visible: post.images!.length > 1,
+                            visible: post.images.length > 1,
                             replacement: CachedNetworkImage(
                               imageUrl: getFullImageURL(
-                                post.images!.first.imagePath!,
+                                post.images.first.imagePath,
                               ),
                               fit: BoxFit.cover,
                             ),
                             child: Swiper(
                               layout: SwiperLayout.DEFAULT,
                               itemWidth: context.width,
-                              itemCount: post.images!.length,
+                              itemCount: post.images.length,
                               physics: const BouncingScrollPhysics(),
                               controller: SwiperController(),
                               itemBuilder: (context, index) {
-                                print("ali $index ${post.images!.length}");
+                                print("ali $index ${post.images.length}");
                                 return CachedNetworkImage(
                                   imageUrl: getFullImageURL(
-                                    post.images![index].imagePath!,
+                                    post.images[index].imagePath,
                                   ),
                                   fit: BoxFit.cover,
                                 );
@@ -101,7 +101,7 @@ class _PostCardState extends State<PostCard> {
                                 builder: SwiperPagination.rect,
                               ),
                               control: SwiperControl(
-                                key: Key(post.id!.toString()),
+                                key: Key(post.id.toString()),
                               ),
                             ),
                           ),
@@ -202,7 +202,7 @@ class _PostCardState extends State<PostCard> {
                                       onTap: () {
                                         Get.offAll(
                                           () => CommentsPage(
-                                            id: post.id!,
+                                            id: post.id,
                                           ),
                                         );
                                       },

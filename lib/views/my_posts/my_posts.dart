@@ -3,8 +3,8 @@ import "package:carousel_slider/carousel_slider.dart";
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/controller/my_post_controller.dart";
 import "package:cyarty/model/response/post_model.dart";
-import "package:cyarty/views/widgets/custom_drawer.dart";
-import "package:cyarty/views/widgets/top_bar.dart";
+import "package:cyarty/widgets/drawer.dart";
+import "package:cyarty/widgets/top_bar.dart";
 import "package:flutter/material.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:get/get.dart";
@@ -19,7 +19,7 @@ class MyPosts extends StatelessWidget {
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
       drawer: const Drawer(
-        child: CustomDrawer(
+        child: AppDrawer(
           active: "My Posts",
         ),
       ),
@@ -44,6 +44,8 @@ class MyPosts extends StatelessWidget {
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
                       itemBuilder: (context, int index) {
+                        return null;
+                      
                         // final post = postsController.posts[index];
                         // return PostListTile(post: post);
                       },
@@ -115,23 +117,19 @@ class PostListTile extends StatelessWidget {
                         GestureDetector(
                           child: SizedBox(
                             width: double.infinity,
-                            child: post.images!.length == 1
+                            child: post.images.length == 1
                                 ? CachedNetworkImage(
                                     imageUrl: getFullImageURL(
-                                      post.images!.first.imagePath!,
+                                      post.images.first.imagePath,
                                     ),
                                     height: constraint.maxHeight,
                                     fit: BoxFit.cover,
                                   )
                                 : CarouselSlider(
-                                    items: post.images!
-                                        .map(
-                                          (e) => e.imagePath == null ||
-                                                  e.imagePath!
-                                                      .contains("png") ||
-                                                  e.imagePath!
-                                                      .contains("jpg") ||
-                                                  e.imagePath!.contains("jpeg")
+                                    items: post.images.map(
+                                          (e) => e.imagePath.contains("png") ||
+                                                  e.imagePath.contains("jpg") ||
+                                                  e.imagePath.contains("jpeg")
                                               ? Container(
                                                   color: Colors.indigo,
                                                   height: constraint.maxHeight,
@@ -140,7 +138,7 @@ class PostListTile extends StatelessWidget {
                                                     width: double.infinity,
                                                     child: CachedNetworkImage(
                                                       imageUrl: getFullImageURL(
-                                                        e.imagePath!,
+                                                        e.imagePath,
                                                       ),
                                                       height:
                                                           constraint.maxHeight,
