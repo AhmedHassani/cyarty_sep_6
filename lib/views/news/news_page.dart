@@ -32,17 +32,22 @@ class NewsPage extends HookWidget {
       backgroundColor: scaffoldBackgroundColor,
       appBar: const DefaultAppBar(),
       drawer: const Drawer(child: AppDrawer(active: "Home")),
-      body: PagedListView<int, NewsModel>.separated(
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        pagingController: pagingController,
-        separatorBuilder: (BuildContext context, int index) {
-          return const SizedBox.square(dimension: 16);
+      body: RefreshIndicator(
+        onRefresh: () async {
+          pagingController.refresh();
         },
-        builderDelegate: defaultPagedChildBuilderDelegate(
-          context,
-          itemBuilder: (context, item, index) {
-            return NewsListTile(news: item);
+        child: PagedListView<int, NewsModel>.separated(
+          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+          pagingController: pagingController,
+          separatorBuilder: (BuildContext context, int index) {
+            return const SizedBox.square(dimension: 8.0);
           },
+          builderDelegate: defaultPagedChildBuilderDelegate(
+            context,
+            itemBuilder: (context, item, index) {
+              return NewsListTile(news: item);
+            },
+          ),
         ),
       ),
     );
@@ -63,6 +68,7 @@ class NewsListTile extends StatelessWidget {
 
     return Card(
       elevation: 0,
+      margin: const EdgeInsets.all(0.0),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(8),
       ),
@@ -70,7 +76,7 @@ class NewsListTile extends StatelessWidget {
         onTap: () {
           switch (news.type) {
             case NewsType.comment:
-              Get.offAll(() => CommentsPage(id: news.postId));
+              Get.to(() => CommentsPage(id: news.postId));
             default:
               Get.to(
                 () => ChatPage(

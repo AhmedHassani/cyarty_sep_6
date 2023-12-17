@@ -27,9 +27,7 @@ class AppBottomNavigationBar extends StatelessWidget {
       items: const [
         BottomNavigationBarItem(icon: Icon(Icons.house), label: "HOME"),
         BottomNavigationBarItem(
-          icon: Icon(
-            FontAwesomeIcons.newspaper,
-          ),
+          icon: Icon(FontAwesomeIcons.newspaper),
           label: "HOME",
         ),
       ],

@@ -32,13 +32,13 @@ class CommentsPage extends HookWidget {
     final controller = useTextEditingController();
     final focusNode = useFocusNode();
 
-    final colorScheme = Theme.of(context).colorScheme;
-
     final pagingController = usePagingController<CommentModel>(
       listen: (page) async => PaginationModel(
         data: await CommentsRepository.instance.getAll(postID: id),
       ),
     );
+
+    final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
       resizeToAvoidBottomInset: true,

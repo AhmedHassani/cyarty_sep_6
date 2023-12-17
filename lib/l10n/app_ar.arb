@@ -1,4 +1,9 @@
 {
+  "shareImage": "شارك صورة",
+  "takePicture": "التقط صورة",
+  "gallery": "المعرض",
+  "notifications": "الاشعارات",
+  "postDeletedSuccessfully": "تم حذف المنشور بنجاح",
   "home": "الرئيسية",
   "services": "الخدمات",
   "profile": "الملف الشخصي",

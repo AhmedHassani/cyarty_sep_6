@@ -12,11 +12,12 @@ class ChatController extends GetxController {
 
   ChatController({required this.recipientId});
 
-  RxList<Message> messages = <Message>[].obs;
+  final messages = <Message>[].obs;
 
-  Rx<File> image = File("").obs;
-  RxBool loading = true.obs;
-  ScrollController scrollController = ScrollController();
+  final image = File("").obs;
+  final loading = true.obs;
+  final scrollController = ScrollController();
+
   @override
   void onInit() {
     fetchMessages().then((value) {
@@ -90,7 +91,7 @@ class ChatController extends GetxController {
     return result.isRight();
   }
 
-  Future uploadImage() async {
+  Future uploadGallery() async {
     try {
       final imageSource =
           await ImagePicker().pickImage(source: ImageSource.gallery);
@@ -101,7 +102,7 @@ class ChatController extends GetxController {
     }
   }
 
-  Future uploadImage2() async {
+  Future uploadCamera() async {
     try {
       final imageSource =
           await ImagePicker().pickImage(source: ImageSource.camera);

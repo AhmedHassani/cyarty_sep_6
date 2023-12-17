@@ -1,4 +1,7 @@
 {
+  "shareImage": "Share Image",
+  "gallery" : "Gallery",
+  "takePicture": "Take Picture",
   "home": "Home",
   "services": "Services",
   "pleaseEnterYourFullName": "Please enter your full name",
