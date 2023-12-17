@@ -1,7 +1,8 @@
 {
-  
+  "refresh": "Refresh",
+  "requiredValidation": "This field is required",
   "shareImage": "Share Image",
-  "gallery" : "Gallery",
+  "gallery": "Gallery",
   "takePicture": "Take Picture",
   "home": "Home",
   "services": "Services",

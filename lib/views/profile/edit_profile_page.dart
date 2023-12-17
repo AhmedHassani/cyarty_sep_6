@@ -1,12 +1,11 @@
 import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/config/user_type.dart";
-import 'package:cyarty/controller/edit_profile_controller.dart';
-import "package:cyarty/model/response/service_type_model.dart";
+import "package:cyarty/controller/edit_profile_controller.dart";
 import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/profile/city_picker.dart";
 import "package:cyarty/views/profile/governorate_picker.dart";
-import "package:dropdown_search/dropdown_search.dart";
+import "package:cyarty/views/profile/service_type_picker.dart";
 import "package:get/get.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
@@ -72,7 +71,7 @@ class EditProfilePage extends HookConsumerWidget {
                 ),
                 validator: (value) {
                   if (value != null && value.isNotEmpty) {
-                    return "Full Name is required";
+                    return context.l10n.requiredValidation;
                   }
                   return null;
                 },
@@ -88,9 +87,7 @@ class EditProfilePage extends HookConsumerWidget {
                       borderRadius: BorderRadius.circular(16.0),
                     ),
                   ),
-                  onPressed: () {
-                    c.updateCustomerProfileData();
-                  },
+                  onPressed: () {},
                   child: Text(
                     context.l10n.updateProfile,
                     style: TextStyle(
@@ -101,43 +98,9 @@ class EditProfilePage extends HookConsumerWidget {
                 ),
               ],
               if (userType != UserType.vendor) ...[
-                DropdownSearch<ServiceTypeModel>(
-                  items: c.serviceTypes,
-                  dropdownBuilder: (context, selectedItem) {
-                    return Text(
-                      selectedItem?.name ?? "Field".tr,
-                      style: const TextStyle(color: Colors.grey),
-                    );
-                  },
-                  selectedItem: c.serviceTypes.isNotEmpty &&
-                          c.activeServiceType.value != 0
-                      ? c.serviceTypes.firstWhere(
-                          (value) => value.id == c.activeServiceType.value,
-                        )
-                      : null,
-                  itemAsString: (item) => item.name,
-                  onChanged: c.setServiceType,
-                  dropdownDecoratorProps: DropDownDecoratorProps(
-                    baseStyle: const TextStyle(color: Colors.grey),
-                    dropdownSearchDecoration: InputDecoration(
-                      hintText: "Field".tr,
-                      alignLabelWithHint: true,
-                      filled: true,
-                      fillColor: Colors.white,
-                      border: outline,
-                      enabledBorder: outline,
-                      errorBorder: outline,
-                      focusedBorder: outline,
-                      disabledBorder: outline,
-                    ),
-                  ),
-                  popupProps: const PopupProps.bottomSheet(
-                    showSearchBox: true,
-                    bottomSheetProps: BottomSheetProps(
-                      elevation: 16,
-                      backgroundColor: Colors.white,
-                    ),
-                  ),
+                ServiceTypePicker(
+                  value: null,
+                  onChanged: (value) {},
                 ),
                 TextFormField(
                   controller: service,
@@ -163,97 +126,94 @@ class EditProfilePage extends HookConsumerWidget {
                   value: null,
                   onChanged: (value) {},
                 ),
-                CustomInput(
-                  iconData: Iconsax.location,
-                  hint: "Address".tr,
-                  myFunction: (String? z) {
-                    return null;
-                  },
-                  node: c.address,
-                  textEditingController: c.addressController.value,
+                TextFormField(
+                  controller: address,
+                  decoration: InputDecoration(
+                    prefixIcon: const Icon(Iconsax.location),
+                    hintText: context.l10n.address,
+                  ),
                 ),
-                CustomInput(
-                  iconData: Iconsax.user_octagon,
-                  hint: "Description".tr,
-                  myFunction: (String? z) {
-                    return null;
-                  },
-                  node: c.desc,
-                  textEditingController: c.descController.value,
+                TextFormField(
+                  controller: description,
+                  decoration: InputDecoration(
+                    prefixIcon: const Icon(Iconsax.user_octagon),
+                    hintText: context.l10n.description,
+                  ),
                 ),
-                Obx(
-                  () {
-                    return c.profile.value.service!.images!.isNotEmpty
-                        ? SizedBox(
-                            height: size.height * 0.2,
-                            child: ListView.builder(
-                              itemCount: c.images.length,
-                              shrinkWrap: true,
-                              scrollDirection: Axis.horizontal,
-                              itemBuilder: (context, index) {
-                                return Container(
-                                  width: size.width * 0.45,
-                                  padding: const EdgeInsets.all(8),
-                                  child: Stack(
-                                    fit: StackFit.passthrough,
-                                    children: [
-                                      FittedBox(
-                                        fit: BoxFit.fill,
-                                        child: ClipRRect(
-                                          borderRadius: BorderRadius.circular(
-                                            25,
-                                          ),
-                                          child: Image.network(
-                                            getFullImageURL(
-                                              c.images[index].imagePath,
+                if (userType == UserType.vendor)
+                  Obx(
+                    () {
+                      return (c.profile.value.service!.images ?? []).isNotEmpty
+                          ? SizedBox(
+                              height: size.height * 0.2,
+                              child: ListView.builder(
+                                itemCount: c.images.length,
+                                shrinkWrap: true,
+                                scrollDirection: Axis.horizontal,
+                                itemBuilder: (context, index) {
+                                  return Container(
+                                    width: size.width * 0.45,
+                                    padding: const EdgeInsets.all(8),
+                                    child: Stack(
+                                      fit: StackFit.passthrough,
+                                      children: [
+                                        FittedBox(
+                                          fit: BoxFit.fill,
+                                          child: ClipRRect(
+                                            borderRadius: BorderRadius.circular(
+                                              25,
+                                            ),
+                                            child: Image.network(
+                                              getFullImageURL(
+                                                c.images[index].imagePath,
+                                              ),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                      Container(
-                                        color: Colors.black.withOpacity(0.3),
-                                      ),
-                                      Align(
-                                        alignment: Alignment.topRight,
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(
-                                            8.0,
-                                          ),
-                                          child: GestureDetector(
-                                            onTap: () {
-                                              QuickAlert.show(
-                                                context: context,
-                                                type: QuickAlertType.confirm,
-                                                text: "delete_img".tr,
-                                                confirmBtnText: "yes".tr,
-                                                cancelBtnText: "no".tr,
-                                                confirmBtnColor: Colors.green,
-                                                onConfirmBtnTap: () {
-                                                  c.removeImage(
-                                                    context,
-                                                    c.images[index].id,
-                                                    index,
-                                                  );
-                                                },
-                                              );
-                                            },
-                                            child: const Icon(
-                                              Icons.delete,
-                                              size: 24,
-                                              color: Colors.redAccent,
+                                        Container(
+                                          color: Colors.black.withOpacity(0.3),
+                                        ),
+                                        Align(
+                                          alignment: Alignment.topRight,
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(
+                                              8.0,
+                                            ),
+                                            child: GestureDetector(
+                                              onTap: () {
+                                                QuickAlert.show(
+                                                  context: context,
+                                                  type: QuickAlertType.confirm,
+                                                  text: "delete_img".tr,
+                                                  confirmBtnText: "yes".tr,
+                                                  cancelBtnText: "no".tr,
+                                                  confirmBtnColor: Colors.green,
+                                                  onConfirmBtnTap: () {
+                                                    c.removeImage(
+                                                      context,
+                                                      c.images[index].id,
+                                                      index,
+                                                    );
+                                                  },
+                                                );
+                                              },
+                                              child: const Icon(
+                                                Icons.delete,
+                                                size: 24,
+                                                color: Colors.redAccent,
+                                              ),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                );
-                              },
-                            ),
-                          )
-                        : Container();
-                  },
-                ),
+                                      ],
+                                    ),
+                                  );
+                                },
+                              ),
+                            )
+                          : Container();
+                    },
+                  ),
                 SizedBox(
                   width: size.width,
                   height: size.height * 0.055,
@@ -263,7 +223,7 @@ class EditProfilePage extends HookConsumerWidget {
                       c.updateProfile(context);
                     },
                     child: Text(
-                      "Update".tr,
+                      context.l10n.update,
                       style: const TextStyle(
                         fontSize: 16,
                         color: Colors.white,

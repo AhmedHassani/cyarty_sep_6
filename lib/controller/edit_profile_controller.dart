@@ -55,11 +55,7 @@ class EditProfileController extends GetxController {
   void onInit() {
     super.onInit();
 
-    fetchAllServiceTypes().then((value) {
-      fetchAllGovernorateList().then((value) {
-        getUserProfile();
-      });
-    });
+    getUserProfile();
 
     ever(activeServiceType, setItem);
   }
@@ -105,28 +101,6 @@ class EditProfileController extends GetxController {
             in ProfileModel.fromJson(r.data["data"]).service!.images!) {
           images.add(element);
         }
-      }
-    });
-  }
-
-  Future fetchAllServiceTypes() async {
-    final response = await profileRepository.fetchFields();
-    response.fold((l) {}, (r) {
-      final data = r.data;
-
-      for (var element in data["data"]) {
-        serviceTypes.add(ServiceTypeModel.fromJson(element));
-      }
-    });
-  }
-
-  Future fetchAllGovernorateList() async {
-    final response = await profileRepository.fetchGovernorates();
-    response.fold((l) {}, (r) {
-      final data = r.data;
-
-      for (var element in data["data"]) {
-        governorates.add(GovernorateDetailsModel.fromJson(element));
       }
     });
   }
@@ -267,8 +241,4 @@ class EditProfileController extends GetxController {
       print(r.data);
     });
   }
-
-  void updateCustomerProfileData() {}
 }
-
-// 964

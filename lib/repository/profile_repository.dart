@@ -2,6 +2,7 @@ import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/model/request/profile_request.dart";
 import "package:cyarty/model/response/failure.dart";
 import "package:cyarty/model/response/governorate_details_model.dart";
+import "package:cyarty/model/response/service_type_model.dart";
 import "package:dartz/dartz.dart";
 import "package:dio/dio.dart";
 
@@ -22,31 +23,33 @@ class GovernorateRepository {
   }
 }
 
-class UserRepository2 {
+class ServiceTypeRepository {
   final Dio _dio;
 
-  UserRepository2._(this._dio);
+  ServiceTypeRepository._(this._dio);
 
-  static UserRepository2 get _instance => UserRepository2._(NetworkClient.dio);
-  static UserRepository2 get instance => _instance;
+  static ServiceTypeRepository get _instance =>
+      ServiceTypeRepository._(NetworkClient.dio);
+  static ServiceTypeRepository get instance => _instance;
+
+  Future<List<ServiceTypeModel>> getAll() async {
+    final response = await _dio.get("service-types");
+    return (response.data as List)
+        .map((item) => ServiceTypeModel.fromJson(item))
+        .toList();
+  }
 }
 
-class ProfileRepository {
-  Future<Either<Failure, Response>> fetchFields() async {
-    try {
-      final response = await NetworkClient.dio.get("service-types");
-      return Right(response);
-    } on DioException catch (e) {
-      return Left(
-        Failure(
-          message: e.response!.data["user_message"],
-          errors: {"error": e.response!.data["message"]},
-          statusCode: e.response!.statusCode.toString(),
-        ),
-      );
-    }
-  }
+// class UserRepository2 {
+//   final Dio _dio;
 
+//   UserRepository2._(this._dio);
+
+//   static UserRepository2 get _instance => UserRepository2._(NetworkClient.dio);
+//   static UserRepository2 get instance => _instance;
+// }
+
+class ProfileRepository {
   Future<Either<Failure, Response>> deleteServiceImage(int id) async {
     try {
       final response = await NetworkClient.dio.delete("services/images/$id");
@@ -68,21 +71,6 @@ class ProfileRepository {
       return Right(response);
     } on DioException {
       return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
-    }
-  }
-
-  Future<Either<Failure, Response>> fetchGovernorates() async {
-    try {
-      final response = await NetworkClient.dio.get("cities");
-      return Right(response);
-    } on DioException catch (e) {
-      return Left(
-        Failure(
-          message: e.response!.data["user_message"],
-          errors: {"error": e.response!.data["message"]},
-          statusCode: e.response!.statusCode.toString(),
-        ),
-      );
     }
   }
 

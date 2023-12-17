@@ -4,7 +4,7 @@ import "package:cyarty/config/constant.dart";
 import "package:cyarty/config/functions.dart";
 import "package:cyarty/database/user.dart";
 import "package:cyarty/model/request/profile_request.dart";
-import 'package:cyarty/model/response/governorate_details_model.dart';
+import "package:cyarty/model/response/governorate_details_model.dart";
 import "package:cyarty/model/response/service_type_model.dart";
 import "package:cyarty/repository/profile_repository.dart";
 import "package:cyarty/views/posts/posts_page.dart";
@@ -44,35 +44,9 @@ class ProfileController extends GetxController {
     super.onInit();
   }
 
-  Future<void> fetchAllServiceTypes() async {
-    isLoading.value = true;
-    final response = await profileRepository.fetchFields();
-    response.fold((l) {
-      isLoading.value = false;
-    }, (r) {
-      isLoading.value = false;
-      final data = r.data;
+  Future<void> fetchAllServiceTypes() async {}
 
-      for (var element in data["data"]) {
-        serviceTypes.add(ServiceTypeModel.fromJson(element));
-      }
-    });
-  }
-
-  Future<void> fetchAllGovernorateList() async {
-    isLoading.value = true;
-    final response = await profileRepository.fetchGovernorates();
-    response.fold((l) {
-      isLoading.value = false;
-    }, (r) {
-      isLoading.value = false;
-      final data = r.data;
-
-      for (var element in data["data"]) {
-        governorates.add(GovernorateDetailsModel.fromJson(element));
-      }
-    });
-  }
+  Future<void> fetchAllGovernorateList() async {}
 
   void setServiceType(ServiceTypeModel? serviceType) {
     activeServiceType.value = serviceType!.id;
