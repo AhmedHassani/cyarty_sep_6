@@ -1,7 +1,7 @@
 import "dart:io";
 
 import "package:cyarty/config/functions.dart";
-import "package:cyarty/model/response/message.dart";
+import "package:cyarty/model/response/message_model.dart";
 import "package:cyarty/model/response/room.dart";
 import "package:cyarty/repository/chat_repository.dart";
 import "package:flutter/material.dart";
@@ -14,7 +14,7 @@ class RoomChatController extends GetxController {
 
   RoomChatController(this.room);
 
-  RxList<Message> messages = <Message>[].obs;
+  RxList<MessageModel> messages = <MessageModel>[].obs;
 
   Rx<File> image = File("").obs;
   RxBool loading = true.obs;
@@ -60,9 +60,8 @@ class RoomChatController extends GetxController {
       messages.clear();
       final resultData = r.data["data"];
       for (var element in resultData) {
-        if (!messages.contains(Message.fromMap(element))) {
-          messages.add(Message.fromMap(element));
-        }
+        final map = MessageModel.fromJson(element);
+        if (!messages.contains(map)) messages.add(map);
       }
       messages.value = messages.reversed.toList();
     });

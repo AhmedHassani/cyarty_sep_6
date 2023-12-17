@@ -1,6 +1,6 @@
 import "dart:io";
 
-import "package:cyarty/model/response/message.dart";
+import "package:cyarty/model/response/message_model.dart";
 import "package:cyarty/repository/chat_repository.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
@@ -12,7 +12,7 @@ class ChatController extends GetxController {
 
   ChatController({required this.recipientId});
 
-  final messages = <Message>[].obs;
+  final messages = <MessageModel>[].obs;
 
   final image = File("").obs;
   final loading = true.obs;
@@ -62,9 +62,8 @@ class ChatController extends GetxController {
       messages.clear();
       final resultData = r.data["data"];
       for (var element in resultData) {
-        if (!messages.contains(Message.fromMap(element))) {
-          messages.add(Message.fromMap(element));
-        }
+        final map = MessageModel.fromJson(element);
+        if (!messages.contains(map)) messages.add(map);
       }
       messages.value = messages.reversed.toList();
     });
@@ -89,17 +88,6 @@ class ChatController extends GetxController {
       });
     });
     return result.isRight();
-  }
-
-  Future uploadGallery() async {
-    try {
-      final imageSource =
-          await ImagePicker().pickImage(source: ImageSource.gallery);
-      image.value = File(imageSource!.path);
-      Get.back();
-    } on PlatformException catch (e) {
-      print("Failed to pick image: $e");
-    }
   }
 
   Future uploadCamera() async {

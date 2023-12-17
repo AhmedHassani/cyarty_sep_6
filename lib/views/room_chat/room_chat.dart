@@ -3,7 +3,7 @@ import "dart:io";
 import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/controller/room_chat_controller.dart";
-import "package:cyarty/model/response/message.dart";
+import "package:cyarty/model/response/message_model.dart";
 import "package:cyarty/model/response/room.dart";
 import "package:flutter/material.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
@@ -23,12 +23,11 @@ class RoomChatPage extends StatefulWidget {
 class _RoomChatPageState extends State<RoomChatPage> {
   TextEditingController messageTextEditingController = TextEditingController();
 
-  final f = DateFormat("yyyy-MM-dd hh:mm a");
+  final dateFormatDateTime = DateFormat("yyyy-MM-dd hh:mm a");
 
   @override
   Widget build(BuildContext context) {
-    RoomChatController roomChatController =
-        Get.put<RoomChatController>(RoomChatController(widget.room));
+    final roomChatController = Get.put(RoomChatController(widget.room));
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
@@ -119,20 +118,21 @@ class _RoomChatPageState extends State<RoomChatPage> {
                                   print(e);
                                 }
 
-                                Message message =
+                                MessageModel message =
                                     roomChatController.messages[index];
                                 // return Container(
                                 //   child: Text(
                                 //       '${room.user_from_id} ${message.user_from_id}'),
                                 // );
 
-                                return widget.room.userID == message.userFromID
+                                return widget.room.userID == message.userFromId
                                     ? Row(
                                         mainAxisAlignment:
                                             MainAxisAlignment.start,
                                         children: [
                                           Flexible(
-                                            child: message.contentType == "text"
+                                            child: message.contentType ==
+                                                    MessageType.text
                                                 ? Column(
                                                     crossAxisAlignment:
                                                         CrossAxisAlignment
@@ -164,8 +164,7 @@ class _RoomChatPageState extends State<RoomChatPage> {
                                                                   .start,
                                                           children: [
                                                             Text(
-                                                              message.from![
-                                                                  "name"],
+                                                              message.from.name,
                                                               style:
                                                                   const TextStyle(
                                                                 fontSize: 15,
@@ -178,7 +177,7 @@ class _RoomChatPageState extends State<RoomChatPage> {
                                                               dimension: 10,
                                                             ),
                                                             Text(
-                                                              message.message!,
+                                                              message.message,
                                                             ),
                                                           ],
                                                         ),
@@ -190,11 +189,9 @@ class _RoomChatPageState extends State<RoomChatPage> {
                                                           horizontal: 8.0,
                                                         ),
                                                         child: Text(
-                                                          f.format(
-                                                            DateTime.parse(
-                                                              message
-                                                                  .createdAt!,
-                                                            ),
+                                                          dateFormatDateTime
+                                                              .format(
+                                                            message.createdAt,
                                                           ),
                                                           style:
                                                               const TextStyle(
@@ -236,11 +233,9 @@ class _RoomChatPageState extends State<RoomChatPage> {
                                                           horizontal: 8.0,
                                                         ),
                                                         child: Text(
-                                                          f.format(
-                                                            DateTime.parse(
-                                                              message
-                                                                  .createdAt!,
-                                                            ),
+                                                          dateFormatDateTime
+                                                              .format(
+                                                            message.createdAt,
                                                           ),
                                                           style:
                                                               const TextStyle(
@@ -259,7 +254,8 @@ class _RoomChatPageState extends State<RoomChatPage> {
                                             MainAxisAlignment.end,
                                         children: [
                                           Flexible(
-                                            child: message.contentType == "text"
+                                            child: message.contentType ==
+                                                    MessageType.text
                                                 ? Column(
                                                     crossAxisAlignment:
                                                         CrossAxisAlignment.end,
@@ -291,8 +287,7 @@ class _RoomChatPageState extends State<RoomChatPage> {
                                                                   .start,
                                                           children: [
                                                             Text(
-                                                              message.from![
-                                                                  "name"],
+                                                              message.from.name,
                                                               style:
                                                                   const TextStyle(
                                                                 fontSize: 15,
@@ -305,7 +300,7 @@ class _RoomChatPageState extends State<RoomChatPage> {
                                                               dimension: 10,
                                                             ),
                                                             Text(
-                                                              message.message!,
+                                                              message.message,
                                                             ),
                                                           ],
                                                         ),
@@ -317,7 +312,9 @@ class _RoomChatPageState extends State<RoomChatPage> {
                                                           horizontal: 8.0,
                                                         ),
                                                         child: Text(
-                                                          message.createdAt!,
+                                                          dateFormatDateTime
+                                                              .format(message
+                                                                  .createdAt,),
                                                           style:
                                                               const TextStyle(
                                                             color: Colors.grey,
@@ -360,11 +357,9 @@ class _RoomChatPageState extends State<RoomChatPage> {
                                                           horizontal: 8.0,
                                                         ),
                                                         child: Text(
-                                                          f.format(
-                                                            DateTime.parse(
-                                                              message
-                                                                  .createdAt!,
-                                                            ),
+                                                          dateFormatDateTime
+                                                              .format(
+                                                            message.createdAt,
                                                           ),
                                                           style:
                                                               const TextStyle(
