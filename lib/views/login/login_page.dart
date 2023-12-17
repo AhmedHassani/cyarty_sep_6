@@ -167,33 +167,36 @@ class LoginPage extends HookConsumerWidget {
               child: Text(l10n.login),
             ),
           ),
-          Padding(
-            padding: padding,
-            child: TextButton(
-              onPressed: state.value.isLoading
-                  ? null
-                  : () async {
-                      const data = LoginResponse(
-                        id: 9,
-                        token:
-                            "2|uWrzdbQzEL91lgf0IDr4BumHNujI4c10DHAZI5ru6ce39c53",
-                        name: "محمد اثير",
-                        type: UserType.customer,
-                        phone: "+9647707868927",
-                        email: null,
-                        storagePrefix: "/storage/",
-                        images: [],
-                        serviceType: null,
-                        service: null,
-                      );
+          if (kDebugMode)
+            Padding(
+              padding: padding,
+              child: TextButton(
+                onPressed: state.value.isLoading
+                    ? null
+                    : () async {
+                        const data = LoginResponse(
+                          id: 9,
+                          token:
+                              "2|uWrzdbQzEL91lgf0IDr4BumHNujI4c10DHAZI5ru6ce39c53",
+                          name: "محمد اثير",
+                          type: UserType.customer,
+                          phone: "+9647707868927",
+                          email: null,
+                          storagePrefix: "/storage/",
+                          images: [],
+                          serviceType: null,
+                          service: null,
+                        );
 
-                      await ref
-                          .read(authenticationProvider.notifier)
-                          .update((state) => data);
-                    },
-              child: const Text("Fake Login"),
+                        await ref
+                            .read(authenticationProvider.notifier)
+                            .update((state) => data);
+
+                        Get.back();
+                      },
+                child: const Text("Fake Login"),
+              ),
             ),
-          ),
         ],
       ),
     );

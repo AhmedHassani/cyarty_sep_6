@@ -11,9 +11,9 @@ part "services_model.freezed.dart";
 part "services_model.g.dart";
 
 @freezed
-class ServicesModel with _$ServicesModel {
+class ServiceDetailsModel with _$ServiceDetailsModel {
   @jsonSerializable
-  const factory ServicesModel({
+  const factory ServiceDetailsModel({
     required ID id,
     required String name,
     required String? address,
@@ -26,8 +26,8 @@ class ServicesModel with _$ServicesModel {
     required List<ImageModel> images,
     required GovernorateModel governorate,
     required CityModel city,
-  }) = _ServicesModel;
+  }) = _ServiceDetailsModel;
 
-  factory ServicesModel.fromJson(Map<String, dynamic> json) =>
-      _$ServicesModelFromJson(json);
+  factory ServiceDetailsModel.fromJson(Map<String, dynamic> json) =>
+      _$ServiceDetailsModelFromJson(json);
 }

@@ -11,11 +11,11 @@ class ServicesRepository {
       ServicesRepository._(NetworkClient.dio);
   static ServicesRepository get instance => _instance;
 
-  Future<List<ServicesModel>> getAll() async {
+  Future<List<ServiceDetailsModel>> getAll() async {
     final response = await _dio.get("services");
 
     return (response.data["data"] as List)
-        .map((e) => ServicesModel.fromJson(e))
+        .map((e) => ServiceDetailsModel.fromJson(e))
         .toList();
   }
 }

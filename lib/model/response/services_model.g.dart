@@ -6,12 +6,13 @@ part of 'services_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$ServicesModelImpl _$$ServicesModelImplFromJson(Map<String, dynamic> json) =>
+_$ServiceDetailsModelImpl _$$ServiceDetailsModelImplFromJson(
+        Map<String, dynamic> json) =>
     $checkedCreate(
-      r'_$ServicesModelImpl',
+      r'_$ServiceDetailsModelImpl',
       json,
       ($checkedConvert) {
-        final val = _$ServicesModelImpl(
+        final val = _$ServiceDetailsModelImpl(
           id: $checkedConvert('id', (v) => v as int),
           name: $checkedConvert('name', (v) => v as String),
           address: $checkedConvert('address', (v) => v as String?),
@@ -42,7 +43,8 @@ _$ServicesModelImpl _$$ServicesModelImplFromJson(Map<String, dynamic> json) =>
       },
     );
 
-Map<String, dynamic> _$$ServicesModelImplToJson(_$ServicesModelImpl instance) =>
+Map<String, dynamic> _$$ServiceDetailsModelImplToJson(
+        _$ServiceDetailsModelImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,

@@ -14,12 +14,12 @@ T _$identity<T>(T value) => value;
 final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
 
-ServicesModel _$ServicesModelFromJson(Map<String, dynamic> json) {
-  return _ServicesModel.fromJson(json);
+ServiceDetailsModel _$ServiceDetailsModelFromJson(Map<String, dynamic> json) {
+  return _ServiceDetailsModel.fromJson(json);
 }
 
 /// @nodoc
-mixin _$ServicesModel {
+mixin _$ServiceDetailsModel {
   int get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String? get address => throw _privateConstructorUsedError;
@@ -35,15 +35,15 @@ mixin _$ServicesModel {
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
-  $ServicesModelCopyWith<ServicesModel> get copyWith =>
+  $ServiceDetailsModelCopyWith<ServiceDetailsModel> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $ServicesModelCopyWith<$Res> {
-  factory $ServicesModelCopyWith(
-          ServicesModel value, $Res Function(ServicesModel) then) =
-      _$ServicesModelCopyWithImpl<$Res, ServicesModel>;
+abstract class $ServiceDetailsModelCopyWith<$Res> {
+  factory $ServiceDetailsModelCopyWith(
+          ServiceDetailsModel value, $Res Function(ServiceDetailsModel) then) =
+      _$ServiceDetailsModelCopyWithImpl<$Res, ServiceDetailsModel>;
   @useResult
   $Res call(
       {int id,
@@ -65,9 +65,9 @@ abstract class $ServicesModelCopyWith<$Res> {
 }
 
 /// @nodoc
-class _$ServicesModelCopyWithImpl<$Res, $Val extends ServicesModel>
-    implements $ServicesModelCopyWith<$Res> {
-  _$ServicesModelCopyWithImpl(this._value, this._then);
+class _$ServiceDetailsModelCopyWithImpl<$Res, $Val extends ServiceDetailsModel>
+    implements $ServiceDetailsModelCopyWith<$Res> {
+  _$ServiceDetailsModelCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
@@ -168,11 +168,11 @@ class _$ServicesModelCopyWithImpl<$Res, $Val extends ServicesModel>
 }
 
 /// @nodoc
-abstract class _$$ServicesModelImplCopyWith<$Res>
-    implements $ServicesModelCopyWith<$Res> {
-  factory _$$ServicesModelImplCopyWith(
-          _$ServicesModelImpl value, $Res Function(_$ServicesModelImpl) then) =
-      __$$ServicesModelImplCopyWithImpl<$Res>;
+abstract class _$$ServiceDetailsModelImplCopyWith<$Res>
+    implements $ServiceDetailsModelCopyWith<$Res> {
+  factory _$$ServiceDetailsModelImplCopyWith(_$ServiceDetailsModelImpl value,
+          $Res Function(_$ServiceDetailsModelImpl) then) =
+      __$$ServiceDetailsModelImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call(
@@ -198,11 +198,11 @@ abstract class _$$ServicesModelImplCopyWith<$Res>
 }
 
 /// @nodoc
-class __$$ServicesModelImplCopyWithImpl<$Res>
-    extends _$ServicesModelCopyWithImpl<$Res, _$ServicesModelImpl>
-    implements _$$ServicesModelImplCopyWith<$Res> {
-  __$$ServicesModelImplCopyWithImpl(
-      _$ServicesModelImpl _value, $Res Function(_$ServicesModelImpl) _then)
+class __$$ServiceDetailsModelImplCopyWithImpl<$Res>
+    extends _$ServiceDetailsModelCopyWithImpl<$Res, _$ServiceDetailsModelImpl>
+    implements _$$ServiceDetailsModelImplCopyWith<$Res> {
+  __$$ServiceDetailsModelImplCopyWithImpl(_$ServiceDetailsModelImpl _value,
+      $Res Function(_$ServiceDetailsModelImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -221,7 +221,7 @@ class __$$ServicesModelImplCopyWithImpl<$Res>
     Object? governorate = null,
     Object? city = null,
   }) {
-    return _then(_$ServicesModelImpl(
+    return _then(_$ServiceDetailsModelImpl(
       id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
@@ -277,8 +277,8 @@ class __$$ServicesModelImplCopyWithImpl<$Res>
 /// @nodoc
 
 @jsonSerializable
-class _$ServicesModelImpl implements _ServicesModel {
-  const _$ServicesModelImpl(
+class _$ServiceDetailsModelImpl implements _ServiceDetailsModel {
+  const _$ServiceDetailsModelImpl(
       {required this.id,
       required this.name,
       required this.address,
@@ -293,8 +293,8 @@ class _$ServicesModelImpl implements _ServicesModel {
       required this.city})
       : _images = images;
 
-  factory _$ServicesModelImpl.fromJson(Map<String, dynamic> json) =>
-      _$$ServicesModelImplFromJson(json);
+  factory _$ServiceDetailsModelImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ServiceDetailsModelImplFromJson(json);
 
   @override
   final int id;
@@ -329,14 +329,14 @@ class _$ServicesModelImpl implements _ServicesModel {
 
   @override
   String toString() {
-    return 'ServicesModel(id: $id, name: $name, address: $address, phone: $phone, description: $description, serviceTypeId: $serviceTypeId, governorateId: $governorateId, cityId: $cityId, serviceType: $serviceType, images: $images, governorate: $governorate, city: $city)';
+    return 'ServiceDetailsModel(id: $id, name: $name, address: $address, phone: $phone, description: $description, serviceTypeId: $serviceTypeId, governorateId: $governorateId, cityId: $cityId, serviceType: $serviceType, images: $images, governorate: $governorate, city: $city)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$ServicesModelImpl &&
+            other is _$ServiceDetailsModelImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
             (identical(other.address, address) || other.address == address) &&
@@ -376,19 +376,20 @@ class _$ServicesModelImpl implements _ServicesModel {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$ServicesModelImplCopyWith<_$ServicesModelImpl> get copyWith =>
-      __$$ServicesModelImplCopyWithImpl<_$ServicesModelImpl>(this, _$identity);
+  _$$ServiceDetailsModelImplCopyWith<_$ServiceDetailsModelImpl> get copyWith =>
+      __$$ServiceDetailsModelImplCopyWithImpl<_$ServiceDetailsModelImpl>(
+          this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$ServicesModelImplToJson(
+    return _$$ServiceDetailsModelImplToJson(
       this,
     );
   }
 }
 
-abstract class _ServicesModel implements ServicesModel {
-  const factory _ServicesModel(
+abstract class _ServiceDetailsModel implements ServiceDetailsModel {
+  const factory _ServiceDetailsModel(
       {required final int id,
       required final String name,
       required final String? address,
@@ -400,10 +401,10 @@ abstract class _ServicesModel implements ServicesModel {
       required final ServiceTypeModel serviceType,
       required final List<ImageModel> images,
       required final GovernorateModel governorate,
-      required final CityModel city}) = _$ServicesModelImpl;
+      required final CityModel city}) = _$ServiceDetailsModelImpl;
 
-  factory _ServicesModel.fromJson(Map<String, dynamic> json) =
-      _$ServicesModelImpl.fromJson;
+  factory _ServiceDetailsModel.fromJson(Map<String, dynamic> json) =
+      _$ServiceDetailsModelImpl.fromJson;
 
   @override
   int get id;
@@ -431,6 +432,6 @@ abstract class _ServicesModel implements ServicesModel {
   CityModel get city;
   @override
   @JsonKey(ignore: true)
-  _$$ServicesModelImplCopyWith<_$ServicesModelImpl> get copyWith =>
+  _$$ServiceDetailsModelImplCopyWith<_$ServiceDetailsModelImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

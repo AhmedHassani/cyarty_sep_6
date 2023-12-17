@@ -8,7 +8,7 @@ import "package:cyarty/views/posts/component/posts_category.dart";
 import "package:get/get.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
-import "../service_details/service_detail.dart";
+import '../service_details/service_details_page.dart';
 
 class ServicesPage extends HookConsumerWidget {
   const ServicesPage({super.key});
@@ -17,7 +17,7 @@ class ServicesPage extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final category = useState(CategoryType.all);
 
-    final pagingController = usePagingController<ServicesModel>(
+    final pagingController = usePagingController<ServiceDetailsModel>(
       listen: (page) async => PaginationModel(
         data: await ServicesRepository.instance.getAll(),
       ),
@@ -37,7 +37,7 @@ class ServicesPage extends HookConsumerWidget {
             ),
             SizedBox(
               height: 275,
-              child: PagedListView<int, ServicesModel>.separated(
+              child: PagedListView<int, ServiceDetailsModel>.separated(
                 pagingController: pagingController,
                 scrollDirection: Axis.horizontal,
                 separatorBuilder: (context, index) {
@@ -64,7 +64,7 @@ class ServiceTile extends StatelessWidget {
     required this.service,
   });
 
-  final ServicesModel service;
+  final ServiceDetailsModel service;
 
   @override
   Widget build(BuildContext context) {
@@ -77,8 +77,12 @@ class ServiceTile extends StatelessWidget {
         showModalBottomSheet(
           builder: (context) {
             return Padding(
-              padding: const EdgeInsets.all(8.0),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 48.0,
+              ),
               child: ColumnPadded(
+                gap: 24,
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -127,7 +131,7 @@ class ServiceTile extends StatelessWidget {
                     ),
                     onPressed: () {
                       Get.off(
-                        () => ServiceDetail(service: service),
+                        () => ServiceDetailsPage(service: service),
                       );
                     },
                     child: Text(
