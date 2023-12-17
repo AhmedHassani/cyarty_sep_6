@@ -6,11 +6,11 @@ import "package:cyarty/controller/initialize_controller.dart";
 import "package:cyarty/database/user.dart";
 import "package:cyarty/l10n/l10n.dart";
 import "package:cyarty/model/request/profile_request.dart";
-import "package:cyarty/model/response/city.dart";
-import "package:cyarty/model/response/governorate.dart";
+import "package:cyarty/model/response/governorate_details_model.dart";
 import "package:cyarty/model/response/profile_model.dart";
 import "package:cyarty/model/response/service_type_model.dart";
 import "package:cyarty/repository/profile_repository.dart";
+import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/posts/posts_page.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
@@ -28,11 +28,11 @@ class EditProfileController extends GetxController {
 
   final users = Get.find<Box>(tag: userTag);
 
-  final profile = (1 as ProfileModel).obs;
+  final profile = fakeProfile.obs;
 
   final serviceTypes = <ServiceTypeModel>[].obs;
-  final governorates = <Governorate>[].obs;
-  final city = <City>[].obs;
+  final governorates = <GovernorateDetailsModel>[].obs;
+  final city = <GovernorateDetailsCityModel>[].obs;
 
   final activeServiceType = 0.obs;
   final activeServiceGovernorate = 0.obs;
@@ -126,7 +126,7 @@ class EditProfileController extends GetxController {
       final data = r.data;
 
       for (var element in data["data"]) {
-        governorates.add(Governorate.fromMap(element));
+        governorates.add(GovernorateDetailsModel.fromJson(element));
       }
     });
   }
@@ -135,13 +135,13 @@ class EditProfileController extends GetxController {
     activeServiceType.value = serviceType!.id;
   }
 
-  void setCity(Governorate? governorate) {
+  void setCity(GovernorateDetailsModel? governorate) {
     city.clear();
     city.value = governorate!.cities;
     activeServiceGovernorate.value = governorate.id;
   }
 
-  void setServiceCity(City? city) {
+  void setServiceCity(GovernorateDetailsCityModel? city) {
     activeServiceCity.value = city!.id;
   }
 
@@ -153,7 +153,7 @@ class EditProfileController extends GetxController {
 
   Future uploadImages(BuildContext context) async {
     try {
-      List<XFile> images = await ImagePicker().pickMultiImage();
+      final images = await ImagePicker().pickMultiImage();
       selectedFiles(context, images);
       Get.back();
     } on PlatformException catch (e) {
@@ -239,10 +239,7 @@ class EditProfileController extends GetxController {
       title: "",
       content: const Center(child: CircularProgressIndicator()),
     );
-    String phone = phoneController.value.text;
-
-    phone =
-        phone.startsWith("0") ? phone.replaceFirst("0", "+964") : "+964$phone";
+    final phone = toIraqCountryPhoneNumber(phoneController.value.text);
     print(phone);
     final result = await profileRepository.updateProfile(
       ProfileRequest(

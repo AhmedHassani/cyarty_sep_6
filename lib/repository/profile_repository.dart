@@ -1,8 +1,35 @@
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/model/request/profile_request.dart";
 import "package:cyarty/model/response/failure.dart";
+import "package:cyarty/model/response/governorate_details_model.dart";
 import "package:dartz/dartz.dart";
 import "package:dio/dio.dart";
+
+class GovernorateRepository {
+  final Dio _dio;
+
+  GovernorateRepository._(this._dio);
+
+  static GovernorateRepository get _instance =>
+      GovernorateRepository._(NetworkClient.dio);
+  static GovernorateRepository get instance => _instance;
+
+  Future<List<GovernorateDetailsModel>> getAll() async {
+    final response = await _dio.get("cities");
+    return (response.data as List)
+        .map((item) => GovernorateDetailsModel.fromJson(item))
+        .toList();
+  }
+}
+
+class UserRepository2 {
+  final Dio _dio;
+
+  UserRepository2._(this._dio);
+
+  static UserRepository2 get _instance => UserRepository2._(NetworkClient.dio);
+  static UserRepository2 get instance => _instance;
+}
 
 class ProfileRepository {
   Future<Either<Failure, Response>> fetchFields() async {

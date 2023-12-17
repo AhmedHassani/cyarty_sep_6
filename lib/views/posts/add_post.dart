@@ -1,5 +1,5 @@
 import "package:cyarty/config/constant.dart";
-import "package:cyarty/controller/edit_profile.dart";
+import 'package:cyarty/controller/edit_profile_controller.dart';
 import "package:cyarty/database/user.dart";
 import "package:cyarty/views/posts/cars_for_rental.dart";
 import "package:cyarty/views/posts/cars_for_sale_post.dart";

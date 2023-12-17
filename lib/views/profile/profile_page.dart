@@ -2,7 +2,7 @@ import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/controller/profile_controller.dart";
 import "package:cyarty/model/response/city.dart";
-import "package:cyarty/model/response/governorate.dart";
+import 'package:cyarty/model/response/governorate_details_model.dart';
 import "package:cyarty/model/response/service_type_model.dart";
 import "package:dropdown_search/dropdown_search.dart";
 import "package:get/get.dart";

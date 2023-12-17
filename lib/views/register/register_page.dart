@@ -152,7 +152,7 @@ class RegisterPage extends HookWidget {
                   name: fullName.text,
                   email: null,
                   deviceId: deviceIdentifier,
-                  phone: toCountryPhoneNumber(phone.text),
+                  phone: toIraqCountryPhoneNumber(phone.text),
                   password: password.text,
                   cPassword: password.text,
                   userType: userType.value,

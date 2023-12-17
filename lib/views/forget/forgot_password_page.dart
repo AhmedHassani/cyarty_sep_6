@@ -82,7 +82,7 @@ class ForgotPasswordPage extends HookConsumerWidget {
                 await state(
                   LoginRepository2.instance.forgetPassword(
                     ForgotPasswordRequest(
-                      phone: toCountryPhoneNumber(phone.text),
+                      phone: toIraqCountryPhoneNumber(phone.text),
                     ),
                   ),
                 );

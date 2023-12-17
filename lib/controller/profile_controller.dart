@@ -4,8 +4,7 @@ import "package:cyarty/config/constant.dart";
 import "package:cyarty/config/functions.dart";
 import "package:cyarty/database/user.dart";
 import "package:cyarty/model/request/profile_request.dart";
-import "package:cyarty/model/response/city.dart";
-import "package:cyarty/model/response/governorate.dart";
+import 'package:cyarty/model/response/governorate_details_model.dart';
 import "package:cyarty/model/response/service_type_model.dart";
 import "package:cyarty/repository/profile_repository.dart";
 import "package:cyarty/views/posts/posts_page.dart";
@@ -23,8 +22,8 @@ class ProfileController extends GetxController {
   final addressController = TextEditingController().obs;
   final descriptionController = TextEditingController().obs;
   final serviceTypes = <ServiceTypeModel>[].obs;
-  final governorates = <Governorate>[].obs;
-  final city = <City>[].obs;
+  final governorates = <GovernorateDetailsModel>[].obs;
+  final city = <GovernorateDetailsCityModel>[].obs;
   final files = <File>[].obs;
   RxBool isLoading = false.obs;
 
@@ -70,7 +69,7 @@ class ProfileController extends GetxController {
       final data = r.data;
 
       for (var element in data["data"]) {
-        governorates.add(Governorate.fromMap(element));
+        governorates.add(GovernorateDetailsModel.fromJson(element));
       }
     });
   }
@@ -79,13 +78,13 @@ class ProfileController extends GetxController {
     activeServiceType.value = serviceType!.id;
   }
 
-  void setCity(Governorate? governorate) {
+  void setCity(GovernorateDetailsModel? governorate) {
     city.clear();
     city.value = governorate!.cities;
     activeServiceGovernorate.value = governorate.id;
   }
 
-  void setServiceCity(City? city) {
+  void setServiceCity(GovernorateDetailsCityModel? city) {
     activeServiceCity.value = city!.id;
   }
 
