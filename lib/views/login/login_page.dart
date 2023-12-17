@@ -33,166 +33,168 @@ class LoginPage extends HookConsumerWidget {
     const padding = EdgeInsets.symmetric(horizontal: 14);
 
     return Scaffold(
-      body: SafeArea(
-        child: FormBody(
-          padding: const EdgeInsets.symmetric(vertical: 12.0),
-          formKey: formKey,
-          children: [
-            InkWell(
-              onTap: !kDebugMode
-                  ? null
-                  : () {
-                      phone.text = Faker.phone;
-                      password.text = Faker.password;
-                    },
-              onLongPress: () {
-                phone.text = Faker.myPhone;
-                password.text = Faker.password;
-              },
-              child: Padding(
-                padding: padding,
-                child: Text(
-                  l10n.signIn,
+      appBar: AppBar(
+        elevation: 0,
+        backgroundColor: Colors.transparent,
+        foregroundColor: colorScheme.onSurface,
+      ),
+      body: FormBody(
+        padding: const EdgeInsets.symmetric(vertical: 12.0),
+        formKey: formKey,
+        children: [
+          InkWell(
+            onTap: !kDebugMode
+                ? null
+                : () {
+                    phone.text = Faker.phone;
+                    password.text = Faker.password;
+                  },
+            onLongPress: () {
+              phone.text = Faker.myPhone;
+              password.text = Faker.password;
+            },
+            child: Padding(
+              padding: padding,
+              child: Text(
+                l10n.signIn,
+                style: TextStyle(
+                  fontSize: 44,
+                  color: colorScheme.onSurface,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox.square(dimension: 70),
+          Align(
+            alignment: AlignmentDirectional.topEnd,
+            child: l10n.localeName == "ar"
+                ? Assets.images.editnew2.image(
+                    height: size.height * 0.22,
+                  )
+                : Assets.images.editnew.image(
+                    height: size.height * 0.22,
+                  ),
+          ),
+          Padding(
+            padding: padding,
+            child: PhoneFormField(
+              controller: phone,
+              errorText: errorMessages.value["phone"]?.firstOrNull,
+            ),
+          ),
+          Padding(
+            padding: padding,
+            child: PasswordFormField(controller: password),
+          ),
+          Padding(
+            padding: padding,
+            child: InkWell(
+              onTap: () => Get.to(RegisterPage.new),
+              child: Text.rich(
+                TextSpan(
+                  text: "${l10n.donTHaveAnAccount} ",
                   style: TextStyle(
-                    fontSize: 44,
-                    color: colorScheme.onSurface,
+                    fontSize: 14,
+                    color: colorScheme.primary,
                   ),
-                ),
-              ),
-            ),
-            const SizedBox.square(dimension: 70),
-            Align(
-              alignment: AlignmentDirectional.topEnd,
-              child: l10n.localeName == "ar"
-                  ? Assets.images.editnew2.image(
-                      height: size.height * 0.22,
-                    )
-                  : Assets.images.editnew.image(
-                      height: size.height * 0.22,
-                    ),
-            ),
-            Padding(
-              padding: padding,
-              child: PhoneFormField(
-                controller: phone,
-                errorText: errorMessages.value["phone"]?.firstOrNull,
-              ),
-            ),
-            Padding(
-              padding: padding,
-              child: PasswordFormField(controller: password),
-            ),
-            Padding(
-              padding: padding,
-              child: InkWell(
-                onTap: () => Get.to(RegisterPage.new),
-                child: Text.rich(
-                  TextSpan(
-                    text: "${l10n.donTHaveAnAccount} ",
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: colorScheme.primary,
-                    ),
-                    children: <InlineSpan>[
-                      TextSpan(
-                        text: l10n.registerNow,
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: colorScheme.secondary,
-                        ),
+                  children: <InlineSpan>[
+                    TextSpan(
+                      text: l10n.registerNow,
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: colorScheme.secondary,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),
-            const SizedBox.square(),
-            Padding(
-              padding: padding,
-              child: InkWell(
-                onTap: () => Get.to(ForgotPasswordPage.new),
-                child: Text(
-                  l10n.forgetPassword,
-                  style: TextStyle(color: colorScheme.secondary),
-                ),
+          ),
+          const SizedBox.square(),
+          Padding(
+            padding: padding,
+            child: InkWell(
+              onTap: () => Get.to(ForgotPasswordPage.new),
+              child: Text(
+                l10n.forgetPassword,
+                style: TextStyle(color: colorScheme.secondary),
               ),
             ),
-            const SizedBox.square(),
-            Padding(
-              padding: padding,
-              child: FilledButton(
-                onPressed: state.value.isLoading
-                    ? null
-                    : () async {
-                        if (!formKey.currentState!.validate()) return;
+          ),
+          const SizedBox.square(),
+          Padding(
+            padding: padding,
+            child: FilledButton(
+              onPressed: state.value.isLoading
+                  ? null
+                  : () async {
+                      if (!formKey.currentState!.validate()) return;
 
-                        EasyLoading.show();
-                        await state(
-                          LoginRepository2.instance.login(
-                            LoginRequest(
-                              phone: toCountryPhoneNumber(phone.text),
-                              password: password.value.text,
-                            ),
+                      EasyLoading.show();
+                      await state(
+                        LoginRepository2.instance.login(
+                          LoginRequest(
+                            phone: toCountryPhoneNumber(phone.text),
+                            password: password.value.text,
                           ),
-                        );
+                        ),
+                      );
 
-                        EasyLoading.dismiss();
+                      EasyLoading.dismiss();
 
-                        state.value.whenOrNull(
-                          data: (data) async {
-                            await ref
-                                .read(authenticationProvider.notifier)
-                                .update((_) => data);
+                      state.value.whenOrNull(
+                        data: (data) async {
+                          await ref
+                              .read(authenticationProvider.notifier)
+                              .update((_) => data);
+                        },
+                        error: (error, stackTrace) => castDioException(
+                          error: error,
+                          stackTrace: stackTrace,
+                          apiError: (response) {
+                            errorMessages.value = response.message;
+                            EasyLoading.showError(response.userMessage);
+                            if (response.userMessage == "Verify your account") {
+                              Get.to(VerifyPage.new);
+                            }
                           },
-                          error: (error, stackTrace) => castDioException(
-                            error: error,
-                            stackTrace: stackTrace,
-                            apiError: (response) {
-                              errorMessages.value = response.message;
-                              EasyLoading.showError(response.userMessage);
-                              if (response.userMessage ==
-                                  "Verify your account") {
-                                Get.to(VerifyPage.new);
-                              }
-                            },
-                            orElse: () {
-                              EasyLoading.showError(l10n.defaultErrorMessage);
-                            },
-                          ),
-                        );
-                      },
-                child: Text(l10n.login),
-              ),
+                          orElse: () {
+                            EasyLoading.showError(l10n.defaultErrorMessage);
+                          },
+                        ),
+                      );
+                    },
+              child: Text(l10n.login),
             ),
-            Padding(
-              padding: padding,
-              child: TextButton(
-                onPressed: state.value.isLoading
-                    ? null
-                    : () async {
-                        const data = LoginResponse(
-                          id: 9,
-                          token:
-                              "2|uWrzdbQzEL91lgf0IDr4BumHNujI4c10DHAZI5ru6ce39c53",
-                          name: "محمد اثير",
-                          type: UserType.customer,
-                          phone: "+9647707868927",
-                          email: null,
-                          storagePrefix: "/storage/",
-                          images: [],
-                          serviceType: null,
-                          service: null,
-                        );
+          ),
+          Padding(
+            padding: padding,
+            child: TextButton(
+              onPressed: state.value.isLoading
+                  ? null
+                  : () async {
+                      const data = LoginResponse(
+                        id: 9,
+                        token:
+                            "2|uWrzdbQzEL91lgf0IDr4BumHNujI4c10DHAZI5ru6ce39c53",
+                        name: "محمد اثير",
+                        type: UserType.customer,
+                        phone: "+9647707868927",
+                        email: null,
+                        storagePrefix: "/storage/",
+                        images: [],
+                        serviceType: null,
+                        service: null,
+                      );
 
-                        await ref
-                            .read(authenticationProvider.notifier)
-                            .update((state) => data);
-                      },
-                child: const Text("Fake Login"),
-              ),
+                      await ref
+                          .read(authenticationProvider.notifier)
+                          .update((state) => data);
+                    },
+              child: const Text("Fake Login"),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

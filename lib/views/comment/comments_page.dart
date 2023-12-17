@@ -108,9 +108,9 @@ class CommentsPage extends HookConsumerWidget {
                         message: context.l10n.commentEmpty,
                       );
                     }
-                    runIfAuthenticated(
+                    ifAuthenticated(
                       ref: ref,
-                      (authentication) async {
+                      authenticated: (authentication) async {
                         await state(
                           CommentsRepository.instance.add(
                             postID: id,

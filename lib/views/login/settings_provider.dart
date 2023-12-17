@@ -86,7 +86,7 @@ class SettingsPreference extends _$SettingsPreference
     return updateValue(state.copyWith(themeMode: themeMode));
   }
 
-  Future<AppSettings> setLocale(Locale? locale) {
+  Future<AppSettings> setLocale(Locale locale) {
     return updateValue(state.copyWith(locale: locale));
   }
 

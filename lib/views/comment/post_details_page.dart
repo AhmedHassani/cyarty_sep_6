@@ -210,9 +210,10 @@ class PostDetailsPage extends HookConsumerWidget {
             ),
             InkResponse(
               onTap: () {
-                runIfAuthenticated(
+                ifAuthenticated(
                   ref: ref,
-                  (authentication) => launchPhoneCall(post.user!.phone),
+                  authenticated: (authentication) =>
+                      launchPhoneCall(post.user!.phone),
                   orElse: () {},
                 );
               },
@@ -231,9 +232,9 @@ class PostDetailsPage extends HookConsumerWidget {
             ),
             InkResponse(
               onTap: () {
-                runIfAuthenticated(
+                ifAuthenticated(
                   ref: ref,
-                  (authentication) => Get.to(
+                  authenticated: (authentication) => Get.to(
                     () => ChatPage(
                       recipientId: post.userId,
                       name: post.user!.name,

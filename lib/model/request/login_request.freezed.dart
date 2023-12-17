@@ -183,7 +183,7 @@ mixin _$LoginResponse {
   String get phone => throw _privateConstructorUsedError;
   String? get email => throw _privateConstructorUsedError;
   String? get storagePrefix => throw _privateConstructorUsedError;
-  List<dynamic> get images => throw _privateConstructorUsedError;
+  List<String> get images => throw _privateConstructorUsedError;
   dynamic get serviceType => throw _privateConstructorUsedError;
   dynamic get service => throw _privateConstructorUsedError;
 
@@ -207,7 +207,7 @@ abstract class $LoginResponseCopyWith<$Res> {
       String phone,
       String? email,
       String? storagePrefix,
-      List<dynamic> images,
+      List<String> images,
       dynamic serviceType,
       dynamic service});
 }
@@ -268,7 +268,7 @@ class _$LoginResponseCopyWithImpl<$Res, $Val extends LoginResponse>
       images: null == images
           ? _value.images
           : images // ignore: cast_nullable_to_non_nullable
-              as List<dynamic>,
+              as List<String>,
       serviceType: freezed == serviceType
           ? _value.serviceType
           : serviceType // ignore: cast_nullable_to_non_nullable
@@ -297,7 +297,7 @@ abstract class _$$LoginResponseImplCopyWith<$Res>
       String phone,
       String? email,
       String? storagePrefix,
-      List<dynamic> images,
+      List<String> images,
       dynamic serviceType,
       dynamic service});
 }
@@ -356,7 +356,7 @@ class __$$LoginResponseImplCopyWithImpl<$Res>
       images: null == images
           ? _value._images
           : images // ignore: cast_nullable_to_non_nullable
-              as List<dynamic>,
+              as List<String>,
       serviceType: freezed == serviceType
           ? _value.serviceType
           : serviceType // ignore: cast_nullable_to_non_nullable
@@ -381,7 +381,7 @@ class _$LoginResponseImpl implements _LoginResponse {
       required this.phone,
       required this.email,
       required this.storagePrefix,
-      required final List<dynamic> images,
+      required final List<String> images,
       required this.serviceType,
       required this.service})
       : _images = images;
@@ -403,9 +403,9 @@ class _$LoginResponseImpl implements _LoginResponse {
   final String? email;
   @override
   final String? storagePrefix;
-  final List<dynamic> _images;
+  final List<String> _images;
   @override
-  List<dynamic> get images {
+  List<String> get images {
     if (_images is EqualUnmodifiableListView) return _images;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_images);
@@ -478,7 +478,7 @@ abstract class _LoginResponse implements LoginResponse {
       required final String phone,
       required final String? email,
       required final String? storagePrefix,
-      required final List<dynamic> images,
+      required final List<String> images,
       required final dynamic serviceType,
       required final dynamic service}) = _$LoginResponseImpl;
 
@@ -500,7 +500,7 @@ abstract class _LoginResponse implements LoginResponse {
   @override
   String? get storagePrefix;
   @override
-  List<dynamic> get images;
+  List<String> get images;
   @override
   dynamic get serviceType;
   @override

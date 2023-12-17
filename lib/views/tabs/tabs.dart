@@ -38,9 +38,9 @@ class MainPage extends HookConsumerWidget {
       floatingActionButton: FloatingActionButton(
         backgroundColor: secondaryColor,
         onPressed: () {
-          runIfAuthenticated(
+          ifAuthenticated(
             ref: ref,
-            (authentication) {
+            authenticated: (authentication) {
               Get.offAll(AddPost.new);
             },
             orElse: () {},

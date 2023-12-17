@@ -39,7 +39,8 @@ _$LoginResponseImpl _$$LoginResponseImplFromJson(Map<String, dynamic> json) =>
           phone: $checkedConvert('phone', (v) => v as String),
           email: $checkedConvert('email', (v) => v as String?),
           storagePrefix: $checkedConvert('storage_prefix', (v) => v as String?),
-          images: $checkedConvert('images', (v) => v as List<dynamic>),
+          images: $checkedConvert('images',
+              (v) => (v as List<dynamic>).map((e) => e as String).toList()),
           serviceType: $checkedConvert('service_type', (v) => v),
           service: $checkedConvert('service', (v) => v),
         );

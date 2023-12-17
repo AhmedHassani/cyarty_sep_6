@@ -25,9 +25,9 @@ class DefaultAppBar extends HookConsumerWidget implements PreferredSizeWidget {
         actions: [
           IconButton(
             onPressed: () {
-              runIfAuthenticated(
+              ifAuthenticated(
                 ref: ref,
-                (authentication) {
+                authenticated: (authentication) {
                   Get.to(RoomPage.new);
                 },
                 orElse: () {},

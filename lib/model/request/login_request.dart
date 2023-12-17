@@ -29,7 +29,7 @@ class LoginResponse with _$LoginResponse {
     required String phone,
     required String? email,
     required String? storagePrefix,
-    required List<dynamic> images,
+    required List<String> images,
     required dynamic serviceType,
     required dynamic service,
   }) = _LoginResponse;

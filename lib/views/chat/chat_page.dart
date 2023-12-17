@@ -143,9 +143,9 @@ class ChatPage extends HookConsumerWidget {
               children: [
                 IconButton(
                   onPressed: () {
-                    runIfAuthenticated(
+                    ifAuthenticated(
                       ref: ref,
-                      (authentication) {
+                      authenticated: (authentication) {
                         showAdaptiveActionSheet(
                           context: context,
                           title: Text(l10n.shareImage),
@@ -235,9 +235,9 @@ class ChatPage extends HookConsumerWidget {
                 ),
                 IconButton(
                   onPressed: () {
-                    runIfAuthenticated(
+                    ifAuthenticated(
                       ref: ref,
-                      (authentication) async {
+                      authenticated: (authentication) async {
                         final text = controller.text;
                         if (text.isNotEmpty) {
                           final result = await chatController.sendMessage(

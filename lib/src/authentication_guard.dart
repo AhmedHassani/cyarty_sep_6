@@ -1,19 +1,14 @@
-import "package:cyarty/common_lib.dart";
 import "package:cyarty/model/request/login_request.dart";
 import "package:cyarty/views/login/authentication_provider.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
-R runIfAuthenticated<R>(
-  R Function(LoginResponse authentication) callback, {
+R ifAuthenticated<R>({
+  required R Function(LoginResponse value) authenticated,
   required WidgetRef ref,
   required R Function() orElse,
 }) {
   final authentication = ref.watch(authenticationProvider);
   if (authentication == null) {
-    final context = ref.context;
-    final l10n = context.l10n;
-    final colorScheme = Theme.of(context).colorScheme;
-
     // Get.defaultDialog(
     //   content: SizedBox(
     //     width: 300,
@@ -85,6 +80,6 @@ R runIfAuthenticated<R>(
 
     return orElse();
   } else {
-    return callback(authentication);
+    return authenticated(authentication);
   }
 }

@@ -218,9 +218,9 @@ class _PostCardState extends ConsumerState<PostCard> {
                                     ),
                                     GestureDetector(
                                       onTap: () {
-                                        runIfAuthenticated(
+                                        ifAuthenticated(
                                           ref: ref,
-                                          (authentication) {
+                                          authenticated: (authentication) {
                                             return launchPhoneCall(
                                               post.user!.phone,
                                             );

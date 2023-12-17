@@ -1,5 +1,6 @@
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/views/login/authentication_provider.dart";
+import "package:cyarty/views/login/login_page.dart";
 import "package:cyarty/views/login/settings_provider.dart";
 import "package:cyarty/views/my_posts/my_posts.dart";
 import "package:cyarty/views/profile/edit_profile.dart";
@@ -33,19 +34,21 @@ class AppDrawer extends HookConsumerWidget {
         padding: const EdgeInsets.all(16.0),
         child: SafeArea(
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox.square(dimension: 50),
               Row(
                 children: [
-                  runIfAuthenticated(
+                  ifAuthenticated(
                     ref: ref,
-                    (authentication) {
+                    authenticated: (authentication) {
+                      final image = authentication.images.firstOrNull;
+                      if (image == null) return const SizedBox.shrink();
                       return SizedBox(
                         width: 46,
                         height: 46,
                         child: Image.network(
-                          authentication.images.first!,
+                          image,
                           fit: BoxFit.cover,
                         ),
                       );
@@ -62,9 +65,9 @@ class AppDrawer extends HookConsumerWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      runIfAuthenticated(
+                      ifAuthenticated(
                         ref: ref,
-                        (authentication) => Text(
+                        authenticated: (authentication) => Text(
                           authentication.name.toUpperCase(),
                           style: TextStyle(
                             color: Colors.white,
@@ -74,9 +77,9 @@ class AppDrawer extends HookConsumerWidget {
                         orElse: () => const Text(""),
                       ),
                       const SizedBox.square(dimension: 3),
-                      runIfAuthenticated(
+                      ifAuthenticated(
                         ref: ref,
-                        (authentication) {
+                        authenticated: (authentication) {
                           if (settings.locale == const Locale("ar")) {
                             return Text(
                               "${authentication.phone}+".substring(1),
@@ -106,9 +109,9 @@ class AppDrawer extends HookConsumerWidget {
                         },
                       ),
                       const SizedBox.square(dimension: 3),
-                      runIfAuthenticated(
+                      ifAuthenticated(
                         ref: ref,
-                        (authentication) {
+                        authenticated: (authentication) {
                           return Text(
                             "@${authentication.type}",
                             style: TextStyle(
@@ -205,9 +208,9 @@ class AppDrawer extends HookConsumerWidget {
               active != DrawerDestinations.profile
                   ? ListTile(
                       onTap: () {
-                        runIfAuthenticated(
+                        ifAuthenticated(
                           ref: ref,
-                          (authentication) {
+                          authenticated: (authentication) {
                             Get.offAll(EditProfilePage.new);
                           },
                           orElse: () {},
@@ -323,37 +326,52 @@ class AppDrawer extends HookConsumerWidget {
                       ),
                     ),
               const Spacer(),
-              InkWell(
-                onTap: () {
-                  logout(ref: ref);
-                },
-                child: Container(
-                  width: 200,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: colorScheme.onSecondary,
-                    borderRadius: BorderRadius.circular(24.0),
-                  ),
-                  child: Center(
-                    child: runIfAuthenticated(
-                      ref: ref,
-                      (authentication) => Text(
-                        l10n.logout,
-                        style: TextStyle(
-                          color: colorScheme.secondary,
-                          fontSize: 14,
-                        ),
+              ifAuthenticated(
+                ref: ref,
+                authenticated: (authentication) {
+                  return InkWell(
+                    onTap: () => logout(ref: ref),
+                    child: Container(
+                      width: 200,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: colorScheme.onSecondary,
+                        borderRadius: BorderRadius.circular(24.0),
                       ),
-                      orElse: () => Text(
-                        l10n.signIn,
-                        style: TextStyle(
-                          color: colorScheme.secondary,
-                          fontSize: 14,
+                      child: Center(
+                        child: Text(
+                          l10n.logout,
+                          style: TextStyle(
+                            color: colorScheme.secondary,
+                            fontSize: 14,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ),
+                  );
+                },
+                orElse: () {
+                  return InkWell(
+                    onTap: () => Get.to(LoginPage.new),
+                    child: Container(
+                      width: 200,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: colorScheme.onSecondary,
+                        borderRadius: BorderRadius.circular(24.0),
+                      ),
+                      child: Center(
+                        child: Text(
+                          l10n.signIn,
+                          style: TextStyle(
+                            color: colorScheme.secondary,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                },
               ),
               const Spacer(),
             ],

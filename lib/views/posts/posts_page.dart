@@ -355,9 +355,9 @@ class PostListTile1 extends HookConsumerWidget {
                         ),
                         InkResponse(
                           onTap: () {
-                            runIfAuthenticated(
+                            ifAuthenticated(
                               ref: ref,
-                              (authentication) =>
+                              authenticated: (authentication) =>
                                   launchPhoneCall(post.user!.phone),
                               orElse: () {},
                             );
@@ -373,9 +373,9 @@ class PostListTile1 extends HookConsumerWidget {
                         ),
                         InkResponse(
                           onTap: () {
-                            runIfAuthenticated(
+                            ifAuthenticated(
                               ref: ref,
-                              (authentication) {
+                              authenticated: (authentication) {
                                 return Get.to(
                                   () => ChatPage(
                                     recipientId: post.userId,
