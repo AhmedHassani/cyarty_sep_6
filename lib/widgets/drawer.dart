@@ -1,10 +1,9 @@
 import "package:cyarty/common_lib.dart";
+import "package:cyarty/config/user_type.dart";
 import "package:cyarty/views/login/authentication_provider.dart";
 import "package:cyarty/views/login/login_page.dart";
-import "package:cyarty/views/login/settings_provider.dart";
 import "package:cyarty/views/my_posts/my_posts.dart";
 import "package:cyarty/views/profile/edit_profile.dart";
-import "package:cyarty/views/settings/settings_page.dart";
 import "package:cyarty/views/tabs/tabs.dart";
 import "package:get/get.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
@@ -26,7 +25,7 @@ class AppDrawer extends HookConsumerWidget {
     final l10n = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
 
-    final settings = ref.watch(settingsPreferenceProvider);
+    final authentication = ref.watch(authenticationProvider);
 
     return Drawer(
       child: Container(
@@ -37,7 +36,8 @@ class AppDrawer extends HookConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox.square(dimension: 50),
-              Row(
+              RowPadded(
+                gap: 18,
                 children: [
                   ifAuthenticated(
                     ref: ref,
@@ -53,326 +53,143 @@ class AppDrawer extends HookConsumerWidget {
                         ),
                       );
                     },
-                    orElse: () {
-                      return Assets.images.user.image(
-                        width: 46,
-                        height: 46,
-                        fit: BoxFit.cover,
-                      );
-                    },
+                    orElse: () => Assets.images.user.image(
+                      width: 46,
+                      height: 46,
+                      fit: BoxFit.cover,
+                    ),
                   ),
-                  SizedBox.square(dimension: size.height * 0.02),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      ifAuthenticated(
-                        ref: ref,
-                        authenticated: (authentication) => Text(
-                          authentication.name.toUpperCase(),
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: size.height * 0.018,
-                          ),
-                        ),
-                        orElse: () => const Text(""),
-                      ),
-                      const SizedBox.square(dimension: 3),
-                      ifAuthenticated(
-                        ref: ref,
-                        authenticated: (authentication) {
-                          if (settings.locale == const Locale("ar")) {
-                            return Text(
-                              "${authentication.phone}+".substring(1),
-                              style: TextStyle(
-                                fontSize: size.height * 0.012,
-                                color: Colors.white,
-                              ),
-                            );
-                          } else {
-                            return Text(
-                              authentication.phone,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: size.height * 0.012,
-                              ),
-                            );
-                          }
-                        },
-                        orElse: () {
-                          return Text(
+                  Expanded(
+                    child: ColumnPadded(
+                      gap: 2,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (authentication == null)
+                          Text(
                             l10n.guest,
                             style: TextStyle(
-                              color: Colors.white,
-                              fontSize: size.height * 0.018,
+                              fontSize: 16,
+                              color: colorScheme.onPrimary,
                             ),
-                          );
-                        },
-                      ),
-                      const SizedBox.square(dimension: 3),
-                      ifAuthenticated(
-                        ref: ref,
-                        authenticated: (authentication) {
-                          return Text(
-                            "@${authentication.type}",
+                          )
+                        else ...[
+                          Text(
+                            authentication.name.toUpperCase(),
                             style: TextStyle(
-                              color: Colors.white,
-                              fontSize: size.height * 0.012,
+                              fontSize: 16,
+                              color: colorScheme.onPrimary,
                             ),
-                          );
-                        },
-                        orElse: () {
-                          return const Text("");
-                        },
-                      ),
-                    ],
+                          ),
+                          Directionality(
+                            textDirection: TextDirection.ltr,
+                            child: Text(
+                              authentication.phone,
+                              style: TextStyle(
+                                fontSize: 10,
+                                color: colorScheme.onPrimary,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            switch (authentication.type) {
+                              UserType.customer => l10n.customer,
+                              UserType.vendor => l10n.serviceProvider,
+                            },
+                            style: TextStyle(
+                              fontSize: 10,
+                              color: colorScheme.onPrimary,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
                   ),
                 ],
               ),
               SizedBox.square(dimension: size.height * 0.02),
-              active != DrawerDestinations.home
-                  ? ListTile(
-                      onTap: () {
-                        Get.offAll(MainPage.new);
-                      },
-                      title: Text(
-                        l10n.home,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: size.height * 0.016,
-                        ),
-                      ),
-                    )
-                  : InkWell(
-                      onTap: () {
-                        Get.offAll(MainPage.new);
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 4,
-                          ),
-                          child: Text(
-                            l10n.home,
-                            style: TextStyle(
-                              color: secondaryColor,
-                              fontSize: size.height * 0.016,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-              const SizedBox.square(dimension: 10),
-              active != DrawerDestinations.services
-                  ? ListTile(
-                      onTap: () {
-                        Get.offAll(ServicesPage.new);
-                      },
-                      title: Text(
-                        l10n.services,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: size.height * 0.016,
-                        ),
-                      ),
-                    )
-                  : InkWell(
-                      onTap: () {
-                        Get.offAll(ServicesPage.new);
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 4,
-                          ),
-                          child: Text(
-                            l10n.services,
-                            style: TextStyle(
-                              color: secondaryColor,
-                              fontSize: size.height * 0.016,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-              const SizedBox.square(dimension: 10),
-              active != DrawerDestinations.profile
-                  ? ListTile(
-                      onTap: () {
-                        ifAuthenticated(
-                          ref: ref,
-                          authenticated: (authentication) {
-                            Get.offAll(EditProfilePage.new);
-                          },
-                          orElse: () {},
-                        );
-                      },
-                      title: Text(
-                        l10n.profile,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: size.height * 0.016,
-                        ),
-                      ),
-                    )
-                  : InkWell(
-                      onTap: () {
-                        Get.offAll(EditProfilePage.new);
-                        // EditProfile
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 4,
-                          ),
-                          child: Text(
-                            l10n.profile,
-                            style: TextStyle(
-                              color: secondaryColor,
-                              fontSize: size.height * 0.016,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-              const SizedBox.square(dimension: 10),
-              active != DrawerDestinations.myPosts
-                  ? ListTile(
-                      onTap: () {
-                        Get.offAll(MyPosts.new);
-                      },
-                      title: Text(
-                        l10n.myPosts,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: size.height * 0.016,
-                        ),
-                      ),
-                    )
-                  : InkWell(
-                      onTap: () {
-                        Get.offAll(MyPosts.new);
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 4,
-                          ),
-                          child: Text(
-                            l10n.myPosts,
-                            style: TextStyle(
-                              color: secondaryColor,
-                              fontSize: size.height * 0.016,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-              const SizedBox.square(dimension: 10),
-              active != DrawerDestinations.settings
-                  ? ListTile(
-                      onTap: () {
-                        Get.offAll(SettingsPage.new);
-                      },
-                      title: Text(
-                        l10n.settings,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: size.height * 0.016,
-                        ),
-                      ),
-                    )
-                  : InkWell(
-                      onTap: () {
-                        Get.offAll(SettingsPage.new);
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 4,
-                          ),
-                          child: Text(
-                            l10n.settings,
-                            style: TextStyle(
-                              color: secondaryColor,
-                              fontSize: size.height * 0.016,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-              const Spacer(),
-              ifAuthenticated(
-                ref: ref,
-                authenticated: (authentication) {
-                  return InkWell(
-                    onTap: () => logout(ref: ref),
-                    child: Container(
-                      width: 200,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        color: colorScheme.onSecondary,
-                        borderRadius: BorderRadius.circular(24.0),
-                      ),
-                      child: Center(
-                        child: Text(
-                          l10n.logout,
-                          style: TextStyle(
-                            color: colorScheme.secondary,
-                            fontSize: 14,
-                          ),
-                        ),
-                      ),
-                    ),
-                  );
-                },
-                orElse: () {
-                  return InkWell(
-                    onTap: () => Get.to(LoginPage.new),
-                    child: Container(
-                      width: 200,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        color: colorScheme.onSecondary,
-                        borderRadius: BorderRadius.circular(24.0),
-                      ),
-                      child: Center(
-                        child: Text(
-                          l10n.signIn,
-                          style: TextStyle(
-                            color: colorScheme.secondary,
-                            fontSize: 14,
-                          ),
-                        ),
-                      ),
-                    ),
-                  );
+              DrawerListTile(
+                titleText: l10n.home,
+                isSelected: active != DrawerDestinations.home,
+                onTap: () {
+                  Get.offAll(MainPage.new);
                 },
               ),
+              const SizedBox.square(dimension: 10),
+              DrawerListTile(
+                titleText: l10n.services,
+                isSelected: active != DrawerDestinations.services,
+                onTap: () {
+                  Get.offAll(ServicesPage.new);
+                },
+              ),
+              const SizedBox.square(dimension: 10),
+              if (authentication != null)
+                DrawerListTile(
+                  titleText: l10n.profile,
+                  isSelected: active != DrawerDestinations.profile,
+                  onTap: () {
+                    Get.offAll(EditProfilePage.new);
+                  },
+                ),
+              const SizedBox.square(dimension: 10),
+              DrawerListTile(
+                titleText: l10n.myPosts,
+                isSelected: active != DrawerDestinations.myPosts,
+                onTap: () {
+                  Get.offAll(MyPosts.new);
+                },
+              ),
+              const SizedBox.square(dimension: 10),
+              DrawerListTile(
+                titleText: l10n.settings,
+                isSelected: active != DrawerDestinations.settings,
+                onTap: () {
+                  Get.offAll(MyPosts.new);
+                },
+              ),
+              const Spacer(),
+              if (authentication != null)
+                InkWell(
+                  onTap: () => logout(ref: ref),
+                  child: Container(
+                    width: 200,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: colorScheme.onSecondary,
+                      borderRadius: BorderRadius.circular(24.0),
+                    ),
+                    child: Center(
+                      child: Text(
+                        l10n.logout,
+                        style: TextStyle(
+                          color: colorScheme.secondary,
+                          fontSize: 14,
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+              else
+                InkWell(
+                  onTap: () => Get.to(LoginPage.new),
+                  child: Container(
+                    width: 200,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: colorScheme.onSecondary,
+                      borderRadius: BorderRadius.circular(24.0),
+                    ),
+                    child: Center(
+                      child: Text(
+                        l10n.signIn,
+                        style: TextStyle(
+                          color: colorScheme.secondary,
+                          fontSize: 14,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               const Spacer(),
             ],
           ),
@@ -383,6 +200,57 @@ class AppDrawer extends HookConsumerWidget {
 
   Future<void> logout({required WidgetRef ref}) async {
     await ref.read(authenticationProvider.notifier).clear();
+  }
+}
+
+class DrawerListTile extends StatelessWidget {
+  const DrawerListTile({
+    super.key,
+    required this.titleText,
+    required this.onTap,
+    required this.isSelected,
+  });
+
+  final String titleText;
+  final VoidCallback onTap;
+  final bool isSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    if (isSelected) {
+      return ListTile(
+        onTap: onTap,
+        title: Text(
+          titleText,
+          style: TextStyle(
+            color: colorScheme.onPrimary,
+            fontSize: 14,
+          ),
+        ),
+      );
+    } else {
+      return InkWell(
+        onTap: onTap,
+        child: Container(
+          decoration: BoxDecoration(
+            color: colorScheme.onPrimary,
+            borderRadius: BorderRadius.circular(12.0),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            child: Text(
+              titleText,
+              style: TextStyle(
+                color: colorScheme.secondary,
+                fontSize: 14,
+              ),
+            ),
+          ),
+        ),
+      );
+    }
   }
 }
 
