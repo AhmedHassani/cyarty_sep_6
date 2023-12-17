@@ -8,7 +8,7 @@ import "package:cyarty/views/posts/component/posts_category.dart";
 import "package:get/get.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
-import '../service_details/service_details_page.dart';
+import "../service_details/service_details_page.dart";
 
 class ServicesPage extends HookConsumerWidget {
   const ServicesPage({super.key});

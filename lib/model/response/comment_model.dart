@@ -1,16 +1,16 @@
 import "package:cyarty/config/user_type.dart";
+import "package:cyarty/model/id.dart";
 import "package:cyarty/model/request/json_serializable.dart";
-import "package:cyarty/model/response/post_model.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
 
-part "comments.freezed.dart";
-part "comments.g.dart";
+part "comment_model.freezed.dart";
+part "comment_model.g.dart";
 
 @freezed
 class CommentModel with _$CommentModel {
   @jsonSerializable
   const factory CommentModel({
-    required ID? id,
+    required ID id,
     required String? content,
     required DateTime commentedAt,
     required CommentUserModel? user,
@@ -24,7 +24,7 @@ class CommentModel with _$CommentModel {
 class CommentUserModel with _$CommentUserModel {
   @jsonSerializable
   factory CommentUserModel({
-    required int? id,
+    required ID id,
     required String? name,
     required UserType? userType,
     required List? images,

@@ -2,10 +2,10 @@ import "package:cyarty/config/user_type.dart";
 import "package:cyarty/model/request/json_serializable.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
 
+import "../id.dart";
+
 part "post_model.freezed.dart";
 part "post_model.g.dart";
-
-typedef ID = int;
 
 enum PostStatus {
   published,

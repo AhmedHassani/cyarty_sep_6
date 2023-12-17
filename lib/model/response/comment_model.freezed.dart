@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'comments.dart';
+part of 'comment_model.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -20,7 +20,7 @@ CommentModel _$CommentModelFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$CommentModel {
-  int? get id => throw _privateConstructorUsedError;
+  int get id => throw _privateConstructorUsedError;
   String? get content => throw _privateConstructorUsedError;
   DateTime get commentedAt => throw _privateConstructorUsedError;
   CommentUserModel? get user => throw _privateConstructorUsedError;
@@ -38,7 +38,7 @@ abstract class $CommentModelCopyWith<$Res> {
       _$CommentModelCopyWithImpl<$Res, CommentModel>;
   @useResult
   $Res call(
-      {int? id, String? content, DateTime commentedAt, CommentUserModel? user});
+      {int id, String? content, DateTime commentedAt, CommentUserModel? user});
 
   $CommentUserModelCopyWith<$Res>? get user;
 }
@@ -56,16 +56,16 @@ class _$CommentModelCopyWithImpl<$Res, $Val extends CommentModel>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = freezed,
+    Object? id = null,
     Object? content = freezed,
     Object? commentedAt = null,
     Object? user = freezed,
   }) {
     return _then(_value.copyWith(
-      id: freezed == id
+      id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
-              as int?,
+              as int,
       content: freezed == content
           ? _value.content
           : content // ignore: cast_nullable_to_non_nullable
@@ -103,7 +103,7 @@ abstract class _$$CommentModelImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {int? id, String? content, DateTime commentedAt, CommentUserModel? user});
+      {int id, String? content, DateTime commentedAt, CommentUserModel? user});
 
   @override
   $CommentUserModelCopyWith<$Res>? get user;
@@ -120,16 +120,16 @@ class __$$CommentModelImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = freezed,
+    Object? id = null,
     Object? content = freezed,
     Object? commentedAt = null,
     Object? user = freezed,
   }) {
     return _then(_$CommentModelImpl(
-      id: freezed == id
+      id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
-              as int?,
+              as int,
       content: freezed == content
           ? _value.content
           : content // ignore: cast_nullable_to_non_nullable
@@ -160,7 +160,7 @@ class _$CommentModelImpl implements _CommentModel {
       _$$CommentModelImplFromJson(json);
 
   @override
-  final int? id;
+  final int id;
   @override
   final String? content;
   @override
@@ -205,7 +205,7 @@ class _$CommentModelImpl implements _CommentModel {
 
 abstract class _CommentModel implements CommentModel {
   const factory _CommentModel(
-      {required final int? id,
+      {required final int id,
       required final String? content,
       required final DateTime commentedAt,
       required final CommentUserModel? user}) = _$CommentModelImpl;
@@ -214,7 +214,7 @@ abstract class _CommentModel implements CommentModel {
       _$CommentModelImpl.fromJson;
 
   @override
-  int? get id;
+  int get id;
   @override
   String? get content;
   @override
@@ -233,7 +233,7 @@ CommentUserModel _$CommentUserModelFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$CommentUserModel {
-  int? get id => throw _privateConstructorUsedError;
+  int get id => throw _privateConstructorUsedError;
   String? get name => throw _privateConstructorUsedError;
   UserType? get userType => throw _privateConstructorUsedError;
   List<dynamic>? get images => throw _privateConstructorUsedError;
@@ -250,7 +250,7 @@ abstract class $CommentUserModelCopyWith<$Res> {
           CommentUserModel value, $Res Function(CommentUserModel) then) =
       _$CommentUserModelCopyWithImpl<$Res, CommentUserModel>;
   @useResult
-  $Res call({int? id, String? name, UserType? userType, List<dynamic>? images});
+  $Res call({int id, String? name, UserType? userType, List<dynamic>? images});
 }
 
 /// @nodoc
@@ -266,16 +266,16 @@ class _$CommentUserModelCopyWithImpl<$Res, $Val extends CommentUserModel>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = freezed,
+    Object? id = null,
     Object? name = freezed,
     Object? userType = freezed,
     Object? images = freezed,
   }) {
     return _then(_value.copyWith(
-      id: freezed == id
+      id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
-              as int?,
+              as int,
       name: freezed == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
@@ -300,7 +300,7 @@ abstract class _$$CommentUserModelImplCopyWith<$Res>
       __$$CommentUserModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int? id, String? name, UserType? userType, List<dynamic>? images});
+  $Res call({int id, String? name, UserType? userType, List<dynamic>? images});
 }
 
 /// @nodoc
@@ -314,16 +314,16 @@ class __$$CommentUserModelImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = freezed,
+    Object? id = null,
     Object? name = freezed,
     Object? userType = freezed,
     Object? images = freezed,
   }) {
     return _then(_$CommentUserModelImpl(
-      id: freezed == id
+      id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
-              as int?,
+              as int,
       name: freezed == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
@@ -355,7 +355,7 @@ class _$CommentUserModelImpl implements _CommentUserModel {
       _$$CommentUserModelImplFromJson(json);
 
   @override
-  final int? id;
+  final int id;
   @override
   final String? name;
   @override
@@ -409,7 +409,7 @@ class _$CommentUserModelImpl implements _CommentUserModel {
 
 abstract class _CommentUserModel implements CommentUserModel {
   factory _CommentUserModel(
-      {required final int? id,
+      {required final int id,
       required final String? name,
       required final UserType? userType,
       required final List<dynamic>? images}) = _$CommentUserModelImpl;
@@ -418,7 +418,7 @@ abstract class _CommentUserModel implements CommentUserModel {
       _$CommentUserModelImpl.fromJson;
 
   @override
-  int? get id;
+  int get id;
   @override
   String? get name;
   @override

@@ -3,7 +3,7 @@ import "package:cyarty/config/user_type.dart";
 import "package:cyarty/views/login/authentication_provider.dart";
 import "package:cyarty/views/login/login_page.dart";
 import "package:cyarty/views/my_posts/my_posts.dart";
-import "package:cyarty/views/profile/edit_profile.dart";
+import "package:cyarty/views/profile/edit_profile_page.dart";
 import "package:cyarty/views/tabs/tabs.dart";
 import "package:get/get.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";

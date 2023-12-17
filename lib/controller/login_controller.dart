@@ -8,7 +8,7 @@ import "package:cyarty/model/request/new_password_request.dart";
 import "package:cyarty/model/response/user.dart";
 import "package:cyarty/repository/login_repository.dart";
 import "package:cyarty/views/login/login_page.dart";
-import "package:cyarty/views/profile/profile.dart";
+import "package:cyarty/views/profile/profile_page.dart";
 import "package:cyarty/views/reset/reset_password_page.dart";
 import "package:cyarty/views/tabs/tabs.dart";
 import "package:cyarty/views/verify/reverify.dart";

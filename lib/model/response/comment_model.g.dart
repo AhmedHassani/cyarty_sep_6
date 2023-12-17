@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'comments.dart';
+part of 'comment_model.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
@@ -12,7 +12,7 @@ _$CommentModelImpl _$$CommentModelImplFromJson(Map<String, dynamic> json) =>
       json,
       ($checkedConvert) {
         final val = _$CommentModelImpl(
-          id: $checkedConvert('id', (v) => v as int?),
+          id: $checkedConvert('id', (v) => v as int),
           content: $checkedConvert('content', (v) => v as String?),
           commentedAt: $checkedConvert(
               'commented_at', (v) => DateTime.parse(v as String)),
@@ -42,7 +42,7 @@ _$CommentUserModelImpl _$$CommentUserModelImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$CommentUserModelImpl(
-          id: $checkedConvert('id', (v) => v as int?),
+          id: $checkedConvert('id', (v) => v as int),
           name: $checkedConvert('name', (v) => v as String?),
           userType: $checkedConvert(
               'user_type', (v) => $enumDecodeNullable(_$UserTypeEnumMap, v)),

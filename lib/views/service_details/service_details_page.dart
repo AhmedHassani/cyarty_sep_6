@@ -46,7 +46,7 @@ class ServiceDetailsPage extends StatelessWidget {
                       fit: BoxFit.cover,
                     )
                   else
-                    Assets.images.carParts.image(fit: BoxFit.cover)
+                    Assets.images.carParts.image(fit: BoxFit.cover),
               ],
             ),
             Wrap(

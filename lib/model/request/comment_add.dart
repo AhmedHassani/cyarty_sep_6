@@ -1,6 +1,7 @@
 import "package:cyarty/model/request/json_serializable.dart";
-import "package:cyarty/model/response/post_model.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
+
+import "../id.dart";
 
 part "comment_add.freezed.dart";
 part "comment_add.g.dart";

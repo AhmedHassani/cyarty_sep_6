@@ -2,9 +2,9 @@ import "dart:convert";
 import "dart:io";
 
 import "package:cyarty/core/network_manager.dart";
+import "package:cyarty/model/id.dart";
 import "package:cyarty/model/response/failure.dart";
 import "package:cyarty/model/response/message_model.dart";
-import "package:cyarty/model/response/post_model.dart";
 import "package:dartz/dartz.dart";
 import "package:dio/dio.dart";
 

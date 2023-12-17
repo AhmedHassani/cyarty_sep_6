@@ -58,6 +58,8 @@ class MainTheme {
       onSurface: const Color(0xff252B32),
       onSurfaceVariant: Colors.grey,
       surfaceVariant: const Color(0xffEFF3F8),
+      outline: Colors.black,
+      outlineVariant: const Color(0xff707070),
     );
 
     return ThemeData(

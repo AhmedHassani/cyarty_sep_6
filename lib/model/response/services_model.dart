@@ -1,10 +1,10 @@
+import "package:cyarty/model/id.dart";
 import "package:cyarty/model/request/json_serializable.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
 
 import "city_model.dart";
 import "governorate_model.dart";
 import "image_model.dart";
-import "post_model.dart";
 import "service_type_model.dart";
 
 part "services_model.freezed.dart";

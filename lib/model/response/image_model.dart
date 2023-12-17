@@ -1,7 +1,8 @@
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/model/request/json_serializable.dart";
-import "package:cyarty/model/response/post_model.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
+
+import "../id.dart";
 
 part "image_model.freezed.dart";
 part "image_model.g.dart";
