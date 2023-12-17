@@ -1,4 +1,5 @@
 import "package:cyarty/config/constant.dart";
+import "package:cyarty/config/user_type.dart";
 import "package:cyarty/model/response/logged_user.dart";
 import "package:cyarty/repository/profile_repository.dart";
 import "package:get/get.dart";
@@ -6,7 +7,15 @@ import "package:hive/hive.dart";
 
 class InitializeController extends GetxController {
   final tokenBox = Get.find<Box>(tag: tokenTag);
-  final user = LoggedUser().obs;
+  final user = const LoggedUser(
+    id: 1,
+    name: "name",
+    email: null,
+    phone: "phone",
+    userType: UserType.customer,
+    imagePath: null,
+    service: null,
+  ).obs;
   @override
   void onInit() {
     print(user.value);
@@ -25,7 +34,7 @@ class InitializeController extends GetxController {
           print(l);
         }, (r) {
           print(r);
-          user.value = LoggedUser.fromMap(r.data["data"]);
+          user.value = LoggedUser.fromJson(r.data["data"]);
         });
       }
     }
@@ -45,7 +54,7 @@ class InitializeController extends GetxController {
           print(l);
         }, (r) {
           print(r);
-          user.value = LoggedUser.fromMap(r.data["data"]);
+          user.value = LoggedUser.fromJson(r.data["data"]);
         });
       }
     }

@@ -35,7 +35,7 @@ class PostsPage extends HookWidget {
     final postsController = Get.put(PostsController());
 
     final controller = useTextEditingController();
-    final category = useState(PostsCategory.all);
+    final category = useState(CategoryType.all);
 
     final pagingController = usePagingController<PostModel>(
       listen: (page) async => PaginationModel(
@@ -76,7 +76,7 @@ class PostsPage extends HookWidget {
                 style: const TextStyle(fontSize: 12),
               ),
             ),
-            PostsCategoryPicker(
+            CategoryPicker(
               value: category.value,
               onChanged: category.update,
             ),

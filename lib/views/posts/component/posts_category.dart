@@ -4,7 +4,7 @@ import "package:flutter/material.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
 import "package:useful_hook/useful_hook.dart";
 
-enum PostsCategory {
+enum CategoryType {
   @JsonValue("All")
   all,
   @JsonValue("Cars For Sale")
@@ -19,15 +19,15 @@ enum PostsCategory {
   workshops,
 }
 
-class PostsCategoryPicker extends StatelessWidget {
-  const PostsCategoryPicker({
+class CategoryPicker extends StatelessWidget {
+  const CategoryPicker({
     super.key,
     required this.value,
     required this.onChanged,
   });
 
-  final PostsCategory value;
-  final ValueChanged<PostsCategory> onChanged;
+  final CategoryType value;
+  final ValueChanged<CategoryType> onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -38,9 +38,9 @@ class PostsCategoryPicker extends StatelessWidget {
       child: RowPadded(
         gap: 8,
         children: List.generate(
-          PostsCategory.values.length,
+          CategoryType.values.length,
           (index) {
-            final category = PostsCategory.values[index];
+            final category = CategoryType.values[index];
             final foreground = value == category ? Colors.white : Colors.black;
 
             final background =
@@ -54,12 +54,12 @@ class PostsCategoryPicker extends StatelessWidget {
               ),
               label: Text(
                 switch (category) {
-                  PostsCategory.all => l10n.all,
-                  PostsCategory.carsForSale => l10n.carsForSale,
-                  PostsCategory.carsRental => l10n.carsRental,
-                  PostsCategory.roadAssistance => l10n.roadAssistance,
-                  PostsCategory.spareParts => l10n.spareParts,
-                  PostsCategory.workshops => l10n.workshops,
+                  CategoryType.all => l10n.all,
+                  CategoryType.carsForSale => l10n.carsForSale,
+                  CategoryType.carsRental => l10n.carsRental,
+                  CategoryType.roadAssistance => l10n.roadAssistance,
+                  CategoryType.spareParts => l10n.spareParts,
+                  CategoryType.workshops => l10n.workshops,
                 },
                 style: TextStyle(
                   fontSize: 10,

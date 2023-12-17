@@ -8,7 +8,7 @@ import "package:cyarty/views/tabs/tabs.dart";
 import "package:get/get.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
-import "../views/service/services.dart";
+import '../views/service/services_page.dart';
 
 class AppDrawer extends HookConsumerWidget {
   final String active;

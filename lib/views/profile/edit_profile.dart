@@ -195,7 +195,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                           visible: c.profile.value.type == "vendor",
                           child: CustomInput(
                             iconData: Iconsax.category_2,
-                            hint: "Service Name".tr,
+                            hint: context.l10n.serviceName,
                             myFunction: (String? z) {
                               if (GetUtils.isEmail(z!)) {
                                 return "incorrect email format";

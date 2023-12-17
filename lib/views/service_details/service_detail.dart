@@ -1,13 +1,13 @@
 import "package:cached_network_image/cached_network_image.dart";
 import "package:carousel_slider/carousel_slider.dart";
 import "package:cyarty/config/constant.dart";
-import "package:cyarty/model/response/services.dart";
+import "package:cyarty/model/response/services_model.dart";
 import "package:cyarty/widgets/drawer.dart";
 import "package:cyarty/widgets/top_bar.dart";
 import "package:flutter/material.dart";
 
 class ServiceDetail extends StatelessWidget {
-  final Services service;
+  final ServicesModel service;
 
   const ServiceDetail({super.key, required this.service});
   @override
@@ -44,13 +44,12 @@ class ServiceDetail extends StatelessWidget {
                             fit: BoxFit.fill,
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(5),
-                              child: e.imagePath == null ||
-                                      e.imagePath!.contains("png") ||
-                                      e.imagePath!.contains("jpg") ||
-                                      e.imagePath!.contains("jpeg")
+                              child: e.imagePath.endsWith("png") ||
+                                      e.imagePath.endsWith("jpg") ||
+                                      e.imagePath.endsWith("jpeg")
                                   ? CachedNetworkImage(
                                       imageUrl: getFullImageURL(
-                                        e.imagePath!,
+                                        e.imagePath,
                                       ),
                                       fit: BoxFit.cover,
                                     )

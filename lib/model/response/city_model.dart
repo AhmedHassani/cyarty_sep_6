@@ -1,53 +1,18 @@
-import "dart:convert";
+import "package:cyarty/model/request/json_serializable.dart";
+import "package:cyarty/model/response/post_model.dart";
+import "package:freezed_annotation/freezed_annotation.dart";
 
-class CityModel {
-  int id;
-  String name;
-  CityModel({
-    required this.id,
-    required this.name,
-  });
+part "city_model.freezed.dart";
+part "city_model.g.dart";
 
-  CityModel copyWith({
-    int? id,
-    String? name,
-  }) {
-    return CityModel(
-      id: id ?? this.id,
-      name: name ?? this.name,
-    );
-  }
+@freezed
+class CityModel with _$CityModel {
+  @jsonSerializable
+  const factory CityModel({
+    required ID id,
+    required String name,
+  }) = _CityModel;
 
-  Map<String, dynamic> toMap() {
-    return {
-      "id": id,
-      "name": name,
-    };
-  }
-
-  factory CityModel.fromMap(Map<String, dynamic> map) {
-    return CityModel(
-      id: map["id"]?.toInt() ?? 0,
-      name: map["name"] ?? "",
-    );
-  }
-
-  String toJson() => json.encode(toMap());
-
-  factory CityModel.fromJson(String source) => CityModel.fromMap(json.decode(source));
-
-  @override
-  String toString() => "CityModel(id: $id, name: $name)";
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-  
-    return other is CityModel &&
-      other.id == id &&
-      other.name == name;
-  }
-
-  @override
-  int get hashCode => id.hashCode ^ name.hashCode;
+  factory CityModel.fromJson(Map<String, dynamic> json) =>
+      _$CityModelFromJson(json);
 }

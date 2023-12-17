@@ -1,15 +1,12 @@
 import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
-import "package:cyarty/config/constant.dart";
-import "package:cyarty/config/functions.dart";
+import "package:cyarty/common_lib.dart";
 import "package:cyarty/controller/login_controller.dart";
 import "package:cyarty/controller/profile_controller.dart";
 import "package:cyarty/database/user.dart";
 import "package:cyarty/model/response/city.dart";
 import "package:cyarty/model/response/governorate.dart";
 import "package:cyarty/model/response/service_type.dart";
-import "package:cyarty/widgets/input.dart";
 import "package:dropdown_search/dropdown_search.dart";
-import "package:flutter/material.dart";
 import "package:get/get.dart";
 import "package:hive/hive.dart";
 import "package:iconsax/iconsax.dart";
@@ -149,7 +146,7 @@ class _ProfilePageState extends State<ProfilePage> {
                               const SizedBox.square(dimension: 10),
                               CustomInput(
                                 iconData: Iconsax.category_2,
-                                hint: "Service Name".tr,
+                                hint: context.l10n.serviceName,
                                 myFunction: (String? z) {
                                   if (z!.isEmpty) {
                                     return "";
