@@ -10,10 +10,10 @@ import "package:cyarty/model/response/post_model.dart";
 import "package:cyarty/pagination/pagination.dart";
 import "package:cyarty/pagination/pagination_model.dart";
 import "package:cyarty/repository/post_repository.dart";
+import "package:cyarty/src/authentication_guard.dart";
 import "package:cyarty/views/chat/chat_page.dart";
 import "package:cyarty/views/comment/comments_page.dart";
 import "package:cyarty/views/comment/post_details_page.dart";
-import "package:cyarty/src/authentication_guard.dart";
 import "package:cyarty/views/posts/component/posts_category.dart";
 import "package:cyarty/views/posts/component/search_component.dart";
 import "package:cyarty/widgets/drawer.dart";
@@ -47,9 +47,9 @@ class PostsPage extends HookWidget {
     );
 
     return Scaffold(
-      backgroundColor: const Color(0xffE8ECF0),
+      backgroundColor: scaffoldBackgroundColor,
       appBar: const DefaultAppBar(),
-      drawer: const Drawer(child: AppDrawer(active: "Home")),
+      drawer: const AppDrawer(active: DrawerDestinations.home),
       body: RefreshIndicator(
         onRefresh: () async => pagingController.refresh(),
         child: ColumnPadded(

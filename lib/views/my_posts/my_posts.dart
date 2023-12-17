@@ -45,7 +45,7 @@ class MyPosts extends StatelessWidget {
                       shrinkWrap: true,
                       itemBuilder: (context, int index) {
                         return null;
-                      
+
                         // final post = postsController.posts[index];
                         // return PostListTile(post: post);
                       },
@@ -126,7 +126,8 @@ class PostListTile extends StatelessWidget {
                                     fit: BoxFit.cover,
                                   )
                                 : CarouselSlider(
-                                    items: post.images.map(
+                                    items: post.images
+                                        .map(
                                           (e) => e.imagePath.contains("png") ||
                                                   e.imagePath.contains("jpg") ||
                                                   e.imagePath.contains("jpeg")

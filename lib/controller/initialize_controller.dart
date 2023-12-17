@@ -5,8 +5,8 @@ import "package:get/get.dart";
 import "package:hive/hive.dart";
 
 class InitializeController extends GetxController {
-  Box tokenBox = Get.find<Box>(tag: tokenTag);
-  Rx<LoggedUser> user = LoggedUser().obs;
+  final tokenBox = Get.find<Box>(tag: tokenTag);
+  final user = LoggedUser().obs;
   @override
   void onInit() {
     print(user.value);

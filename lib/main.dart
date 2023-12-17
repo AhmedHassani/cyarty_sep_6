@@ -1,14 +1,11 @@
 import "package:cyarty/app.dart";
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/config/constant.dart";
-import "package:cyarty/config/functions.dart";
 import "package:cyarty/controller/auth_controller.dart";
 import "package:cyarty/controller/initialize_controller.dart";
 import "package:cyarty/controller/login_controller.dart";
 import "package:cyarty/database/user.dart";
 import "package:firebase_core/firebase_core.dart";
 import "package:firebase_messaging/firebase_messaging.dart";
-import "package:flutter/material.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:get/get.dart";
 import "package:hive_flutter/hive_flutter.dart";
