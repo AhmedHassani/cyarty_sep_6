@@ -3,9 +3,9 @@ import "package:cyarty/config/constant.dart";
 import "package:cyarty/gen/assets.gen.dart";
 import "package:cyarty/l10n/extension.dart";
 import "package:cyarty/model/response/post_model.dart";
+import "package:cyarty/src/authentication_guard.dart";
 import "package:cyarty/views/chat/chat_page.dart";
 import "package:cyarty/views/comment/comments_page.dart";
-import "package:cyarty/src/authentication_guard.dart";
 import "package:cyarty/widgets/top_bar.dart";
 import "package:flutter/material.dart";
 import "package:flutter_hooks/flutter_hooks.dart";
@@ -149,25 +149,21 @@ class PostDetailsPage extends HookConsumerWidget {
               runSpacing: 4,
               spacing: 4,
               children: [
-                _buildChip(
-                  context: context,
-                  label: post.serviceType.name,
+                DataChip(
+                  labelText: post.serviceType.name,
                 ),
                 if (post.service?.name != null)
-                  _buildChip(
-                    context: context,
-                    label: post.service!.name,
+                  DataChip(
+                    labelText: post.service!.name,
                   ),
                 if (post.service?.address != null)
-                  _buildChip(
-                    context: context,
-                    label: post.service!.address ?? "",
+                  DataChip(
+                    labelText: post.service!.address ?? "",
                   ),
                 Directionality(
                   textDirection: TextDirection.ltr,
-                  child: _buildChip(
-                    context: context,
-                    label: post.user?.phone ?? "",
+                  child: DataChip(
+                    labelText: post.user?.phone ?? "",
                   ),
                 ),
               ],
@@ -261,23 +257,33 @@ class PostDetailsPage extends HookConsumerWidget {
       ),
     );
   }
+}
 
-  Widget _buildChip({
-    required BuildContext context,
-    required String label,
-  }) {
+class DataChip extends StatelessWidget {
+  const DataChip({
+    super.key,
+    required this.labelText,
+  });
+
+  final String labelText;
+
+  @override
+  Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 8.0),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 14.0,
+        vertical: 8.0,
+      ),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(100),
         color: colorScheme.surfaceVariant,
       ),
       child: Text(
-        label,
+        labelText,
         style: TextStyle(
-          color: colorScheme.secondary,
           fontSize: 12,
+          color: colorScheme.secondary,
         ),
       ),
     );
