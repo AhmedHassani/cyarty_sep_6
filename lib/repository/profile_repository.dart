@@ -17,7 +17,7 @@ class GovernorateRepository {
 
   Future<List<GovernorateDetailsModel>> getAll() async {
     final response = await _dio.get("cities");
-    return (response.data as List)
+    return (response.data["data"] as List)
         .map((item) => GovernorateDetailsModel.fromJson(item))
         .toList();
   }
@@ -34,7 +34,7 @@ class ServiceTypeRepository {
 
   Future<List<ServiceTypeModel>> getAll() async {
     final response = await _dio.get("service-types");
-    return (response.data as List)
+    return (response.data["data"] as List)
         .map((item) => ServiceTypeModel.fromJson(item))
         .toList();
   }

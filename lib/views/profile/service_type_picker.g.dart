@@ -6,7 +6,7 @@ part of 'service_type_picker.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$getAllServiceTypeHash() => r'b57468ef7a4ee084959847d565bd09055cfeb4f4';
+String _$getAllServiceTypeHash() => r'e4fcf0c87c224a20c7648f5fb44129077b4d4c2e';
 
 /// See also [getAllServiceType].
 @ProviderFor(getAllServiceType)

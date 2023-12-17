@@ -1,6 +1,7 @@
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/model/response/governorate_details_model.dart";
 import "package:cyarty/repository/profile_repository.dart";
+import "package:dropdown_search/dropdown_search.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:riverpod_annotation/riverpod_annotation.dart";
 
@@ -25,54 +26,61 @@ class GovernoratePicker extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(getAllGovernorateProvider);
-    state.when(
+    final provider = getAllGovernorateProvider;
+    final state = ref.watch(provider);
+    return state.when(
       data: (data) {
-        return Container();
+        return DropdownSearch<GovernorateDetailsModel>(
+          items: data,
+          dropdownBuilder: (context, selectedItem) {
+            return Text(
+              selectedItem?.name ?? context.l10n.governorate,
+              style: const TextStyle(color: Colors.grey),
+            );
+          },
+          itemAsString: (item) => item.name,
+          onChanged: onChanged,
+          selectedItem: data.isNotEmpty && value != null
+              ? data.firstWhere((e) => e == value)
+              : null,
+          dropdownDecoratorProps: DropDownDecoratorProps(
+            baseStyle: const TextStyle(color: Colors.grey),
+            dropdownSearchDecoration: InputDecoration(
+              hintText: context.l10n.governorate,
+              alignLabelWithHint: true,
+              filled: true,
+              fillColor: Colors.white,
+              border: outline,
+              enabledBorder: outline,
+              errorBorder: outline,
+              focusedBorder: outline,
+              disabledBorder: outline,
+            ),
+          ),
+          popupProps: const PopupProps.bottomSheet(
+            showSearchBox: true,
+            bottomSheetProps: BottomSheetProps(
+              elevation: 16,
+              backgroundColor: Colors.white,
+            ),
+          ),
+        );
       },
-      error: (error, stackTrace) {},
-      loading: () {},
+      error: (error, stackTrace) {
+        return ColumnPadded(
+          children: [
+            Text(error.toString()),
+            TextButton.icon(
+              onPressed: () => ref.refresh(provider),
+              icon: const Icon(Icons.refresh),
+              label: Text(context.l10n.refresh),
+            ),
+          ],
+        );
+      },
+      loading: () {
+        return const Center(child: CircularProgressIndicator());
+      },
     );
-    return Container();
-    // return DropdownSearch<GovernorateDetailsModel>(
-    //   items: c.governorates,
-    //   dropdownBuilder: (context, selectedItem) {
-    //     return Text(
-    //       selectedItem?.name ?? context.l10n.governorate,
-    //       style: const TextStyle(color: Colors.grey),
-    //     );
-    //   },
-    //   itemAsString: (item) => item.name,
-    //   onChanged: c.setCity,
-    //   selectedItem:
-    //       c.governorates.isNotEmpty && c.activeServiceGovernorate.value != 0
-    //           ? c.governorates
-    //               .where(
-    //                 (p0) => p0.id == c.activeServiceGovernorate.value,
-    //               )
-    //               .first
-    //           : null,
-    //   dropdownDecoratorProps: DropDownDecoratorProps(
-    //     baseStyle: const TextStyle(color: Colors.grey),
-    //     dropdownSearchDecoration: InputDecoration(
-    //       hintText: context.l10n.governorate,
-    //       alignLabelWithHint: true,
-    //       filled: true,
-    //       fillColor: Colors.white,
-    //       border: outline,
-    //       enabledBorder: outline,
-    //       errorBorder: outline,
-    //       focusedBorder: outline,
-    //       disabledBorder: outline,
-    //     ),
-    //   ),
-    //   popupProps: const PopupProps.bottomSheet(
-    //     showSearchBox: true,
-    //     bottomSheetProps: BottomSheetProps(
-    //       elevation: 16,
-    //       backgroundColor: Colors.white,
-    //     ),
-    //   ),
-    // );
   }
 }
