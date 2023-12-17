@@ -1,4 +1,5 @@
 import "package:cyarty/app.dart";
+import "package:cyarty/common_lib.dart";
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/config/functions.dart";
 import "package:cyarty/controller/auth_controller.dart";
@@ -12,6 +13,7 @@ import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:get/get.dart";
 import "package:hive_flutter/hive_flutter.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
+import "package:shared_preferences/shared_preferences.dart";
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -61,9 +63,14 @@ Future<void> main() async {
   Get.put(AuthController());
   Get.put(LoginController());
 
+  final sharedPreferences = await SharedPreferences.getInstance();
+
   runApp(
-    const ProviderScope(
-      child: MainApp(),
+    ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(sharedPreferences),
+      ],
+      child: const MainApp(),
     ),
   );
 }

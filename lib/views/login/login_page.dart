@@ -142,7 +142,7 @@ class LoginPage extends HookConsumerWidget {
                           data: (data) async {
                             await ref
                                 .read(authenticationProvider.notifier)
-                                .updateValue(data);
+                                .update((_) => data);
                           },
                           error: (error, stackTrace) => castDioException(
                             error: error,
@@ -170,7 +170,7 @@ class LoginPage extends HookConsumerWidget {
                 onPressed: state.value.isLoading
                     ? null
                     : () async {
-                        const body = LoginResponse(
+                        const data = LoginResponse(
                           id: 9,
                           token:
                               "2|uWrzdbQzEL91lgf0IDr4BumHNujI4c10DHAZI5ru6ce39c53",
@@ -186,7 +186,7 @@ class LoginPage extends HookConsumerWidget {
 
                         await ref
                             .read(authenticationProvider.notifier)
-                            .updateValue(body);
+                            .update((state) => data);
                       },
                 child: const Text("Fake Login"),
               ),

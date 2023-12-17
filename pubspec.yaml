@@ -72,9 +72,10 @@ dependencies:
   riverpod_annotation: ^2.3.3
   useful_hook:
     git:
-      url: https://github.com/masreplay/useful_hook.git
+      url: ../useful_hook
   infinite_scroll_pagination: ^4.0.0
   faker: ^2.1.0
+  shared_preferences: ^2.2.2
 
 dev_dependencies:
   build_runner: ^2.4.7
