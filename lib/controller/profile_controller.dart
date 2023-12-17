@@ -6,7 +6,7 @@ import "package:cyarty/database/user.dart";
 import "package:cyarty/model/request/profile_request.dart";
 import "package:cyarty/model/response/city.dart";
 import "package:cyarty/model/response/governorate.dart";
-import "package:cyarty/model/response/service_type.dart";
+import "package:cyarty/model/response/service_type_model.dart";
 import "package:cyarty/repository/profile_repository.dart";
 import "package:cyarty/views/posts/posts_page.dart";
 import "package:flutter/material.dart";
@@ -22,7 +22,7 @@ class ProfileController extends GetxController {
   final serviceController = TextEditingController().obs;
   final addressController = TextEditingController().obs;
   final descriptionController = TextEditingController().obs;
-  final serviceTypes = <ServiceType>[].obs;
+  final serviceTypes = <ServiceTypeModel>[].obs;
   final governorates = <Governorate>[].obs;
   final city = <City>[].obs;
   final files = <File>[].obs;
@@ -55,7 +55,7 @@ class ProfileController extends GetxController {
       final data = r.data;
 
       for (var element in data["data"]) {
-        serviceTypes.add(ServiceType.fromMap(element));
+        serviceTypes.add(ServiceTypeModel.fromJson(element));
       }
     });
   }
@@ -75,7 +75,7 @@ class ProfileController extends GetxController {
     });
   }
 
-  void setServiceType(ServiceType? serviceType) {
+  void setServiceType(ServiceTypeModel? serviceType) {
     activeServiceType.value = serviceType!.id;
   }
 

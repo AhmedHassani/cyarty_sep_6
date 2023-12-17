@@ -1,9 +1,11 @@
 import "package:cyarty/model/request/json_serializable.dart";
-import "package:cyarty/model/response/city_model.dart";
-import "package:cyarty/model/response/governorate_model.dart";
-import "package:cyarty/model/response/image_model.dart";
-import "package:cyarty/model/response/service_type.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
+
+import "city_model.dart";
+import "governorate_model.dart";
+import "image_model.dart";
+import "post_model.dart";
+import "service_type_model.dart";
 
 part "services_model.freezed.dart";
 part "services_model.g.dart";
@@ -12,12 +14,15 @@ part "services_model.g.dart";
 class ServicesModel with _$ServicesModel {
   @jsonSerializable
   const factory ServicesModel({
-    required int id,
+    required ID id,
     required String name,
     required String? address,
     required String phone,
     required String? description,
-    required ServiceType serviceType,
+    required ID serviceTypeId,
+    required ID governorateId,
+    required ID cityId,
+    required ServiceTypeModel serviceType,
     required List<ImageModel> images,
     required GovernorateModel governorate,
     required CityModel city,

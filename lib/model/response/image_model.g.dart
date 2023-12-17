@@ -12,19 +12,18 @@ _$ImageModelImpl _$$ImageModelImplFromJson(Map<String, dynamic> json) =>
       json,
       ($checkedConvert) {
         final val = _$ImageModelImpl(
-          serviceID: $checkedConvert('service_i_d', (v) => v as int),
+          id: $checkedConvert('id', (v) => v as int),
+          serviceId: $checkedConvert('service_id', (v) => v as int),
           imagePath: $checkedConvert('image_path', (v) => v as String),
         );
         return val;
       },
-      fieldKeyMap: const {
-        'serviceID': 'service_i_d',
-        'imagePath': 'image_path'
-      },
+      fieldKeyMap: const {'serviceId': 'service_id', 'imagePath': 'image_path'},
     );
 
 Map<String, dynamic> _$$ImageModelImplToJson(_$ImageModelImpl instance) =>
     <String, dynamic>{
-      'service_i_d': instance.serviceID,
+      'id': instance.id,
+      'service_id': instance.serviceId,
       'image_path': instance.imagePath,
     };

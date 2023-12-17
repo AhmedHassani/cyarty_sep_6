@@ -67,8 +67,10 @@ class ServiceTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.sizeOf(context);
+    final image = service.images.firstOrNull;
 
+    final size = MediaQuery.sizeOf(context);
+    final colorScheme = Theme.of(context).colorScheme;
     return InkWell(
       onTap: () {
         showModalBottomSheet(
@@ -116,12 +118,8 @@ class ServiceTile extends StatelessWidget {
                           ),
                           width: size.width * 0.35,
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(
-                              15,
-                            ),
-                            color: const Color(
-                              0xffEFF3F8,
-                            ),
+                            borderRadius: BorderRadius.circular(16.0),
+                            color: const Color(0xffEFF3F8),
                           ),
                           child: Center(
                             child: Text(
@@ -141,9 +139,7 @@ class ServiceTile extends StatelessWidget {
                           ),
                           width: size.width * 0.35,
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(
-                              15,
-                            ),
+                            borderRadius: BorderRadius.circular(16.0),
                             color: const Color(
                               0xffEFF3F8,
                             ),
@@ -205,55 +201,43 @@ class ServiceTile extends StatelessWidget {
         aspectRatio: 1 / 1,
         child: Stack(
           children: [
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: SizedBox(
-                height: size.height * 0.32,
+            Positioned.fill(
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(15),
-                  child: FittedBox(
-                    fit: BoxFit.fill,
-                    child: service.images.isNotEmpty
-                        ? CachedNetworkImage(
-                            imageUrl: service.images.first.imagePath,
-                            fit: BoxFit.cover,
-                            fadeInDuration: const Duration(seconds: 1),
-                            errorWidget: (context, url, error) {
-                              return Image.asset(
-                                "assets/images/car_parts.png",
-                                fit: BoxFit.cover,
-                              );
-                            },
-                          )
-                        : Image.asset(
-                            "assets/images/car_parts.png",
-                            fit: BoxFit.cover,
-                          ),
-                  ),
+                  borderRadius: BorderRadius.circular(16.0),
+                  child: image == null
+                      ? Assets.images.carParts.image(fit: BoxFit.cover)
+                      : CachedNetworkImage(
+                          imageUrl: image.imageURL,
+                          fit: BoxFit.cover,
+                          fadeInDuration: const Duration(seconds: 1),
+                          errorWidget: (context, url, error) {
+                            return Assets.images.carParts.image(
+                              fit: BoxFit.cover,
+                            );
+                          },
+                        ),
                 ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.only(top: 32.0),
-              child: Align(
-                alignment: Alignment.bottomCenter,
-                child: LayoutBuilder(
-                  builder: (context, constraint) {
-                    return Container(
-                      width: constraint.maxWidth * 0.7,
-                      height: constraint.maxHeight * 0.17,
-                      color: primaryColor,
-                      child: Center(
-                        child: Text(
-                          service.name,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: size.height * 0.013,
-                          ),
-                        ),
-                      ),
-                    );
-                  },
+            Positioned(
+              bottom: 0,
+              left: 0,
+              right: 0,
+              child: FractionallySizedBox(
+                widthFactor: 75 / 100,
+                child: Container(
+                  color: colorScheme.primary,
+                  padding: const EdgeInsets.all(18.0),
+                  alignment: Alignment.center,
+                  child: Text(
+                    service.name,
+                    style: TextStyle(
+                      color: colorScheme.onPrimary,
+                      fontSize: 12,
+                    ),
+                  ),
                 ),
               ),
             ),

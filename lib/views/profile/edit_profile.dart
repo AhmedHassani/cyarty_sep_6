@@ -4,7 +4,7 @@ import "package:cyarty/controller/edit_profile.dart";
 import "package:cyarty/l10n/extension.dart";
 import "package:cyarty/model/response/city.dart";
 import "package:cyarty/model/response/governorate.dart";
-import "package:cyarty/model/response/service_type.dart";
+import "package:cyarty/model/response/service_type_model.dart";
 import "package:cyarty/widgets/drawer.dart";
 import "package:cyarty/widgets/input.dart";
 import "package:cyarty/widgets/top_bar.dart";
@@ -151,7 +151,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         ),
                         Visibility(
                           visible: c.profile.value.type == "vendor",
-                          child: DropdownSearch<ServiceType>(
+                          child: DropdownSearch<ServiceTypeModel>(
                             items: c.serviceTypes,
                             dropdownBuilder: (context, selectedItem) {
                               return Text(

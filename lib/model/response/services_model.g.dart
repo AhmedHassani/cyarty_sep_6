@@ -17,8 +17,11 @@ _$ServicesModelImpl _$$ServicesModelImplFromJson(Map<String, dynamic> json) =>
           address: $checkedConvert('address', (v) => v as String?),
           phone: $checkedConvert('phone', (v) => v as String),
           description: $checkedConvert('description', (v) => v as String?),
-          serviceType: $checkedConvert(
-              'service_type', (v) => ServiceType.fromJson(v as String)),
+          serviceTypeId: $checkedConvert('service_type_id', (v) => v as int),
+          governorateId: $checkedConvert('governorate_id', (v) => v as int),
+          cityId: $checkedConvert('city_id', (v) => v as int),
+          serviceType: $checkedConvert('service_type',
+              (v) => ServiceTypeModel.fromJson(v as Map<String, dynamic>)),
           images: $checkedConvert(
               'images',
               (v) => (v as List<dynamic>)
@@ -31,7 +34,12 @@ _$ServicesModelImpl _$$ServicesModelImplFromJson(Map<String, dynamic> json) =>
         );
         return val;
       },
-      fieldKeyMap: const {'serviceType': 'service_type'},
+      fieldKeyMap: const {
+        'serviceTypeId': 'service_type_id',
+        'governorateId': 'governorate_id',
+        'cityId': 'city_id',
+        'serviceType': 'service_type'
+      },
     );
 
 Map<String, dynamic> _$$ServicesModelImplToJson(_$ServicesModelImpl instance) =>
@@ -41,6 +49,9 @@ Map<String, dynamic> _$$ServicesModelImplToJson(_$ServicesModelImpl instance) =>
       'address': instance.address,
       'phone': instance.phone,
       'description': instance.description,
+      'service_type_id': instance.serviceTypeId,
+      'governorate_id': instance.governorateId,
+      'city_id': instance.cityId,
       'service_type': instance.serviceType.toJson(),
       'images': instance.images.map((e) => e.toJson()).toList(),
       'governorate': instance.governorate.toJson(),

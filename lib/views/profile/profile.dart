@@ -5,7 +5,7 @@ import "package:cyarty/controller/profile_controller.dart";
 import "package:cyarty/database/user.dart";
 import "package:cyarty/model/response/city.dart";
 import "package:cyarty/model/response/governorate.dart";
-import "package:cyarty/model/response/service_type.dart";
+import "package:cyarty/model/response/service_type_model.dart";
 import "package:dropdown_search/dropdown_search.dart";
 import "package:get/get.dart";
 import "package:hive/hive.dart";
@@ -110,7 +110,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                     profileController.phoneController.value,
                               ),
                               const SizedBox.square(dimension: 10),
-                              DropdownSearch<ServiceType>(
+                              DropdownSearch<ServiceTypeModel>(
                                 items: profileController.serviceTypes,
                                 dropdownBuilder: (context, selectedItem) {
                                   return Text(

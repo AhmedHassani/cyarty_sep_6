@@ -20,7 +20,8 @@ ImageModel _$ImageModelFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ImageModel {
-  int get serviceID => throw _privateConstructorUsedError;
+  int get id => throw _privateConstructorUsedError;
+  int get serviceId => throw _privateConstructorUsedError;
   String get imagePath => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -35,7 +36,7 @@ abstract class $ImageModelCopyWith<$Res> {
           ImageModel value, $Res Function(ImageModel) then) =
       _$ImageModelCopyWithImpl<$Res, ImageModel>;
   @useResult
-  $Res call({int serviceID, String imagePath});
+  $Res call({int id, int serviceId, String imagePath});
 }
 
 /// @nodoc
@@ -51,13 +52,18 @@ class _$ImageModelCopyWithImpl<$Res, $Val extends ImageModel>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? serviceID = null,
+    Object? id = null,
+    Object? serviceId = null,
     Object? imagePath = null,
   }) {
     return _then(_value.copyWith(
-      serviceID: null == serviceID
-          ? _value.serviceID
-          : serviceID // ignore: cast_nullable_to_non_nullable
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      serviceId: null == serviceId
+          ? _value.serviceId
+          : serviceId // ignore: cast_nullable_to_non_nullable
               as int,
       imagePath: null == imagePath
           ? _value.imagePath
@@ -75,7 +81,7 @@ abstract class _$$ImageModelImplCopyWith<$Res>
       __$$ImageModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int serviceID, String imagePath});
+  $Res call({int id, int serviceId, String imagePath});
 }
 
 /// @nodoc
@@ -89,13 +95,18 @@ class __$$ImageModelImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? serviceID = null,
+    Object? id = null,
+    Object? serviceId = null,
     Object? imagePath = null,
   }) {
     return _then(_$ImageModelImpl(
-      serviceID: null == serviceID
-          ? _value.serviceID
-          : serviceID // ignore: cast_nullable_to_non_nullable
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      serviceId: null == serviceId
+          ? _value.serviceId
+          : serviceId // ignore: cast_nullable_to_non_nullable
               as int,
       imagePath: null == imagePath
           ? _value.imagePath
@@ -108,20 +119,24 @@ class __$$ImageModelImplCopyWithImpl<$Res>
 /// @nodoc
 
 @jsonSerializable
-class _$ImageModelImpl implements _ImageModel {
-  const _$ImageModelImpl({required this.serviceID, required this.imagePath});
+class _$ImageModelImpl extends _ImageModel {
+  const _$ImageModelImpl(
+      {required this.id, required this.serviceId, required this.imagePath})
+      : super._();
 
   factory _$ImageModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$ImageModelImplFromJson(json);
 
   @override
-  final int serviceID;
+  final int id;
+  @override
+  final int serviceId;
   @override
   final String imagePath;
 
   @override
   String toString() {
-    return 'ImageModel(serviceID: $serviceID, imagePath: $imagePath)';
+    return 'ImageModel(id: $id, serviceId: $serviceId, imagePath: $imagePath)';
   }
 
   @override
@@ -129,15 +144,16 @@ class _$ImageModelImpl implements _ImageModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$ImageModelImpl &&
-            (identical(other.serviceID, serviceID) ||
-                other.serviceID == serviceID) &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.serviceId, serviceId) ||
+                other.serviceId == serviceId) &&
             (identical(other.imagePath, imagePath) ||
                 other.imagePath == imagePath));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, serviceID, imagePath);
+  int get hashCode => Object.hash(runtimeType, id, serviceId, imagePath);
 
   @JsonKey(ignore: true)
   @override
@@ -153,16 +169,20 @@ class _$ImageModelImpl implements _ImageModel {
   }
 }
 
-abstract class _ImageModel implements ImageModel {
+abstract class _ImageModel extends ImageModel {
   const factory _ImageModel(
-      {required final int serviceID,
+      {required final int id,
+      required final int serviceId,
       required final String imagePath}) = _$ImageModelImpl;
+  const _ImageModel._() : super._();
 
   factory _ImageModel.fromJson(Map<String, dynamic> json) =
       _$ImageModelImpl.fromJson;
 
   @override
-  int get serviceID;
+  int get id;
+  @override
+  int get serviceId;
   @override
   String get imagePath;
   @override

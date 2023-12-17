@@ -25,7 +25,10 @@ mixin _$ServicesModel {
   String? get address => throw _privateConstructorUsedError;
   String get phone => throw _privateConstructorUsedError;
   String? get description => throw _privateConstructorUsedError;
-  ServiceType get serviceType => throw _privateConstructorUsedError;
+  int get serviceTypeId => throw _privateConstructorUsedError;
+  int get governorateId => throw _privateConstructorUsedError;
+  int get cityId => throw _privateConstructorUsedError;
+  ServiceTypeModel get serviceType => throw _privateConstructorUsedError;
   List<ImageModel> get images => throw _privateConstructorUsedError;
   GovernorateModel get governorate => throw _privateConstructorUsedError;
   CityModel get city => throw _privateConstructorUsedError;
@@ -48,11 +51,15 @@ abstract class $ServicesModelCopyWith<$Res> {
       String? address,
       String phone,
       String? description,
-      ServiceType serviceType,
+      int serviceTypeId,
+      int governorateId,
+      int cityId,
+      ServiceTypeModel serviceType,
       List<ImageModel> images,
       GovernorateModel governorate,
       CityModel city});
 
+  $ServiceTypeModelCopyWith<$Res> get serviceType;
   $GovernorateModelCopyWith<$Res> get governorate;
   $CityModelCopyWith<$Res> get city;
 }
@@ -75,6 +82,9 @@ class _$ServicesModelCopyWithImpl<$Res, $Val extends ServicesModel>
     Object? address = freezed,
     Object? phone = null,
     Object? description = freezed,
+    Object? serviceTypeId = null,
+    Object? governorateId = null,
+    Object? cityId = null,
     Object? serviceType = null,
     Object? images = null,
     Object? governorate = null,
@@ -101,10 +111,22 @@ class _$ServicesModelCopyWithImpl<$Res, $Val extends ServicesModel>
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
               as String?,
+      serviceTypeId: null == serviceTypeId
+          ? _value.serviceTypeId
+          : serviceTypeId // ignore: cast_nullable_to_non_nullable
+              as int,
+      governorateId: null == governorateId
+          ? _value.governorateId
+          : governorateId // ignore: cast_nullable_to_non_nullable
+              as int,
+      cityId: null == cityId
+          ? _value.cityId
+          : cityId // ignore: cast_nullable_to_non_nullable
+              as int,
       serviceType: null == serviceType
           ? _value.serviceType
           : serviceType // ignore: cast_nullable_to_non_nullable
-              as ServiceType,
+              as ServiceTypeModel,
       images: null == images
           ? _value.images
           : images // ignore: cast_nullable_to_non_nullable
@@ -118,6 +140,14 @@ class _$ServicesModelCopyWithImpl<$Res, $Val extends ServicesModel>
           : city // ignore: cast_nullable_to_non_nullable
               as CityModel,
     ) as $Val);
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $ServiceTypeModelCopyWith<$Res> get serviceType {
+    return $ServiceTypeModelCopyWith<$Res>(_value.serviceType, (value) {
+      return _then(_value.copyWith(serviceType: value) as $Val);
+    });
   }
 
   @override
@@ -151,11 +181,16 @@ abstract class _$$ServicesModelImplCopyWith<$Res>
       String? address,
       String phone,
       String? description,
-      ServiceType serviceType,
+      int serviceTypeId,
+      int governorateId,
+      int cityId,
+      ServiceTypeModel serviceType,
       List<ImageModel> images,
       GovernorateModel governorate,
       CityModel city});
 
+  @override
+  $ServiceTypeModelCopyWith<$Res> get serviceType;
   @override
   $GovernorateModelCopyWith<$Res> get governorate;
   @override
@@ -178,6 +213,9 @@ class __$$ServicesModelImplCopyWithImpl<$Res>
     Object? address = freezed,
     Object? phone = null,
     Object? description = freezed,
+    Object? serviceTypeId = null,
+    Object? governorateId = null,
+    Object? cityId = null,
     Object? serviceType = null,
     Object? images = null,
     Object? governorate = null,
@@ -204,10 +242,22 @@ class __$$ServicesModelImplCopyWithImpl<$Res>
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
               as String?,
+      serviceTypeId: null == serviceTypeId
+          ? _value.serviceTypeId
+          : serviceTypeId // ignore: cast_nullable_to_non_nullable
+              as int,
+      governorateId: null == governorateId
+          ? _value.governorateId
+          : governorateId // ignore: cast_nullable_to_non_nullable
+              as int,
+      cityId: null == cityId
+          ? _value.cityId
+          : cityId // ignore: cast_nullable_to_non_nullable
+              as int,
       serviceType: null == serviceType
           ? _value.serviceType
           : serviceType // ignore: cast_nullable_to_non_nullable
-              as ServiceType,
+              as ServiceTypeModel,
       images: null == images
           ? _value._images
           : images // ignore: cast_nullable_to_non_nullable
@@ -234,6 +284,9 @@ class _$ServicesModelImpl implements _ServicesModel {
       required this.address,
       required this.phone,
       required this.description,
+      required this.serviceTypeId,
+      required this.governorateId,
+      required this.cityId,
       required this.serviceType,
       required final List<ImageModel> images,
       required this.governorate,
@@ -254,7 +307,13 @@ class _$ServicesModelImpl implements _ServicesModel {
   @override
   final String? description;
   @override
-  final ServiceType serviceType;
+  final int serviceTypeId;
+  @override
+  final int governorateId;
+  @override
+  final int cityId;
+  @override
+  final ServiceTypeModel serviceType;
   final List<ImageModel> _images;
   @override
   List<ImageModel> get images {
@@ -270,7 +329,7 @@ class _$ServicesModelImpl implements _ServicesModel {
 
   @override
   String toString() {
-    return 'ServicesModel(id: $id, name: $name, address: $address, phone: $phone, description: $description, serviceType: $serviceType, images: $images, governorate: $governorate, city: $city)';
+    return 'ServicesModel(id: $id, name: $name, address: $address, phone: $phone, description: $description, serviceTypeId: $serviceTypeId, governorateId: $governorateId, cityId: $cityId, serviceType: $serviceType, images: $images, governorate: $governorate, city: $city)';
   }
 
   @override
@@ -284,6 +343,11 @@ class _$ServicesModelImpl implements _ServicesModel {
             (identical(other.phone, phone) || other.phone == phone) &&
             (identical(other.description, description) ||
                 other.description == description) &&
+            (identical(other.serviceTypeId, serviceTypeId) ||
+                other.serviceTypeId == serviceTypeId) &&
+            (identical(other.governorateId, governorateId) ||
+                other.governorateId == governorateId) &&
+            (identical(other.cityId, cityId) || other.cityId == cityId) &&
             (identical(other.serviceType, serviceType) ||
                 other.serviceType == serviceType) &&
             const DeepCollectionEquality().equals(other._images, _images) &&
@@ -301,6 +365,9 @@ class _$ServicesModelImpl implements _ServicesModel {
       address,
       phone,
       description,
+      serviceTypeId,
+      governorateId,
+      cityId,
       serviceType,
       const DeepCollectionEquality().hash(_images),
       governorate,
@@ -327,7 +394,10 @@ abstract class _ServicesModel implements ServicesModel {
       required final String? address,
       required final String phone,
       required final String? description,
-      required final ServiceType serviceType,
+      required final int serviceTypeId,
+      required final int governorateId,
+      required final int cityId,
+      required final ServiceTypeModel serviceType,
       required final List<ImageModel> images,
       required final GovernorateModel governorate,
       required final CityModel city}) = _$ServicesModelImpl;
@@ -346,7 +416,13 @@ abstract class _ServicesModel implements ServicesModel {
   @override
   String? get description;
   @override
-  ServiceType get serviceType;
+  int get serviceTypeId;
+  @override
+  int get governorateId;
+  @override
+  int get cityId;
+  @override
+  ServiceTypeModel get serviceType;
   @override
   List<ImageModel> get images;
   @override
