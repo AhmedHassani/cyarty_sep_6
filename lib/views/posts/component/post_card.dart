@@ -3,15 +3,15 @@ import "package:carousel_slider/carousel_slider.dart";
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/controller/posts_controller.dart";
 import "package:cyarty/model/response/post_model.dart";
-import "package:cyarty/views/comment/comments_page.dart";
 import "package:cyarty/src/authentication_guard.dart";
+import "package:cyarty/views/comment/comments_page.dart";
 import "package:flutter/material.dart";
 import "package:flutter_swiper_plus/flutter_swiper_plus.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:get/get.dart";
-import "package:hive/hive.dart";
+import "package:hooks_riverpod/hooks_riverpod.dart";
 
-class PostCard extends StatefulWidget {
+class PostCard extends StatefulHookConsumerWidget {
   const PostCard({
     super.key,
     required this.postsController,
@@ -22,14 +22,11 @@ class PostCard extends StatefulWidget {
   final Size size;
 
   @override
-  State<PostCard> createState() => _PostCardState();
+  ConsumerState<PostCard> createState() => _PostCardState();
 }
 
-class _PostCardState extends State<PostCard> {
-  CarouselController carouselController = CarouselController();
-
-  //final UserResult userResult;
-  final Box tokenBox = Get.find<Box>(tag: tokenTag);
+class _PostCardState extends ConsumerState<PostCard> {
+  final carouselController = CarouselController();
 
   @override
   Widget build(BuildContext context) {
@@ -222,9 +219,13 @@ class _PostCardState extends State<PostCard> {
                                     GestureDetector(
                                       onTap: () {
                                         runIfAuthenticated(
-                                          context: context,
-                                          () =>
-                                              launchPhoneCall(post.user!.phone),
+                                          ref: ref,
+                                          (authentication) {
+                                            return launchPhoneCall(
+                                              post.user!.phone,
+                                            );
+                                          },
+                                          orElse: () {},
                                         );
                                       },
                                       child: Icon(

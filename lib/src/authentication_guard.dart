@@ -1,20 +1,18 @@
-import "package:cyarty/config/constant.dart";
-import "package:cyarty/l10n/extension.dart";
+import "package:cyarty/common_lib.dart";
+import "package:cyarty/model/request/login_request.dart";
+import "package:cyarty/views/login/authentication_provider.dart";
 import "package:cyarty/views/login/login_page.dart";
-import "package:flutter/material.dart";
 import "package:get/get.dart";
-import "package:hive/hive.dart";
+import "package:hooks_riverpod/hooks_riverpod.dart";
 
-R? runIfAuthenticated<R>(
-  R Function() callback, {
-  bool ignoreAuthentication = false,
-  required BuildContext context,
-  R Function()? orElse,
+R runIfAuthenticated<R>(
+  R Function(LoginResponse authentication) callback, {
+  required WidgetRef ref,
+  required R Function() orElse,
 }) {
-  final tokenBox = Get.find<Box>(tag: tokenTag);
-
-  if (tokenBox.get(tokenTag, defaultValue: null) == null &&
-      !ignoreAuthentication) {
+  final authentication = ref.watch(authenticationProvider);
+  if (authentication == null) {
+    final context = ref.context;
     final l10n = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
 
@@ -86,8 +84,8 @@ R? runIfAuthenticated<R>(
         fontSize: 16,
       ),
     );
-    return orElse?.call();
+    return orElse();
   } else {
-    return callback();
+    return callback(authentication);
   }
 }

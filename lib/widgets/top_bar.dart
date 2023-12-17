@@ -3,20 +3,15 @@ import "package:cyarty/src/authentication_guard.dart";
 import "package:cyarty/views/rooms/rooms.dart";
 import "package:flutter/material.dart";
 import "package:get/get.dart";
+import "package:hooks_riverpod/hooks_riverpod.dart";
 
-class DefaultAppBar extends StatefulWidget implements PreferredSizeWidget {
+class DefaultAppBar extends HookConsumerWidget implements PreferredSizeWidget {
   const DefaultAppBar({super.key});
 
   @override
-  State<DefaultAppBar> createState() => _DefaultAppBarState();
-
-  @override
   Size get preferredSize => AppBar().preferredSize;
-}
-
-class _DefaultAppBarState extends State<DefaultAppBar> {
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Theme(
       data: Theme.of(context).copyWith(
         appBarTheme: AppBarTheme(
@@ -31,8 +26,11 @@ class _DefaultAppBarState extends State<DefaultAppBar> {
           IconButton(
             onPressed: () {
               runIfAuthenticated(
-                context: context,
-                () => Get.to(() => const RoomPage()),
+                ref: ref,
+                (authentication) {
+                  Get.to(RoomPage.new);
+                },
+                orElse: () {},
               );
             },
             icon: const Icon(Icons.chat),

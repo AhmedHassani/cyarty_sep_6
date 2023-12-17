@@ -12,10 +12,11 @@ import "package:flutter_hooks/flutter_hooks.dart";
 import "package:flutter_swiper_plus/flutter_swiper_plus.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:get/get.dart";
+import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
 import "package:useful_hook/useful_hook.dart";
 
-class PostDetailsPage extends HookWidget {
+class PostDetailsPage extends HookConsumerWidget {
   const PostDetailsPage({
     super.key,
     required this.post,
@@ -24,7 +25,7 @@ class PostDetailsPage extends HookWidget {
   final PostModel post;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final comment = useTextEditingController();
     final images = post.images;
     final price = post.price;
@@ -210,8 +211,9 @@ class PostDetailsPage extends HookWidget {
             InkResponse(
               onTap: () {
                 runIfAuthenticated(
-                  context: context,
-                  () => launchPhoneCall(post.user!.phone),
+                  ref: ref,
+                  (authentication) => launchPhoneCall(post.user!.phone),
+                  orElse: () {},
                 );
               },
               child: Container(
@@ -230,13 +232,14 @@ class PostDetailsPage extends HookWidget {
             InkResponse(
               onTap: () {
                 runIfAuthenticated(
-                  context: context,
-                  () => Get.to(
+                  ref: ref,
+                  (authentication) => Get.to(
                     () => ChatPage(
                       recipientId: post.userId,
                       name: post.user!.name,
                     ),
                   ),
+                  orElse: () {},
                 );
               },
               child: Container(

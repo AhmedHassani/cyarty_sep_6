@@ -12,13 +12,13 @@ import "package:cyarty/pagination/pagination_model.dart";
 import "package:cyarty/repository/comments_repository.dart";
 import "package:cyarty/src/authentication_guard.dart";
 import "package:cyarty/widgets/top_bar.dart";
-import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_hooks/flutter_hooks.dart";
+import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:infinite_scroll_pagination/infinite_scroll_pagination.dart";
 import "package:useful_hook/useful_hook.dart";
 
-class CommentsPage extends HookWidget {
+class CommentsPage extends HookConsumerWidget {
   const CommentsPage({
     super.key,
     required this.id,
@@ -27,7 +27,7 @@ class CommentsPage extends HookWidget {
   final ID id;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final state = useAsyncState<ApiDataResponse<CommentAddResponse>>();
     final controller = useTextEditingController();
     final focusNode = useFocusNode();
@@ -109,9 +109,8 @@ class CommentsPage extends HookWidget {
                       );
                     }
                     runIfAuthenticated(
-                      context: context,
-                      ignoreAuthentication: kDebugMode,
-                      () async {
+                      ref: ref,
+                      (authentication) async {
                         await state(
                           CommentsRepository.instance.add(
                             postID: id,
@@ -147,6 +146,7 @@ class CommentsPage extends HookWidget {
                           },
                         );
                       },
+                      orElse: () {},
                     );
                   },
                 ),

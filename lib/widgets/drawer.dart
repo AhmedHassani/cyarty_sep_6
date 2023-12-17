@@ -1,20 +1,17 @@
-import "package:cyarty/config/constant.dart";
+import "package:cyarty/common_lib.dart";
 import "package:cyarty/controller/auth_controller.dart";
 import "package:cyarty/controller/initialize_controller.dart";
-import "package:cyarty/src/authentication_guard.dart";
 import "package:cyarty/views/my_posts/my_posts.dart";
 import "package:cyarty/views/profile/edit_profile.dart";
 import "package:cyarty/views/settings/settings_page.dart";
 import "package:cyarty/views/tabs/tabs.dart";
-import "package:flutter/material.dart";
 import "package:get/get.dart";
-import "package:hive/hive.dart";
+import "package:hooks_riverpod/hooks_riverpod.dart";
 
 import "../controller/settings_controller.dart";
-import "../database/user.dart";
 import "../views/service/services.dart";
 
-class AppDrawer extends StatefulWidget {
+class AppDrawer extends ConsumerWidget {
   final String active;
 
   const AppDrawer({
@@ -23,23 +20,15 @@ class AppDrawer extends StatefulWidget {
   });
 
   @override
-  State<AppDrawer> createState() => _AppDrawerState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final initializeController = Get.find<InitializeController>();
+    final authController = Get.find<AuthController>();
 
-class _AppDrawerState extends State<AppDrawer> {
-  final initializeController = Get.find<InitializeController>();
-  final authController = Get.find<AuthController>();
-  final users = Get.find<Box>(tag: userTag);
-  final langController = Get.put(SettingsController());
-  final tokenBox = Get.find<Box>(tag: tokenTag);
-
-  Future<void> fetchUser() async {}
-
-  @override
-  Widget build(BuildContext context) {
+    final langController = Get.put(SettingsController());
     final size = MediaQuery.sizeOf(context);
 
-    UserResult? userResult = users.get("user");
+    final l10n = context.l10n;
+
     return Container(
       color: primaryColor,
       width: size.width * 0.5,
@@ -79,52 +68,65 @@ class _AppDrawerState extends State<AppDrawer> {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          tokenBox.get(tokenTag, defaultValue: null) == null
-                              ? const Text("")
-                              : Text(
-                                  userResult!.name.toUpperCase(),
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: size.height * 0.018,
-                                  ),
-                                ),
+                          runIfAuthenticated(
+                            ref: ref,
+                            (authentication) => Text(
+                              authentication.name.toUpperCase(),
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: size.height * 0.018,
+                              ),
+                            ),
+                            orElse: () => const Text(""),
+                          ),
                           const SizedBox.square(dimension: 3),
-                          tokenBox.get(tokenTag, defaultValue: null) == null
-                              ? Text(
-                                  "Guest".tr,
-                                  // userResult.name.toUpperCase(),
+                          runIfAuthenticated(
+                            ref: ref,
+                            (authentication) {
+                              if (langController.activeLang.value == "ar") {
+                                return Text(
+                                  "${authentication.phone}+".substring(1),
                                   style: TextStyle(
+                                    fontSize: size.height * 0.012,
                                     color: Colors.white,
-                                    fontSize: size.height * 0.018,
                                   ),
-                                )
-                              :
-                              // ignore: unrelated_type_equality_checks
-                              langController.activeLang == "ar"
-                                  ? Text(
-                                      "${userResult!.phone}+".substring(1),
-                                      style: TextStyle(
-                                        fontSize: size.height * 0.012,
-                                        color: Colors.white,
-                                      ),
-                                    )
-                                  : Text(
-                                      userResult!.phone,
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: size.height * 0.012,
-                                      ),
-                                    ),
-                          const SizedBox.square(dimension: 3),
-                          tokenBox.get(tokenTag, defaultValue: null) == null
-                              ? const Text("")
-                              : Text(
-                                  "@${userResult!.type}",
+                                );
+                              } else {
+                                return Text(
+                                  authentication.phone,
                                   style: TextStyle(
                                     color: Colors.white,
                                     fontSize: size.height * 0.012,
                                   ),
+                                );
+                              }
+                            },
+                            orElse: () {
+                              return Text(
+                                l10n.guest,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: size.height * 0.018,
                                 ),
+                              );
+                            },
+                          ),
+                          const SizedBox.square(dimension: 3),
+                          runIfAuthenticated(
+                            ref: ref,
+                            (authentication) {
+                              return Text(
+                                "@${authentication.type}",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: size.height * 0.012,
+                                ),
+                              );
+                            },
+                            orElse: () {
+                              return const Text("");
+                            },
+                          ),
                         ],
                       ),
                     ],
@@ -133,7 +135,7 @@ class _AppDrawerState extends State<AppDrawer> {
               },
             ),
             SizedBox.square(dimension: size.height * 0.02),
-            widget.active != "Home"
+            active != "Home"
                 ? ListTile(
                     onTap: () {
                       Get.offAll(() => const MainPage());
@@ -171,7 +173,7 @@ class _AppDrawerState extends State<AppDrawer> {
                     ),
                   ),
             const SizedBox.square(dimension: 10),
-            widget.active != "Services"
+            active != "Services"
                 ? ListTile(
                     onTap: () {
                       Get.offAll(() => const ServicesPage());
@@ -209,12 +211,15 @@ class _AppDrawerState extends State<AppDrawer> {
                     ),
                   ),
             const SizedBox.square(dimension: 10),
-            widget.active != "Profile"
+            active != "Profile"
                 ? ListTile(
                     onTap: () {
                       runIfAuthenticated(
-                        context: context,
-                        () => Get.offAll(() => const EditProfilePage()),
+                        ref: ref,
+                        (authentication) {
+                          Get.offAll(() => const EditProfilePage());
+                        },
+                        orElse: () {},
                       );
                     },
                     title: Text(
@@ -251,7 +256,7 @@ class _AppDrawerState extends State<AppDrawer> {
                     ),
                   ),
             const SizedBox.square(dimension: 10),
-            widget.active != "My Posts"
+            active != "My Posts"
                 ? ListTile(
                     onTap: () {
                       Get.offAll(() => const MyPosts());
@@ -289,7 +294,7 @@ class _AppDrawerState extends State<AppDrawer> {
                     ),
                   ),
             const SizedBox.square(dimension: 10),
-            widget.active != "Settings"
+            active != "Settings"
                 ? ListTile(
                     onTap: () {
                       Get.offAll(() => const SettingsPage());
@@ -317,7 +322,7 @@ class _AppDrawerState extends State<AppDrawer> {
                           vertical: 4,
                         ),
                         child: Text(
-                          "Settings".tr,
+                          l10n.settings,
                           style: TextStyle(
                             color: secondaryColor,
                             fontSize: size.height * 0.016,
@@ -339,21 +344,27 @@ class _AppDrawerState extends State<AppDrawer> {
                   borderRadius: BorderRadius.circular(25),
                 ),
                 child: Center(
-                  child: tokenBox.get(tokenTag, defaultValue: null) == null
-                      ? Text(
-                          "SIGN IN".tr,
-                          style: TextStyle(
-                            color: secondaryColor,
-                            fontSize: size.height * 0.016,
-                          ),
-                        )
-                      : Text(
-                          "LOGOUT".tr,
-                          style: TextStyle(
-                            color: secondaryColor,
-                            fontSize: size.height * 0.016,
-                          ),
+                  child: runIfAuthenticated(
+                    ref: ref,
+                    (authentication) {
+                      return Text(
+                        l10n.logout,
+                        style: TextStyle(
+                          color: secondaryColor,
+                          fontSize: size.height * 0.016,
                         ),
+                      );
+                    },
+                    orElse: () {
+                      return Text(
+                        l10n.signIn,
+                        style: TextStyle(
+                          color: secondaryColor,
+                          fontSize: size.height * 0.016,
+                        ),
+                      );
+                    },
+                  ),
                 ),
               ),
             ),

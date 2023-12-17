@@ -1,24 +1,17 @@
-import "package:cyarty/config/constant.dart";
-import "package:cyarty/core/network_manager.dart";
-import "package:cyarty/gen/assets.gen.dart";
-import "package:cyarty/l10n/extension.dart";
+import "package:cyarty/common_lib.dart";
+import "package:cyarty/config/user_type.dart";
 import "package:cyarty/model/request/login_request.dart";
 import "package:cyarty/repository/login_repository.dart";
 import "package:cyarty/views/forget/forgot_password_page.dart";
+import "package:cyarty/views/login/authentication_provider.dart";
 import "package:cyarty/views/login/faker.dart";
 import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/register/register_page.dart";
 import "package:cyarty/views/verify/verify_page.dart";
-import "package:flutter/foundation.dart";
-import "package:flutter/material.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
-import "package:flutter_hooks/flutter_hooks.dart";
 import "package:get/get.dart";
-import "package:hive/hive.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
-import "package:iconsax/iconsax.dart";
-import "package:useful_hook/useful_hook.dart";
 
 class LoginPage extends HookConsumerWidget {
   const LoginPage({super.key});
@@ -146,8 +139,10 @@ class LoginPage extends HookConsumerWidget {
                         EasyLoading.dismiss();
 
                         state.value.whenOrNull(
-                          data: (data) {
-                            print(data);
+                          data: (data) async {
+                            await ref
+                                .read(authenticationProvider.notifier)
+                                .updateValue(data);
                           },
                           error: (error, stackTrace) => castDioException(
                             error: error,
@@ -166,98 +161,39 @@ class LoginPage extends HookConsumerWidget {
                           ),
                         );
                       },
-                child: Text(
-                  l10n.login,
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: colorScheme.onPrimary,
-                  ),
-                ),
+                child: Text(l10n.login),
               ),
             ),
             Padding(
               padding: padding,
-              child: FilledButton(
+              child: TextButton(
                 onPressed: state.value.isLoading
                     ? null
                     : () async {
-                        if (!formKey.currentState!.validate()) return;
-
-                        final tokenBox = Get.find<Box>(tag: tokenTag);
-                        tokenBox.put(
-                          tokenTag,
-                          "2|uWrzdbQzEL91lgf0IDr4BumHNujI4c10DHAZI5ru6ce39c53",
+                        const body = LoginResponse(
+                          id: 9,
+                          token:
+                              "2|uWrzdbQzEL91lgf0IDr4BumHNujI4c10DHAZI5ru6ce39c53",
+                          name: "محمد اثير",
+                          type: UserType.customer,
+                          phone: "+9647707868927",
+                          email: null,
+                          storagePrefix: "/storage/",
+                          images: [],
+                          serviceType: null,
+                          service: null,
                         );
-                        tokenBox.put(idTag, 9);
-                        tokenBox.put(typeTag, "customer");
+
+                        await ref
+                            .read(authenticationProvider.notifier)
+                            .updateValue(body);
                       },
-                child: Text(
-                  "Fake Login",
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: colorScheme.onPrimary,
-                  ),
-                ),
+                child: const Text("Fake Login"),
               ),
             ),
           ],
         ),
       ),
-    );
-  }
-}
-
-class PasswordFormField extends HookWidget {
-  const PasswordFormField({
-    super.key,
-    required this.controller,
-    this.mainPasswordController,
-    this.labelText,
-    this.errorText,
-  });
-
-  final TextEditingController controller;
-  final TextEditingController? mainPasswordController;
-  final String? labelText;
-  final String? errorText;
-  @override
-  Widget build(BuildContext context) {
-    final obscure = useState(false);
-    return ValueListenableBuilder(
-      valueListenable: mainPasswordController ?? controller,
-      builder: (context, value, child) {
-        return TextFormField(
-          obscureText: obscure.value,
-          controller: controller,
-          validator: (value) {
-            if (value == null || value.length < 6) {
-              return context.l10n.passwordShouldBeAtLeast_6Digits;
-            }
-            if (mainPasswordController != null &&
-                value != mainPasswordController!.text) {
-              return context.l10n.passwordMustBeSameAsAbove;
-            }
-            return null;
-          },
-          style: TextStyle(
-            fontSize: 16,
-            color: Theme.of(context).colorScheme.onSurface,
-          ),
-          decoration: InputDecoration(
-            errorText: errorText,
-            hintText: labelText ?? context.l10n.password,
-            prefixIcon: const Icon(Iconsax.password_check),
-            suffixIcon: IconButton(
-              onPressed: () {
-                obscure.value = !obscure.value;
-              },
-              icon: Icon(
-                obscure.value ? Iconsax.eye : Iconsax.eye_slash,
-              ),
-            ),
-          ),
-        );
-      },
     );
   }
 }

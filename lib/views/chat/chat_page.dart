@@ -11,11 +11,11 @@ import "package:cyarty/pagination/pagination.dart";
 import "package:cyarty/pagination/pagination_model.dart";
 import "package:cyarty/repository/chat_repository.dart";
 import "package:cyarty/src/authentication_guard.dart";
-import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_hooks/flutter_hooks.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:get/get.dart";
+import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:image_picker/image_picker.dart";
 import "package:infinite_scroll_pagination/infinite_scroll_pagination.dart";
 import "package:intl/intl.dart";
@@ -23,7 +23,7 @@ import "package:useful_hook/useful_hook.dart";
 
 final DateFormat dateFormatDateTime = DateFormat("yyyy-MM-dd hh:mm a");
 
-class ChatPage extends HookWidget {
+class ChatPage extends HookConsumerWidget {
   const ChatPage({
     super.key,
     required this.recipientId,
@@ -34,7 +34,7 @@ class ChatPage extends HookWidget {
   final String name;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final chatController = Get.put(ChatController(recipientId: recipientId));
 
     final controller = useTextEditingController();
@@ -144,9 +144,8 @@ class ChatPage extends HookWidget {
                 IconButton(
                   onPressed: () {
                     runIfAuthenticated(
-                      context: context,
-                      ignoreAuthentication: kDebugMode,
-                      () {
+                      ref: ref,
+                      (authentication) {
                         showAdaptiveActionSheet(
                           context: context,
                           title: Text(l10n.shareImage),
@@ -221,6 +220,7 @@ class ChatPage extends HookWidget {
                           ),
                         );
                       },
+                      orElse: () {},
                     );
                   },
                   icon: const Icon(FontAwesomeIcons.newspaper),
@@ -236,8 +236,8 @@ class ChatPage extends HookWidget {
                 IconButton(
                   onPressed: () {
                     runIfAuthenticated(
-                      context: context,
-                      () async {
+                      ref: ref,
+                      (authentication) async {
                         final text = controller.text;
                         if (text.isNotEmpty) {
                           final result = await chatController.sendMessage(
@@ -249,6 +249,7 @@ class ChatPage extends HookWidget {
                           if (result) chatController.image.value = File("");
                         }
                       },
+                      orElse: () {},
                     );
                   },
                   icon: Icon(

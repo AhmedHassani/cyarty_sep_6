@@ -39,8 +39,11 @@ class MainPage extends HookConsumerWidget {
         backgroundColor: secondaryColor,
         onPressed: () {
           runIfAuthenticated(
-            context: context,
-            () => Get.offAll(AddPost.new),
+            ref: ref,
+            (authentication) {
+              Get.offAll(AddPost.new);
+            },
+            orElse: () {},
           );
         },
         child: const Icon(

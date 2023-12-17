@@ -23,6 +23,7 @@ import "package:flutter_hooks/flutter_hooks.dart";
 import "package:flutter_swiper_plus/flutter_swiper_plus.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:get/get.dart";
+import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:infinite_scroll_pagination/infinite_scroll_pagination.dart";
 import "package:useful_hook/useful_hook.dart";
 
@@ -101,7 +102,7 @@ class PostsPage extends HookWidget {
   }
 }
 
-class PostListTile1 extends StatelessWidget {
+class PostListTile1 extends HookConsumerWidget {
   const PostListTile1({
     super.key,
     required this.post,
@@ -112,7 +113,7 @@ class PostListTile1 extends StatelessWidget {
   final bool currentUserPost;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final images = post.images;
     final price = post.price;
 
@@ -355,8 +356,10 @@ class PostListTile1 extends StatelessWidget {
                         InkResponse(
                           onTap: () {
                             runIfAuthenticated(
-                              context: context,
-                              () => launchPhoneCall(post.user!.phone),
+                              ref: ref,
+                              (authentication) =>
+                                  launchPhoneCall(post.user!.phone),
+                              orElse: () {},
                             );
                           },
                           child: const Icon(
@@ -371,13 +374,16 @@ class PostListTile1 extends StatelessWidget {
                         InkResponse(
                           onTap: () {
                             runIfAuthenticated(
-                              context: context,
-                              () => Get.to(
-                                () => ChatPage(
-                                  recipientId: post.userId,
-                                  name: post.user!.name,
-                                ),
-                              ),
+                              ref: ref,
+                              (authentication) {
+                                return Get.to(
+                                  () => ChatPage(
+                                    recipientId: post.userId,
+                                    name: post.user!.name,
+                                  ),
+                                );
+                              },
+                              orElse: () {},
                             );
                           },
                           child: const Icon(
