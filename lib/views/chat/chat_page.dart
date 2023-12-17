@@ -68,13 +68,14 @@ class ChatPage extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = useTextEditingController();
-    final imageUploadState = useAsyncState<File>();
     final chatController = Get.put(ChatController(recipientId: recipientId));
-    final colorScheme = Theme.of(context).colorScheme;
-    final l10n = context.l10n;
-
     final messages = getMessages;
+
+    final controller = useTextEditingController();
+    final imageState = useAsyncState<File>();
+
+    final l10n = context.l10n;
+    final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
@@ -124,7 +125,7 @@ class ChatPage extends HookWidget {
             ),
             child: ColumnPadded(
               children: [
-                imageUploadState.value.when(
+                imageState.value.when(
                   idle: SizedBox.shrink,
                   data: (data) => RowPadded(
                     children: [
@@ -142,6 +143,15 @@ class ChatPage extends HookWidget {
                           data.path,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () {
+                          imageState.value = const AsyncSnapshot.nothing();
+                        },
+                        icon: Icon(
+                          Icons.close,
+                          color: colorScheme.error,
                         ),
                       ),
                     ],
@@ -171,7 +181,7 @@ class ChatPage extends HookWidget {
                                     style: const TextStyle(fontSize: 14),
                                   ),
                                   onPressed: (context) async {
-                                    await imageUploadState(() async {
+                                    await imageState(() async {
                                       final imageSource =
                                           await ImagePicker().pickImage(
                                         source: ImageSource.gallery,
@@ -184,7 +194,7 @@ class ChatPage extends HookWidget {
                                       return File(imageSource.path);
                                     }());
 
-                                    imageUploadState.value.whenOrNull(
+                                    imageState.value.whenOrNull(
                                       data: (data) {
                                         Get.back();
                                       },
@@ -204,7 +214,7 @@ class ChatPage extends HookWidget {
                                     style: const TextStyle(fontSize: 14),
                                   ),
                                   onPressed: (context) async {
-                                    await imageUploadState(() async {
+                                    await imageState(() async {
                                       final imageSource =
                                           await ImagePicker().pickImage(
                                         source: ImageSource.camera,
@@ -216,7 +226,7 @@ class ChatPage extends HookWidget {
                                       return File(imageSource.path);
                                     }());
 
-                                    imageUploadState.value.whenOrNull(
+                                    imageState.value.whenOrNull(
                                       data: (data) {
                                         Get.back();
                                       },
@@ -378,10 +388,13 @@ class MessageListTile extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8.0),
                   ),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(4.0),
                     child: AspectRatio(
                       aspectRatio: 1,
-                      child: Image.network(data.mediaPath!),
+                      child: Image.network(
+                        data.mediaPath!,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                 ),
