@@ -30,10 +30,42 @@ _$LoginResponseImpl _$$LoginResponseImplFromJson(Map<String, dynamic> json) =>
       r'_$LoginResponseImpl',
       json,
       ($checkedConvert) {
-        final val = _$LoginResponseImpl();
+        final val = _$LoginResponseImpl(
+          id: $checkedConvert('id', (v) => v as int),
+          token: $checkedConvert('token', (v) => v as String),
+          name: $checkedConvert('name', (v) => v as String),
+          type:
+              $checkedConvert('type', (v) => $enumDecode(_$UserTypeEnumMap, v)),
+          phone: $checkedConvert('phone', (v) => v as String),
+          email: $checkedConvert('email', (v) => v as String?),
+          storagePrefix: $checkedConvert('storage_prefix', (v) => v as String?),
+          images: $checkedConvert('images', (v) => v as List<dynamic>),
+          serviceType: $checkedConvert('service_type', (v) => v),
+          service: $checkedConvert('service', (v) => v),
+        );
         return val;
+      },
+      fieldKeyMap: const {
+        'storagePrefix': 'storage_prefix',
+        'serviceType': 'service_type'
       },
     );
 
 Map<String, dynamic> _$$LoginResponseImplToJson(_$LoginResponseImpl instance) =>
-    <String, dynamic>{};
+    <String, dynamic>{
+      'id': instance.id,
+      'token': instance.token,
+      'name': instance.name,
+      'type': instance.type.toJson(),
+      'phone': instance.phone,
+      'email': instance.email,
+      'storage_prefix': instance.storagePrefix,
+      'images': instance.images,
+      'service_type': instance.serviceType,
+      'service': instance.service,
+    };
+
+const _$UserTypeEnumMap = {
+  UserType.customer: 'customer',
+  UserType.vendor: 'vendor',
+};

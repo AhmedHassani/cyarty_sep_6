@@ -11,10 +11,10 @@ import "package:dio/dio.dart";
 class RegisterRepository2 {
   final Dio _dio;
 
-  RegisterRepository2(this._dio);
+  RegisterRepository2._(this._dio);
 
   static RegisterRepository2 get _instance =>
-      RegisterRepository2(NetworkClient.dio);
+      RegisterRepository2._(NetworkClient.dio);
   static RegisterRepository2 get instance => _instance;
 
   Future<RegisterResponse> register(RegisterRequest body) async {

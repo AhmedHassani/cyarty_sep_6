@@ -1,3 +1,4 @@
+import "package:cyarty/config/constant.dart";
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/gen/assets.gen.dart";
 import "package:cyarty/l10n/extension.dart";
@@ -14,6 +15,7 @@ import "package:flutter/material.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:flutter_hooks/flutter_hooks.dart";
 import "package:get/get.dart";
+import "package:hive/hive.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
 import "package:useful_hook/useful_hook.dart";
@@ -166,6 +168,31 @@ class LoginPage extends HookConsumerWidget {
                       },
                 child: Text(
                   l10n.login,
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: colorScheme.onPrimary,
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: padding,
+              child: FilledButton(
+                onPressed: state.value.isLoading
+                    ? null
+                    : () async {
+                        if (!formKey.currentState!.validate()) return;
+
+                        final tokenBox = Get.find<Box>(tag: tokenTag);
+                        tokenBox.put(
+                          tokenTag,
+                          "2|uWrzdbQzEL91lgf0IDr4BumHNujI4c10DHAZI5ru6ce39c53",
+                        );
+                        tokenBox.put(idTag, 9);
+                        tokenBox.put(typeTag, "customer");
+                      },
+                child: Text(
+                  "Fake Login",
                   style: TextStyle(
                     fontSize: 16,
                     color: colorScheme.onPrimary,

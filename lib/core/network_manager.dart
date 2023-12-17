@@ -55,12 +55,14 @@ class NetworkClient {
   static const int limit = 15;
 
   static Dio get dio {
+    const Duration duration = Duration(seconds: 10);
+
     final dio = Dio(
       BaseOptions(
         baseUrl: "https://cyarty.com/api/v1/",
-        sendTimeout: const Duration(seconds: 10),
-        receiveTimeout: const Duration(seconds: 10),
-        connectTimeout: const Duration(seconds: 10),
+        sendTimeout: duration,
+        receiveTimeout: duration,
+        connectTimeout: duration,
         headers: {
           // "Accept": "*/*",
           // "Content-Type": "application/json",
