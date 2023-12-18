@@ -1,25 +1,15 @@
 import "dart:io";
 
-import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
-import "package:cyarty/config/constant.dart";
-import "package:cyarty/config/functions.dart";
+import "package:cyarty/common_lib.dart";
 import "package:cyarty/controller/chat_controller.dart";
-import "package:cyarty/gen/assets.gen.dart";
-import "package:cyarty/l10n/extension.dart";
 import "package:cyarty/model/response/message_model.dart";
-import "package:cyarty/pagination/pagination.dart";
-import "package:cyarty/pagination/pagination_model.dart";
 import "package:cyarty/repository/chat_repository.dart";
-import "package:cyarty/src/authentication_guard.dart";
-import "package:flutter/material.dart";
-import "package:flutter_hooks/flutter_hooks.dart";
+import "package:cyarty/views/chat/image_picker.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:get/get.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:image_picker/image_picker.dart";
-import "package:infinite_scroll_pagination/infinite_scroll_pagination.dart";
 import "package:intl/intl.dart";
-import "package:useful_hook/useful_hook.dart";
 
 final DateFormat dateFormatDateTime = DateFormat("yyyy-MM-dd hh:mm a");
 
@@ -38,7 +28,7 @@ class ChatPage extends HookConsumerWidget {
     final chatController = Get.put(ChatController(recipientId: recipientId));
 
     final controller = useTextEditingController();
-    final imageState = useAsyncState<File>();
+    final image = useState<XFile?>(null);
 
     final l10n = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
@@ -102,14 +92,13 @@ class ChatPage extends HookConsumerWidget {
         child: ColumnPadded(
           mainAxisSize: MainAxisSize.min,
           children: [
-            imageState.value.when(
-              idle: SizedBox.shrink,
-              data: (data) => RowPadded(
+            if (image.value != null)
+              RowPadded(
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(16.0),
                     child: Image.file(
-                      data,
+                      image.value!.toFile(),
                       width: 100,
                       height: 100,
                       fit: BoxFit.cover,
@@ -117,14 +106,14 @@ class ChatPage extends HookConsumerWidget {
                   ),
                   Expanded(
                     child: Text(
-                      data.path,
+                      image.value!.path,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
                   IconButton(
                     onPressed: () {
-                      imageState.value = const AsyncSnapshot.nothing();
+                      image.value = null;
                     },
                     icon: Icon(
                       Icons.close,
@@ -133,11 +122,6 @@ class ChatPage extends HookConsumerWidget {
                   ),
                 ],
               ),
-              error: (error, stackTrace) {
-                return const SizedBox.shrink();
-              },
-              loading: LinearProgressIndicator.new,
-            ),
             RowPadded(
               gap: 12,
               children: [
@@ -146,78 +130,9 @@ class ChatPage extends HookConsumerWidget {
                     ifAuthenticated(
                       ref: ref,
                       authenticated: (authentication) {
-                        showAdaptiveActionSheet(
+                        showAdaptiveImagePicker(
                           context: context,
-                          title: Text(l10n.shareImage),
-                          androidBorderRadius: 30,
-                          actions: [
-                            BottomSheetAction(
-                              title: Text(
-                                l10n.gallery,
-                                style: const TextStyle(fontSize: 14),
-                              ),
-                              onPressed: (context) async {
-                                await imageState(() async {
-                                  final imageSource =
-                                      await ImagePicker().pickImage(
-                                    source: ImageSource.gallery,
-                                  );
-
-                                  if (imageSource == null) {
-                                    throw Exception("Image source is null");
-                                  }
-
-                                  return File(imageSource.path);
-                                }());
-
-                                imageState.value.whenOrNull(
-                                  data: (data) {
-                                    Get.back();
-                                  },
-                                  error: (error, stackTrace) {
-                                    showError(
-                                      context: context,
-                                      message: context.l10n.defaultErrorMessage,
-                                    );
-                                  },
-                                );
-                              },
-                            ),
-                            BottomSheetAction(
-                              title: Text(
-                                l10n.takePicture,
-                                style: const TextStyle(fontSize: 14),
-                              ),
-                              onPressed: (context) async {
-                                await imageState(() async {
-                                  final imageSource =
-                                      await ImagePicker().pickImage(
-                                    source: ImageSource.camera,
-                                  );
-                                  if (imageSource == null) {
-                                    throw Exception("Image source is null");
-                                  }
-
-                                  return File(imageSource.path);
-                                }());
-
-                                imageState.value.whenOrNull(
-                                  data: (data) {
-                                    Get.back();
-                                  },
-                                  error: (error, stackTrace) {
-                                    showError(
-                                      context: context,
-                                      message: context.l10n.defaultErrorMessage,
-                                    );
-                                  },
-                                );
-                              },
-                            ),
-                          ],
-                          cancelAction: CancelAction(
-                            title: Text(l10n.cancel),
-                          ),
+                          onFilePicked: image.update,
                         );
                       },
                       orElse: () {},

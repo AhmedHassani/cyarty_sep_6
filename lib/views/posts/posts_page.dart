@@ -8,7 +8,6 @@ import "package:cyarty/gen/assets.gen.dart";
 import "package:cyarty/l10n/extension.dart";
 import "package:cyarty/model/response/post_model.dart";
 import "package:cyarty/pagination/pagination.dart";
-import "package:cyarty/pagination/pagination_model.dart";
 import "package:cyarty/repository/post_repository.dart";
 import "package:cyarty/src/authentication_guard.dart";
 import "package:cyarty/views/chat/chat_page.dart";

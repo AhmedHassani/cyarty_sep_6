@@ -1,3 +1,5 @@
+import "dart:io";
+
 import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/config/user_type.dart";
@@ -44,199 +46,190 @@ class EditProfilePage extends HookConsumerWidget {
     final city = useState<GovernorateDetailsCityModel?>(null);
     final serviceType = useState<ServiceTypeModel?>(null);
 
-    Obx(
-      () {
-        return c.files.isEmpty
-            ? Center(
-                child: SizedBox(
-                  width: size.width * 0.8,
-                  height: size.height * 0.05,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15),
-                      ),
+    final files = useState(<File>[]);
+
+    final l10n = context.l10n;
+    files.value.isEmpty
+        ? ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16.0),
+              ),
+            ),
+            onPressed: () {
+              showAdaptiveActionSheet(
+                context: context,
+                title: const Text("share Image"),
+                androidBorderRadius: 30,
+                actions: <BottomSheetAction>[
+                  BottomSheetAction(
+                    title: const Text(
+                      "Gallery",
+                      style: TextStyle(fontSize: 14),
                     ),
-                    onPressed: () {
-                      showAdaptiveActionSheet(
-                        context: context,
-                        title: const Text("share Image"),
-                        androidBorderRadius: 30,
-                        actions: <BottomSheetAction>[
-                          BottomSheetAction(
-                            title: const Text(
-                              "Gallery",
-                              style: TextStyle(fontSize: 14),
-                            ),
-                            onPressed: (context) {
-                              c.uploadImages(context);
-                            },
-                          ),
-                          BottomSheetAction(
-                            title: const Text(
-                              "Take Picture",
-                              style: TextStyle(fontSize: 14),
-                            ),
-                            onPressed: (context) {
-                              c.uploadImages2(context);
-                            },
-                          ),
-                        ],
-                        cancelAction: CancelAction(
-                          title: const Text(
-                            "Cancel",
-                          ),
-                        ), // onPressed parameter is optional by default will dismiss the ActionSheet
-                      );
+                    onPressed: (context) {
+                      c.uploadImages(context);
                     },
-                    child: Center(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(
-                            Iconsax.gallery,
-                            color: Colors.black,
-                          ),
-                          const SizedBox.square(
-                            dimension: 15,
-                          ),
-                          Text(
-                            "UPLOAD IMAGES".tr,
-                            style: const TextStyle(
-                              fontSize: 14,
-                              color: Colors.black,
+                  ),
+                  BottomSheetAction(
+                    title: const Text(
+                      "Take Picture",
+                      style: TextStyle(fontSize: 14),
+                    ),
+                    onPressed: (context) {
+                      c.uploadImages2(context);
+                    },
+                  ),
+                ],
+                cancelAction: CancelAction(
+                  title: const Text(
+                    "Cancel",
+                  ),
+                ), // onPressed parameter is optional by default will dismiss the ActionSheet
+              );
+            },
+            child: Center(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(
+                    Iconsax.gallery,
+                    color: Colors.black,
+                  ),
+                  const SizedBox.square(
+                    dimension: 15,
+                  ),
+                  Text(
+                    "UPLOAD IMAGES".tr,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      color: Colors.black,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          )
+        : Column(
+            children: [
+              Obx(
+                () => GridView.builder(
+                  shrinkWrap: true,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3,
+                  ),
+                  itemCount: c.files.length + 1,
+                  itemBuilder: (BuildContext ctx, index) {
+                    return index != c.files.length
+                        ? Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 4,
                             ),
-                          ),
-                        ],
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(
+                                5,
+                              ),
+                              child: Image.file(
+                                c.files[index],
+                                fit: BoxFit.fill,
+                              ),
+                            ),
+                          )
+                        : Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 4,
+                            ),
+                            child: InkWell(
+                              onTap: () {
+                                showAdaptiveActionSheet(
+                                  context: context,
+                                  title: const Text(
+                                    "share Image",
+                                  ),
+                                  androidBorderRadius: 30,
+                                  actions: <BottomSheetAction>[
+                                    BottomSheetAction(
+                                      title: const Text(
+                                        "Gallery",
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                        ),
+                                      ),
+                                      onPressed: (context) {
+                                        c.uploadImages(
+                                          context,
+                                        );
+                                      },
+                                    ),
+                                    BottomSheetAction(
+                                      title: const Text(
+                                        "Take Picture",
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                        ),
+                                      ),
+                                      onPressed: (context) {
+                                        c.uploadImages2(
+                                          context,
+                                        );
+                                      },
+                                    ),
+                                  ],
+                                  cancelAction: CancelAction(
+                                    title: const Text(
+                                      "Cancel",
+                                    ),
+                                  ), // onPressed parameter is optional by default will dismiss the ActionSheet
+                                );
+                              },
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(
+                                    15,
+                                  ),
+                                ),
+                                child: const Center(
+                                  child: Icon(
+                                    Iconsax.add,
+                                    size: 46,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          );
+                  },
+                ),
+              ),
+              const SizedBox.square(dimension: 20),
+              SizedBox(
+                width: size.width * 0.8,
+                height: size.height * 0.05,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16.0),
+                    ),
+                  ),
+                  onPressed: () {
+                    c.updateProfileData();
+                  },
+                  child: Center(
+                    child: Text(
+                      "UPDATE PROFILE".tr,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: Colors.black,
                       ),
                     ),
                   ),
                 ),
-              )
-            : Column(
-                children: [
-                  Obx(
-                    () => GridView.builder(
-                      shrinkWrap: true,
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3,
-                      ),
-                      itemCount: c.files.length + 1,
-                      itemBuilder: (BuildContext ctx, index) {
-                        return index != c.files.length
-                            ? Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 6,
-                                  vertical: 4,
-                                ),
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(
-                                    5,
-                                  ),
-                                  child: Image.file(
-                                    c.files[index],
-                                    fit: BoxFit.fill,
-                                  ),
-                                ),
-                              )
-                            : Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 6,
-                                  vertical: 4,
-                                ),
-                                child: InkWell(
-                                  onTap: () {
-                                    showAdaptiveActionSheet(
-                                      context: context,
-                                      title: const Text(
-                                        "share Image",
-                                      ),
-                                      androidBorderRadius: 30,
-                                      actions: <BottomSheetAction>[
-                                        BottomSheetAction(
-                                          title: const Text(
-                                            "Gallery",
-                                            style: TextStyle(
-                                              fontSize: 14,
-                                            ),
-                                          ),
-                                          onPressed: (context) {
-                                            c.uploadImages(
-                                              context,
-                                            );
-                                          },
-                                        ),
-                                        BottomSheetAction(
-                                          title: const Text(
-                                            "Take Picture",
-                                            style: TextStyle(
-                                              fontSize: 14,
-                                            ),
-                                          ),
-                                          onPressed: (context) {
-                                            c.uploadImages2(
-                                              context,
-                                            );
-                                          },
-                                        ),
-                                      ],
-                                      cancelAction: CancelAction(
-                                        title: const Text(
-                                          "Cancel",
-                                        ),
-                                      ), // onPressed parameter is optional by default will dismiss the ActionSheet
-                                    );
-                                  },
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(
-                                        15,
-                                      ),
-                                    ),
-                                    child: const Center(
-                                      child: Icon(
-                                        Iconsax.add,
-                                        size: 46,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              );
-                      },
-                    ),
-                  ),
-                  const SizedBox.square(dimension: 20),
-                  SizedBox(
-                    width: size.width * 0.8,
-                    height: size.height * 0.05,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                      ),
-                      onPressed: () {
-                        c.updateProfileData();
-                      },
-                      child: Center(
-                        child: Text(
-                          "UPDATE PROFILE".tr,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            color: Colors.black,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              );
-      },
-    );
+              ),
+            ],
+          );
 
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
@@ -244,10 +237,14 @@ class EditProfilePage extends HookConsumerWidget {
       drawer: const AppDrawer(active: DrawerDestinations.profile),
       body: FormBody(
         formKey: formKey,
-        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+        gap: 16,
+        padding: const EdgeInsets.symmetric(
+          horizontal: 16.0,
+          vertical: 16.0,
+        ),
         children: [
           Text(
-            context.l10n.welcomeTo,
+            l10n.welcomeTo,
             style: TextStyle(
               fontSize: 24,
               color: colorScheme.secondary,
@@ -255,12 +252,10 @@ class EditProfilePage extends HookConsumerWidget {
           ),
           ValueListenableBuilder(
             valueListenable: fullName,
-            builder: (context, value, child) {
-              return Text(
-                value.text,
-                style: const TextStyle(fontSize: 16),
-              );
-            },
+            builder: (context, value, child) => Text(
+              value.text,
+              style: const TextStyle(fontSize: 16),
+            ),
           ),
           Divider(
             thickness: 1,
@@ -269,31 +264,13 @@ class EditProfilePage extends HookConsumerWidget {
           ),
           TextFormField(
             controller: fullName,
+            validator: context.validator(optional: false).maxLength(3).build(),
             decoration: InputDecoration(
-              hintText: context.l10n.fullName,
+              hintText: l10n.fullName,
               prefixIcon: const Icon(Iconsax.user),
             ),
-            validator: (value) {
-              if (value == null) {
-                return null;
-              } else if (value.isNotEmpty) {
-                return context.l10n.requiredValidation;
-              } else if (value.length < 3) {
-                return context.l10n.pleaseEnterYourFullName;
-              } else {
-                return null;
-              }
-            },
           ),
           PhoneFormField(controller: phone),
-          if (userType != UserType.vendor) ...[
-            FilledButton(
-              onPressed: () {
-                c.updateProfile(context);
-              },
-              child: Text(context.l10n.updateProfile),
-            ),
-          ],
           if (userType != UserType.vendor) ...[
             ServiceTypePicker(
               optional: false,
@@ -303,16 +280,10 @@ class EditProfilePage extends HookConsumerWidget {
             TextFormField(
               controller: service,
               decoration: InputDecoration(
-                hintText: context.l10n.serviceName,
+                hintText: l10n.serviceName,
                 prefixIcon: const Icon(Iconsax.category_2),
               ),
-              validator: (value) {
-                if (value != null && isValidEmail(value)) {
-                  return context.l10n.requiredValidation;
-                }
-
-                return null;
-              },
+              validator: context.validator(optional: true).email().build(),
             ),
             GovernoratePicker(
               value: governorate.value,
@@ -325,16 +296,20 @@ class EditProfilePage extends HookConsumerWidget {
             ),
             TextFormField(
               controller: address,
+              validator:
+                  context.validator(optional: true).maxLength(1000).build(),
               decoration: InputDecoration(
                 prefixIcon: const Icon(Iconsax.location),
-                hintText: context.l10n.address,
+                hintText: l10n.address,
               ),
             ),
             TextFormField(
               controller: description,
+              validator:
+                  context.validator(optional: true).maxLength(1000).build(),
               decoration: InputDecoration(
                 prefixIcon: const Icon(Iconsax.user_octagon),
-                hintText: context.l10n.description,
+                hintText: l10n.description,
               ),
             ),
             if (images.isNotEmpty)
@@ -344,7 +319,7 @@ class EditProfilePage extends HookConsumerWidget {
                   Get.back();
                   showSuccess(
                     context: context,
-                    message: context.l10n.imageDeletedSuccessfully,
+                    message: l10n.imageDeletedSuccessfully,
                   );
                 },
               ),
@@ -352,7 +327,7 @@ class EditProfilePage extends HookConsumerWidget {
               onPressed: () {
                 c.updateProfile(context);
               },
-              child: Text(context.l10n.updateProfile),
+              child: Text(l10n.updateProfile),
             ),
           ],
         ],
@@ -373,6 +348,7 @@ class ProfileImagePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SizedBox(
       height: 200,
       child: ListView.builder(
@@ -399,10 +375,10 @@ class ProfileImagePicker extends StatelessWidget {
                     QuickAlert.show(
                       context: context,
                       type: QuickAlertType.confirm,
-                      title: context.l10n.image,
-                      text: context.l10n.deleteImg,
-                      confirmBtnText: context.l10n.yes,
-                      cancelBtnText: context.l10n.no,
+                      title: l10n.image,
+                      text: l10n.deleteImg,
+                      confirmBtnText: l10n.yes,
+                      cancelBtnText: l10n.no,
                       confirmBtnColor: Colors.green,
                       onConfirmBtnTap: onRemovePressed,
                     );

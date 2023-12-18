@@ -2,7 +2,6 @@ import "package:cyarty/config/constant.dart";
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/model/response/news_model.dart";
 import "package:cyarty/pagination/pagination.dart";
-import "package:cyarty/pagination/pagination_model.dart";
 import "package:cyarty/repository/news_repository.dart";
 import "package:cyarty/views/chat/chat_page.dart";
 import "package:cyarty/views/comment/comments_page.dart";

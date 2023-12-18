@@ -8,7 +8,6 @@ import "package:cyarty/model/id.dart";
 import "package:cyarty/model/request/comment_add.dart";
 import "package:cyarty/model/response/comment_model.dart";
 import "package:cyarty/pagination/pagination.dart";
-import "package:cyarty/pagination/pagination_model.dart";
 import "package:cyarty/repository/comments_repository.dart";
 import "package:cyarty/src/authentication_guard.dart";
 import "package:cyarty/widgets/top_bar.dart";
