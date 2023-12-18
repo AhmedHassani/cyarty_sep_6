@@ -50,95 +50,93 @@ class ResetPasswordPage extends HookWidget {
           onPressed: Get.back,
         ),
       ),
-      body: SafeArea(
-        child: FormBody(
-          formKey: formKey,
-          padding: const EdgeInsets.symmetric(
-            vertical: 12.0,
-            horizontal: 14,
-          ),
-          gap: 14,
-          children: [
-            InkWell(
-              onTap: () {
-                newPassword.text = AppFaker.password;
-                otpResetController.text = otp;
-              },
-              child: Text(
-                l10n.forgotPassword,
-                style: TextStyle(
-                  fontSize: 44,
-                  color: colorScheme.onBackground,
-                ),
-              ),
-            ),
-            PasswordFormField(
-              controller: newPassword,
-              labelText: l10n.newPassword,
-              errorText: errorMessages.value["new_password"]?.firstOrNull,
-            ),
-            TextFormField(
-              controller: otpResetController,
-              keyboardType: TextInputType.text,
-              validator: (value) {
-                if (value != null || value!.length < 6 || value.length > 6) {
-                  return l10n.otpShouldBe_6Digits;
-                }
-                return null;
-              },
-              style: TextStyle(
-                fontSize: 16,
-                color: colorScheme.onSurface,
-              ),
-              decoration: InputDecoration(
-                errorText: errorMessages.value["otp"]?.firstOrNull,
-                hintText: l10n.otp,
-                prefixIcon: const Icon(Iconsax.mobile),
-              ),
-            ),
-            FilledButton(
-              style: buttonStyle,
-              onPressed: () async {
-                Get.defaultDialog(
-                  title: "",
-                  content: const Center(child: CircularProgressIndicator()),
-                );
-                final body = ResetPasswordRequest(
-                  newPassword: newPassword.value.text,
-                  phone: toIraqCountryPhoneNumber(phone),
-                  otp: otpResetController.value.text,
-                );
-                await state(LoginRepository2.instance.resetPassword(body));
-
-                Get.back();
-
-                state.value.whenOrNull(
-                  data: (data) {
-                    EasyLoading.showSuccess(l10n.passwordResetSuccessfully);
-                    Get.offAll(() => const LoginPage());
-                  },
-                  error: (error, stackTrace) {
-                    castDioException(
-                      error: error,
-                      stackTrace: stackTrace,
-                      apiError: (response) {
-                        errorMessages.value = response.message;
-                        showError(
-                          context: context,
-                          message: response.userMessage,
-                        );
-                      },
-                      orElse: () {
-                        EasyLoading.showError(l10n.defaultErrorMessage);
-                      },
-                    );
-                  },
-                );
-              },
-              child: Text(l10n.verify),
-            ),
-          ],
+      body: FormBody(
+        formKey: formKey,
+        padding: const EdgeInsets.symmetric(
+          vertical: 12.0,
+          horizontal: 14,
         ),
+        gap: 14,
+        children: [
+          InkWell(
+            onTap: () {
+              newPassword.text = AppFaker.password;
+              otpResetController.text = otp;
+            },
+            child: Text(
+              l10n.forgotPassword,
+              style: TextStyle(
+                fontSize: 44,
+                color: colorScheme.onBackground,
+              ),
+            ),
+          ),
+          PasswordFormField(
+            controller: newPassword,
+            labelText: l10n.newPassword,
+            errorText: errorMessages.value["new_password"]?.firstOrNull,
+          ),
+          TextFormField(
+            controller: otpResetController,
+            keyboardType: TextInputType.text,
+            validator: (value) {
+              if (value != null || value!.length < 6 || value.length > 6) {
+                return l10n.otpShouldBe_6Digits;
+              }
+              return null;
+            },
+            style: TextStyle(
+              fontSize: 16,
+              color: colorScheme.onSurface,
+            ),
+            decoration: InputDecoration(
+              errorText: errorMessages.value["otp"]?.firstOrNull,
+              hintText: l10n.otp,
+              prefixIcon: const Icon(Iconsax.mobile),
+            ),
+          ),
+          FilledButton(
+            style: buttonStyle,
+            onPressed: () async {
+              Get.defaultDialog(
+                title: "",
+                content: const Center(child: CircularProgressIndicator()),
+              );
+              final body = ResetPasswordRequest(
+                newPassword: newPassword.value.text,
+                phone: toIraqCountryPhoneNumber(phone),
+                otp: otpResetController.value.text,
+              );
+              await state(LoginRepository2.instance.resetPassword(body));
+
+              Get.back();
+
+              state.value.whenOrNull(
+                data: (data) {
+                  EasyLoading.showSuccess(l10n.passwordResetSuccessfully);
+                  Get.offAll(() => const LoginPage());
+                },
+                error: (error, stackTrace) {
+                  castDioException(
+                    error: error,
+                    stackTrace: stackTrace,
+                    apiError: (response) {
+                      errorMessages.value = response.message;
+                      showError(
+                        context: context,
+                        message: response.userMessage,
+                      );
+                    },
+                    orElse: () {
+                      EasyLoading.showError(l10n.defaultErrorMessage);
+                    },
+                  );
+                },
+              );
+            },
+            child: Text(l10n.verify),
+          ),
+        ],
       ),
     );
   }

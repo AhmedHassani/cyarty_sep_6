@@ -14,45 +14,39 @@ class SettingsPage extends HookWidget {
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
       appBar: const DefaultAppBar(),
-      drawer: const Drawer(
-        child: AppDrawer(
-          active: "Settings",
-        ),
-      ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox.square(dimension: 25),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    l10n.languageSelect,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      color: Colors.grey,
-                    ),
+      drawer: const AppDrawer(active: DrawerDestinations.settings),
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox.square(dimension: 25),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  l10n.languageSelect,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: Colors.grey,
                   ),
-                  // Obx(
-                  //   () => DropdownButton(
-                  //     value: settingsController.activeLang.value,
-                  //     icon: const Icon(Icons.keyboard_arrow_down),
-                  //     items: lang.map((String items) {
-                  //       return DropdownMenuItem(
-                  //         value: items,
-                  //         child: Text(items),
-                  //       );
-                  //     }).toList(),
-                  //     onChanged: (newValue) {},
-                  //   ),
-                  // ),
-                ],
-              ),
-            ],
-          ),
+                ),
+                // Obx(
+                //   () => DropdownButton(
+                //     value: settingsController.activeLang.value,
+                //     icon: const Icon(Icons.keyboard_arrow_down),
+                //     items: lang.map((String items) {
+                //       return DropdownMenuItem(
+                //         value: items,
+                //         child: Text(items),
+                //       );
+                //     }).toList(),
+                //     onChanged: (newValue) {},
+                //   ),
+                // ),
+              ],
+            ),
+          ],
         ),
       ),
     );

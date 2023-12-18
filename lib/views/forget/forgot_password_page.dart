@@ -40,83 +40,81 @@ class ForgotPasswordPage extends HookConsumerWidget {
           onPressed: Get.back,
         ),
       ),
-      body: SafeArea(
-        child: FormBody(
-          formKey: formKey,
-          padding: const EdgeInsets.symmetric(
-            vertical: 12.0,
-            horizontal: 14,
-          ),
-          children: [
-            InkWell(
-              onTap: !kDebugMode
-                  ? null
-                  : () {
-                      phone.text = AppFaker.phone;
-                    },
-              onLongPress: () {
-                phone.text = AppFaker.myPhone;
-              },
-              child: Text(
-                l10n.forgotPassword,
-                style: TextStyle(
-                  fontSize: 44,
-                  color: colorScheme.onBackground,
-                ),
+      body: FormBody(
+        formKey: formKey,
+        padding: const EdgeInsets.symmetric(
+          vertical: 12.0,
+          horizontal: 14,
+        ),
+        children: [
+          InkWell(
+            onTap: !kDebugMode
+                ? null
+                : () {
+                    phone.text = AppFaker.phone;
+                  },
+            onLongPress: () {
+              phone.text = AppFaker.myPhone;
+            },
+            child: Text(
+              l10n.forgotPassword,
+              style: TextStyle(
+                fontSize: 44,
+                color: colorScheme.onBackground,
               ),
             ),
-            const SizedBox.square(dimension: 35),
-            PhoneNumberFormField(
-              controller: phone,
-              errorText: errorMessages.value["phone"]?.firstOrNull,
-            ),
-            FilledButton(
-              onPressed: () async {
-                if (!formKey.currentState!.validate()) return;
+          ),
+          const SizedBox.square(dimension: 35),
+          PhoneNumberFormField(
+            controller: phone,
+            errorText: errorMessages.value["phone"]?.firstOrNull,
+          ),
+          FilledButton(
+            onPressed: () async {
+              if (!formKey.currentState!.validate()) return;
 
-                Get.defaultDialog(
-                  title: "",
-                  content: const Center(child: CircularProgressIndicator()),
-                );
+              Get.defaultDialog(
+                title: "",
+                content: const Center(child: CircularProgressIndicator()),
+              );
 
-                await state(
-                  LoginRepository2.instance.forgetPassword(
-                    ForgotPasswordRequest(
-                      phone: toIraqCountryPhoneNumber(phone.text),
-                    ),
+              await state(
+                LoginRepository2.instance.forgetPassword(
+                  ForgotPasswordRequest(
+                    phone: toIraqCountryPhoneNumber(phone.text),
                   ),
-                );
+                ),
+              );
 
-                state.value.whenOrNull(
-                  data: (data) {
-                    Get.back();
-                    Get.to(
-                      () => ResetPasswordPage(
-                        phone: phone.text,
-                        otp: data.otp,
-                      ),
-                    );
-                  },
-                  error: (error, stackTrace) {
-                    Get.back();
-                    return castDioException(
-                      error: error,
-                      stackTrace: stackTrace,
-                      apiError: (response) {
-                        errorMessages.value = response.message;
-                        EasyLoading.showError(response.userMessage);
-                      },
-                      orElse: () {
-                        EasyLoading.showError(l10n.defaultErrorMessage);
-                      },
-                    );
-                  },
-                );
-              },
-              child: Text(l10n.verify),
-            ),
-          ],
-        ),
+              state.value.whenOrNull(
+                data: (data) {
+                  Get.back();
+                  Get.to(
+                    () => ResetPasswordPage(
+                      phone: phone.text,
+                      otp: data.otp,
+                    ),
+                  );
+                },
+                error: (error, stackTrace) {
+                  Get.back();
+                  return castDioException(
+                    error: error,
+                    stackTrace: stackTrace,
+                    apiError: (response) {
+                      errorMessages.value = response.message;
+                      EasyLoading.showError(response.userMessage);
+                    },
+                    orElse: () {
+                      EasyLoading.showError(l10n.defaultErrorMessage);
+                    },
+                  );
+                },
+              );
+            },
+            child: Text(l10n.verify),
+          ),
+        ],
       ),
     );
   }

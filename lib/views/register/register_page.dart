@@ -45,143 +45,141 @@ class RegisterPage extends HookWidget {
           onPressed: Get.back,
         ),
       ),
-      body: SafeArea(
-        child: FormBody(
-          formKey: formKey,
-          padding: const EdgeInsets.symmetric(
-            vertical: 12.0,
-            horizontal: 14,
-          ),
-          gap: 20,
-          children: [
-            InkWell(
-              onTap: !kDebugMode
-                  ? null
-                  : () {
-                      fullName.text = AppFaker.name;
-                      phone.text = AppFaker.phone;
-                      password.text = AppFaker.password;
-                      confirmPassword.text = AppFaker.password;
-                    },
-              onLongPress: () {
-                fullName.text = AppFaker.name;
-                phone.text = AppFaker.randomPhone();
-                password.text = AppFaker.password;
-                confirmPassword.text = AppFaker.password;
-              },
-              child: Text(
-                l10n.signUp,
-                style: TextStyle(
-                  fontSize: 44,
-                  color: colorScheme.onBackground,
-                ),
-              ),
-            ),
-            TextFormField(
-              controller: fullName,
-              keyboardType: TextInputType.text,
-              validator: (value) {
-                if (value != null && value.isEmpty) {
-                  return l10n.fullNameShouldNotBeEmpty;
-                }
-                return null;
-              },
-              style: TextStyle(
-                fontSize: 16,
-                color: colorScheme.onSurface,
-              ),
-              decoration: InputDecoration(
-                errorText: errorMessages.value["name"]?.firstOrNull,
-                hintText: l10n.fullName,
-                prefixIcon: const Icon(Iconsax.user),
-              ),
-            ),
-            PhoneNumberFormField(
-              controller: phone,
-              errorText: errorMessages.value["phone"]?.firstOrNull,
-            ),
-            PasswordFormField(
-              controller: password,
-              errorText: errorMessages.value["password"]?.firstOrNull,
-            ),
-            PasswordFormField(
-              errorText: errorMessages.value["c_password"]?.firstOrNull,
-              controller: confirmPassword,
-              mainPasswordController: password,
-              labelText: l10n.confirmPassword,
-            ),
-            RowPadded(
-              gap: 15,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                for (final type in UserType.values)
-                  Expanded(
-                    child: Row(
-                      children: [
-                        Radio(
-                          activeColor: colorScheme.secondary,
-                          value: type,
-                          groupValue: userType.value,
-                          onChanged: userType.updateNullable,
-                        ),
-                        Text(
-                          switch (type) {
-                            UserType.customer => l10n.customer,
-                            UserType.vendor => l10n.serviceProvider,
-                          },
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: userType.value == type
-                                ? colorScheme.onSurface
-                                : colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
-            ),
-            FilledButton(
-              onPressed: () async {
-                if (!formKey.currentState!.validate()) {
-                  return;
-                }
-                EasyLoading.show();
-
-                final body = RegisterRequest(
-                  name: fullName.text,
-                  email: null,
-                  deviceId: deviceIdentifier,
-                  phone: toIraqCountryPhoneNumber(phone.text),
-                  password: password.text,
-                  cPassword: password.text,
-                  userType: userType.value,
-                );
-
-                await state(RegisterRepository2.instance.register(body));
-                EasyLoading.dismiss();
-                state.value.whenOrNull(
-                  data: (data) {
-                    errorMessages.value = {};
-                    EasyLoading.showSuccess(l10n.registeredSuccessfully);
-                  },
-                  error: (error, stackTrace) => castDioException(
-                    error: error,
-                    stackTrace: stackTrace,
-                    apiError: (response) {
-                      errorMessages.value = response.message;
-                      EasyLoading.showError(response.userMessage);
-                    },
-                    orElse: () {
-                      EasyLoading.showError(l10n.defaultErrorMessage);
-                    },
-                  ),
-                );
-              },
-              child: Text(l10n.signUp),
-            ),
-          ],
+      body: FormBody(
+        formKey: formKey,
+        padding: const EdgeInsets.symmetric(
+          vertical: 12.0,
+          horizontal: 14,
         ),
+        gap: 20,
+        children: [
+          InkWell(
+            onTap: !kDebugMode
+                ? null
+                : () {
+                    fullName.text = AppFaker.name;
+                    phone.text = AppFaker.phone;
+                    password.text = AppFaker.password;
+                    confirmPassword.text = AppFaker.password;
+                  },
+            onLongPress: () {
+              fullName.text = AppFaker.name;
+              phone.text = AppFaker.randomPhone();
+              password.text = AppFaker.password;
+              confirmPassword.text = AppFaker.password;
+            },
+            child: Text(
+              l10n.signUp,
+              style: TextStyle(
+                fontSize: 44,
+                color: colorScheme.onBackground,
+              ),
+            ),
+          ),
+          TextFormField(
+            controller: fullName,
+            keyboardType: TextInputType.text,
+            validator: (value) {
+              if (value != null && value.isEmpty) {
+                return l10n.fullNameShouldNotBeEmpty;
+              }
+              return null;
+            },
+            style: TextStyle(
+              fontSize: 16,
+              color: colorScheme.onSurface,
+            ),
+            decoration: InputDecoration(
+              errorText: errorMessages.value["name"]?.firstOrNull,
+              hintText: l10n.fullName,
+              prefixIcon: const Icon(Iconsax.user),
+            ),
+          ),
+          PhoneNumberFormField(
+            controller: phone,
+            errorText: errorMessages.value["phone"]?.firstOrNull,
+          ),
+          PasswordFormField(
+            controller: password,
+            errorText: errorMessages.value["password"]?.firstOrNull,
+          ),
+          PasswordFormField(
+            errorText: errorMessages.value["c_password"]?.firstOrNull,
+            controller: confirmPassword,
+            mainPasswordController: password,
+            labelText: l10n.confirmPassword,
+          ),
+          RowPadded(
+            gap: 15,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (final type in UserType.values)
+                Expanded(
+                  child: Row(
+                    children: [
+                      Radio(
+                        activeColor: colorScheme.secondary,
+                        value: type,
+                        groupValue: userType.value,
+                        onChanged: userType.updateNullable,
+                      ),
+                      Text(
+                        switch (type) {
+                          UserType.customer => l10n.customer,
+                          UserType.vendor => l10n.serviceProvider,
+                        },
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: userType.value == type
+                              ? colorScheme.onSurface
+                              : colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+          FilledButton(
+            onPressed: () async {
+              if (!formKey.currentState!.validate()) {
+                return;
+              }
+              EasyLoading.show();
+
+              final body = RegisterRequest(
+                name: fullName.text,
+                email: null,
+                deviceId: deviceIdentifier,
+                phone: toIraqCountryPhoneNumber(phone.text),
+                password: password.text,
+                cPassword: password.text,
+                userType: userType.value,
+              );
+
+              await state(RegisterRepository2.instance.register(body));
+              EasyLoading.dismiss();
+              state.value.whenOrNull(
+                data: (data) {
+                  errorMessages.value = {};
+                  EasyLoading.showSuccess(l10n.registeredSuccessfully);
+                },
+                error: (error, stackTrace) => castDioException(
+                  error: error,
+                  stackTrace: stackTrace,
+                  apiError: (response) {
+                    errorMessages.value = response.message;
+                    EasyLoading.showError(response.userMessage);
+                  },
+                  orElse: () {
+                    EasyLoading.showError(l10n.defaultErrorMessage);
+                  },
+                ),
+              );
+            },
+            child: Text(l10n.signUp),
+          ),
+        ],
       ),
     );
   }

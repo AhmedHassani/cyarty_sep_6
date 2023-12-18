@@ -40,346 +40,314 @@ class _RoomChatPageState extends State<RoomChatPage> {
             : SingleChildScrollView(
                 primary: false,
                 controller: roomChatController.scrollController,
-                child: SafeArea(
-                  child: SizedBox(
-                    width: size.width,
-                    child: Column(
-                      children: [
-                        Container(
-                          height: size.height * 0.08,
-                          width: size.width,
-                          decoration: const BoxDecoration(
-                            color: Color(
-                              0xff004ABC,
+                child: Column(
+                  children: [
+                    Container(
+                      height: size.height * 0.08,
+                      width: size.width,
+                      decoration: const BoxDecoration(
+                        color: Color(
+                          0xff004ABC,
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Row(
+                              children: [
+                                Image.asset(
+                                  "assets/images/user.png",
+                                ),
+                                const SizedBox.square(
+                                  dimension: 10,
+                                ),
+                                Text(
+                                  widget.room.userName,
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Row(
-                                  children: [
-                                    Image.asset(
-                                      "assets/images/user.png",
-                                    ),
-                                    const SizedBox.square(
-                                      dimension: 10,
-                                    ),
-                                    Text(
-                                      widget.room.userName,
-                                      style: const TextStyle(
-                                        fontSize: 12,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              IconButton(
-                                onPressed: () {
-                                  Get.back();
-                                },
-                                icon: const Icon(
-                                  Icons.close,
-                                  color: Colors.white,
-                                  size: 26,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox.square(dimension: 10),
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: SizedBox(
-                            width: size.width,
-                            child: ListView.builder(
-                              primary: true,
-                              shrinkWrap: true,
-                              physics: const NeverScrollableScrollPhysics(),
-                              itemCount: roomChatController.messages.length,
-                              itemBuilder: (BuildContext context, index) {
-                                Future.delayed(
-                                    const Duration(milliseconds: 500), () {
-                                  Scrollable.ensureVisible(
-                                    context,
-                                    alignment: 1,
-                                    duration: const Duration(milliseconds: 100),
-                                  );
-                                });
-                                try {
-                                  Scrollable.ensureVisible(
-                                    context,
-                                    alignment: 0,
-                                    duration: const Duration(milliseconds: 500),
-                                  );
-                                } catch (e) {
-                                  print(e);
-                                }
-
-                                MessageModel message =
-                                    roomChatController.messages[index];
-                                // return Container(
-                                //   child: Text(
-                                //       '${room.user_from_id} ${message.user_from_id}'),
-                                // );
-
-                                return widget.room.userID == message.userFromId
-                                    ? Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        children: [
-                                          Flexible(
-                                            child: message.contentType ==
-                                                    MessageType.text
-                                                ? Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Container(
-                                                        constraints:
-                                                            BoxConstraints(
-                                                          minHeight:
-                                                              size.height * 0.1,
-                                                        ),
-                                                        width: size.width * 0.7,
-                                                        margin: const EdgeInsets
-                                                            .all(
-                                                          8,
-                                                        ),
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .all(
-                                                          8,
-                                                        ),
-                                                        decoration:
-                                                            const BoxDecoration(
-                                                          color: Colors.white,
-                                                        ),
-                                                        child: Column(
-                                                          crossAxisAlignment:
-                                                              CrossAxisAlignment
-                                                                  .start,
-                                                          children: [
-                                                            Text(
-                                                              message.from.name,
-                                                              style:
-                                                                  const TextStyle(
-                                                                fontSize: 15,
-                                                                color:
-                                                                    secondaryColor,
-                                                              ),
-                                                            ),
-                                                            const SizedBox
-                                                                .square(
-                                                              dimension: 10,
-                                                            ),
-                                                            Text(
-                                                              message.message,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ),
-                                                      Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .symmetric(
-                                                          horizontal: 8.0,
-                                                        ),
-                                                        child: Text(
-                                                          dateFormatDateTime
-                                                              .format(
-                                                            message.createdAt,
-                                                          ),
-                                                          style:
-                                                              const TextStyle(
-                                                            color: Colors.grey,
-                                                            fontSize: 13,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  )
-                                                : Column(
-                                                    children: [
-                                                      SizedBox(
-                                                        height:
-                                                            size.height * 0.2,
-                                                        width: size.width * 0.6,
-                                                        child: FittedBox(
-                                                          fit: BoxFit.fill,
-                                                          child: ClipRRect(
-                                                            borderRadius:
-                                                                BorderRadius
-                                                                    .circular(
-                                                              15,
-                                                            ),
-                                                            child:
-                                                                Image.network(
-                                                              getFullImageURL(
-                                                                message
-                                                                    .mediaPath!,
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .symmetric(
-                                                          horizontal: 8.0,
-                                                        ),
-                                                        child: Text(
-                                                          dateFormatDateTime
-                                                              .format(
-                                                            message.createdAt,
-                                                          ),
-                                                          style:
-                                                              const TextStyle(
-                                                            color: Colors.grey,
-                                                            fontSize: 13,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                          ),
-                                        ],
-                                      )
-                                    : Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.end,
-                                        children: [
-                                          Flexible(
-                                            child: message.contentType ==
-                                                    MessageType.text
-                                                ? Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment.end,
-                                                    children: [
-                                                      Container(
-                                                        constraints:
-                                                            BoxConstraints(
-                                                          minHeight:
-                                                              size.height * 0.1,
-                                                        ),
-                                                        width: size.width * 0.7,
-                                                        margin: const EdgeInsets
-                                                            .all(
-                                                          8,
-                                                        ),
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .all(
-                                                          8,
-                                                        ),
-                                                        decoration:
-                                                            const BoxDecoration(
-                                                          color:
-                                                              Color(0xffC2DAFF),
-                                                        ),
-                                                        child: Column(
-                                                          crossAxisAlignment:
-                                                              CrossAxisAlignment
-                                                                  .start,
-                                                          children: [
-                                                            Text(
-                                                              message.from.name,
-                                                              style:
-                                                                  const TextStyle(
-                                                                fontSize: 15,
-                                                                color:
-                                                                    secondaryColor,
-                                                              ),
-                                                            ),
-                                                            const SizedBox
-                                                                .square(
-                                                              dimension: 10,
-                                                            ),
-                                                            Text(
-                                                              message.message,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ),
-                                                      Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .symmetric(
-                                                          horizontal: 8.0,
-                                                        ),
-                                                        child: Text(
-                                                          dateFormatDateTime
-                                                              .format(message
-                                                                  .createdAt,),
-                                                          style:
-                                                              const TextStyle(
-                                                            color: Colors.grey,
-                                                            fontSize: 13,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  )
-                                                : Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment.end,
-                                                    children: [
-                                                      SizedBox(
-                                                        height:
-                                                            size.height * 0.2,
-                                                        width: size.width * 0.6,
-                                                        child: FittedBox(
-                                                          fit: BoxFit.fill,
-                                                          child: ClipRRect(
-                                                            borderRadius:
-                                                                BorderRadius
-                                                                    .circular(
-                                                              15,
-                                                            ),
-                                                            child:
-                                                                Image.network(
-                                                              getFullImageURL(
-                                                                message
-                                                                    .mediaPath!,
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .symmetric(
-                                                          horizontal: 8.0,
-                                                        ),
-                                                        child: Text(
-                                                          dateFormatDateTime
-                                                              .format(
-                                                            message.createdAt,
-                                                          ),
-                                                          style:
-                                                              const TextStyle(
-                                                            color: Colors.grey,
-                                                            fontSize: 13,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                          ),
-                                        ],
-                                      );
-                              },
+                          IconButton(
+                            onPressed: () {
+                              Get.back();
+                            },
+                            icon: const Icon(
+                              Icons.close,
+                              color: Colors.white,
+                              size: 26,
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
+                    const SizedBox.square(dimension: 10),
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: SizedBox(
+                        width: size.width,
+                        child: ListView.builder(
+                          primary: true,
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: roomChatController.messages.length,
+                          itemBuilder: (BuildContext context, index) {
+                            Future.delayed(const Duration(milliseconds: 500),
+                                () {
+                              Scrollable.ensureVisible(
+                                context,
+                                alignment: 1,
+                                duration: const Duration(milliseconds: 100),
+                              );
+                            });
+                            try {
+                              Scrollable.ensureVisible(
+                                context,
+                                alignment: 0,
+                                duration: const Duration(milliseconds: 500),
+                              );
+                            } catch (e) {
+                              print(e);
+                            }
+
+                            MessageModel message =
+                                roomChatController.messages[index];
+                            // return Container(
+                            //   child: Text(
+                            //       '${room.user_from_id} ${message.user_from_id}'),
+                            // );
+
+                            return widget.room.userID == message.userFromId
+                                ? Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Flexible(
+                                        child: message.contentType ==
+                                                MessageType.text
+                                            ? Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Container(
+                                                    constraints: BoxConstraints(
+                                                      minHeight:
+                                                          size.height * 0.1,
+                                                    ),
+                                                    width: size.width * 0.7,
+                                                    margin:
+                                                        const EdgeInsets.all(
+                                                      8,
+                                                    ),
+                                                    padding:
+                                                        const EdgeInsets.all(
+                                                      8,
+                                                    ),
+                                                    decoration:
+                                                        const BoxDecoration(
+                                                      color: Colors.white,
+                                                    ),
+                                                    child: Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        Text(
+                                                          message.from.name,
+                                                          style:
+                                                              const TextStyle(
+                                                            fontSize: 15,
+                                                            color:
+                                                                secondaryColor,
+                                                          ),
+                                                        ),
+                                                        const SizedBox.square(
+                                                          dimension: 10,
+                                                        ),
+                                                        Text(
+                                                          message.message,
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                  Padding(
+                                                    padding: const EdgeInsets
+                                                        .symmetric(
+                                                      horizontal: 8.0,
+                                                    ),
+                                                    child: Text(
+                                                      dateFormatDateTime.format(
+                                                        message.createdAt,
+                                                      ),
+                                                      style: const TextStyle(
+                                                        color: Colors.grey,
+                                                        fontSize: 13,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              )
+                                            : Column(
+                                                children: [
+                                                  SizedBox(
+                                                    height: size.height * 0.2,
+                                                    width: size.width * 0.6,
+                                                    child: FittedBox(
+                                                      fit: BoxFit.fill,
+                                                      child: ClipRRect(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(
+                                                          15,
+                                                        ),
+                                                        child: Image.network(
+                                                          getFullImageURL(
+                                                            message.mediaPath!,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Padding(
+                                                    padding: const EdgeInsets
+                                                        .symmetric(
+                                                      horizontal: 8.0,
+                                                    ),
+                                                    child: Text(
+                                                      dateFormatDateTime.format(
+                                                        message.createdAt,
+                                                      ),
+                                                      style: const TextStyle(
+                                                        color: Colors.grey,
+                                                        fontSize: 13,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                      ),
+                                    ],
+                                  )
+                                : Row(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: [
+                                      Flexible(
+                                        child: message.contentType ==
+                                                MessageType.text
+                                            ? Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.end,
+                                                children: [
+                                                  Container(
+                                                    constraints: BoxConstraints(
+                                                      minHeight:
+                                                          size.height * 0.1,
+                                                    ),
+                                                    width: size.width * 0.7,
+                                                    margin:
+                                                        const EdgeInsets.all(
+                                                      8,
+                                                    ),
+                                                    padding:
+                                                        const EdgeInsets.all(
+                                                      8,
+                                                    ),
+                                                    decoration:
+                                                        const BoxDecoration(
+                                                      color: Color(0xffC2DAFF),
+                                                    ),
+                                                    child: Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        Text(
+                                                          message.from.name,
+                                                          style:
+                                                              const TextStyle(
+                                                            fontSize: 15,
+                                                            color:
+                                                                secondaryColor,
+                                                          ),
+                                                        ),
+                                                        const SizedBox.square(
+                                                          dimension: 10,
+                                                        ),
+                                                        Text(
+                                                          message.message,
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                  Padding(
+                                                    padding: const EdgeInsets
+                                                        .symmetric(
+                                                      horizontal: 8.0,
+                                                    ),
+                                                    child: Text(
+                                                      dateFormatDateTime.format(
+                                                        message.createdAt,
+                                                      ),
+                                                      style: const TextStyle(
+                                                        color: Colors.grey,
+                                                        fontSize: 13,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              )
+                                            : Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.end,
+                                                children: [
+                                                  SizedBox(
+                                                    height: size.height * 0.2,
+                                                    width: size.width * 0.6,
+                                                    child: FittedBox(
+                                                      fit: BoxFit.fill,
+                                                      child: ClipRRect(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(
+                                                          15,
+                                                        ),
+                                                        child: Image.network(
+                                                          getFullImageURL(
+                                                            message.mediaPath!,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Padding(
+                                                    padding: const EdgeInsets
+                                                        .symmetric(
+                                                      horizontal: 8.0,
+                                                    ),
+                                                    child: Text(
+                                                      dateFormatDateTime.format(
+                                                        message.createdAt,
+                                                      ),
+                                                      style: const TextStyle(
+                                                        color: Colors.grey,
+                                                        fontSize: 13,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                      ),
+                                    ],
+                                  );
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
       ),

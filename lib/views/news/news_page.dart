@@ -30,7 +30,7 @@ class NewsPage extends HookWidget {
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
       appBar: const DefaultAppBar(),
-      drawer: const Drawer(child: AppDrawer(active: "Home")),
+      drawer: const AppDrawer(active: DrawerDestinations.home),
       body: RefreshIndicator(
         onRefresh: () async {
           pagingController.refresh();
