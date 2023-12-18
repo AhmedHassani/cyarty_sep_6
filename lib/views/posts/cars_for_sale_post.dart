@@ -1,509 +1,240 @@
-import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
-import "package:cyarty/config/constant.dart";
-import "package:cyarty/config/functions.dart";
+import "package:cyarty/common_lib.dart";
 import "package:cyarty/controller/car_for_sale_controller.dart";
-import "package:cyarty/model/response/brand.dart";
-import "package:cyarty/widgets/drawer.dart";
-import "package:cyarty/widgets/input.dart";
-import "package:cyarty/widgets/top_bar.dart";
-import "package:dropdown_search/dropdown_search.dart";
-import "package:flutter/material.dart";
-
+import "package:cyarty/model/response/brand_model.dart";
+import "package:cyarty/views/chat/image_picker.dart";
+import "package:cyarty/views/login/form_body.dart";
+import "package:cyarty/views/posts/car_brand_picker.dart";
+import "package:cyarty/views/posts/car_models_picker.dart";
+import "package:flutter/services.dart";
 import "package:get/get.dart";
 import "package:iconsax/iconsax.dart";
-import "package:quickalert/quickalert.dart";
+import "package:image_picker/image_picker.dart";
 
-class CarForSalePost extends StatelessWidget {
-  CarForSalePost({super.key});
-  final desc = TextEditingController();
-  final descNode = FocusNode();
-  final price = TextEditingController();
-  final priceNode = FocusNode();
-  final year = TextEditingController();
-  final yearNode = FocusNode();
-  final color = TextEditingController();
-  final colorNode = FocusNode();
-  final distance = TextEditingController();
-  final distanceNode = FocusNode();
+class CarForSalePost extends HookWidget {
+  const CarForSalePost({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final c = Get.put(CarForSaleController());
-    final size = MediaQuery.sizeOf(context);
+    final formKey = useFormKey();
+
+    final description = useTextEditingController();
+    final price = useTextEditingController();
+    final year = useState(DateTime.now());
+    final color = useTextEditingController();
+    final distance = useTextEditingController();
+    final images = useState(<XFile>[]);
+
+    final brand = useState<BrandModel?>(null);
+    final model = useState<CarModelsModel?>(null);
+
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      drawer: const AppDrawer(active: "Home"),
-      body: SingleChildScrollView(
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const DefaultAppBar(),
-                const SizedBox.square(dimension: 25),
-                CustomInput(
-                  maxLines: 4,
-                  iconData: Iconsax.info_circle,
-                  hint: "Write a brief description".tr,
-                  myFunction: (String? z) {
-                    return null;
-                  },
-                  node: descNode,
-                  textEditingController: desc,
-                ),
-                const SizedBox.square(dimension: 10),
-                CustomInput(
-                  iconData: Iconsax.info_circle,
-                  hint: "Price".tr,
-                  textInputType: TextInputType.number,
-                  myFunction: (String? z) {
-                    return null;
-                  },
-                  node: priceNode,
-                  textEditingController: price,
-                ),
-                const SizedBox.square(dimension: 20),
-                Text(
-                  "Car Details".tr,
-                  style: const TextStyle(fontSize: 14, color: secondaryColor),
-                ),
-                const SizedBox.square(dimension: 10),
-                DropdownSearch<Brand>(
-                  items: c.brands,
-                  dropdownBuilder: (context, selectedItem) {
-                    return Text(
-                      selectedItem == null
-                          ? "Brand".tr
-                          : selectedItem.name.toString(),
-                      style: const TextStyle(color: Colors.grey),
-                    );
-                  },
-                  itemAsString: (item) => item.name.toString(),
-                  onChanged: c.setBrand,
-                  dropdownDecoratorProps: DropDownDecoratorProps(
-                    baseStyle: const TextStyle(color: Colors.grey),
-                    dropdownSearchDecoration: InputDecoration(
-                      hintText: "Brand".tr,
-                      alignLabelWithHint: true,
-                      filled: true,
-                      fillColor: Colors.white,
-                      border: outline,
-                      enabledBorder: outline,
-                      errorBorder: outline,
-                      focusedBorder: outline,
-                      disabledBorder: outline,
-                    ),
-                  ),
-                  popupProps: const PopupProps.bottomSheet(
-                    showSearchBox: true,
-                    bottomSheetProps: BottomSheetProps(
-                      elevation: 16,
-                      backgroundColor: Colors.white,
-                    ),
-                  ),
-                ),
-                const SizedBox.square(dimension: 10),
-                DropdownSearch<Models>(
-                  items: c.models,
-                  dropdownBuilder: (context, selectedItem) {
-                    return Text(
-                      selectedItem == null
-                          ? "Model".tr
-                          : selectedItem.name.toString(),
-                      style: const TextStyle(color: Colors.grey),
-                    );
-                  },
-                  itemAsString: (item) => item.name.toString(),
-                  dropdownDecoratorProps: DropDownDecoratorProps(
-                    baseStyle: const TextStyle(color: Colors.grey),
-                    dropdownSearchDecoration: InputDecoration(
-                      hintText: "Field".tr,
-                      alignLabelWithHint: true,
-                      filled: true,
-                      fillColor: Colors.white,
-                      border: outline,
-                      enabledBorder: outline,
-                      errorBorder: outline,
-                      focusedBorder: outline,
-                      disabledBorder: outline,
-                    ),
-                  ),
-                  popupProps: const PopupProps.bottomSheet(
-                    showSearchBox: true,
-                    bottomSheetProps: BottomSheetProps(
-                      elevation: 16,
-                      backgroundColor: Colors.white,
-                    ),
-                  ),
-                  onChanged: c.setModels,
-                ),
-                const SizedBox.square(dimension: 10),
-                GestureDetector(
-                  onTap: () {
-                    showDialog(
-                      context: context,
-                      builder: (BuildContext context) {
-                        return AlertDialog(
-                          title: Text("Select Year".tr),
-                          content: SizedBox(
-                            width: 300,
-                            height: 300,
-                            child: YearPicker(
-                              firstDate: DateTime(DateTime.now().year - 13, 1),
-                              // lastDate: DateTime.now(),
-                              lastDate: DateTime(2100),
-                              initialDate: DateTime.now(),
-                              selectedDate: c.selectedYear.value,
-                              onChanged: (DateTime dateTime) {
-                                c.selectToYear(dateTime);
-
-                                Navigator.pop(context);
-                              },
-                            ),
-                          ),
-                        );
-                      },
-                    );
-                  },
-                  child: Container(
-                    height: context.height * 0.07,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      color: Colors.white,
-                      border: Border.all(color: Colors.grey),
-                    ),
-                    padding: const EdgeInsets.all(8),
-                    child: Row(
-                      children: [
-                        const Icon(
-                          Icons.calendar_month,
-                          color: Colors.grey,
-                          size: 24,
-                        ),
-                        const SizedBox.square(dimension: 10),
-                        Obx(
-                          () => Visibility(
-                            visible: c.selectedYearString.value.isNotEmpty,
-                            replacement: Text(
-                              "year".tr,
-                              style: const TextStyle(
-                                color: Colors.grey,
-                                fontSize: 16,
-                              ),
-                            ),
-                            child: Text(
-                              c.selectedYearString.value,
-                              style: const TextStyle(
-                                color: Colors.grey,
-                                fontSize: 16,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox.square(dimension: 10),
-                CustomInput(
-                  iconData: Iconsax.color_swatch,
-                  hint: "Color".tr,
-                  myFunction: (String? z) {
-                    return null;
-                  },
-                  node: colorNode,
-                  textEditingController: color,
-                ),
-                const SizedBox.square(dimension: 10),
-                CustomInput(
-                  iconData: Icons.social_distance,
-                  hint: "Distance (KM)".tr,
-                  myFunction: (String? z) {
-                    return null;
-                  },
-                  node: distanceNode,
-                  textEditingController: distance,
-                  textInputType: TextInputType.number,
-                ),
-                const SizedBox.square(dimension: 10),
-                Obx(
-                  () => c.files.isEmpty
-                      ? SizedBox(
-                          width: size.width,
-                          height: size.height * 0.050,
-                          child: ElevatedButton(
-                            style: buttonStyle.copyWith(
-                              backgroundColor: MaterialStateProperty.all(
-                                const Color(0xffffffff),
-                              ),
-                            ),
-                            onPressed: () {
-                              showAdaptiveActionSheet(
-                                context: context,
-                                title: const Text("Share Image"),
-                                androidBorderRadius: 30,
-                                actions: <BottomSheetAction>[
-                                  BottomSheetAction(
-                                    title: const Text(
-                                      "Gallery",
-                                      style: TextStyle(fontSize: 14),
-                                    ),
-                                    onPressed: (context) {
-                                      c.uploadImages(context);
-                                    },
-                                  ),
-                                  BottomSheetAction(
-                                    title: const Text(
-                                      "Take Picture",
-                                      style: TextStyle(fontSize: 14),
-                                    ),
-                                    onPressed: (context) {
-                                      c.uploadImages2(context);
-                                    },
-                                  ),
-                                ],
-                                cancelAction: CancelAction(
-                                  title: const Text(
-                                    "Cancel",
-                                  ),
-                                ), // onPressed parameter is optional by default will dismiss the ActionSheet
-                              );
-                            },
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              textBaseline: TextBaseline.ideographic,
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                const Icon(
-                                  Iconsax.image,
-                                  color: secondaryColor,
-                                ),
-                                const SizedBox.square(dimension: 10),
-                                Text(
-                                  "UPLOAD IMAGES".tr,
-                                  style: const TextStyle(
-                                    color: Colors.black,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        )
-                      : Column(
-                          children: [
-                            Obx(
-                              () => GridView.builder(
-                                shrinkWrap: true,
-                                gridDelegate:
-                                    const SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: 3,
-                                ),
-                                itemCount: c.files.length + 1,
-                                itemBuilder: (BuildContext ctx, index) {
-                                  return index != c.files.length
-                                      ? Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 6,
-                                            vertical: 4,
-                                          ),
-                                          child: Stack(
-                                            children: [
-                                              ClipRRect(
-                                                borderRadius:
-                                                    BorderRadius.circular(5),
-                                                child: Image.file(
-                                                  c.files[index],
-                                                  fit: BoxFit.fill,
-                                                ),
-                                              ),
-                                              Align(
-                                                alignment: Alignment.topRight,
-                                                child: Padding(
-                                                  padding:
-                                                      const EdgeInsets.all(8.0),
-                                                  child: GestureDetector(
-                                                    onTap: () {
-                                                      QuickAlert.show(
-                                                        context: context,
-                                                        type: QuickAlertType
-                                                            .confirm,
-                                                        text: "delete_img".tr,
-                                                        confirmBtnText:
-                                                            "yes".tr,
-                                                        cancelBtnText: "no".tr,
-                                                        confirmBtnColor:
-                                                            Colors.green,
-                                                        onConfirmBtnTap: () {
-                                                          c.removeImage(
-                                                            index,
-                                                          );
-                                                        },
-                                                      );
-                                                    },
-                                                    child: const Icon(
-                                                      Icons.delete,
-                                                      size: 24,
-                                                      color: Colors.redAccent,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        )
-                                      : Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 6,
-                                            vertical: 4,
-                                          ),
-                                          child: GestureDetector(
-                                            onTap: () {
-                                              showAdaptiveActionSheet(
-                                                context: context,
-                                                title:
-                                                    const Text("Share Image"),
-                                                androidBorderRadius: 30,
-                                                actions: <BottomSheetAction>[
-                                                  BottomSheetAction(
-                                                    title: const Text(
-                                                      "Gallery",
-                                                      style: TextStyle(
-                                                        fontSize: 14,
-                                                      ),
-                                                    ),
-                                                    onPressed: (context) {
-                                                      c.uploadImages(context);
-                                                    },
-                                                  ),
-                                                  BottomSheetAction(
-                                                    title: const Text(
-                                                      "Take Picture",
-                                                      style: TextStyle(
-                                                        fontSize: 14,
-                                                      ),
-                                                    ),
-                                                    onPressed: (context) {
-                                                      c.uploadImages2(context);
-                                                    },
-                                                  ),
-                                                ],
-                                                cancelAction: CancelAction(
-                                                  title: const Text(
-                                                    "Cancel",
-                                                  ),
-                                                ), // onPressed parameter is optional by default will dismiss the ActionSheet
-                                              );
-                                            },
-                                            child: Container(
-                                              decoration: BoxDecoration(
-                                                color: Colors.white,
-                                                borderRadius:
-                                                    BorderRadius.circular(
-                                                  15,
-                                                ),
-                                              ),
-                                              child: const Center(
-                                                child: Icon(
-                                                  Iconsax.add,
-                                                  size: 46,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        );
-                                },
-                              ),
-                            ),
-                            const SizedBox.square(dimension: 10),
-                          ],
-                        ),
-                ),
-                const SizedBox.square(dimension: 10),
-                SizedBox(
-                  width: size.width,
-                  height: size.height * 0.050,
-                  child: Obx(
-                    () => c.sending.value
-                        ? const Center(
-                            child: CircularProgressIndicator(
-                              color: secondaryColor,
-                            ),
-                          )
-                        : ElevatedButton(
-                            style: buttonStyle.copyWith(
-                              backgroundColor: MaterialStateProperty.all(
-                                secondaryColor,
-                              ),
-                            ),
-                            onPressed: () {
-                              if (desc.text.isEmpty) {
-                                showError(
-                                  context: context,
-                                  message: "err_description".tr,
-                                );
-                              } else if (price.text.isEmpty) {
-                                showError(
-                                  context: context,
-                                  message: "err_price".tr,
-                                );
-                              } else if (c.activeBrand.value.id == null) {
-                                showError(
-                                  context: context,
-                                  message: "select brand".tr,
-                                );
-                              } else if (c.activeModel.value.id == null) {
-                                showError(
-                                  context: context,
-                                  message: "select model".tr,
-                                );
-                              } else if (c.selectedYearString.isEmpty) {
-                                showError(
-                                  context: context,
-                                  message: "check input".tr,
-                                );
-                              } else if (distance.text.isEmpty) {
-                                showError(
-                                  context: context,
-                                  message: "check input".tr,
-                                );
-                              } else {
-                                c.postData(
-                                  context,
-                                  desc.text,
-                                  int.parse(price.text),
-                                  int.parse(c.selectedYearString.value),
-                                  color.text,
-                                  int.parse(
-                                    distance.text.isEmpty ? "0" : distance.text,
-                                  ),
-                                );
-                              }
-                            },
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              textBaseline: TextBaseline.ideographic,
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Text(
-                                  "POST".tr,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 18,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                  ),
-                ),
-              ],
+      drawer: const AppDrawer(active: DrawerDestinations.home),
+      appBar: const DefaultAppBar(),
+      body: FormBody(
+        formKey: formKey,
+        gap: 12,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        children: [
+          TextFormField(
+            controller: description,
+            maxLines: 3,
+            minLines: 1,
+            validator: context.validator(optional: false).build(),
+            decoration: InputDecoration(
+              hintText: context.l10n.writeABriefDescription,
+              prefixIcon: const Icon(Iconsax.info_circle),
             ),
           ),
-        ),
+          TextFormField(
+            controller: price,
+            validator: context.validator(optional: false).build(),
+            decoration: InputDecoration(
+              hintText: context.l10n.price,
+              prefixIcon: const Icon(Iconsax.info_circle),
+            ),
+          ),
+          Text(
+            context.l10n.carDetails,
+            style: TextStyle(
+              fontSize: 14,
+              color: Theme.of(context).colorScheme.secondary,
+            ),
+          ),
+          CarBrandPicker(
+            value: brand.value,
+            onChanged: brand.update,
+          ),
+          CarModelsPicker(
+            value: model.value,
+            onChanged: model.update,
+          ),
+          TextFormField(
+            controller: TextEditingController(
+              text: year.value.year.toString(),
+            ),
+            readOnly: true,
+            onTap: () {
+              showDialog(
+                context: context,
+                builder: (BuildContext context) => AlertDialog(
+                  title: Text(context.l10n.selectYear),
+                  content: SizedBox(
+                    width: 300,
+                    height: 300,
+                    child: YearPicker(
+                      firstDate: DateTime(DateTime.now().year - 13, 1),
+                      lastDate: DateTime(2100),
+                      initialDate: DateTime.now(),
+                      selectedDate: year.value,
+                      onChanged: (value) {
+                        year.value = value;
+                        Navigator.pop(context);
+                      },
+                    ),
+                  ),
+                ),
+              );
+            },
+            decoration: InputDecoration(
+              hintText: context.l10n.year,
+              prefixIcon: const Icon(Iconsax.calendar),
+            ),
+          ),
+          TextFormField(
+            controller: color,
+            decoration: InputDecoration(
+              hintText: context.l10n.color,
+              prefixIcon: const Icon(Iconsax.color_swatch),
+            ),
+          ),
+          TextFormField(
+            controller: distance,
+            validator: context.validator(optional: true).build(),
+            inputFormatters: [
+              FilteringTextInputFormatter.digitsOnly,
+            ],
+            keyboardType: TextInputType.number,
+            decoration: InputDecoration(
+              hintText: context.l10n.distanceKm,
+              prefixIcon: const Icon(Icons.social_distance),
+            ),
+          ),
+          ImagesFormField(
+            controller: images,
+            min: 1,
+            max: 5,
+          ),
+          FilledButton(
+            onPressed: () {
+              if (!formKey.currentState!.validate()) {
+                return;
+              }
+
+              Get.put(CarForSaleController()).postData(
+                context: context,
+                content: description.text,
+                price: int.parse(price.text),
+                year: year.value.year,
+                color: color.text,
+                distance: int.tryParse(distance.text) ?? 0,
+              );
+            },
+            child: Text(context.l10n.post),
+          ),
+        ],
       ),
+    );
+  }
+}
+
+class ImagesFormField extends StatelessWidget {
+  const ImagesFormField({
+    super.key,
+    required this.controller,
+    required this.min,
+    required this.max,
+  });
+
+  final ValueNotifier<List<XFile>> controller;
+  final int min;
+  final int max;
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder(
+      valueListenable: controller,
+      builder: (context, value, child) {
+        final borderRadius = BorderRadius.circular(12.0);
+        if (value.isEmpty) {
+          return FilledButton.icon(
+            onPressed: () {
+              showAdaptiveImagePicker(
+                context: context,
+                onFilePicked: (image) {
+                  controller.value = [...value..add(image)];
+                },
+              );
+            },
+            icon: const Icon(Iconsax.image),
+            label: Text(context.l10n.uploadImages),
+          );
+        }
+        return GridView(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 3,
+            crossAxisSpacing: 6,
+            mainAxisSpacing: 6,
+            childAspectRatio: 1,
+          ),
+          children: [
+            for (final file in controller.value)
+              ClipRRect(
+                borderRadius: borderRadius,
+                child: Stack(
+                  children: [
+                    Positioned.fill(
+                      child: Image.file(
+                        file.toFile(),
+                        fit: BoxFit.fill,
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () {
+                        controller.value = [...value..remove(file)];
+                      },
+                      icon: const Icon(
+                        Icons.delete,
+                        color: Colors.red,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            if (value.length < max)
+              InkWell(
+                borderRadius: borderRadius,
+                onTap: () {
+                  showAdaptiveImagePicker(
+                    context: context,
+                    onFilePicked: (image) {
+                      controller.value = [...value..add(image)];
+                    },
+                  );
+                },
+                child: Ink(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.surface,
+                    borderRadius: borderRadius,
+                  ),
+                  child: const Icon(Iconsax.add),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }

@@ -3,7 +3,7 @@ import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 
 class CustomInput extends StatelessWidget {
-  final FocusNode node;
+  final FocusNode? node;
   final TextEditingController textEditingController;
   final String? Function(String? z) myFunction;
   final String hint;
@@ -16,7 +16,7 @@ class CustomInput extends StatelessWidget {
     this.maxLines,
     this.textInputType,
     this.inputFormatters,
-    required this.node,
+    this.node,
     required this.textEditingController,
     required this.myFunction,
     required this.hint,
@@ -25,39 +25,39 @@ class CustomInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-        focusNode: node,
-        controller: textEditingController,
-        keyboardType: textInputType ?? TextInputType.text,
-        validator: myFunction,
-        inputFormatters: inputFormatters,
-        
-        style: const TextStyle(color: Colors.grey, fontSize: 16),
-        maxLines: maxLines,
-        decoration: InputDecoration(
-          hintText: hint,
-          hintStyle: const TextStyle(color: Colors.grey),
-          prefixIcon: Icon(
-            iconData,
-            color: Colors.grey,
-            size: 24,
-          ),
-          filled: true, //<
-          fillColor: Colors.white,
-          focusColor: Colors.white,
-          border: outline,
-          enabledBorder: outline,
-          errorBorder: outline,
-          focusedBorder: outline,
-          disabledBorder: outline,
+      focusNode: node,
+      controller: textEditingController,
+      keyboardType: textInputType ?? TextInputType.text,
+      validator: myFunction,
+      inputFormatters: inputFormatters,
+      style: const TextStyle(color: Colors.grey, fontSize: 16),
+      maxLines: maxLines,
+      decoration: InputDecoration(
+        hintText: hint,
+        hintStyle: const TextStyle(color: Colors.grey),
+        prefixIcon: Icon(
+          iconData,
+          color: Colors.grey,
+          size: 24,
         ),
-        onEditingComplete: () {
-          node.unfocus();
-        },
-        onFieldSubmitted: (value) {
-          node.unfocus();
-        },
-        onSaved: (newValue) {
-          node.unfocus();
-        },);
+        filled: true, //<
+        fillColor: Colors.white,
+        focusColor: Colors.white,
+        border: outline,
+        enabledBorder: outline,
+        errorBorder: outline,
+        focusedBorder: outline,
+        disabledBorder: outline,
+      ),
+      onEditingComplete: () {
+        node?.unfocus();
+      },
+      onFieldSubmitted: (value) {
+        node?.unfocus();
+      },
+      onSaved: (newValue) {
+        node?.unfocus();
+      },
+    );
   }
 }

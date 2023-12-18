@@ -2,7 +2,7 @@ import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/config/functions.dart";
 import "package:cyarty/controller/cars_for_rental_controller.dart";
-import "package:cyarty/model/response/brand.dart";
+import "package:cyarty/model/response/brand_model.dart";
 import "package:cyarty/widgets/drawer.dart";
 import "package:cyarty/widgets/input.dart";
 import "package:cyarty/widgets/top_bar.dart";
@@ -133,12 +133,12 @@ class _CarsOfRentalPostState extends State<CarsOfRentalPost> {
                   style: const TextStyle(fontSize: 14, color: secondaryColor),
                 ),
                 const SizedBox.square(dimension: 10),
-                DropdownSearch<Brand>(
+                DropdownSearch<BrandModel>(
                   items: c.brands,
                   dropdownBuilder: (context, selectedItem) {
                     return Text(
                       selectedItem == null
-                          ? "Brand".tr
+                          ? "BrandModel".tr
                           : selectedItem.name.toString(),
                       style: const TextStyle(color: Colors.grey),
                     );
@@ -148,7 +148,7 @@ class _CarsOfRentalPostState extends State<CarsOfRentalPost> {
                   dropdownDecoratorProps: DropDownDecoratorProps(
                     baseStyle: const TextStyle(color: Colors.grey),
                     dropdownSearchDecoration: InputDecoration(
-                      hintText: "Brand".tr,
+                      hintText: "BrandModel".tr,
                       alignLabelWithHint: true,
                       filled: true,
                       fillColor: Colors.white,
@@ -168,7 +168,7 @@ class _CarsOfRentalPostState extends State<CarsOfRentalPost> {
                   ),
                 ),
                 const SizedBox.square(dimension: 10),
-                DropdownSearch<Models>(
+                DropdownSearch<CarModelsModel>(
                   items: c.models,
                   dropdownBuilder: (context, selectedItem) {
                     return Text(

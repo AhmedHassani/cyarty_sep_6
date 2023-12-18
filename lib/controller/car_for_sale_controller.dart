@@ -3,7 +3,7 @@ import "dart:io";
 import "package:cyarty/config/functions.dart";
 import "package:cyarty/controller/controller_shared.dart";
 import "package:cyarty/l10n/l10n.dart";
-import "package:cyarty/model/response/brand.dart";
+import "package:cyarty/model/response/brand_model.dart";
 import "package:cyarty/repository/brand_repository.dart";
 import "package:cyarty/repository/post_repository.dart";
 import "package:cyarty/views/tabs/tabs.dart";
@@ -15,10 +15,10 @@ import "package:image_picker/image_picker.dart";
 class CarForSaleController extends GetxController with ControllerSharedMixin {
   final files = <File>[].obs;
 
-  final brands = <Brand>[].obs;
-  final models = <Models>[].obs;
-  final activeBrand = Brand().obs;
-  final activeModel = Models().obs;
+  final brands = <BrandModel>[].obs;
+  final models = <CarModelsModel>[].obs;
+  final activeBrand = BrandModel.fake.obs;
+  final activeModel = CarModelsModel.fake.obs;
 
   final selectedYear = DateTime.now().obs;
   final selectedYearString = "".obs;
@@ -38,18 +38,18 @@ class CarForSaleController extends GetxController with ControllerSharedMixin {
       List result = r.data;
 
       for (var element in result) {
-        brands.add(Brand.fromJson(element));
+        brands.add(BrandModel.fromJson(element));
       }
     });
   }
 
-  void setBrand(Brand? brand) {
+  void setBrand(BrandModel? brand) {
     print(brand);
-    models.value = brand!.models!;
+    models.value = brand!.models;
     activeBrand.value = brand;
   }
 
-  void setModels(Models? model) {
+  void setModels(CarModelsModel? model) {
     activeModel.value = model!;
   }
 
@@ -72,14 +72,14 @@ class CarForSaleController extends GetxController with ControllerSharedMixin {
     return selectedFilesBase(context, images, files);
   }
 
-  Future<void> postData(
-    BuildContext context,
-    String content,
-    int price,
-    int year,
-    String color,
-    int distance,
-  ) async {
+  Future<void> postData({
+    required BuildContext context,
+    required String content,
+    required int price,
+    required int year,
+    required String color,
+    required int distance,
+  }) async {
     sending.value = true;
     if (files.isEmpty) {
       showError(
@@ -91,8 +91,8 @@ class CarForSaleController extends GetxController with ControllerSharedMixin {
       final result = await postRepository.postCarForSale(
         content,
         price,
-        activeBrand.value.id!,
-        activeModel.value.id!,
+        activeBrand.value.id,
+        activeModel.value.id,
         year,
         color,
         distance,

@@ -2,14 +2,13 @@ import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/config/functions.dart";
 import "package:cyarty/controller/sparepart_controller.dart";
-import "package:cyarty/model/response/brand.dart";
+import "package:cyarty/model/response/brand_model.dart";
 import "package:cyarty/widgets/drawer.dart";
 import "package:cyarty/widgets/input.dart";
 import "package:cyarty/widgets/top_bar.dart";
 import "package:dropdown_search/dropdown_search.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
-
 import "package:get/get.dart";
 import "package:iconsax/iconsax.dart";
 import "package:quickalert/quickalert.dart";
@@ -107,12 +106,12 @@ class SpareParts extends StatelessWidget {
                     ),
                   ),
                   const SizedBox.square(dimension: 10),
-                  DropdownSearch<Brand>(
+                  DropdownSearch<BrandModel>(
                     items: c.brands,
                     dropdownBuilder: (context, selectedItem) {
                       return Text(
                         selectedItem == null
-                            ? "Brand".tr
+                            ? "BrandModel".tr
                             : selectedItem.name.toString(),
                         style: const TextStyle(color: Colors.grey),
                       );
@@ -122,7 +121,7 @@ class SpareParts extends StatelessWidget {
                     dropdownDecoratorProps: DropDownDecoratorProps(
                       baseStyle: const TextStyle(color: Colors.grey),
                       dropdownSearchDecoration: InputDecoration(
-                        hintText: "Brand".tr,
+                        hintText: "BrandModel".tr,
                         alignLabelWithHint: true,
                         filled: true,
                         fillColor: Colors.white,
@@ -142,7 +141,7 @@ class SpareParts extends StatelessWidget {
                     ),
                   ),
                   const SizedBox.square(dimension: 10),
-                  DropdownSearch<Models>(
+                  DropdownSearch<CarModelsModel>(
                     items: c.models,
                     dropdownBuilder: (context, selectedItem) {
                       return Text(

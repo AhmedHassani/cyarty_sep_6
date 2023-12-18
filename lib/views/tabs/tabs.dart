@@ -1,6 +1,6 @@
 import "package:cyarty/l10n/l10n.dart";
 import "package:cyarty/views/news/news_page.dart";
-import "package:cyarty/views/posts/add_post.dart";
+import "package:cyarty/views/posts/post_add_page.dart";
 import "package:cyarty/src/authentication_guard.dart";
 import "package:cyarty/views/posts/posts_page.dart";
 import "package:flutter/material.dart";
@@ -41,7 +41,7 @@ class MainPage extends HookConsumerWidget {
           ifAuthenticated(
             ref: ref,
             authenticated: (authentication) {
-              Get.offAll(AddPost.new);
+              Get.offAll(PostAddPage.new);
             },
             orElse: () {},
           );

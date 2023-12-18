@@ -2,7 +2,7 @@ import "dart:io";
 
 import "package:cyarty/config/functions.dart";
 import "package:cyarty/l10n/extension.dart";
-import "package:cyarty/model/response/brand.dart";
+import "package:cyarty/model/response/brand_model.dart";
 import "package:cyarty/repository/brand_repository.dart";
 import "package:cyarty/repository/post_repository.dart";
 import "package:cyarty/views/tabs/tabs.dart";
@@ -15,10 +15,10 @@ import "package:image_picker/image_picker.dart";
 class SparePartController extends GetxController {
   final files = <File>[].obs;
 
-  final brands = <Brand>[].obs;
-  final models = <Models>[].obs;
-  final activeBrand = Brand().obs;
-  final activeModel = Models().obs;
+  final brands = <BrandModel>[].obs;
+  final models = <CarModelsModel>[].obs;
+  final activeBrand = BrandModel.fake.obs;
+  final activeModel = CarModelsModel.fake.obs;
 
   final selectedYear = DateTime.now().obs;
   final selectedYearString = "".obs;
@@ -42,14 +42,14 @@ class SparePartController extends GetxController {
       List result = r.data;
 
       for (var element in result) {
-        brands.add(Brand.fromJson(element));
+        brands.add(BrandModel.fromJson(element));
       }
     });
   }
 
-  void setBrand(Brand? brand) {
+  void setBrand(BrandModel? brand) {
     print(brand);
-    models.value = brand!.models!;
+    models.value = brand!.models;
     activeBrand.value = brand;
   }
 
@@ -58,7 +58,7 @@ class SparePartController extends GetxController {
     status.value = statusVal!;
   }
 
-  void setModels(Models? model) {
+  void setModels(CarModelsModel? model) {
     activeModel.value = model!;
   }
 
@@ -146,8 +146,8 @@ class SparePartController extends GetxController {
         content,
         price,
         status.value,
-        activeBrand.value.id!,
-        activeModel.value.id!,
+        activeBrand.value.id,
+        activeModel.value.id,
         yearFrom,
         yearTo,
         files,

@@ -83,7 +83,7 @@
   "month": "month",
   "year": "year",
   "details": "Details",
-  "brand": "Brand",
+  "brand": "BrandModel",
   "model": "Model",
   "color": "Color",
   "post": "POST",

@@ -34,7 +34,6 @@ class FormBody extends StatelessWidget {
     this.gap = 16,
     this.padding = const EdgeInsetsDirectional.symmetric(vertical: 14),
     this.actions = const [],
-    this.actionsType = FormBodyActionsType.normal,
     this.center = false,
     required this.children,
   });
@@ -51,8 +50,6 @@ class FormBody extends StatelessWidget {
 
   final bool center;
 
-  final FormBodyActionsType actionsType;
-
   @override
   Widget build(BuildContext context) {
     Widget current = ColumnPadded(
@@ -60,7 +57,7 @@ class FormBody extends StatelessWidget {
       gap: gap,
       children: [
         ...children,
-        if (actionsType == FormBodyActionsType.normal) ...actions,
+        ...actions,
       ],
     );
 
@@ -72,21 +69,6 @@ class FormBody extends StatelessWidget {
     current = SingleChildScrollView(
       child: current,
     );
-
-    if (actionsType == FormBodyActionsType.sticky) {
-      current = Column(
-        children: [
-          Expanded(child: current),
-          BottomScreenPadding(
-            child: Row(
-              children: [
-                for (final action in actions) Expanded(child: action),
-              ],
-            ),
-          ),
-        ],
-      );
-    }
 
     return Align(
       alignment: Alignment.topCenter,
