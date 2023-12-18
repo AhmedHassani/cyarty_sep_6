@@ -16,10 +16,7 @@ mixin _CarPostMixin {
   String get content;
 }
 
-@Freezed(
-  unionKey: "serviceTypeId",
-  unionValueCase: FreezedUnionCase.snake,
-)
+@Freezed(unionKey: "service_type_id")
 class CarPostAddRequest with _$CarPostAddRequest, _CarPostMixin {
   @FreezedUnionValue("1")
   @jsonSerializable

@@ -33,7 +33,7 @@ _$CarForSalePostAddRequestImpl _$$CarForSalePostAddRequestImplFromJson(
                   .map((e) => const FileMultipartFileConvertor()
                       .fromJson(e as MultipartFile))
                   .toList()),
-          $type: $checkedConvert('serviceTypeId', (v) => v as String?),
+          $type: $checkedConvert('service_type_id', (v) => v as String?),
         );
         return val;
       },
@@ -43,7 +43,7 @@ _$CarForSalePostAddRequestImpl _$$CarForSalePostAddRequestImplFromJson(
         'modelId': 'model_id',
         'distanceValue': 'distance_value',
         'images': 'images[]',
-        r'$type': 'serviceTypeId'
+        r'$type': 'service_type_id'
       },
     );
 
@@ -65,7 +65,7 @@ Map<String, dynamic> _$$CarForSalePostAddRequestImplToJson(
       'images[]': instance.images
           .map(const FileMultipartFileConvertor().toJson)
           .toList(),
-      'serviceTypeId': instance.$type,
+      'service_type_id': instance.$type,
     };
 
 const _$CarPerUnitEnumMap = {
@@ -106,7 +106,7 @@ _$CarForRentalPostAddRequestImpl _$$CarForRentalPostAddRequestImplFromJson(
                   .map((e) => const FileMultipartFileConvertor()
                       .fromJson(e as MultipartFile))
                   .toList()),
-          $type: $checkedConvert('serviceTypeId', (v) => v as String?),
+          $type: $checkedConvert('service_type_id', (v) => v as String?),
         );
         return val;
       },
@@ -115,7 +115,7 @@ _$CarForRentalPostAddRequestImpl _$$CarForRentalPostAddRequestImplFromJson(
         'brandId': 'brand_id',
         'modelId': 'model_id',
         'images': 'images[]',
-        r'$type': 'serviceTypeId'
+        r'$type': 'service_type_id'
       },
     );
 
@@ -135,7 +135,7 @@ Map<String, dynamic> _$$CarForRentalPostAddRequestImplToJson(
       'images[]': instance.images
           .map(const FileMultipartFileConvertor().toJson)
           .toList(),
-      'serviceTypeId': instance.$type,
+      'service_type_id': instance.$type,
     };
 
 _$CarWorkshopsPostAddRequestImpl _$$CarWorkshopsPostAddRequestImplFromJson(
@@ -157,14 +157,14 @@ _$CarWorkshopsPostAddRequestImpl _$$CarWorkshopsPostAddRequestImplFromJson(
                   .map((e) => const FileMultipartFileConvertor()
                       .fromJson(e as MultipartFile))
                   .toList()),
-          $type: $checkedConvert('serviceTypeId', (v) => v as String?),
+          $type: $checkedConvert('service_type_id', (v) => v as String?),
         );
         return val;
       },
       fieldKeyMap: const {
         'phoneNumber': 'phone_number',
         'images': 'images[]',
-        r'$type': 'serviceTypeId'
+        r'$type': 'service_type_id'
       },
     );
 
@@ -179,7 +179,7 @@ Map<String, dynamic> _$$CarWorkshopsPostAddRequestImplToJson(
       'images[]': instance.images
           .map(const FileMultipartFileConvertor().toJson)
           .toList(),
-      'serviceTypeId': instance.$type,
+      'service_type_id': instance.$type,
     };
 
 _$CarRoadAssistantPostAddRequestImpl
@@ -202,14 +202,14 @@ _$CarRoadAssistantPostAddRequestImpl
                       .map((e) => const FileMultipartFileConvertor()
                           .fromJson(e as MultipartFile))
                       .toList()),
-              $type: $checkedConvert('serviceTypeId', (v) => v as String?),
+              $type: $checkedConvert('service_type_id', (v) => v as String?),
             );
             return val;
           },
           fieldKeyMap: const {
             'phoneNumber': 'phone_number',
             'images': 'images[]',
-            r'$type': 'serviceTypeId'
+            r'$type': 'service_type_id'
           },
         );
 
@@ -225,7 +225,7 @@ Map<String, dynamic> _$$CarRoadAssistantPostAddRequestImplToJson(
       'images[]': instance.images
           .map(const FileMultipartFileConvertor().toJson)
           .toList(),
-      'serviceTypeId': instance.$type,
+      'service_type_id': instance.$type,
     };
 
 _$CarSparePartsPostAddRequestImpl _$$CarSparePartsPostAddRequestImplFromJson(
@@ -254,7 +254,7 @@ _$CarSparePartsPostAddRequestImpl _$$CarSparePartsPostAddRequestImplFromJson(
                   .map((e) => const FileMultipartFileConvertor()
                       .fromJson(e as MultipartFile))
                   .toList()),
-          $type: $checkedConvert('serviceTypeId', (v) => v as String?),
+          $type: $checkedConvert('service_type_id', (v) => v as String?),
         );
         return val;
       },
@@ -265,7 +265,7 @@ _$CarSparePartsPostAddRequestImpl _$$CarSparePartsPostAddRequestImplFromJson(
         'fromYear': 'from_year',
         'toYear': 'to_year',
         'images': 'images[]',
-        r'$type': 'serviceTypeId'
+        r'$type': 'service_type_id'
       },
     );
 
@@ -286,7 +286,7 @@ Map<String, dynamic> _$$CarSparePartsPostAddRequestImplToJson(
       'images[]': instance.images
           .map(const FileMultipartFileConvertor().toJson)
           .toList(),
-      'serviceTypeId': instance.$type,
+      'service_type_id': instance.$type,
     };
 
 const _$SparePartsTypeEnumMap = {
