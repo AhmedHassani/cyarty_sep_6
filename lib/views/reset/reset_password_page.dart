@@ -61,7 +61,7 @@ class ResetPasswordPage extends HookWidget {
           children: [
             InkWell(
               onTap: () {
-                newPassword.text = Faker.password;
+                newPassword.text = AppFaker.password;
                 otpResetController.text = otp;
               },
               child: Text(

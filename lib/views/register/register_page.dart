@@ -58,16 +58,16 @@ class RegisterPage extends HookWidget {
               onTap: !kDebugMode
                   ? null
                   : () {
-                      fullName.text = Faker.name;
-                      phone.text = Faker.phone;
-                      password.text = Faker.password;
-                      confirmPassword.text = Faker.password;
+                      fullName.text = AppFaker.name;
+                      phone.text = AppFaker.phone;
+                      password.text = AppFaker.password;
+                      confirmPassword.text = AppFaker.password;
                     },
               onLongPress: () {
-                fullName.text = Faker.name;
-                phone.text = Faker.randomPhone();
-                password.text = Faker.password;
-                confirmPassword.text = Faker.password;
+                fullName.text = AppFaker.name;
+                phone.text = AppFaker.randomPhone();
+                password.text = AppFaker.password;
+                confirmPassword.text = AppFaker.password;
               },
               child: Text(
                 l10n.signUp,

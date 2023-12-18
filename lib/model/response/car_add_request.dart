@@ -1,5 +1,6 @@
 import "dart:io";
 
+import "package:cyarty/common_lib.dart";
 import "package:cyarty/model/id.dart";
 import "package:cyarty/model/request/json_serializable.dart";
 import "package:dio/dio.dart";
@@ -14,12 +15,14 @@ class CarAddRequest with _$CarAddRequest {
   const factory CarAddRequest({
     required String type,
     required String content,
-    required CarDistanceUnit per,
-    required ID serviceTypeId,
-    required CarPerUnit unit,
+    required CarPerUnit per,
+    required CarServiceType serviceTypeId,
+    required CarDistanceUnit unit,
     required int price,
     required ID brandId,
     required ID modelId,
+    required String phoneNumber,
+    required String? address,
     required int year,
     required String color,
     required int distanceValue,
@@ -53,4 +56,53 @@ class FileMultipartFileConvertor extends JsonConverter<File, MultipartFile> {
       filename: object.path.split("/").last,
     );
   }
+}
+
+@JsonEnum()
+enum CarServiceType {
+  @JsonValue(1)
+  forSale,
+  @JsonValue(2)
+  forRent,
+  @JsonValue(3)
+  forExchange,
+  @JsonValue(4)
+  spareParts,
+}
+
+@freezed
+class CarSparePartsAddRequest with _$CarSparePartsAddRequest {
+  @jsonSerializable
+  const factory CarSparePartsAddRequest({
+    required String type,
+    required String content,
+    required CarPerUnit per,
+    required CarServiceType serviceTypeId,
+    required int price,
+    required ID brandId,
+    required ID modelId,
+    required String phoneNumber,
+    required String? address,
+    required int fromYear,
+    required int toYear,
+    required SparePartsType status,
+    @JsonKey(name: "images[]")
+    @FileMultipartFileConvertor()
+    required List<File> images,
+  }) = _CarSparePartsAddRequest;
+
+  factory CarSparePartsAddRequest.fromJson(Map<String, dynamic> json) =>
+      _$CarSparePartsAddRequestFromJson(json);
+}
+
+enum SparePartsType {
+  @JsonValue("new")
+  newPart,
+  @JsonValue("old")
+  oldPart;
+
+  String localize(AppLocalizations l10n) => switch (this) {
+        newPart => l10n.new_,
+        oldPart => l10n.old,
+      };
 }

@@ -52,10 +52,10 @@ class ForgotPasswordPage extends HookConsumerWidget {
               onTap: !kDebugMode
                   ? null
                   : () {
-                      phone.text = Faker.phone;
+                      phone.text = AppFaker.phone;
                     },
               onLongPress: () {
-                phone.text = Faker.myPhone;
+                phone.text = AppFaker.myPhone;
               },
               child: Text(
                 l10n.forgotPassword,

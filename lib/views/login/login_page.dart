@@ -46,12 +46,12 @@ class LoginPage extends HookConsumerWidget {
             onTap: !kDebugMode
                 ? null
                 : () {
-                    phone.text = Faker.phone;
-                    password.text = Faker.password;
+                    phone.text = AppFaker.phone;
+                    password.text = AppFaker.password;
                   },
             onLongPress: () {
-              phone.text = Faker.myPhone;
-              password.text = Faker.password;
+              phone.text = AppFaker.myPhone;
+              password.text = AppFaker.password;
             },
             child: Padding(
               padding: padding,

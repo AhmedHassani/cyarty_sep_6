@@ -3,7 +3,7 @@ import "package:cyarty/controller/edit_profile_controller.dart";
 import "package:cyarty/views/posts/cars_for_rental.dart";
 import "package:cyarty/views/posts/cars_for_sale_post_page.dart";
 import "package:cyarty/views/posts/road_assistant_post.dart";
-import "package:cyarty/views/posts/spare_parts_post.dart";
+import 'package:cyarty/views/posts/spare_parts_post_add_page.dart';
 import "package:cyarty/views/posts/workshop_post.dart";
 import "package:get/get.dart";
 import "package:hive/hive.dart";
@@ -48,14 +48,14 @@ class _PostAddPageState extends State<PostAddPage> {
               PostServiceTile(
                 labelText: l10n.carsForSale,
                 onTap: () {
-                  Get.to(CarForSalePostPage.new);
+                  Get.to(CarForSalePostAddPage.new);
                 },
               ),
             if (serviceTypeId == null || serviceTypeId == 4)
               PostServiceTile(
                 labelText: l10n.spareParts,
                 onTap: () {
-                  Get.to(SpareParts.new);
+                  Get.to(SparePartsPostAddPage.new);
                 },
               ),
             if (serviceTypeId == null || serviceTypeId == 5)
