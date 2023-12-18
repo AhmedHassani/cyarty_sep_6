@@ -14,66 +14,278 @@ T _$identity<T>(T value) => value;
 final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
 
-CarForSalePostAddRequest _$CarForSalePostAddRequestFromJson(
-    Map<String, dynamic> json) {
-  return _CarForSalePostAddRequest.fromJson(json);
+CarPostAddRequest _$CarPostAddRequestFromJson(Map<String, dynamic> json) {
+  switch (json['serviceTypeId']) {
+    case '1':
+      return CarForSalePostAddRequest.fromJson(json);
+    case 'for_rental':
+      return CarForRentalPostAddRequest.fromJson(json);
+    case 'workshops':
+      return CarWorkshopsPostAddRequest.fromJson(json);
+    case 'road_assistant':
+      return CarRoadAssistantPostAddRequest.fromJson(json);
+    case 'spare_parts':
+      return CarSparePartsPostAddRequest.fromJson(json);
+
+    default:
+      throw CheckedFromJsonException(json, 'serviceTypeId', 'CarPostAddRequest',
+          'Invalid union type "${json['serviceTypeId']}"!');
+  }
 }
 
 /// @nodoc
-mixin _$CarForSalePostAddRequest {
+mixin _$CarPostAddRequest {
   String get type => throw _privateConstructorUsedError;
-  String get content => throw _privateConstructorUsedError;
-  CarPerUnit get per => throw _privateConstructorUsedError;
-  CarServiceType get serviceTypeId => throw _privateConstructorUsedError;
-  CarDistanceUnit get unit => throw _privateConstructorUsedError;
-  int get price => throw _privateConstructorUsedError;
-  int get brandId => throw _privateConstructorUsedError;
-  int get modelId => throw _privateConstructorUsedError;
   String get phoneNumber => throw _privateConstructorUsedError;
   String? get address => throw _privateConstructorUsedError;
-  int get year => throw _privateConstructorUsedError;
-  String get color => throw _privateConstructorUsedError;
-  int get distanceValue => throw _privateConstructorUsedError;
+  String get content => throw _privateConstructorUsedError;
+  CarPerUnit get per => throw _privateConstructorUsedError;
   @JsonKey(name: "images[]")
-  @FileMultipartFileConvertor()
   List<File> get images => throw _privateConstructorUsedError;
-
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            CarDistanceUnit unit,
+            int price,
+            int brandId,
+            int modelId,
+            int year,
+            String color,
+            int distanceValue,
+            @JsonKey(name: "images[]") List<File> images)
+        forSale,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int year,
+            String color,
+            int price,
+            int brandId,
+            int modelId,
+            @JsonKey(name: "images[]") List<File> images)
+        forRental,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            @JsonKey(name: "images[]") List<File> images)
+        workshops,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            @JsonKey(name: "images[]") List<File> images)
+        roadAssistant,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            int brandId,
+            int modelId,
+            int fromYear,
+            int toYear,
+            SparePartsType status,
+            @JsonKey(name: "images[]") List<File> images)
+        spareParts,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            CarDistanceUnit unit,
+            int price,
+            int brandId,
+            int modelId,
+            int year,
+            String color,
+            int distanceValue,
+            @JsonKey(name: "images[]") List<File> images)?
+        forSale,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int year,
+            String color,
+            int price,
+            int brandId,
+            int modelId,
+            @JsonKey(name: "images[]") List<File> images)?
+        forRental,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            @JsonKey(name: "images[]") List<File> images)?
+        workshops,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            @JsonKey(name: "images[]") List<File> images)?
+        roadAssistant,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            int brandId,
+            int modelId,
+            int fromYear,
+            int toYear,
+            SparePartsType status,
+            @JsonKey(name: "images[]") List<File> images)?
+        spareParts,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            CarDistanceUnit unit,
+            int price,
+            int brandId,
+            int modelId,
+            int year,
+            String color,
+            int distanceValue,
+            @JsonKey(name: "images[]") List<File> images)?
+        forSale,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int year,
+            String color,
+            int price,
+            int brandId,
+            int modelId,
+            @JsonKey(name: "images[]") List<File> images)?
+        forRental,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            @JsonKey(name: "images[]") List<File> images)?
+        workshops,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            @JsonKey(name: "images[]") List<File> images)?
+        roadAssistant,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            int brandId,
+            int modelId,
+            int fromYear,
+            int toYear,
+            SparePartsType status,
+            @JsonKey(name: "images[]") List<File> images)?
+        spareParts,
+    required TResult orElse(),
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(CarForSalePostAddRequest value) forSale,
+    required TResult Function(CarForRentalPostAddRequest value) forRental,
+    required TResult Function(CarWorkshopsPostAddRequest value) workshops,
+    required TResult Function(CarRoadAssistantPostAddRequest value)
+        roadAssistant,
+    required TResult Function(CarSparePartsPostAddRequest value) spareParts,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(CarForSalePostAddRequest value)? forSale,
+    TResult? Function(CarForRentalPostAddRequest value)? forRental,
+    TResult? Function(CarWorkshopsPostAddRequest value)? workshops,
+    TResult? Function(CarRoadAssistantPostAddRequest value)? roadAssistant,
+    TResult? Function(CarSparePartsPostAddRequest value)? spareParts,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(CarForSalePostAddRequest value)? forSale,
+    TResult Function(CarForRentalPostAddRequest value)? forRental,
+    TResult Function(CarWorkshopsPostAddRequest value)? workshops,
+    TResult Function(CarRoadAssistantPostAddRequest value)? roadAssistant,
+    TResult Function(CarSparePartsPostAddRequest value)? spareParts,
+    required TResult orElse(),
+  }) =>
+      throw _privateConstructorUsedError;
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
-  $CarForSalePostAddRequestCopyWith<CarForSalePostAddRequest> get copyWith =>
+  $CarPostAddRequestCopyWith<CarPostAddRequest> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $CarForSalePostAddRequestCopyWith<$Res> {
-  factory $CarForSalePostAddRequestCopyWith(CarForSalePostAddRequest value,
-          $Res Function(CarForSalePostAddRequest) then) =
-      _$CarForSalePostAddRequestCopyWithImpl<$Res, CarForSalePostAddRequest>;
+abstract class $CarPostAddRequestCopyWith<$Res> {
+  factory $CarPostAddRequestCopyWith(
+          CarPostAddRequest value, $Res Function(CarPostAddRequest) then) =
+      _$CarPostAddRequestCopyWithImpl<$Res, CarPostAddRequest>;
   @useResult
   $Res call(
       {String type,
-      String content,
-      CarPerUnit per,
-      CarServiceType serviceTypeId,
-      CarDistanceUnit unit,
-      int price,
-      int brandId,
-      int modelId,
       String phoneNumber,
       String? address,
-      int year,
-      String color,
-      int distanceValue,
-      @JsonKey(name: "images[]")
-      @FileMultipartFileConvertor()
-      List<File> images});
+      String content,
+      CarPerUnit per,
+      @JsonKey(name: "images[]") List<File> images});
 }
 
 /// @nodoc
-class _$CarForSalePostAddRequestCopyWithImpl<$Res,
-        $Val extends CarForSalePostAddRequest>
-    implements $CarForSalePostAddRequestCopyWith<$Res> {
-  _$CarForSalePostAddRequestCopyWithImpl(this._value, this._then);
+class _$CarPostAddRequestCopyWithImpl<$Res, $Val extends CarPostAddRequest>
+    implements $CarPostAddRequestCopyWith<$Res> {
+  _$CarPostAddRequestCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
@@ -84,18 +296,10 @@ class _$CarForSalePostAddRequestCopyWithImpl<$Res,
   @override
   $Res call({
     Object? type = null,
-    Object? content = null,
-    Object? per = null,
-    Object? serviceTypeId = null,
-    Object? unit = null,
-    Object? price = null,
-    Object? brandId = null,
-    Object? modelId = null,
     Object? phoneNumber = null,
     Object? address = freezed,
-    Object? year = null,
-    Object? color = null,
-    Object? distanceValue = null,
+    Object? content = null,
+    Object? per = null,
     Object? images = null,
   }) {
     return _then(_value.copyWith(
@@ -103,34 +307,6 @@ class _$CarForSalePostAddRequestCopyWithImpl<$Res,
           ? _value.type
           : type // ignore: cast_nullable_to_non_nullable
               as String,
-      content: null == content
-          ? _value.content
-          : content // ignore: cast_nullable_to_non_nullable
-              as String,
-      per: null == per
-          ? _value.per
-          : per // ignore: cast_nullable_to_non_nullable
-              as CarPerUnit,
-      serviceTypeId: null == serviceTypeId
-          ? _value.serviceTypeId
-          : serviceTypeId // ignore: cast_nullable_to_non_nullable
-              as CarServiceType,
-      unit: null == unit
-          ? _value.unit
-          : unit // ignore: cast_nullable_to_non_nullable
-              as CarDistanceUnit,
-      price: null == price
-          ? _value.price
-          : price // ignore: cast_nullable_to_non_nullable
-              as int,
-      brandId: null == brandId
-          ? _value.brandId
-          : brandId // ignore: cast_nullable_to_non_nullable
-              as int,
-      modelId: null == modelId
-          ? _value.modelId
-          : modelId // ignore: cast_nullable_to_non_nullable
-              as int,
       phoneNumber: null == phoneNumber
           ? _value.phoneNumber
           : phoneNumber // ignore: cast_nullable_to_non_nullable
@@ -139,18 +315,14 @@ class _$CarForSalePostAddRequestCopyWithImpl<$Res,
           ? _value.address
           : address // ignore: cast_nullable_to_non_nullable
               as String?,
-      year: null == year
-          ? _value.year
-          : year // ignore: cast_nullable_to_non_nullable
-              as int,
-      color: null == color
-          ? _value.color
-          : color // ignore: cast_nullable_to_non_nullable
+      content: null == content
+          ? _value.content
+          : content // ignore: cast_nullable_to_non_nullable
               as String,
-      distanceValue: null == distanceValue
-          ? _value.distanceValue
-          : distanceValue // ignore: cast_nullable_to_non_nullable
-              as int,
+      per: null == per
+          ? _value.per
+          : per // ignore: cast_nullable_to_non_nullable
+              as CarPerUnit,
       images: null == images
           ? _value.images
           : images // ignore: cast_nullable_to_non_nullable
@@ -161,7 +333,7 @@ class _$CarForSalePostAddRequestCopyWithImpl<$Res,
 
 /// @nodoc
 abstract class _$$CarForSalePostAddRequestImplCopyWith<$Res>
-    implements $CarForSalePostAddRequestCopyWith<$Res> {
+    implements $CarPostAddRequestCopyWith<$Res> {
   factory _$$CarForSalePostAddRequestImplCopyWith(
           _$CarForSalePostAddRequestImpl value,
           $Res Function(_$CarForSalePostAddRequestImpl) then) =
@@ -170,26 +342,23 @@ abstract class _$$CarForSalePostAddRequestImplCopyWith<$Res>
   @useResult
   $Res call(
       {String type,
+      String phoneNumber,
+      String? address,
       String content,
       CarPerUnit per,
-      CarServiceType serviceTypeId,
       CarDistanceUnit unit,
       int price,
       int brandId,
       int modelId,
-      String phoneNumber,
-      String? address,
       int year,
       String color,
       int distanceValue,
-      @JsonKey(name: "images[]")
-      @FileMultipartFileConvertor()
-      List<File> images});
+      @JsonKey(name: "images[]") List<File> images});
 }
 
 /// @nodoc
 class __$$CarForSalePostAddRequestImplCopyWithImpl<$Res>
-    extends _$CarForSalePostAddRequestCopyWithImpl<$Res,
+    extends _$CarPostAddRequestCopyWithImpl<$Res,
         _$CarForSalePostAddRequestImpl>
     implements _$$CarForSalePostAddRequestImplCopyWith<$Res> {
   __$$CarForSalePostAddRequestImplCopyWithImpl(
@@ -201,15 +370,14 @@ class __$$CarForSalePostAddRequestImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? type = null,
+    Object? phoneNumber = null,
+    Object? address = freezed,
     Object? content = null,
     Object? per = null,
-    Object? serviceTypeId = null,
     Object? unit = null,
     Object? price = null,
     Object? brandId = null,
     Object? modelId = null,
-    Object? phoneNumber = null,
-    Object? address = freezed,
     Object? year = null,
     Object? color = null,
     Object? distanceValue = null,
@@ -220,6 +388,14 @@ class __$$CarForSalePostAddRequestImplCopyWithImpl<$Res>
           ? _value.type
           : type // ignore: cast_nullable_to_non_nullable
               as String,
+      phoneNumber: null == phoneNumber
+          ? _value.phoneNumber
+          : phoneNumber // ignore: cast_nullable_to_non_nullable
+              as String,
+      address: freezed == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as String?,
       content: null == content
           ? _value.content
           : content // ignore: cast_nullable_to_non_nullable
@@ -228,10 +404,6 @@ class __$$CarForSalePostAddRequestImplCopyWithImpl<$Res>
           ? _value.per
           : per // ignore: cast_nullable_to_non_nullable
               as CarPerUnit,
-      serviceTypeId: null == serviceTypeId
-          ? _value.serviceTypeId
-          : serviceTypeId // ignore: cast_nullable_to_non_nullable
-              as CarServiceType,
       unit: null == unit
           ? _value.unit
           : unit // ignore: cast_nullable_to_non_nullable
@@ -248,14 +420,6 @@ class __$$CarForSalePostAddRequestImplCopyWithImpl<$Res>
           ? _value.modelId
           : modelId // ignore: cast_nullable_to_non_nullable
               as int,
-      phoneNumber: null == phoneNumber
-          ? _value.phoneNumber
-          : phoneNumber // ignore: cast_nullable_to_non_nullable
-              as String,
-      address: freezed == address
-          ? _value.address
-          : address // ignore: cast_nullable_to_non_nullable
-              as String?,
       year: null == year
           ? _value.year
           : year // ignore: cast_nullable_to_non_nullable
@@ -281,37 +445,39 @@ class __$$CarForSalePostAddRequestImplCopyWithImpl<$Res>
 @jsonSerializable
 class _$CarForSalePostAddRequestImpl
     with DiagnosticableTreeMixin
-    implements _CarForSalePostAddRequest {
+    implements CarForSalePostAddRequest {
   const _$CarForSalePostAddRequestImpl(
-      {required this.type,
+      {this.type = "supply",
+      required this.phoneNumber,
+      required this.address,
       required this.content,
       required this.per,
-      required this.serviceTypeId,
       required this.unit,
       required this.price,
       required this.brandId,
       required this.modelId,
-      required this.phoneNumber,
-      required this.address,
       required this.year,
       required this.color,
       required this.distanceValue,
-      @JsonKey(name: "images[]")
-      @FileMultipartFileConvertor()
-      required final List<File> images})
-      : _images = images;
+      @JsonKey(name: "images[]") required final List<File> images,
+      final String? $type})
+      : _images = images,
+        $type = $type ?? '1';
 
   factory _$CarForSalePostAddRequestImpl.fromJson(Map<String, dynamic> json) =>
       _$$CarForSalePostAddRequestImplFromJson(json);
 
   @override
+  @JsonKey()
   final String type;
+  @override
+  final String phoneNumber;
+  @override
+  final String? address;
   @override
   final String content;
   @override
   final CarPerUnit per;
-  @override
-  final CarServiceType serviceTypeId;
   @override
   final CarDistanceUnit unit;
   @override
@@ -321,10 +487,6 @@ class _$CarForSalePostAddRequestImpl
   @override
   final int modelId;
   @override
-  final String phoneNumber;
-  @override
-  final String? address;
-  @override
   final int year;
   @override
   final String color;
@@ -333,33 +495,34 @@ class _$CarForSalePostAddRequestImpl
   final List<File> _images;
   @override
   @JsonKey(name: "images[]")
-  @FileMultipartFileConvertor()
   List<File> get images {
     if (_images is EqualUnmodifiableListView) return _images;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_images);
   }
 
+  @JsonKey(name: 'serviceTypeId')
+  final String $type;
+
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'CarForSalePostAddRequest(type: $type, content: $content, per: $per, serviceTypeId: $serviceTypeId, unit: $unit, price: $price, brandId: $brandId, modelId: $modelId, phoneNumber: $phoneNumber, address: $address, year: $year, color: $color, distanceValue: $distanceValue, images: $images)';
+    return 'CarPostAddRequest.forSale(type: $type, phoneNumber: $phoneNumber, address: $address, content: $content, per: $per, unit: $unit, price: $price, brandId: $brandId, modelId: $modelId, year: $year, color: $color, distanceValue: $distanceValue, images: $images)';
   }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties
-      ..add(DiagnosticsProperty('type', 'CarForSalePostAddRequest'))
+      ..add(DiagnosticsProperty('type', 'CarPostAddRequest.forSale'))
       ..add(DiagnosticsProperty('type', type))
+      ..add(DiagnosticsProperty('phoneNumber', phoneNumber))
+      ..add(DiagnosticsProperty('address', address))
       ..add(DiagnosticsProperty('content', content))
       ..add(DiagnosticsProperty('per', per))
-      ..add(DiagnosticsProperty('serviceTypeId', serviceTypeId))
       ..add(DiagnosticsProperty('unit', unit))
       ..add(DiagnosticsProperty('price', price))
       ..add(DiagnosticsProperty('brandId', brandId))
       ..add(DiagnosticsProperty('modelId', modelId))
-      ..add(DiagnosticsProperty('phoneNumber', phoneNumber))
-      ..add(DiagnosticsProperty('address', address))
       ..add(DiagnosticsProperty('year', year))
       ..add(DiagnosticsProperty('color', color))
       ..add(DiagnosticsProperty('distanceValue', distanceValue))
@@ -372,17 +535,15 @@ class _$CarForSalePostAddRequestImpl
         (other.runtimeType == runtimeType &&
             other is _$CarForSalePostAddRequestImpl &&
             (identical(other.type, type) || other.type == type) &&
+            (identical(other.phoneNumber, phoneNumber) ||
+                other.phoneNumber == phoneNumber) &&
+            (identical(other.address, address) || other.address == address) &&
             (identical(other.content, content) || other.content == content) &&
             (identical(other.per, per) || other.per == per) &&
-            (identical(other.serviceTypeId, serviceTypeId) ||
-                other.serviceTypeId == serviceTypeId) &&
             (identical(other.unit, unit) || other.unit == unit) &&
             (identical(other.price, price) || other.price == price) &&
             (identical(other.brandId, brandId) || other.brandId == brandId) &&
             (identical(other.modelId, modelId) || other.modelId == modelId) &&
-            (identical(other.phoneNumber, phoneNumber) ||
-                other.phoneNumber == phoneNumber) &&
-            (identical(other.address, address) || other.address == address) &&
             (identical(other.year, year) || other.year == year) &&
             (identical(other.color, color) || other.color == color) &&
             (identical(other.distanceValue, distanceValue) ||
@@ -395,15 +556,14 @@ class _$CarForSalePostAddRequestImpl
   int get hashCode => Object.hash(
       runtimeType,
       type,
+      phoneNumber,
+      address,
       content,
       per,
-      serviceTypeId,
       unit,
       price,
       brandId,
       modelId,
-      phoneNumber,
-      address,
       year,
       color,
       distanceValue,
@@ -417,6 +577,252 @@ class _$CarForSalePostAddRequestImpl
           _$CarForSalePostAddRequestImpl>(this, _$identity);
 
   @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            CarDistanceUnit unit,
+            int price,
+            int brandId,
+            int modelId,
+            int year,
+            String color,
+            int distanceValue,
+            @JsonKey(name: "images[]") List<File> images)
+        forSale,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int year,
+            String color,
+            int price,
+            int brandId,
+            int modelId,
+            @JsonKey(name: "images[]") List<File> images)
+        forRental,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            @JsonKey(name: "images[]") List<File> images)
+        workshops,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            @JsonKey(name: "images[]") List<File> images)
+        roadAssistant,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            int brandId,
+            int modelId,
+            int fromYear,
+            int toYear,
+            SparePartsType status,
+            @JsonKey(name: "images[]") List<File> images)
+        spareParts,
+  }) {
+    return forSale(type, phoneNumber, address, content, per, unit, price,
+        brandId, modelId, year, color, distanceValue, images);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            CarDistanceUnit unit,
+            int price,
+            int brandId,
+            int modelId,
+            int year,
+            String color,
+            int distanceValue,
+            @JsonKey(name: "images[]") List<File> images)?
+        forSale,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int year,
+            String color,
+            int price,
+            int brandId,
+            int modelId,
+            @JsonKey(name: "images[]") List<File> images)?
+        forRental,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            @JsonKey(name: "images[]") List<File> images)?
+        workshops,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            @JsonKey(name: "images[]") List<File> images)?
+        roadAssistant,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            int brandId,
+            int modelId,
+            int fromYear,
+            int toYear,
+            SparePartsType status,
+            @JsonKey(name: "images[]") List<File> images)?
+        spareParts,
+  }) {
+    return forSale?.call(type, phoneNumber, address, content, per, unit, price,
+        brandId, modelId, year, color, distanceValue, images);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            CarDistanceUnit unit,
+            int price,
+            int brandId,
+            int modelId,
+            int year,
+            String color,
+            int distanceValue,
+            @JsonKey(name: "images[]") List<File> images)?
+        forSale,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int year,
+            String color,
+            int price,
+            int brandId,
+            int modelId,
+            @JsonKey(name: "images[]") List<File> images)?
+        forRental,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            @JsonKey(name: "images[]") List<File> images)?
+        workshops,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            @JsonKey(name: "images[]") List<File> images)?
+        roadAssistant,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            int brandId,
+            int modelId,
+            int fromYear,
+            int toYear,
+            SparePartsType status,
+            @JsonKey(name: "images[]") List<File> images)?
+        spareParts,
+    required TResult orElse(),
+  }) {
+    if (forSale != null) {
+      return forSale(type, phoneNumber, address, content, per, unit, price,
+          brandId, modelId, year, color, distanceValue, images);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(CarForSalePostAddRequest value) forSale,
+    required TResult Function(CarForRentalPostAddRequest value) forRental,
+    required TResult Function(CarWorkshopsPostAddRequest value) workshops,
+    required TResult Function(CarRoadAssistantPostAddRequest value)
+        roadAssistant,
+    required TResult Function(CarSparePartsPostAddRequest value) spareParts,
+  }) {
+    return forSale(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(CarForSalePostAddRequest value)? forSale,
+    TResult? Function(CarForRentalPostAddRequest value)? forRental,
+    TResult? Function(CarWorkshopsPostAddRequest value)? workshops,
+    TResult? Function(CarRoadAssistantPostAddRequest value)? roadAssistant,
+    TResult? Function(CarSparePartsPostAddRequest value)? spareParts,
+  }) {
+    return forSale?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(CarForSalePostAddRequest value)? forSale,
+    TResult Function(CarForRentalPostAddRequest value)? forRental,
+    TResult Function(CarWorkshopsPostAddRequest value)? workshops,
+    TResult Function(CarRoadAssistantPostAddRequest value)? roadAssistant,
+    TResult Function(CarSparePartsPostAddRequest value)? spareParts,
+    required TResult orElse(),
+  }) {
+    if (forSale != null) {
+      return forSale(this);
+    }
+    return orElse();
+  }
+
+  @override
   Map<String, dynamic> toJson() {
     return _$$CarForSalePostAddRequestImplToJson(
       this,
@@ -424,57 +830,45 @@ class _$CarForSalePostAddRequestImpl
   }
 }
 
-abstract class _CarForSalePostAddRequest implements CarForSalePostAddRequest {
-  const factory _CarForSalePostAddRequest(
-      {required final String type,
-      required final String content,
-      required final CarPerUnit per,
-      required final CarServiceType serviceTypeId,
-      required final CarDistanceUnit unit,
-      required final int price,
-      required final int brandId,
-      required final int modelId,
-      required final String phoneNumber,
-      required final String? address,
-      required final int year,
-      required final String color,
-      required final int distanceValue,
-      @JsonKey(name: "images[]")
-      @FileMultipartFileConvertor()
-      required final List<File> images}) = _$CarForSalePostAddRequestImpl;
+abstract class CarForSalePostAddRequest implements CarPostAddRequest {
+  const factory CarForSalePostAddRequest(
+          {final String type,
+          required final String phoneNumber,
+          required final String? address,
+          required final String content,
+          required final CarPerUnit per,
+          required final CarDistanceUnit unit,
+          required final int price,
+          required final int brandId,
+          required final int modelId,
+          required final int year,
+          required final String color,
+          required final int distanceValue,
+          @JsonKey(name: "images[]") required final List<File> images}) =
+      _$CarForSalePostAddRequestImpl;
 
-  factory _CarForSalePostAddRequest.fromJson(Map<String, dynamic> json) =
+  factory CarForSalePostAddRequest.fromJson(Map<String, dynamic> json) =
       _$CarForSalePostAddRequestImpl.fromJson;
 
   @override
   String get type;
   @override
-  String get content;
-  @override
-  CarPerUnit get per;
-  @override
-  CarServiceType get serviceTypeId;
-  @override
-  CarDistanceUnit get unit;
-  @override
-  int get price;
-  @override
-  int get brandId;
-  @override
-  int get modelId;
-  @override
   String get phoneNumber;
   @override
   String? get address;
   @override
+  String get content;
+  @override
+  CarPerUnit get per;
+  CarDistanceUnit get unit;
+  int get price;
+  int get brandId;
+  int get modelId;
   int get year;
-  @override
   String get color;
-  @override
   int get distanceValue;
   @override
   @JsonKey(name: "images[]")
-  @FileMultipartFileConvertor()
   List<File> get images;
   @override
   @JsonKey(ignore: true)
@@ -482,141 +876,9 @@ abstract class _CarForSalePostAddRequest implements CarForSalePostAddRequest {
       get copyWith => throw _privateConstructorUsedError;
 }
 
-CarForRentalPostAddRequest _$CarForRentalPostAddRequestFromJson(
-    Map<String, dynamic> json) {
-  return _CarForRentalPostAddRequest.fromJson(json);
-}
-
-/// @nodoc
-mixin _$CarForRentalPostAddRequest {
-  String get type => throw _privateConstructorUsedError;
-  String get content => throw _privateConstructorUsedError;
-  CarPerUnit get per => throw _privateConstructorUsedError;
-  int get year => throw _privateConstructorUsedError;
-  String get color => throw _privateConstructorUsedError;
-  CarServiceType get serviceTypeId => throw _privateConstructorUsedError;
-  int get price => throw _privateConstructorUsedError;
-  int get brandId => throw _privateConstructorUsedError;
-  int get modelId => throw _privateConstructorUsedError;
-  String get phoneNumber => throw _privateConstructorUsedError;
-  String? get address => throw _privateConstructorUsedError;
-  @JsonKey(name: "images[]")
-  @FileMultipartFileConvertor()
-  List<File> get images => throw _privateConstructorUsedError;
-
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $CarForRentalPostAddRequestCopyWith<CarForRentalPostAddRequest>
-      get copyWith => throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $CarForRentalPostAddRequestCopyWith<$Res> {
-  factory $CarForRentalPostAddRequestCopyWith(CarForRentalPostAddRequest value,
-          $Res Function(CarForRentalPostAddRequest) then) =
-      _$CarForRentalPostAddRequestCopyWithImpl<$Res,
-          CarForRentalPostAddRequest>;
-  @useResult
-  $Res call(
-      {String type,
-      String content,
-      CarPerUnit per,
-      int year,
-      String color,
-      CarServiceType serviceTypeId,
-      int price,
-      int brandId,
-      int modelId,
-      String phoneNumber,
-      String? address,
-      @JsonKey(name: "images[]")
-      @FileMultipartFileConvertor()
-      List<File> images});
-}
-
-/// @nodoc
-class _$CarForRentalPostAddRequestCopyWithImpl<$Res,
-        $Val extends CarForRentalPostAddRequest>
-    implements $CarForRentalPostAddRequestCopyWith<$Res> {
-  _$CarForRentalPostAddRequestCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? type = null,
-    Object? content = null,
-    Object? per = null,
-    Object? year = null,
-    Object? color = null,
-    Object? serviceTypeId = null,
-    Object? price = null,
-    Object? brandId = null,
-    Object? modelId = null,
-    Object? phoneNumber = null,
-    Object? address = freezed,
-    Object? images = null,
-  }) {
-    return _then(_value.copyWith(
-      type: null == type
-          ? _value.type
-          : type // ignore: cast_nullable_to_non_nullable
-              as String,
-      content: null == content
-          ? _value.content
-          : content // ignore: cast_nullable_to_non_nullable
-              as String,
-      per: null == per
-          ? _value.per
-          : per // ignore: cast_nullable_to_non_nullable
-              as CarPerUnit,
-      year: null == year
-          ? _value.year
-          : year // ignore: cast_nullable_to_non_nullable
-              as int,
-      color: null == color
-          ? _value.color
-          : color // ignore: cast_nullable_to_non_nullable
-              as String,
-      serviceTypeId: null == serviceTypeId
-          ? _value.serviceTypeId
-          : serviceTypeId // ignore: cast_nullable_to_non_nullable
-              as CarServiceType,
-      price: null == price
-          ? _value.price
-          : price // ignore: cast_nullable_to_non_nullable
-              as int,
-      brandId: null == brandId
-          ? _value.brandId
-          : brandId // ignore: cast_nullable_to_non_nullable
-              as int,
-      modelId: null == modelId
-          ? _value.modelId
-          : modelId // ignore: cast_nullable_to_non_nullable
-              as int,
-      phoneNumber: null == phoneNumber
-          ? _value.phoneNumber
-          : phoneNumber // ignore: cast_nullable_to_non_nullable
-              as String,
-      address: freezed == address
-          ? _value.address
-          : address // ignore: cast_nullable_to_non_nullable
-              as String?,
-      images: null == images
-          ? _value.images
-          : images // ignore: cast_nullable_to_non_nullable
-              as List<File>,
-    ) as $Val);
-  }
-}
-
 /// @nodoc
 abstract class _$$CarForRentalPostAddRequestImplCopyWith<$Res>
-    implements $CarForRentalPostAddRequestCopyWith<$Res> {
+    implements $CarPostAddRequestCopyWith<$Res> {
   factory _$$CarForRentalPostAddRequestImplCopyWith(
           _$CarForRentalPostAddRequestImpl value,
           $Res Function(_$CarForRentalPostAddRequestImpl) then) =
@@ -625,24 +887,21 @@ abstract class _$$CarForRentalPostAddRequestImplCopyWith<$Res>
   @useResult
   $Res call(
       {String type,
+      String phoneNumber,
+      String? address,
       String content,
       CarPerUnit per,
       int year,
       String color,
-      CarServiceType serviceTypeId,
       int price,
       int brandId,
       int modelId,
-      String phoneNumber,
-      String? address,
-      @JsonKey(name: "images[]")
-      @FileMultipartFileConvertor()
-      List<File> images});
+      @JsonKey(name: "images[]") List<File> images});
 }
 
 /// @nodoc
 class __$$CarForRentalPostAddRequestImplCopyWithImpl<$Res>
-    extends _$CarForRentalPostAddRequestCopyWithImpl<$Res,
+    extends _$CarPostAddRequestCopyWithImpl<$Res,
         _$CarForRentalPostAddRequestImpl>
     implements _$$CarForRentalPostAddRequestImplCopyWith<$Res> {
   __$$CarForRentalPostAddRequestImplCopyWithImpl(
@@ -654,16 +913,15 @@ class __$$CarForRentalPostAddRequestImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? type = null,
+    Object? phoneNumber = null,
+    Object? address = freezed,
     Object? content = null,
     Object? per = null,
     Object? year = null,
     Object? color = null,
-    Object? serviceTypeId = null,
     Object? price = null,
     Object? brandId = null,
     Object? modelId = null,
-    Object? phoneNumber = null,
-    Object? address = freezed,
     Object? images = null,
   }) {
     return _then(_$CarForRentalPostAddRequestImpl(
@@ -671,6 +929,14 @@ class __$$CarForRentalPostAddRequestImplCopyWithImpl<$Res>
           ? _value.type
           : type // ignore: cast_nullable_to_non_nullable
               as String,
+      phoneNumber: null == phoneNumber
+          ? _value.phoneNumber
+          : phoneNumber // ignore: cast_nullable_to_non_nullable
+              as String,
+      address: freezed == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as String?,
       content: null == content
           ? _value.content
           : content // ignore: cast_nullable_to_non_nullable
@@ -687,10 +953,6 @@ class __$$CarForRentalPostAddRequestImplCopyWithImpl<$Res>
           ? _value.color
           : color // ignore: cast_nullable_to_non_nullable
               as String,
-      serviceTypeId: null == serviceTypeId
-          ? _value.serviceTypeId
-          : serviceTypeId // ignore: cast_nullable_to_non_nullable
-              as CarServiceType,
       price: null == price
           ? _value.price
           : price // ignore: cast_nullable_to_non_nullable
@@ -703,14 +965,6 @@ class __$$CarForRentalPostAddRequestImplCopyWithImpl<$Res>
           ? _value.modelId
           : modelId // ignore: cast_nullable_to_non_nullable
               as int,
-      phoneNumber: null == phoneNumber
-          ? _value.phoneNumber
-          : phoneNumber // ignore: cast_nullable_to_non_nullable
-              as String,
-      address: freezed == address
-          ? _value.address
-          : address // ignore: cast_nullable_to_non_nullable
-              as String?,
       images: null == images
           ? _value._images
           : images // ignore: cast_nullable_to_non_nullable
@@ -724,30 +978,34 @@ class __$$CarForRentalPostAddRequestImplCopyWithImpl<$Res>
 @jsonSerializable
 class _$CarForRentalPostAddRequestImpl
     with DiagnosticableTreeMixin
-    implements _CarForRentalPostAddRequest {
+    implements CarForRentalPostAddRequest {
   const _$CarForRentalPostAddRequestImpl(
-      {required this.type,
+      {this.type = "supply",
+      required this.phoneNumber,
+      required this.address,
       required this.content,
       required this.per,
       required this.year,
       required this.color,
-      required this.serviceTypeId,
       required this.price,
       required this.brandId,
       required this.modelId,
-      required this.phoneNumber,
-      required this.address,
-      @JsonKey(name: "images[]")
-      @FileMultipartFileConvertor()
-      required final List<File> images})
-      : _images = images;
+      @JsonKey(name: "images[]") required final List<File> images,
+      final String? $type})
+      : _images = images,
+        $type = $type ?? 'for_rental';
 
   factory _$CarForRentalPostAddRequestImpl.fromJson(
           Map<String, dynamic> json) =>
       _$$CarForRentalPostAddRequestImplFromJson(json);
 
   @override
+  @JsonKey()
   final String type;
+  @override
+  final String phoneNumber;
+  @override
+  final String? address;
   @override
   final String content;
   @override
@@ -757,48 +1015,43 @@ class _$CarForRentalPostAddRequestImpl
   @override
   final String color;
   @override
-  final CarServiceType serviceTypeId;
-  @override
   final int price;
   @override
   final int brandId;
   @override
   final int modelId;
-  @override
-  final String phoneNumber;
-  @override
-  final String? address;
   final List<File> _images;
   @override
   @JsonKey(name: "images[]")
-  @FileMultipartFileConvertor()
   List<File> get images {
     if (_images is EqualUnmodifiableListView) return _images;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_images);
   }
 
+  @JsonKey(name: 'serviceTypeId')
+  final String $type;
+
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'CarForRentalPostAddRequest(type: $type, content: $content, per: $per, year: $year, color: $color, serviceTypeId: $serviceTypeId, price: $price, brandId: $brandId, modelId: $modelId, phoneNumber: $phoneNumber, address: $address, images: $images)';
+    return 'CarPostAddRequest.forRental(type: $type, phoneNumber: $phoneNumber, address: $address, content: $content, per: $per, year: $year, color: $color, price: $price, brandId: $brandId, modelId: $modelId, images: $images)';
   }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties
-      ..add(DiagnosticsProperty('type', 'CarForRentalPostAddRequest'))
+      ..add(DiagnosticsProperty('type', 'CarPostAddRequest.forRental'))
       ..add(DiagnosticsProperty('type', type))
+      ..add(DiagnosticsProperty('phoneNumber', phoneNumber))
+      ..add(DiagnosticsProperty('address', address))
       ..add(DiagnosticsProperty('content', content))
       ..add(DiagnosticsProperty('per', per))
       ..add(DiagnosticsProperty('year', year))
       ..add(DiagnosticsProperty('color', color))
-      ..add(DiagnosticsProperty('serviceTypeId', serviceTypeId))
       ..add(DiagnosticsProperty('price', price))
       ..add(DiagnosticsProperty('brandId', brandId))
       ..add(DiagnosticsProperty('modelId', modelId))
-      ..add(DiagnosticsProperty('phoneNumber', phoneNumber))
-      ..add(DiagnosticsProperty('address', address))
       ..add(DiagnosticsProperty('images', images));
   }
 
@@ -808,18 +1061,16 @@ class _$CarForRentalPostAddRequestImpl
         (other.runtimeType == runtimeType &&
             other is _$CarForRentalPostAddRequestImpl &&
             (identical(other.type, type) || other.type == type) &&
+            (identical(other.phoneNumber, phoneNumber) ||
+                other.phoneNumber == phoneNumber) &&
+            (identical(other.address, address) || other.address == address) &&
             (identical(other.content, content) || other.content == content) &&
             (identical(other.per, per) || other.per == per) &&
             (identical(other.year, year) || other.year == year) &&
             (identical(other.color, color) || other.color == color) &&
-            (identical(other.serviceTypeId, serviceTypeId) ||
-                other.serviceTypeId == serviceTypeId) &&
             (identical(other.price, price) || other.price == price) &&
             (identical(other.brandId, brandId) || other.brandId == brandId) &&
             (identical(other.modelId, modelId) || other.modelId == modelId) &&
-            (identical(other.phoneNumber, phoneNumber) ||
-                other.phoneNumber == phoneNumber) &&
-            (identical(other.address, address) || other.address == address) &&
             const DeepCollectionEquality().equals(other._images, _images));
   }
 
@@ -828,16 +1079,15 @@ class _$CarForRentalPostAddRequestImpl
   int get hashCode => Object.hash(
       runtimeType,
       type,
+      phoneNumber,
+      address,
       content,
       per,
       year,
       color,
-      serviceTypeId,
       price,
       brandId,
       modelId,
-      phoneNumber,
-      address,
       const DeepCollectionEquality().hash(_images));
 
   @JsonKey(ignore: true)
@@ -848,6 +1098,252 @@ class _$CarForRentalPostAddRequestImpl
           _$CarForRentalPostAddRequestImpl>(this, _$identity);
 
   @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            CarDistanceUnit unit,
+            int price,
+            int brandId,
+            int modelId,
+            int year,
+            String color,
+            int distanceValue,
+            @JsonKey(name: "images[]") List<File> images)
+        forSale,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int year,
+            String color,
+            int price,
+            int brandId,
+            int modelId,
+            @JsonKey(name: "images[]") List<File> images)
+        forRental,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            @JsonKey(name: "images[]") List<File> images)
+        workshops,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            @JsonKey(name: "images[]") List<File> images)
+        roadAssistant,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            int brandId,
+            int modelId,
+            int fromYear,
+            int toYear,
+            SparePartsType status,
+            @JsonKey(name: "images[]") List<File> images)
+        spareParts,
+  }) {
+    return forRental(type, phoneNumber, address, content, per, year, color,
+        price, brandId, modelId, images);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            CarDistanceUnit unit,
+            int price,
+            int brandId,
+            int modelId,
+            int year,
+            String color,
+            int distanceValue,
+            @JsonKey(name: "images[]") List<File> images)?
+        forSale,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int year,
+            String color,
+            int price,
+            int brandId,
+            int modelId,
+            @JsonKey(name: "images[]") List<File> images)?
+        forRental,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            @JsonKey(name: "images[]") List<File> images)?
+        workshops,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            @JsonKey(name: "images[]") List<File> images)?
+        roadAssistant,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            int brandId,
+            int modelId,
+            int fromYear,
+            int toYear,
+            SparePartsType status,
+            @JsonKey(name: "images[]") List<File> images)?
+        spareParts,
+  }) {
+    return forRental?.call(type, phoneNumber, address, content, per, year,
+        color, price, brandId, modelId, images);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            CarDistanceUnit unit,
+            int price,
+            int brandId,
+            int modelId,
+            int year,
+            String color,
+            int distanceValue,
+            @JsonKey(name: "images[]") List<File> images)?
+        forSale,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int year,
+            String color,
+            int price,
+            int brandId,
+            int modelId,
+            @JsonKey(name: "images[]") List<File> images)?
+        forRental,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            @JsonKey(name: "images[]") List<File> images)?
+        workshops,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            @JsonKey(name: "images[]") List<File> images)?
+        roadAssistant,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            int brandId,
+            int modelId,
+            int fromYear,
+            int toYear,
+            SparePartsType status,
+            @JsonKey(name: "images[]") List<File> images)?
+        spareParts,
+    required TResult orElse(),
+  }) {
+    if (forRental != null) {
+      return forRental(type, phoneNumber, address, content, per, year, color,
+          price, brandId, modelId, images);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(CarForSalePostAddRequest value) forSale,
+    required TResult Function(CarForRentalPostAddRequest value) forRental,
+    required TResult Function(CarWorkshopsPostAddRequest value) workshops,
+    required TResult Function(CarRoadAssistantPostAddRequest value)
+        roadAssistant,
+    required TResult Function(CarSparePartsPostAddRequest value) spareParts,
+  }) {
+    return forRental(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(CarForSalePostAddRequest value)? forSale,
+    TResult? Function(CarForRentalPostAddRequest value)? forRental,
+    TResult? Function(CarWorkshopsPostAddRequest value)? workshops,
+    TResult? Function(CarRoadAssistantPostAddRequest value)? roadAssistant,
+    TResult? Function(CarSparePartsPostAddRequest value)? spareParts,
+  }) {
+    return forRental?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(CarForSalePostAddRequest value)? forSale,
+    TResult Function(CarForRentalPostAddRequest value)? forRental,
+    TResult Function(CarWorkshopsPostAddRequest value)? workshops,
+    TResult Function(CarRoadAssistantPostAddRequest value)? roadAssistant,
+    TResult Function(CarSparePartsPostAddRequest value)? spareParts,
+    required TResult orElse(),
+  }) {
+    if (forRental != null) {
+      return forRental(this);
+    }
+    return orElse();
+  }
+
+  @override
   Map<String, dynamic> toJson() {
     return _$$CarForRentalPostAddRequestImplToJson(
       this,
@@ -855,52 +1351,41 @@ class _$CarForRentalPostAddRequestImpl
   }
 }
 
-abstract class _CarForRentalPostAddRequest
-    implements CarForRentalPostAddRequest {
-  const factory _CarForRentalPostAddRequest(
-      {required final String type,
-      required final String content,
-      required final CarPerUnit per,
-      required final int year,
-      required final String color,
-      required final CarServiceType serviceTypeId,
-      required final int price,
-      required final int brandId,
-      required final int modelId,
-      required final String phoneNumber,
-      required final String? address,
-      @JsonKey(name: "images[]")
-      @FileMultipartFileConvertor()
-      required final List<File> images}) = _$CarForRentalPostAddRequestImpl;
+abstract class CarForRentalPostAddRequest implements CarPostAddRequest {
+  const factory CarForRentalPostAddRequest(
+          {final String type,
+          required final String phoneNumber,
+          required final String? address,
+          required final String content,
+          required final CarPerUnit per,
+          required final int year,
+          required final String color,
+          required final int price,
+          required final int brandId,
+          required final int modelId,
+          @JsonKey(name: "images[]") required final List<File> images}) =
+      _$CarForRentalPostAddRequestImpl;
 
-  factory _CarForRentalPostAddRequest.fromJson(Map<String, dynamic> json) =
+  factory CarForRentalPostAddRequest.fromJson(Map<String, dynamic> json) =
       _$CarForRentalPostAddRequestImpl.fromJson;
 
   @override
   String get type;
   @override
-  String get content;
-  @override
-  CarPerUnit get per;
-  @override
-  int get year;
-  @override
-  String get color;
-  @override
-  CarServiceType get serviceTypeId;
-  @override
-  int get price;
-  @override
-  int get brandId;
-  @override
-  int get modelId;
-  @override
   String get phoneNumber;
   @override
   String? get address;
   @override
+  String get content;
+  @override
+  CarPerUnit get per;
+  int get year;
+  String get color;
+  int get price;
+  int get brandId;
+  int get modelId;
+  @override
   @JsonKey(name: "images[]")
-  @FileMultipartFileConvertor()
   List<File> get images;
   @override
   @JsonKey(ignore: true)
@@ -908,203 +1393,57 @@ abstract class _CarForRentalPostAddRequest
       get copyWith => throw _privateConstructorUsedError;
 }
 
-CarSparePartsAddRequest _$CarSparePartsAddRequestFromJson(
-    Map<String, dynamic> json) {
-  return _CarSparePartsAddRequest.fromJson(json);
-}
-
 /// @nodoc
-mixin _$CarSparePartsAddRequest {
-  String get type => throw _privateConstructorUsedError;
-  String get content => throw _privateConstructorUsedError;
-  CarPerUnit get per => throw _privateConstructorUsedError;
-  CarServiceType get serviceTypeId => throw _privateConstructorUsedError;
-  int get price => throw _privateConstructorUsedError;
-  int get brandId => throw _privateConstructorUsedError;
-  int get modelId => throw _privateConstructorUsedError;
-  String get phoneNumber => throw _privateConstructorUsedError;
-  String? get address => throw _privateConstructorUsedError;
-  int get fromYear => throw _privateConstructorUsedError;
-  int get toYear => throw _privateConstructorUsedError;
-  SparePartsType get status => throw _privateConstructorUsedError;
-  @JsonKey(name: "images[]")
-  @FileMultipartFileConvertor()
-  List<File> get images => throw _privateConstructorUsedError;
-
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $CarSparePartsAddRequestCopyWith<CarSparePartsAddRequest> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $CarSparePartsAddRequestCopyWith<$Res> {
-  factory $CarSparePartsAddRequestCopyWith(CarSparePartsAddRequest value,
-          $Res Function(CarSparePartsAddRequest) then) =
-      _$CarSparePartsAddRequestCopyWithImpl<$Res, CarSparePartsAddRequest>;
-  @useResult
-  $Res call(
-      {String type,
-      String content,
-      CarPerUnit per,
-      CarServiceType serviceTypeId,
-      int price,
-      int brandId,
-      int modelId,
-      String phoneNumber,
-      String? address,
-      int fromYear,
-      int toYear,
-      SparePartsType status,
-      @JsonKey(name: "images[]")
-      @FileMultipartFileConvertor()
-      List<File> images});
-}
-
-/// @nodoc
-class _$CarSparePartsAddRequestCopyWithImpl<$Res,
-        $Val extends CarSparePartsAddRequest>
-    implements $CarSparePartsAddRequestCopyWith<$Res> {
-  _$CarSparePartsAddRequestCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? type = null,
-    Object? content = null,
-    Object? per = null,
-    Object? serviceTypeId = null,
-    Object? price = null,
-    Object? brandId = null,
-    Object? modelId = null,
-    Object? phoneNumber = null,
-    Object? address = freezed,
-    Object? fromYear = null,
-    Object? toYear = null,
-    Object? status = null,
-    Object? images = null,
-  }) {
-    return _then(_value.copyWith(
-      type: null == type
-          ? _value.type
-          : type // ignore: cast_nullable_to_non_nullable
-              as String,
-      content: null == content
-          ? _value.content
-          : content // ignore: cast_nullable_to_non_nullable
-              as String,
-      per: null == per
-          ? _value.per
-          : per // ignore: cast_nullable_to_non_nullable
-              as CarPerUnit,
-      serviceTypeId: null == serviceTypeId
-          ? _value.serviceTypeId
-          : serviceTypeId // ignore: cast_nullable_to_non_nullable
-              as CarServiceType,
-      price: null == price
-          ? _value.price
-          : price // ignore: cast_nullable_to_non_nullable
-              as int,
-      brandId: null == brandId
-          ? _value.brandId
-          : brandId // ignore: cast_nullable_to_non_nullable
-              as int,
-      modelId: null == modelId
-          ? _value.modelId
-          : modelId // ignore: cast_nullable_to_non_nullable
-              as int,
-      phoneNumber: null == phoneNumber
-          ? _value.phoneNumber
-          : phoneNumber // ignore: cast_nullable_to_non_nullable
-              as String,
-      address: freezed == address
-          ? _value.address
-          : address // ignore: cast_nullable_to_non_nullable
-              as String?,
-      fromYear: null == fromYear
-          ? _value.fromYear
-          : fromYear // ignore: cast_nullable_to_non_nullable
-              as int,
-      toYear: null == toYear
-          ? _value.toYear
-          : toYear // ignore: cast_nullable_to_non_nullable
-              as int,
-      status: null == status
-          ? _value.status
-          : status // ignore: cast_nullable_to_non_nullable
-              as SparePartsType,
-      images: null == images
-          ? _value.images
-          : images // ignore: cast_nullable_to_non_nullable
-              as List<File>,
-    ) as $Val);
-  }
-}
-
-/// @nodoc
-abstract class _$$CarSparePartsAddRequestImplCopyWith<$Res>
-    implements $CarSparePartsAddRequestCopyWith<$Res> {
-  factory _$$CarSparePartsAddRequestImplCopyWith(
-          _$CarSparePartsAddRequestImpl value,
-          $Res Function(_$CarSparePartsAddRequestImpl) then) =
-      __$$CarSparePartsAddRequestImplCopyWithImpl<$Res>;
+abstract class _$$CarWorkshopsPostAddRequestImplCopyWith<$Res>
+    implements $CarPostAddRequestCopyWith<$Res> {
+  factory _$$CarWorkshopsPostAddRequestImplCopyWith(
+          _$CarWorkshopsPostAddRequestImpl value,
+          $Res Function(_$CarWorkshopsPostAddRequestImpl) then) =
+      __$$CarWorkshopsPostAddRequestImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call(
       {String type,
-      String content,
-      CarPerUnit per,
-      CarServiceType serviceTypeId,
-      int price,
-      int brandId,
-      int modelId,
       String phoneNumber,
       String? address,
-      int fromYear,
-      int toYear,
-      SparePartsType status,
-      @JsonKey(name: "images[]")
-      @FileMultipartFileConvertor()
-      List<File> images});
+      String content,
+      CarPerUnit per,
+      @JsonKey(name: "images[]") List<File> images});
 }
 
 /// @nodoc
-class __$$CarSparePartsAddRequestImplCopyWithImpl<$Res>
-    extends _$CarSparePartsAddRequestCopyWithImpl<$Res,
-        _$CarSparePartsAddRequestImpl>
-    implements _$$CarSparePartsAddRequestImplCopyWith<$Res> {
-  __$$CarSparePartsAddRequestImplCopyWithImpl(
-      _$CarSparePartsAddRequestImpl _value,
-      $Res Function(_$CarSparePartsAddRequestImpl) _then)
+class __$$CarWorkshopsPostAddRequestImplCopyWithImpl<$Res>
+    extends _$CarPostAddRequestCopyWithImpl<$Res,
+        _$CarWorkshopsPostAddRequestImpl>
+    implements _$$CarWorkshopsPostAddRequestImplCopyWith<$Res> {
+  __$$CarWorkshopsPostAddRequestImplCopyWithImpl(
+      _$CarWorkshopsPostAddRequestImpl _value,
+      $Res Function(_$CarWorkshopsPostAddRequestImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? type = null,
-    Object? content = null,
-    Object? per = null,
-    Object? serviceTypeId = null,
-    Object? price = null,
-    Object? brandId = null,
-    Object? modelId = null,
     Object? phoneNumber = null,
     Object? address = freezed,
-    Object? fromYear = null,
-    Object? toYear = null,
-    Object? status = null,
+    Object? content = null,
+    Object? per = null,
     Object? images = null,
   }) {
-    return _then(_$CarSparePartsAddRequestImpl(
+    return _then(_$CarWorkshopsPostAddRequestImpl(
       type: null == type
           ? _value.type
           : type // ignore: cast_nullable_to_non_nullable
               as String,
+      phoneNumber: null == phoneNumber
+          ? _value.phoneNumber
+          : phoneNumber // ignore: cast_nullable_to_non_nullable
+              as String,
+      address: freezed == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as String?,
       content: null == content
           ? _value.content
           : content // ignore: cast_nullable_to_non_nullable
@@ -1113,10 +1452,912 @@ class __$$CarSparePartsAddRequestImplCopyWithImpl<$Res>
           ? _value.per
           : per // ignore: cast_nullable_to_non_nullable
               as CarPerUnit,
-      serviceTypeId: null == serviceTypeId
-          ? _value.serviceTypeId
-          : serviceTypeId // ignore: cast_nullable_to_non_nullable
-              as CarServiceType,
+      images: null == images
+          ? _value._images
+          : images // ignore: cast_nullable_to_non_nullable
+              as List<File>,
+    ));
+  }
+}
+
+/// @nodoc
+
+@jsonSerializable
+class _$CarWorkshopsPostAddRequestImpl
+    with DiagnosticableTreeMixin
+    implements CarWorkshopsPostAddRequest {
+  const _$CarWorkshopsPostAddRequestImpl(
+      {this.type = "supply",
+      required this.phoneNumber,
+      required this.address,
+      required this.content,
+      required this.per,
+      @JsonKey(name: "images[]") required final List<File> images,
+      final String? $type})
+      : _images = images,
+        $type = $type ?? 'workshops';
+
+  factory _$CarWorkshopsPostAddRequestImpl.fromJson(
+          Map<String, dynamic> json) =>
+      _$$CarWorkshopsPostAddRequestImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final String type;
+  @override
+  final String phoneNumber;
+  @override
+  final String? address;
+  @override
+  final String content;
+  @override
+  final CarPerUnit per;
+  final List<File> _images;
+  @override
+  @JsonKey(name: "images[]")
+  List<File> get images {
+    if (_images is EqualUnmodifiableListView) return _images;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_images);
+  }
+
+  @JsonKey(name: 'serviceTypeId')
+  final String $type;
+
+  @override
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
+    return 'CarPostAddRequest.workshops(type: $type, phoneNumber: $phoneNumber, address: $address, content: $content, per: $per, images: $images)';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+      ..add(DiagnosticsProperty('type', 'CarPostAddRequest.workshops'))
+      ..add(DiagnosticsProperty('type', type))
+      ..add(DiagnosticsProperty('phoneNumber', phoneNumber))
+      ..add(DiagnosticsProperty('address', address))
+      ..add(DiagnosticsProperty('content', content))
+      ..add(DiagnosticsProperty('per', per))
+      ..add(DiagnosticsProperty('images', images));
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CarWorkshopsPostAddRequestImpl &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.phoneNumber, phoneNumber) ||
+                other.phoneNumber == phoneNumber) &&
+            (identical(other.address, address) || other.address == address) &&
+            (identical(other.content, content) || other.content == content) &&
+            (identical(other.per, per) || other.per == per) &&
+            const DeepCollectionEquality().equals(other._images, _images));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(runtimeType, type, phoneNumber, address,
+      content, per, const DeepCollectionEquality().hash(_images));
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CarWorkshopsPostAddRequestImplCopyWith<_$CarWorkshopsPostAddRequestImpl>
+      get copyWith => __$$CarWorkshopsPostAddRequestImplCopyWithImpl<
+          _$CarWorkshopsPostAddRequestImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            CarDistanceUnit unit,
+            int price,
+            int brandId,
+            int modelId,
+            int year,
+            String color,
+            int distanceValue,
+            @JsonKey(name: "images[]") List<File> images)
+        forSale,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int year,
+            String color,
+            int price,
+            int brandId,
+            int modelId,
+            @JsonKey(name: "images[]") List<File> images)
+        forRental,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            @JsonKey(name: "images[]") List<File> images)
+        workshops,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            @JsonKey(name: "images[]") List<File> images)
+        roadAssistant,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            int brandId,
+            int modelId,
+            int fromYear,
+            int toYear,
+            SparePartsType status,
+            @JsonKey(name: "images[]") List<File> images)
+        spareParts,
+  }) {
+    return workshops(type, phoneNumber, address, content, per, images);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            CarDistanceUnit unit,
+            int price,
+            int brandId,
+            int modelId,
+            int year,
+            String color,
+            int distanceValue,
+            @JsonKey(name: "images[]") List<File> images)?
+        forSale,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int year,
+            String color,
+            int price,
+            int brandId,
+            int modelId,
+            @JsonKey(name: "images[]") List<File> images)?
+        forRental,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            @JsonKey(name: "images[]") List<File> images)?
+        workshops,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            @JsonKey(name: "images[]") List<File> images)?
+        roadAssistant,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            int brandId,
+            int modelId,
+            int fromYear,
+            int toYear,
+            SparePartsType status,
+            @JsonKey(name: "images[]") List<File> images)?
+        spareParts,
+  }) {
+    return workshops?.call(type, phoneNumber, address, content, per, images);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            CarDistanceUnit unit,
+            int price,
+            int brandId,
+            int modelId,
+            int year,
+            String color,
+            int distanceValue,
+            @JsonKey(name: "images[]") List<File> images)?
+        forSale,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int year,
+            String color,
+            int price,
+            int brandId,
+            int modelId,
+            @JsonKey(name: "images[]") List<File> images)?
+        forRental,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            @JsonKey(name: "images[]") List<File> images)?
+        workshops,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            @JsonKey(name: "images[]") List<File> images)?
+        roadAssistant,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            int brandId,
+            int modelId,
+            int fromYear,
+            int toYear,
+            SparePartsType status,
+            @JsonKey(name: "images[]") List<File> images)?
+        spareParts,
+    required TResult orElse(),
+  }) {
+    if (workshops != null) {
+      return workshops(type, phoneNumber, address, content, per, images);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(CarForSalePostAddRequest value) forSale,
+    required TResult Function(CarForRentalPostAddRequest value) forRental,
+    required TResult Function(CarWorkshopsPostAddRequest value) workshops,
+    required TResult Function(CarRoadAssistantPostAddRequest value)
+        roadAssistant,
+    required TResult Function(CarSparePartsPostAddRequest value) spareParts,
+  }) {
+    return workshops(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(CarForSalePostAddRequest value)? forSale,
+    TResult? Function(CarForRentalPostAddRequest value)? forRental,
+    TResult? Function(CarWorkshopsPostAddRequest value)? workshops,
+    TResult? Function(CarRoadAssistantPostAddRequest value)? roadAssistant,
+    TResult? Function(CarSparePartsPostAddRequest value)? spareParts,
+  }) {
+    return workshops?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(CarForSalePostAddRequest value)? forSale,
+    TResult Function(CarForRentalPostAddRequest value)? forRental,
+    TResult Function(CarWorkshopsPostAddRequest value)? workshops,
+    TResult Function(CarRoadAssistantPostAddRequest value)? roadAssistant,
+    TResult Function(CarSparePartsPostAddRequest value)? spareParts,
+    required TResult orElse(),
+  }) {
+    if (workshops != null) {
+      return workshops(this);
+    }
+    return orElse();
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CarWorkshopsPostAddRequestImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class CarWorkshopsPostAddRequest implements CarPostAddRequest {
+  const factory CarWorkshopsPostAddRequest(
+          {final String type,
+          required final String phoneNumber,
+          required final String? address,
+          required final String content,
+          required final CarPerUnit per,
+          @JsonKey(name: "images[]") required final List<File> images}) =
+      _$CarWorkshopsPostAddRequestImpl;
+
+  factory CarWorkshopsPostAddRequest.fromJson(Map<String, dynamic> json) =
+      _$CarWorkshopsPostAddRequestImpl.fromJson;
+
+  @override
+  String get type;
+  @override
+  String get phoneNumber;
+  @override
+  String? get address;
+  @override
+  String get content;
+  @override
+  CarPerUnit get per;
+  @override
+  @JsonKey(name: "images[]")
+  List<File> get images;
+  @override
+  @JsonKey(ignore: true)
+  _$$CarWorkshopsPostAddRequestImplCopyWith<_$CarWorkshopsPostAddRequestImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$CarRoadAssistantPostAddRequestImplCopyWith<$Res>
+    implements $CarPostAddRequestCopyWith<$Res> {
+  factory _$$CarRoadAssistantPostAddRequestImplCopyWith(
+          _$CarRoadAssistantPostAddRequestImpl value,
+          $Res Function(_$CarRoadAssistantPostAddRequestImpl) then) =
+      __$$CarRoadAssistantPostAddRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {String type,
+      String phoneNumber,
+      String? address,
+      String content,
+      CarPerUnit per,
+      int price,
+      @JsonKey(name: "images[]") List<File> images});
+}
+
+/// @nodoc
+class __$$CarRoadAssistantPostAddRequestImplCopyWithImpl<$Res>
+    extends _$CarPostAddRequestCopyWithImpl<$Res,
+        _$CarRoadAssistantPostAddRequestImpl>
+    implements _$$CarRoadAssistantPostAddRequestImplCopyWith<$Res> {
+  __$$CarRoadAssistantPostAddRequestImplCopyWithImpl(
+      _$CarRoadAssistantPostAddRequestImpl _value,
+      $Res Function(_$CarRoadAssistantPostAddRequestImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? type = null,
+    Object? phoneNumber = null,
+    Object? address = freezed,
+    Object? content = null,
+    Object? per = null,
+    Object? price = null,
+    Object? images = null,
+  }) {
+    return _then(_$CarRoadAssistantPostAddRequestImpl(
+      type: null == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
+              as String,
+      phoneNumber: null == phoneNumber
+          ? _value.phoneNumber
+          : phoneNumber // ignore: cast_nullable_to_non_nullable
+              as String,
+      address: freezed == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as String?,
+      content: null == content
+          ? _value.content
+          : content // ignore: cast_nullable_to_non_nullable
+              as String,
+      per: null == per
+          ? _value.per
+          : per // ignore: cast_nullable_to_non_nullable
+              as CarPerUnit,
+      price: null == price
+          ? _value.price
+          : price // ignore: cast_nullable_to_non_nullable
+              as int,
+      images: null == images
+          ? _value._images
+          : images // ignore: cast_nullable_to_non_nullable
+              as List<File>,
+    ));
+  }
+}
+
+/// @nodoc
+
+@jsonSerializable
+class _$CarRoadAssistantPostAddRequestImpl
+    with DiagnosticableTreeMixin
+    implements CarRoadAssistantPostAddRequest {
+  const _$CarRoadAssistantPostAddRequestImpl(
+      {this.type = "supply",
+      required this.phoneNumber,
+      required this.address,
+      required this.content,
+      required this.per,
+      required this.price,
+      @JsonKey(name: "images[]") required final List<File> images,
+      final String? $type})
+      : _images = images,
+        $type = $type ?? 'road_assistant';
+
+  factory _$CarRoadAssistantPostAddRequestImpl.fromJson(
+          Map<String, dynamic> json) =>
+      _$$CarRoadAssistantPostAddRequestImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final String type;
+  @override
+  final String phoneNumber;
+  @override
+  final String? address;
+  @override
+  final String content;
+  @override
+  final CarPerUnit per;
+  @override
+  final int price;
+  final List<File> _images;
+  @override
+  @JsonKey(name: "images[]")
+  List<File> get images {
+    if (_images is EqualUnmodifiableListView) return _images;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_images);
+  }
+
+  @JsonKey(name: 'serviceTypeId')
+  final String $type;
+
+  @override
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
+    return 'CarPostAddRequest.roadAssistant(type: $type, phoneNumber: $phoneNumber, address: $address, content: $content, per: $per, price: $price, images: $images)';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+      ..add(DiagnosticsProperty('type', 'CarPostAddRequest.roadAssistant'))
+      ..add(DiagnosticsProperty('type', type))
+      ..add(DiagnosticsProperty('phoneNumber', phoneNumber))
+      ..add(DiagnosticsProperty('address', address))
+      ..add(DiagnosticsProperty('content', content))
+      ..add(DiagnosticsProperty('per', per))
+      ..add(DiagnosticsProperty('price', price))
+      ..add(DiagnosticsProperty('images', images));
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CarRoadAssistantPostAddRequestImpl &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.phoneNumber, phoneNumber) ||
+                other.phoneNumber == phoneNumber) &&
+            (identical(other.address, address) || other.address == address) &&
+            (identical(other.content, content) || other.content == content) &&
+            (identical(other.per, per) || other.per == per) &&
+            (identical(other.price, price) || other.price == price) &&
+            const DeepCollectionEquality().equals(other._images, _images));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(runtimeType, type, phoneNumber, address,
+      content, per, price, const DeepCollectionEquality().hash(_images));
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CarRoadAssistantPostAddRequestImplCopyWith<
+          _$CarRoadAssistantPostAddRequestImpl>
+      get copyWith => __$$CarRoadAssistantPostAddRequestImplCopyWithImpl<
+          _$CarRoadAssistantPostAddRequestImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            CarDistanceUnit unit,
+            int price,
+            int brandId,
+            int modelId,
+            int year,
+            String color,
+            int distanceValue,
+            @JsonKey(name: "images[]") List<File> images)
+        forSale,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int year,
+            String color,
+            int price,
+            int brandId,
+            int modelId,
+            @JsonKey(name: "images[]") List<File> images)
+        forRental,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            @JsonKey(name: "images[]") List<File> images)
+        workshops,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            @JsonKey(name: "images[]") List<File> images)
+        roadAssistant,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            int brandId,
+            int modelId,
+            int fromYear,
+            int toYear,
+            SparePartsType status,
+            @JsonKey(name: "images[]") List<File> images)
+        spareParts,
+  }) {
+    return roadAssistant(
+        type, phoneNumber, address, content, per, price, images);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            CarDistanceUnit unit,
+            int price,
+            int brandId,
+            int modelId,
+            int year,
+            String color,
+            int distanceValue,
+            @JsonKey(name: "images[]") List<File> images)?
+        forSale,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int year,
+            String color,
+            int price,
+            int brandId,
+            int modelId,
+            @JsonKey(name: "images[]") List<File> images)?
+        forRental,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            @JsonKey(name: "images[]") List<File> images)?
+        workshops,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            @JsonKey(name: "images[]") List<File> images)?
+        roadAssistant,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            int brandId,
+            int modelId,
+            int fromYear,
+            int toYear,
+            SparePartsType status,
+            @JsonKey(name: "images[]") List<File> images)?
+        spareParts,
+  }) {
+    return roadAssistant?.call(
+        type, phoneNumber, address, content, per, price, images);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            CarDistanceUnit unit,
+            int price,
+            int brandId,
+            int modelId,
+            int year,
+            String color,
+            int distanceValue,
+            @JsonKey(name: "images[]") List<File> images)?
+        forSale,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int year,
+            String color,
+            int price,
+            int brandId,
+            int modelId,
+            @JsonKey(name: "images[]") List<File> images)?
+        forRental,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            @JsonKey(name: "images[]") List<File> images)?
+        workshops,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            @JsonKey(name: "images[]") List<File> images)?
+        roadAssistant,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            int brandId,
+            int modelId,
+            int fromYear,
+            int toYear,
+            SparePartsType status,
+            @JsonKey(name: "images[]") List<File> images)?
+        spareParts,
+    required TResult orElse(),
+  }) {
+    if (roadAssistant != null) {
+      return roadAssistant(
+          type, phoneNumber, address, content, per, price, images);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(CarForSalePostAddRequest value) forSale,
+    required TResult Function(CarForRentalPostAddRequest value) forRental,
+    required TResult Function(CarWorkshopsPostAddRequest value) workshops,
+    required TResult Function(CarRoadAssistantPostAddRequest value)
+        roadAssistant,
+    required TResult Function(CarSparePartsPostAddRequest value) spareParts,
+  }) {
+    return roadAssistant(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(CarForSalePostAddRequest value)? forSale,
+    TResult? Function(CarForRentalPostAddRequest value)? forRental,
+    TResult? Function(CarWorkshopsPostAddRequest value)? workshops,
+    TResult? Function(CarRoadAssistantPostAddRequest value)? roadAssistant,
+    TResult? Function(CarSparePartsPostAddRequest value)? spareParts,
+  }) {
+    return roadAssistant?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(CarForSalePostAddRequest value)? forSale,
+    TResult Function(CarForRentalPostAddRequest value)? forRental,
+    TResult Function(CarWorkshopsPostAddRequest value)? workshops,
+    TResult Function(CarRoadAssistantPostAddRequest value)? roadAssistant,
+    TResult Function(CarSparePartsPostAddRequest value)? spareParts,
+    required TResult orElse(),
+  }) {
+    if (roadAssistant != null) {
+      return roadAssistant(this);
+    }
+    return orElse();
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CarRoadAssistantPostAddRequestImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class CarRoadAssistantPostAddRequest implements CarPostAddRequest {
+  const factory CarRoadAssistantPostAddRequest(
+          {final String type,
+          required final String phoneNumber,
+          required final String? address,
+          required final String content,
+          required final CarPerUnit per,
+          required final int price,
+          @JsonKey(name: "images[]") required final List<File> images}) =
+      _$CarRoadAssistantPostAddRequestImpl;
+
+  factory CarRoadAssistantPostAddRequest.fromJson(Map<String, dynamic> json) =
+      _$CarRoadAssistantPostAddRequestImpl.fromJson;
+
+  @override
+  String get type;
+  @override
+  String get phoneNumber;
+  @override
+  String? get address;
+  @override
+  String get content;
+  @override
+  CarPerUnit get per;
+  int get price;
+  @override
+  @JsonKey(name: "images[]")
+  List<File> get images;
+  @override
+  @JsonKey(ignore: true)
+  _$$CarRoadAssistantPostAddRequestImplCopyWith<
+          _$CarRoadAssistantPostAddRequestImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$CarSparePartsPostAddRequestImplCopyWith<$Res>
+    implements $CarPostAddRequestCopyWith<$Res> {
+  factory _$$CarSparePartsPostAddRequestImplCopyWith(
+          _$CarSparePartsPostAddRequestImpl value,
+          $Res Function(_$CarSparePartsPostAddRequestImpl) then) =
+      __$$CarSparePartsPostAddRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {String type,
+      String phoneNumber,
+      String? address,
+      String content,
+      CarPerUnit per,
+      int price,
+      int brandId,
+      int modelId,
+      int fromYear,
+      int toYear,
+      SparePartsType status,
+      @JsonKey(name: "images[]") List<File> images});
+}
+
+/// @nodoc
+class __$$CarSparePartsPostAddRequestImplCopyWithImpl<$Res>
+    extends _$CarPostAddRequestCopyWithImpl<$Res,
+        _$CarSparePartsPostAddRequestImpl>
+    implements _$$CarSparePartsPostAddRequestImplCopyWith<$Res> {
+  __$$CarSparePartsPostAddRequestImplCopyWithImpl(
+      _$CarSparePartsPostAddRequestImpl _value,
+      $Res Function(_$CarSparePartsPostAddRequestImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? type = null,
+    Object? phoneNumber = null,
+    Object? address = freezed,
+    Object? content = null,
+    Object? per = null,
+    Object? price = null,
+    Object? brandId = null,
+    Object? modelId = null,
+    Object? fromYear = null,
+    Object? toYear = null,
+    Object? status = null,
+    Object? images = null,
+  }) {
+    return _then(_$CarSparePartsPostAddRequestImpl(
+      type: null == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
+              as String,
+      phoneNumber: null == phoneNumber
+          ? _value.phoneNumber
+          : phoneNumber // ignore: cast_nullable_to_non_nullable
+              as String,
+      address: freezed == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as String?,
+      content: null == content
+          ? _value.content
+          : content // ignore: cast_nullable_to_non_nullable
+              as String,
+      per: null == per
+          ? _value.per
+          : per // ignore: cast_nullable_to_non_nullable
+              as CarPerUnit,
       price: null == price
           ? _value.price
           : price // ignore: cast_nullable_to_non_nullable
@@ -1129,14 +2370,6 @@ class __$$CarSparePartsAddRequestImplCopyWithImpl<$Res>
           ? _value.modelId
           : modelId // ignore: cast_nullable_to_non_nullable
               as int,
-      phoneNumber: null == phoneNumber
-          ? _value.phoneNumber
-          : phoneNumber // ignore: cast_nullable_to_non_nullable
-              as String,
-      address: freezed == address
-          ? _value.address
-          : address // ignore: cast_nullable_to_non_nullable
-              as String?,
       fromYear: null == fromYear
           ? _value.fromYear
           : fromYear // ignore: cast_nullable_to_non_nullable
@@ -1160,48 +2393,47 @@ class __$$CarSparePartsAddRequestImplCopyWithImpl<$Res>
 /// @nodoc
 
 @jsonSerializable
-class _$CarSparePartsAddRequestImpl
+class _$CarSparePartsPostAddRequestImpl
     with DiagnosticableTreeMixin
-    implements _CarSparePartsAddRequest {
-  const _$CarSparePartsAddRequestImpl(
-      {required this.type,
+    implements CarSparePartsPostAddRequest {
+  const _$CarSparePartsPostAddRequestImpl(
+      {this.type = "supply",
+      required this.phoneNumber,
+      required this.address,
       required this.content,
       required this.per,
-      required this.serviceTypeId,
       required this.price,
       required this.brandId,
       required this.modelId,
-      required this.phoneNumber,
-      required this.address,
       required this.fromYear,
       required this.toYear,
       required this.status,
-      @JsonKey(name: "images[]")
-      @FileMultipartFileConvertor()
-      required final List<File> images})
-      : _images = images;
+      @JsonKey(name: "images[]") required final List<File> images,
+      final String? $type})
+      : _images = images,
+        $type = $type ?? 'spare_parts';
 
-  factory _$CarSparePartsAddRequestImpl.fromJson(Map<String, dynamic> json) =>
-      _$$CarSparePartsAddRequestImplFromJson(json);
+  factory _$CarSparePartsPostAddRequestImpl.fromJson(
+          Map<String, dynamic> json) =>
+      _$$CarSparePartsPostAddRequestImplFromJson(json);
 
   @override
+  @JsonKey()
   final String type;
+  @override
+  final String phoneNumber;
+  @override
+  final String? address;
   @override
   final String content;
   @override
   final CarPerUnit per;
-  @override
-  final CarServiceType serviceTypeId;
   @override
   final int price;
   @override
   final int brandId;
   @override
   final int modelId;
-  @override
-  final String phoneNumber;
-  @override
-  final String? address;
   @override
   final int fromYear;
   @override
@@ -1211,32 +2443,33 @@ class _$CarSparePartsAddRequestImpl
   final List<File> _images;
   @override
   @JsonKey(name: "images[]")
-  @FileMultipartFileConvertor()
   List<File> get images {
     if (_images is EqualUnmodifiableListView) return _images;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_images);
   }
 
+  @JsonKey(name: 'serviceTypeId')
+  final String $type;
+
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'CarSparePartsAddRequest(type: $type, content: $content, per: $per, serviceTypeId: $serviceTypeId, price: $price, brandId: $brandId, modelId: $modelId, phoneNumber: $phoneNumber, address: $address, fromYear: $fromYear, toYear: $toYear, status: $status, images: $images)';
+    return 'CarPostAddRequest.spareParts(type: $type, phoneNumber: $phoneNumber, address: $address, content: $content, per: $per, price: $price, brandId: $brandId, modelId: $modelId, fromYear: $fromYear, toYear: $toYear, status: $status, images: $images)';
   }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties
-      ..add(DiagnosticsProperty('type', 'CarSparePartsAddRequest'))
+      ..add(DiagnosticsProperty('type', 'CarPostAddRequest.spareParts'))
       ..add(DiagnosticsProperty('type', type))
+      ..add(DiagnosticsProperty('phoneNumber', phoneNumber))
+      ..add(DiagnosticsProperty('address', address))
       ..add(DiagnosticsProperty('content', content))
       ..add(DiagnosticsProperty('per', per))
-      ..add(DiagnosticsProperty('serviceTypeId', serviceTypeId))
       ..add(DiagnosticsProperty('price', price))
       ..add(DiagnosticsProperty('brandId', brandId))
       ..add(DiagnosticsProperty('modelId', modelId))
-      ..add(DiagnosticsProperty('phoneNumber', phoneNumber))
-      ..add(DiagnosticsProperty('address', address))
       ..add(DiagnosticsProperty('fromYear', fromYear))
       ..add(DiagnosticsProperty('toYear', toYear))
       ..add(DiagnosticsProperty('status', status))
@@ -1247,18 +2480,16 @@ class _$CarSparePartsAddRequestImpl
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$CarSparePartsAddRequestImpl &&
+            other is _$CarSparePartsPostAddRequestImpl &&
             (identical(other.type, type) || other.type == type) &&
-            (identical(other.content, content) || other.content == content) &&
-            (identical(other.per, per) || other.per == per) &&
-            (identical(other.serviceTypeId, serviceTypeId) ||
-                other.serviceTypeId == serviceTypeId) &&
-            (identical(other.price, price) || other.price == price) &&
-            (identical(other.brandId, brandId) || other.brandId == brandId) &&
-            (identical(other.modelId, modelId) || other.modelId == modelId) &&
             (identical(other.phoneNumber, phoneNumber) ||
                 other.phoneNumber == phoneNumber) &&
             (identical(other.address, address) || other.address == address) &&
+            (identical(other.content, content) || other.content == content) &&
+            (identical(other.per, per) || other.per == per) &&
+            (identical(other.price, price) || other.price == price) &&
+            (identical(other.brandId, brandId) || other.brandId == brandId) &&
+            (identical(other.modelId, modelId) || other.modelId == modelId) &&
             (identical(other.fromYear, fromYear) ||
                 other.fromYear == fromYear) &&
             (identical(other.toYear, toYear) || other.toYear == toYear) &&
@@ -1271,14 +2502,13 @@ class _$CarSparePartsAddRequestImpl
   int get hashCode => Object.hash(
       runtimeType,
       type,
+      phoneNumber,
+      address,
       content,
       per,
-      serviceTypeId,
       price,
       brandId,
       modelId,
-      phoneNumber,
-      address,
       fromYear,
       toYear,
       status,
@@ -1287,69 +2517,304 @@ class _$CarSparePartsAddRequestImpl
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$CarSparePartsAddRequestImplCopyWith<_$CarSparePartsAddRequestImpl>
-      get copyWith => __$$CarSparePartsAddRequestImplCopyWithImpl<
-          _$CarSparePartsAddRequestImpl>(this, _$identity);
+  _$$CarSparePartsPostAddRequestImplCopyWith<_$CarSparePartsPostAddRequestImpl>
+      get copyWith => __$$CarSparePartsPostAddRequestImplCopyWithImpl<
+          _$CarSparePartsPostAddRequestImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            CarDistanceUnit unit,
+            int price,
+            int brandId,
+            int modelId,
+            int year,
+            String color,
+            int distanceValue,
+            @JsonKey(name: "images[]") List<File> images)
+        forSale,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int year,
+            String color,
+            int price,
+            int brandId,
+            int modelId,
+            @JsonKey(name: "images[]") List<File> images)
+        forRental,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            @JsonKey(name: "images[]") List<File> images)
+        workshops,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            @JsonKey(name: "images[]") List<File> images)
+        roadAssistant,
+    required TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            int brandId,
+            int modelId,
+            int fromYear,
+            int toYear,
+            SparePartsType status,
+            @JsonKey(name: "images[]") List<File> images)
+        spareParts,
+  }) {
+    return spareParts(type, phoneNumber, address, content, per, price, brandId,
+        modelId, fromYear, toYear, status, images);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            CarDistanceUnit unit,
+            int price,
+            int brandId,
+            int modelId,
+            int year,
+            String color,
+            int distanceValue,
+            @JsonKey(name: "images[]") List<File> images)?
+        forSale,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int year,
+            String color,
+            int price,
+            int brandId,
+            int modelId,
+            @JsonKey(name: "images[]") List<File> images)?
+        forRental,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            @JsonKey(name: "images[]") List<File> images)?
+        workshops,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            @JsonKey(name: "images[]") List<File> images)?
+        roadAssistant,
+    TResult? Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            int brandId,
+            int modelId,
+            int fromYear,
+            int toYear,
+            SparePartsType status,
+            @JsonKey(name: "images[]") List<File> images)?
+        spareParts,
+  }) {
+    return spareParts?.call(type, phoneNumber, address, content, per, price,
+        brandId, modelId, fromYear, toYear, status, images);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            CarDistanceUnit unit,
+            int price,
+            int brandId,
+            int modelId,
+            int year,
+            String color,
+            int distanceValue,
+            @JsonKey(name: "images[]") List<File> images)?
+        forSale,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int year,
+            String color,
+            int price,
+            int brandId,
+            int modelId,
+            @JsonKey(name: "images[]") List<File> images)?
+        forRental,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            @JsonKey(name: "images[]") List<File> images)?
+        workshops,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            @JsonKey(name: "images[]") List<File> images)?
+        roadAssistant,
+    TResult Function(
+            String type,
+            String phoneNumber,
+            String? address,
+            String content,
+            CarPerUnit per,
+            int price,
+            int brandId,
+            int modelId,
+            int fromYear,
+            int toYear,
+            SparePartsType status,
+            @JsonKey(name: "images[]") List<File> images)?
+        spareParts,
+    required TResult orElse(),
+  }) {
+    if (spareParts != null) {
+      return spareParts(type, phoneNumber, address, content, per, price,
+          brandId, modelId, fromYear, toYear, status, images);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(CarForSalePostAddRequest value) forSale,
+    required TResult Function(CarForRentalPostAddRequest value) forRental,
+    required TResult Function(CarWorkshopsPostAddRequest value) workshops,
+    required TResult Function(CarRoadAssistantPostAddRequest value)
+        roadAssistant,
+    required TResult Function(CarSparePartsPostAddRequest value) spareParts,
+  }) {
+    return spareParts(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(CarForSalePostAddRequest value)? forSale,
+    TResult? Function(CarForRentalPostAddRequest value)? forRental,
+    TResult? Function(CarWorkshopsPostAddRequest value)? workshops,
+    TResult? Function(CarRoadAssistantPostAddRequest value)? roadAssistant,
+    TResult? Function(CarSparePartsPostAddRequest value)? spareParts,
+  }) {
+    return spareParts?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(CarForSalePostAddRequest value)? forSale,
+    TResult Function(CarForRentalPostAddRequest value)? forRental,
+    TResult Function(CarWorkshopsPostAddRequest value)? workshops,
+    TResult Function(CarRoadAssistantPostAddRequest value)? roadAssistant,
+    TResult Function(CarSparePartsPostAddRequest value)? spareParts,
+    required TResult orElse(),
+  }) {
+    if (spareParts != null) {
+      return spareParts(this);
+    }
+    return orElse();
+  }
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$CarSparePartsAddRequestImplToJson(
+    return _$$CarSparePartsPostAddRequestImplToJson(
       this,
     );
   }
 }
 
-abstract class _CarSparePartsAddRequest implements CarSparePartsAddRequest {
-  const factory _CarSparePartsAddRequest(
-      {required final String type,
-      required final String content,
-      required final CarPerUnit per,
-      required final CarServiceType serviceTypeId,
-      required final int price,
-      required final int brandId,
-      required final int modelId,
-      required final String phoneNumber,
-      required final String? address,
-      required final int fromYear,
-      required final int toYear,
-      required final SparePartsType status,
-      @JsonKey(name: "images[]")
-      @FileMultipartFileConvertor()
-      required final List<File> images}) = _$CarSparePartsAddRequestImpl;
+abstract class CarSparePartsPostAddRequest implements CarPostAddRequest {
+  const factory CarSparePartsPostAddRequest(
+          {final String type,
+          required final String phoneNumber,
+          required final String? address,
+          required final String content,
+          required final CarPerUnit per,
+          required final int price,
+          required final int brandId,
+          required final int modelId,
+          required final int fromYear,
+          required final int toYear,
+          required final SparePartsType status,
+          @JsonKey(name: "images[]") required final List<File> images}) =
+      _$CarSparePartsPostAddRequestImpl;
 
-  factory _CarSparePartsAddRequest.fromJson(Map<String, dynamic> json) =
-      _$CarSparePartsAddRequestImpl.fromJson;
+  factory CarSparePartsPostAddRequest.fromJson(Map<String, dynamic> json) =
+      _$CarSparePartsPostAddRequestImpl.fromJson;
 
   @override
   String get type;
-  @override
-  String get content;
-  @override
-  CarPerUnit get per;
-  @override
-  CarServiceType get serviceTypeId;
-  @override
-  int get price;
-  @override
-  int get brandId;
-  @override
-  int get modelId;
   @override
   String get phoneNumber;
   @override
   String? get address;
   @override
+  String get content;
+  @override
+  CarPerUnit get per;
+  int get price;
+  int get brandId;
+  int get modelId;
   int get fromYear;
-  @override
   int get toYear;
-  @override
   SparePartsType get status;
   @override
   @JsonKey(name: "images[]")
-  @FileMultipartFileConvertor()
   List<File> get images;
   @override
   @JsonKey(ignore: true)
-  _$$CarSparePartsAddRequestImplCopyWith<_$CarSparePartsAddRequestImpl>
+  _$$CarSparePartsPostAddRequestImplCopyWith<_$CarSparePartsPostAddRequestImpl>
       get copyWith => throw _privateConstructorUsedError;
 }

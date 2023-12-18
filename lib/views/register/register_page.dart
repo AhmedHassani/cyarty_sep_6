@@ -96,7 +96,7 @@ class RegisterPage extends HookWidget {
                 prefixIcon: const Icon(Iconsax.user),
               ),
             ),
-            PhoneFormField(
+            PhoneNumberFormField(
               controller: phone,
               errorText: errorMessages.value["phone"]?.firstOrNull,
             ),

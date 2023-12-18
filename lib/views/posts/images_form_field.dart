@@ -22,10 +22,13 @@ class ImagesPicker extends StatelessWidget {
       builder: (context, value, child) {
         return FormField<List<XFile>>(
           validator: (value) {
-            if (value!.length < min) {
+            if (value == null || value.isEmpty) {
+              return context.l10n.validationMinLength(1);
+            } else if (value.length < min) {
               return context.l10n.validationMinLength(min);
+            } else {
+              return null;
             }
-            return null;
           },
           builder: (field) {
             update(List<XFile> value) {

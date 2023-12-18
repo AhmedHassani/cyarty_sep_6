@@ -1,312 +1,92 @@
-import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
-import "package:cyarty/config/constant.dart";
-import "package:cyarty/config/functions.dart";
-import "package:cyarty/controller/road_assistant_controller.dart";
-import "package:cyarty/widgets/drawer.dart";
-import "package:cyarty/widgets/input.dart";
-import "package:cyarty/widgets/top_bar.dart";
-import "package:flutter/material.dart";
-import "package:flutter/services.dart";
+import "package:cyarty/common_lib.dart";
+import "package:cyarty/model/response/car_add_request.dart";
+import "package:cyarty/repository/post_repository.dart";
+import "package:cyarty/views/chat/image_picker.dart";
+import "package:cyarty/views/login/fields.dart";
+import "package:cyarty/views/login/form_body.dart";
+import "package:cyarty/views/posts/cars_for_sale_post_add_page.dart";
+import "package:cyarty/views/posts/images_form_field.dart";
+import "package:cyarty/views/tabs/tabs.dart";
 import "package:get/get.dart";
-import "package:iconsax/iconsax.dart";
-import "package:quickalert/quickalert.dart";
+import "package:image_picker/image_picker.dart";
 
-class RoadAssistant extends StatefulWidget {
+class RoadAssistant extends HookWidget {
   const RoadAssistant({super.key});
 
   @override
-  State<RoadAssistant> createState() => _RoadAssistantState();
-}
-
-class _RoadAssistantState extends State<RoadAssistant> {
-  final FocusNode _descNode = FocusNode();
-  final TextEditingController _desc = TextEditingController();
-  final FocusNode _priceNode = FocusNode();
-  final TextEditingController _price = TextEditingController();
-
-  @override
   Widget build(BuildContext context) {
-    final c = Get.put(RoadAssistantController());
-    final size = MediaQuery.sizeOf(context);
+    final state = useAsyncState();
+    final formKey = useFormKey();
+
+    final description = useTextEditingController();
+    final phoneNumber = useTextEditingController();
+    final address = useTextEditingController();
+    final price = useTextEditingController();
+    final images = useState(<XFile>[]);
+
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      drawer: const AppDrawer(active: "Home"),
-      body: SingleChildScrollView(
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const DefaultAppBar(),
-                const SizedBox.square(dimension: 25),
-                CustomInput(
-                  maxLines: 4,
-                  iconData: Iconsax.info_circle,
-                  hint: "Write a brief description".tr,
-                  myFunction: (String? z) {
-                    return null;
-                  },
-                  node: _descNode,
-                  textEditingController: _desc,
-                ),
-                const SizedBox.square(dimension: 10),
-                CustomInput(
-                  iconData: Iconsax.info_circle,
-                  hint: "Price".tr,
-                  inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp("[0-9]")),
-                  ],
-                  textInputType: TextInputType.number,
-                  myFunction: (String? z) {
-                    return null;
-                  },
-                  node: _priceNode,
-                  textEditingController: _price,
-                ),
-                const SizedBox.square(dimension: 20),
-                Obx(
-                  () => c.files.isEmpty
-                      ? SizedBox(
-                          width: size.width,
-                          height: size.height * 0.050,
-                          child: ElevatedButton(
-                            style: buttonStyle.copyWith(
-                              backgroundColor: MaterialStateProperty.all(
-                                const Color(0xffffffff),
-                              ),
-                            ),
-                            onPressed: () {
-                              showAdaptiveActionSheet(
-                                context: context,
-                                title: const Text("Share Image"),
-                                androidBorderRadius: 30,
-                                actions: <BottomSheetAction>[
-                                  BottomSheetAction(
-                                    title: const Text(
-                                      "Gallery",
-                                      style: TextStyle(fontSize: 14),
-                                    ),
-                                    onPressed: (context) {
-                                      c.uploadImages(context);
-                                    },
-                                  ),
-                                  BottomSheetAction(
-                                    title: const Text(
-                                      "Take Picture",
-                                      style: TextStyle(fontSize: 14),
-                                    ),
-                                    onPressed: (context) {
-                                      c.uploadImages2(context);
-                                    },
-                                  ),
-                                ],
-                                cancelAction: CancelAction(
-                                  title: const Text("Cancel"),
-                                ),
-                              );
-                            },
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              textBaseline: TextBaseline.ideographic,
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                const Icon(
-                                  Iconsax.image,
-                                  color: secondaryColor,
-                                ),
-                                const SizedBox.square(dimension: 10),
-                                Text(
-                                  "UPLOAD IMAGES".tr,
-                                  style: const TextStyle(
-                                    color: Colors.black,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        )
-                      : Column(
-                          children: [
-                            Obx(
-                              () => GridView.builder(
-                                shrinkWrap: true,
-                                gridDelegate:
-                                    const SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: 3,
-                                ),
-                                itemCount: c.files.length + 1,
-                                itemBuilder: (BuildContext ctx, index) {
-                                  return index != c.files.length
-                                      ? Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 6,
-                                            vertical: 4,
-                                          ),
-                                          child: Stack(
-                                            children: [
-                                              ClipRRect(
-                                                borderRadius:
-                                                    BorderRadius.circular(5),
-                                                child: Image.file(
-                                                  c.files[index],
-                                                  fit: BoxFit.fill,
-                                                ),
-                                              ),
-                                              Align(
-                                                alignment: Alignment.topRight,
-                                                child: Padding(
-                                                  padding:
-                                                      const EdgeInsets.all(8.0),
-                                                  child: GestureDetector(
-                                                    onTap: () {
-                                                      QuickAlert.show(
-                                                        context: context,
-                                                        type: QuickAlertType
-                                                            .confirm,
-                                                        text: "delete_img".tr,
-                                                        confirmBtnText:
-                                                            "yes".tr,
-                                                        cancelBtnText: "no".tr,
-                                                        confirmBtnColor:
-                                                            Colors.green,
-                                                        onConfirmBtnTap: () {
-                                                          c.removeImage(
-                                                            index,
-                                                          );
-                                                        },
-                                                      );
-                                                    },
-                                                    child: const Icon(
-                                                      Icons.delete,
-                                                      size: 24,
-                                                      color: Colors.redAccent,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        )
-                                      : Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 6,
-                                            vertical: 4,
-                                          ),
-                                          child: GestureDetector(
-                                            onTap: () {
-                                              showAdaptiveActionSheet(
-                                                context: context,
-                                                title:
-                                                    const Text("Share Image"),
-                                                androidBorderRadius: 30,
-                                                actions: <BottomSheetAction>[
-                                                  BottomSheetAction(
-                                                    title: const Text(
-                                                      "Gallery",
-                                                      style: TextStyle(
-                                                        fontSize: 14,
-                                                      ),
-                                                    ),
-                                                    onPressed: (context) {
-                                                      c.uploadImages(context);
-                                                    },
-                                                  ),
-                                                  BottomSheetAction(
-                                                    title: const Text(
-                                                      "Take Picture",
-                                                      style: TextStyle(
-                                                        fontSize: 14,
-                                                      ),
-                                                    ),
-                                                    onPressed: (context) {
-                                                      c.uploadImages2(context);
-                                                    },
-                                                  ),
-                                                ],
-                                                cancelAction: CancelAction(
-                                                  title: const Text("Cancel"),
-                                                ), // onPressed parameter is optional by default will dismiss the ActionSheet
-                                              );
-                                            },
-                                            child: Container(
-                                              decoration: BoxDecoration(
-                                                color: Colors.white,
-                                                borderRadius:
-                                                    BorderRadius.circular(
-                                                  15,
-                                                ),
-                                              ),
-                                              child: const Center(
-                                                child: Icon(
-                                                  Iconsax.add,
-                                                  size: 46,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        );
-                                },
-                              ),
-                            ),
-                            const SizedBox.square(dimension: 10),
-                          ],
+      drawer: const AppDrawer(active: DrawerDestinations.home),
+      appBar: const DefaultAppBar(),
+      body: FormBody(
+        formKey: formKey,
+        gap: 12,
+        padding: const EdgeInsets.all(12),
+        children: [
+          CarPostDescriptionFormField(description),
+          CarPostPriceFormField(price),
+          PhoneNumberFormField(controller: phoneNumber),
+          CarPostAddressFormField(address),
+          ImagesPicker(controller: images, min: 1, max: 5),
+          FilledButton(
+            onPressed: state.value.isLoading
+                ? null
+                : () async {
+                    if (!formKey.currentState!.validate()) {
+                      return;
+                    }
+
+                    final body = CarRoadAssistantPostAddRequest(
+                      content: description.text,
+                      per: CarPerUnit.otp,
+                      price: int.parse(price.text),
+                      address: address.text,
+                      phoneNumber: phoneNumber.text,
+                      images: images.value.map((e) => e.toFile()).toList(),
+                    );
+
+                    await state(PostsRepository2.instance.addCarPost(body));
+
+                    state.value.whenOrNull(
+                      data: (data) {
+                        showSuccess(
+                          context: context,
+                          message: context.l10n.postAddedSuccessfully,
+                        );
+                        Get.offAll(MainPage.new);
+                      },
+                      error: (error, stackTrace) => castDioException(
+                        error: error,
+                        stackTrace: stackTrace,
+                        apiError: (response) => showError(
+                          context: context,
+                          message: response.userMessage,
                         ),
-                ),
-                const SizedBox.square(dimension: 10),
-                SizedBox(
-                  width: size.width,
-                  height: size.height * 0.050,
-                  child: Obx(
-                    () => c.sending.value
-                        ? const Center(
-                            child: CircularProgressIndicator(
-                              color: secondaryColor,
-                            ),
-                          )
-                        : ElevatedButton(
-                            style: buttonStyle.copyWith(
-                              backgroundColor: MaterialStateProperty.all(
-                                secondaryColor,
-                              ),
-                            ),
-                            onPressed: () {
-                              if (c.files.isEmpty) {
-                                showError(
-                                  context: context,
-                                  message: "image_upload_err".tr,
-                                );
-                              } else {
-                                c.postData(
-                                  context,
-                                  _desc.text,
-                                  int.parse(_price.text),
-                                );
-                              }
-                            },
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              textBaseline: TextBaseline.ideographic,
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Text(
-                                  "POST".tr,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 18,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                  ),
-                ),
-              ],
-            ),
+                        orElse: () => showError(
+                          context: context,
+                          message: context.l10n.defaultErrorMessage,
+                        ),
+                      ),
+                    );
+                  },
+            child: state.value.isLoading
+                ? const SizedBox.square(
+                    dimension: 18,
+                    child: CircularProgressIndicator(),
+                  )
+                : Text(context.l10n.post),
           ),
-        ),
+        ],
       ),
     );
   }

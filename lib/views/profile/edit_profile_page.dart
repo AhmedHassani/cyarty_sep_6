@@ -158,7 +158,7 @@ class EditProfilePage extends HookConsumerWidget {
               prefixIcon: const Icon(Iconsax.user),
             ),
           ),
-          PhoneFormField(controller: phone),
+          PhoneNumberFormField(controller: phone),
           if (userType != UserType.vendor) ...[
             ServiceTypePicker(
               optional: false,

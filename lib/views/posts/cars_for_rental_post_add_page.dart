@@ -7,7 +7,7 @@ import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/posts/car_brand_picker.dart";
 import "package:cyarty/views/posts/car_models_picker.dart";
-import "package:cyarty/views/posts/cars_for_sale_post_page.dart";
+import "package:cyarty/views/posts/cars_for_sale_post_add_page.dart";
 import "package:cyarty/views/posts/images_form_field.dart";
 import "package:cyarty/views/tabs/tabs.dart";
 import "package:dropdown_search/dropdown_search.dart";
@@ -32,16 +32,20 @@ class CarsOfRentalPostAddPage extends HookWidget {
     final phone = useTextEditingController();
     final address = useTextEditingController();
     final brand = useState<BrandModel?>(null);
+    final per = useState(CarPerUnit.otp);
     final model = useState<CarModelsModel?>(null);
+
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
       drawer: const AppDrawer(active: DrawerDestinations.home),
       appBar: const DefaultAppBar(),
       body: FormBody(
         formKey: formKey,
+        gap: 12,
+        padding: const EdgeInsets.all(12),
         children: [
           CarPostDescriptionFormField(description),
-          Row(
+          RowPadded(
             children: [
               Expanded(
                 flex: 2,
@@ -78,6 +82,10 @@ class CarsOfRentalPostAddPage extends HookWidget {
             min: 1,
             max: 5,
           ),
+          CarPrePicker(
+            value: pre.value,
+            onChanged: pre.update,
+          ),
           FilledButton(
             onPressed: state.value.isLoading
                 ? null
@@ -87,10 +95,8 @@ class CarsOfRentalPostAddPage extends HookWidget {
                     }
 
                     final body = CarForRentalPostAddRequest(
-                      type: "supply",
                       content: description.text,
-                      per: CarPerUnit.otp,
-                      serviceTypeId: CarServiceType.forSale,
+                      per: per.value,
                       price: int.parse(price.text),
                       brandId: brand.value!.id,
                       modelId: model.value!.id,
@@ -102,7 +108,7 @@ class CarsOfRentalPostAddPage extends HookWidget {
                     );
 
                     await state(
-                      PostsRepository2.instance.addCarForRental(body),
+                      PostsRepository2.instance.addCarPost(body),
                     );
 
                     state.value.whenOrNull(

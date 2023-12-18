@@ -59,8 +59,8 @@ class PasswordFormField extends HookWidget {
   }
 }
 
-class PhoneFormField extends StatelessWidget {
-  const PhoneFormField({
+class PhoneNumberFormField extends StatelessWidget {
+  const PhoneNumberFormField({
     super.key,
     required this.controller,
     this.errorText,

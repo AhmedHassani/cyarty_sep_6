@@ -7,7 +7,7 @@ import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/posts/car_brand_picker.dart";
 import "package:cyarty/views/posts/car_models_picker.dart";
-import "package:cyarty/views/posts/cars_for_sale_post_page.dart";
+import "package:cyarty/views/posts/cars_for_sale_post_add_page.dart";
 import "package:cyarty/views/posts/images_form_field.dart";
 import "package:cyarty/views/tabs/tabs.dart";
 import "package:dropdown_search/dropdown_search.dart";
@@ -77,18 +77,16 @@ class SparePartsPostAddPage extends HookConsumerWidget {
             min: 1,
             max: 5,
           ),
-          PhoneFormField(controller: phoneNumber),
+          PhoneNumberFormField(controller: phoneNumber),
           FilledButton(
             onPressed: () async {
               if (!formKey.currentState!.validate()) {
                 return;
               }
 
-              final body = CarSparePartsAddRequest(
-                type: "supply",
+              final body = CarSparePartsPostAddRequest(
                 content: description.text,
                 per: CarPerUnit.otp,
-                serviceTypeId: CarServiceType.forSale,
                 price: int.parse(price.text),
                 brandId: brand.value!.id,
                 modelId: model.value!.id,
@@ -100,7 +98,7 @@ class SparePartsPostAddPage extends HookConsumerWidget {
                 phoneNumber: toIraqCountryPhoneNumber(phoneNumber.text),
               );
 
-              await state(PostsRepository2.instance.addCarSpareParts(body));
+              await state(PostsRepository2.instance.addCarPost(body));
 
               state.value.whenOrNull(
                 data: (data) {

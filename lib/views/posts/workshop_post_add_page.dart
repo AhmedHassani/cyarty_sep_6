@@ -1,0 +1,90 @@
+import "package:cyarty/common_lib.dart";
+import "package:cyarty/model/response/car_add_request.dart";
+import "package:cyarty/repository/post_repository.dart";
+import "package:cyarty/views/chat/image_picker.dart";
+import "package:cyarty/views/login/fields.dart";
+import "package:cyarty/views/login/form_body.dart";
+import "package:cyarty/views/posts/cars_for_sale_post_add_page.dart";
+import "package:cyarty/views/posts/images_form_field.dart";
+import "package:cyarty/views/tabs/tabs.dart";
+import "package:get/get.dart";
+import "package:image_picker/image_picker.dart";
+
+class WorkshopPostAddPage extends HookWidget {
+  const WorkshopPostAddPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final state = useAsyncState();
+    final formKey = useFormKey();
+
+    final description = useTextEditingController();
+    final phoneNumber = useTextEditingController();
+    final address = useTextEditingController();
+    final images = useState(<XFile>[]);
+
+    return Scaffold(
+      backgroundColor: scaffoldBackgroundColor,
+      drawer: const AppDrawer(active: DrawerDestinations.home),
+      appBar: const DefaultAppBar(),
+      body: FormBody(
+        formKey: formKey,
+        gap: 12,
+        padding: const EdgeInsets.all(12),
+        children: [
+          CarPostDescriptionFormField(description),
+          PhoneNumberFormField(controller: phoneNumber),
+          CarPostAddressFormField(address),
+          ImagesPicker(controller: images, min: 1, max: 5),
+          FilledButton(
+            onPressed: state.value.isLoading
+                ? null
+                : () async {
+                    if (!formKey.currentState!.validate()) {
+                      return;
+                    }
+
+                    final body = CarWorkshopsPostAddRequest(
+                      content: description.text,
+                      per: CarPerUnit.otp,
+                      address: address.text,
+                      phoneNumber: phoneNumber.text,
+                      images: images.value.map((e) => e.toFile()).toList(),
+                    );
+
+                    await state(PostsRepository2.instance.addCarPost(body));
+
+                    state.value.whenOrNull(
+                      data: (data) {
+                        showSuccess(
+                          context: context,
+                          message: context.l10n.postAddedSuccessfully,
+                        );
+                        Get.offAll(MainPage.new);
+                      },
+                      error: (error, stackTrace) => castDioException(
+                        error: error,
+                        stackTrace: stackTrace,
+                        apiError: (response) => showError(
+                          context: context,
+                          message: response.userMessage,
+                        ),
+                        orElse: () => showError(
+                          context: context,
+                          message: context.l10n.defaultErrorMessage,
+                        ),
+                      ),
+                    );
+                  },
+            child: state.value.isLoading
+                ? const SizedBox.square(
+                    dimension: 18,
+                    child: CircularProgressIndicator(),
+                  )
+                : Text(context.l10n.post),
+          ),
+        ],
+      ),
+    );
+  }
+}

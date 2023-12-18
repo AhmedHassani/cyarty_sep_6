@@ -65,7 +65,7 @@ class CarForSalePostAddPage extends HookWidget {
         children: [
           CarPostDescriptionFormField(description),
           CarPostPriceFormField(price),
-          PhoneFormField(controller: phone),
+          PhoneNumberFormField(controller: phone),
           Text(
             context.l10n.carDetails,
             style: TextStyle(
@@ -111,10 +111,8 @@ class CarForSalePostAddPage extends HookWidget {
                     }
 
                     final body = CarForSalePostAddRequest(
-                      type: "supply",
                       content: description.text,
                       per: CarPerUnit.otp,
-                      serviceTypeId: CarServiceType.forSale,
                       unit: CarDistanceUnit.km,
                       price: int.parse(price.text),
                       brandId: brand.value!.id,
@@ -127,7 +125,7 @@ class CarForSalePostAddPage extends HookWidget {
                       address: address.text,
                     );
 
-                    await state(PostsRepository2.instance.addCarForSale(body));
+                    await state(PostsRepository2.instance.addCarPost(body));
 
                     state.value.whenOrNull(
                       data: (data) {

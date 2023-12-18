@@ -13,19 +13,17 @@ _$CarForSalePostAddRequestImpl _$$CarForSalePostAddRequestImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$CarForSalePostAddRequestImpl(
-          type: $checkedConvert('type', (v) => v as String),
+          type: $checkedConvert('type', (v) => v as String? ?? "supply"),
+          phoneNumber: $checkedConvert('phone_number', (v) => v as String),
+          address: $checkedConvert('address', (v) => v as String?),
           content: $checkedConvert('content', (v) => v as String),
           per: $checkedConvert(
               'per', (v) => $enumDecode(_$CarPerUnitEnumMap, v)),
-          serviceTypeId: $checkedConvert('service_type_id',
-              (v) => $enumDecode(_$CarServiceTypeEnumMap, v)),
           unit: $checkedConvert(
               'unit', (v) => $enumDecode(_$CarDistanceUnitEnumMap, v)),
           price: $checkedConvert('price', (v) => v as int),
           brandId: $checkedConvert('brand_id', (v) => v as int),
           modelId: $checkedConvert('model_id', (v) => v as int),
-          phoneNumber: $checkedConvert('phone_number', (v) => v as String),
-          address: $checkedConvert('address', (v) => v as String?),
           year: $checkedConvert('year', (v) => v as int),
           color: $checkedConvert('color', (v) => v as String),
           distanceValue: $checkedConvert('distance_value', (v) => v as int),
@@ -35,16 +33,17 @@ _$CarForSalePostAddRequestImpl _$$CarForSalePostAddRequestImplFromJson(
                   .map((e) => const FileMultipartFileConvertor()
                       .fromJson(e as MultipartFile))
                   .toList()),
+          $type: $checkedConvert('serviceTypeId', (v) => v as String?),
         );
         return val;
       },
       fieldKeyMap: const {
-        'serviceTypeId': 'service_type_id',
+        'phoneNumber': 'phone_number',
         'brandId': 'brand_id',
         'modelId': 'model_id',
-        'phoneNumber': 'phone_number',
         'distanceValue': 'distance_value',
-        'images': 'images[]'
+        'images': 'images[]',
+        r'$type': 'serviceTypeId'
       },
     );
 
@@ -52,21 +51,21 @@ Map<String, dynamic> _$$CarForSalePostAddRequestImplToJson(
         _$CarForSalePostAddRequestImpl instance) =>
     <String, dynamic>{
       'type': instance.type,
+      'phone_number': instance.phoneNumber,
+      'address': instance.address,
       'content': instance.content,
       'per': _$CarPerUnitEnumMap[instance.per]!,
-      'service_type_id': _$CarServiceTypeEnumMap[instance.serviceTypeId]!,
       'unit': _$CarDistanceUnitEnumMap[instance.unit]!,
       'price': instance.price,
       'brand_id': instance.brandId,
       'model_id': instance.modelId,
-      'phone_number': instance.phoneNumber,
-      'address': instance.address,
       'year': instance.year,
       'color': instance.color,
       'distance_value': instance.distanceValue,
       'images[]': instance.images
           .map(const FileMultipartFileConvertor().toJson)
           .toList(),
+      'serviceTypeId': instance.$type,
     };
 
 const _$CarPerUnitEnumMap = {
@@ -76,13 +75,6 @@ const _$CarPerUnitEnumMap = {
   CarPerUnit.week: 'week',
   CarPerUnit.month: 'month',
   CarPerUnit.year: 'year',
-};
-
-const _$CarServiceTypeEnumMap = {
-  CarServiceType.forSale: 1,
-  CarServiceType.forRent: 2,
-  CarServiceType.forExchange: 3,
-  CarServiceType.spareParts: 4,
 };
 
 const _$CarDistanceUnitEnumMap = {
@@ -97,34 +89,33 @@ _$CarForRentalPostAddRequestImpl _$$CarForRentalPostAddRequestImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$CarForRentalPostAddRequestImpl(
-          type: $checkedConvert('type', (v) => v as String),
+          type: $checkedConvert('type', (v) => v as String? ?? "supply"),
+          phoneNumber: $checkedConvert('phone_number', (v) => v as String),
+          address: $checkedConvert('address', (v) => v as String?),
           content: $checkedConvert('content', (v) => v as String),
           per: $checkedConvert(
               'per', (v) => $enumDecode(_$CarPerUnitEnumMap, v)),
           year: $checkedConvert('year', (v) => v as int),
           color: $checkedConvert('color', (v) => v as String),
-          serviceTypeId: $checkedConvert('service_type_id',
-              (v) => $enumDecode(_$CarServiceTypeEnumMap, v)),
           price: $checkedConvert('price', (v) => v as int),
           brandId: $checkedConvert('brand_id', (v) => v as int),
           modelId: $checkedConvert('model_id', (v) => v as int),
-          phoneNumber: $checkedConvert('phone_number', (v) => v as String),
-          address: $checkedConvert('address', (v) => v as String?),
           images: $checkedConvert(
               'images[]',
               (v) => (v as List<dynamic>)
                   .map((e) => const FileMultipartFileConvertor()
                       .fromJson(e as MultipartFile))
                   .toList()),
+          $type: $checkedConvert('serviceTypeId', (v) => v as String?),
         );
         return val;
       },
       fieldKeyMap: const {
-        'serviceTypeId': 'service_type_id',
+        'phoneNumber': 'phone_number',
         'brandId': 'brand_id',
         'modelId': 'model_id',
-        'phoneNumber': 'phone_number',
-        'images': 'images[]'
+        'images': 'images[]',
+        r'$type': 'serviceTypeId'
       },
     );
 
@@ -132,39 +123,127 @@ Map<String, dynamic> _$$CarForRentalPostAddRequestImplToJson(
         _$CarForRentalPostAddRequestImpl instance) =>
     <String, dynamic>{
       'type': instance.type,
+      'phone_number': instance.phoneNumber,
+      'address': instance.address,
       'content': instance.content,
       'per': _$CarPerUnitEnumMap[instance.per]!,
       'year': instance.year,
       'color': instance.color,
-      'service_type_id': _$CarServiceTypeEnumMap[instance.serviceTypeId]!,
       'price': instance.price,
       'brand_id': instance.brandId,
       'model_id': instance.modelId,
-      'phone_number': instance.phoneNumber,
-      'address': instance.address,
       'images[]': instance.images
           .map(const FileMultipartFileConvertor().toJson)
           .toList(),
+      'serviceTypeId': instance.$type,
     };
 
-_$CarSparePartsAddRequestImpl _$$CarSparePartsAddRequestImplFromJson(
+_$CarWorkshopsPostAddRequestImpl _$$CarWorkshopsPostAddRequestImplFromJson(
         Map<String, dynamic> json) =>
     $checkedCreate(
-      r'_$CarSparePartsAddRequestImpl',
+      r'_$CarWorkshopsPostAddRequestImpl',
       json,
       ($checkedConvert) {
-        final val = _$CarSparePartsAddRequestImpl(
-          type: $checkedConvert('type', (v) => v as String),
+        final val = _$CarWorkshopsPostAddRequestImpl(
+          type: $checkedConvert('type', (v) => v as String? ?? "supply"),
+          phoneNumber: $checkedConvert('phone_number', (v) => v as String),
+          address: $checkedConvert('address', (v) => v as String?),
           content: $checkedConvert('content', (v) => v as String),
           per: $checkedConvert(
               'per', (v) => $enumDecode(_$CarPerUnitEnumMap, v)),
-          serviceTypeId: $checkedConvert('service_type_id',
-              (v) => $enumDecode(_$CarServiceTypeEnumMap, v)),
+          images: $checkedConvert(
+              'images[]',
+              (v) => (v as List<dynamic>)
+                  .map((e) => const FileMultipartFileConvertor()
+                      .fromJson(e as MultipartFile))
+                  .toList()),
+          $type: $checkedConvert('serviceTypeId', (v) => v as String?),
+        );
+        return val;
+      },
+      fieldKeyMap: const {
+        'phoneNumber': 'phone_number',
+        'images': 'images[]',
+        r'$type': 'serviceTypeId'
+      },
+    );
+
+Map<String, dynamic> _$$CarWorkshopsPostAddRequestImplToJson(
+        _$CarWorkshopsPostAddRequestImpl instance) =>
+    <String, dynamic>{
+      'type': instance.type,
+      'phone_number': instance.phoneNumber,
+      'address': instance.address,
+      'content': instance.content,
+      'per': _$CarPerUnitEnumMap[instance.per]!,
+      'images[]': instance.images
+          .map(const FileMultipartFileConvertor().toJson)
+          .toList(),
+      'serviceTypeId': instance.$type,
+    };
+
+_$CarRoadAssistantPostAddRequestImpl
+    _$$CarRoadAssistantPostAddRequestImplFromJson(Map<String, dynamic> json) =>
+        $checkedCreate(
+          r'_$CarRoadAssistantPostAddRequestImpl',
+          json,
+          ($checkedConvert) {
+            final val = _$CarRoadAssistantPostAddRequestImpl(
+              type: $checkedConvert('type', (v) => v as String? ?? "supply"),
+              phoneNumber: $checkedConvert('phone_number', (v) => v as String),
+              address: $checkedConvert('address', (v) => v as String?),
+              content: $checkedConvert('content', (v) => v as String),
+              per: $checkedConvert(
+                  'per', (v) => $enumDecode(_$CarPerUnitEnumMap, v)),
+              price: $checkedConvert('price', (v) => v as int),
+              images: $checkedConvert(
+                  'images[]',
+                  (v) => (v as List<dynamic>)
+                      .map((e) => const FileMultipartFileConvertor()
+                          .fromJson(e as MultipartFile))
+                      .toList()),
+              $type: $checkedConvert('serviceTypeId', (v) => v as String?),
+            );
+            return val;
+          },
+          fieldKeyMap: const {
+            'phoneNumber': 'phone_number',
+            'images': 'images[]',
+            r'$type': 'serviceTypeId'
+          },
+        );
+
+Map<String, dynamic> _$$CarRoadAssistantPostAddRequestImplToJson(
+        _$CarRoadAssistantPostAddRequestImpl instance) =>
+    <String, dynamic>{
+      'type': instance.type,
+      'phone_number': instance.phoneNumber,
+      'address': instance.address,
+      'content': instance.content,
+      'per': _$CarPerUnitEnumMap[instance.per]!,
+      'price': instance.price,
+      'images[]': instance.images
+          .map(const FileMultipartFileConvertor().toJson)
+          .toList(),
+      'serviceTypeId': instance.$type,
+    };
+
+_$CarSparePartsPostAddRequestImpl _$$CarSparePartsPostAddRequestImplFromJson(
+        Map<String, dynamic> json) =>
+    $checkedCreate(
+      r'_$CarSparePartsPostAddRequestImpl',
+      json,
+      ($checkedConvert) {
+        final val = _$CarSparePartsPostAddRequestImpl(
+          type: $checkedConvert('type', (v) => v as String? ?? "supply"),
+          phoneNumber: $checkedConvert('phone_number', (v) => v as String),
+          address: $checkedConvert('address', (v) => v as String?),
+          content: $checkedConvert('content', (v) => v as String),
+          per: $checkedConvert(
+              'per', (v) => $enumDecode(_$CarPerUnitEnumMap, v)),
           price: $checkedConvert('price', (v) => v as int),
           brandId: $checkedConvert('brand_id', (v) => v as int),
           modelId: $checkedConvert('model_id', (v) => v as int),
-          phoneNumber: $checkedConvert('phone_number', (v) => v as String),
-          address: $checkedConvert('address', (v) => v as String?),
           fromYear: $checkedConvert('from_year', (v) => v as int),
           toYear: $checkedConvert('to_year', (v) => v as int),
           status: $checkedConvert(
@@ -175,38 +254,39 @@ _$CarSparePartsAddRequestImpl _$$CarSparePartsAddRequestImplFromJson(
                   .map((e) => const FileMultipartFileConvertor()
                       .fromJson(e as MultipartFile))
                   .toList()),
+          $type: $checkedConvert('serviceTypeId', (v) => v as String?),
         );
         return val;
       },
       fieldKeyMap: const {
-        'serviceTypeId': 'service_type_id',
+        'phoneNumber': 'phone_number',
         'brandId': 'brand_id',
         'modelId': 'model_id',
-        'phoneNumber': 'phone_number',
         'fromYear': 'from_year',
         'toYear': 'to_year',
-        'images': 'images[]'
+        'images': 'images[]',
+        r'$type': 'serviceTypeId'
       },
     );
 
-Map<String, dynamic> _$$CarSparePartsAddRequestImplToJson(
-        _$CarSparePartsAddRequestImpl instance) =>
+Map<String, dynamic> _$$CarSparePartsPostAddRequestImplToJson(
+        _$CarSparePartsPostAddRequestImpl instance) =>
     <String, dynamic>{
       'type': instance.type,
+      'phone_number': instance.phoneNumber,
+      'address': instance.address,
       'content': instance.content,
       'per': _$CarPerUnitEnumMap[instance.per]!,
-      'service_type_id': _$CarServiceTypeEnumMap[instance.serviceTypeId]!,
       'price': instance.price,
       'brand_id': instance.brandId,
       'model_id': instance.modelId,
-      'phone_number': instance.phoneNumber,
-      'address': instance.address,
       'from_year': instance.fromYear,
       'to_year': instance.toYear,
       'status': _$SparePartsTypeEnumMap[instance.status]!,
       'images[]': instance.images
           .map(const FileMultipartFileConvertor().toJson)
           .toList(),
+      'serviceTypeId': instance.$type,
     };
 
 const _$SparePartsTypeEnumMap = {

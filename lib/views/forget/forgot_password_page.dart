@@ -66,7 +66,7 @@ class ForgotPasswordPage extends HookConsumerWidget {
               ),
             ),
             const SizedBox.square(dimension: 35),
-            PhoneFormField(
+            PhoneNumberFormField(
               controller: phone,
               errorText: errorMessages.value["phone"]?.firstOrNull,
             ),
