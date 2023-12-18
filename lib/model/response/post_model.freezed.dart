@@ -15,32 +15,147 @@ final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
 
 PostModel _$PostModelFromJson(Map<String, dynamic> json) {
-  return _PostModel.fromJson(json);
+  switch (json['model_to_load']) {
+    case 'postCarForSale':
+      return PostCarForSaleModel.fromJson(json);
+    case 'postCarForRental':
+      return PostCarForRentalModel.fromJson(json);
+
+    default:
+      throw CheckedFromJsonException(json, 'model_to_load', 'PostModel',
+          'Invalid union type "${json['model_to_load']}"!');
+  }
 }
 
 /// @nodoc
 mixin _$PostModel {
   int get id => throw _privateConstructorUsedError;
-  String get content => throw _privateConstructorUsedError;
-  int get userId => throw _privateConstructorUsedError;
-  PostStatus get status => throw _privateConstructorUsedError;
-  String? get price => throw _privateConstructorUsedError;
-  CarPerUnit get per => throw _privateConstructorUsedError;
-  int get serviceTypeId => throw _privateConstructorUsedError;
-  int? get serviceId => throw _privateConstructorUsedError;
-  PostModelToLoad get modelToLoad => throw _privateConstructorUsedError;
-  DateTime get createdAt => throw _privateConstructorUsedError;
-  String? get phoneNumber => throw _privateConstructorUsedError;
+  String get phoneNumber => throw _privateConstructorUsedError;
   String? get address => throw _privateConstructorUsedError;
   String get postedAgo => throw _privateConstructorUsedError;
-  PostUserModel? get user => throw _privateConstructorUsedError;
+  String get content => throw _privateConstructorUsedError;
+  List<PostImageModel> get images => throw _privateConstructorUsedError;
+  PostUserModel get user => throw _privateConstructorUsedError;
+  int? get price => throw _privateConstructorUsedError;
+  CarPerUnit get per => throw _privateConstructorUsedError;
   PostServiceModel? get service => throw _privateConstructorUsedError;
   PostServiceTypeModel get serviceType => throw _privateConstructorUsedError;
-  List<PostImageModel> get images => throw _privateConstructorUsedError;
-  PostCarForSaleModel? get postCarForSale => throw _privateConstructorUsedError;
-  PostCarForRent? get postSparePart => throw _privateConstructorUsedError;
-  PostSparePart? get postModel => throw _privateConstructorUsedError;
-
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(
+            int id,
+            String phoneNumber,
+            String? address,
+            String postedAgo,
+            String content,
+            List<PostImageModel> images,
+            PostUserModel user,
+            PostCarForSaleData postCarForSale,
+            int? price,
+            CarPerUnit per,
+            PostServiceModel? service,
+            PostServiceTypeModel serviceType)
+        forSale,
+    required TResult Function(
+            int id,
+            String phoneNumber,
+            String? address,
+            String postedAgo,
+            String content,
+            List<PostImageModel> images,
+            PostUserModel user,
+            PostCarForRentalData? postCarForRental,
+            int? price,
+            CarPerUnit per,
+            PostServiceModel? service,
+            PostServiceTypeModel serviceType)
+        forRental,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(
+            int id,
+            String phoneNumber,
+            String? address,
+            String postedAgo,
+            String content,
+            List<PostImageModel> images,
+            PostUserModel user,
+            PostCarForSaleData postCarForSale,
+            int? price,
+            CarPerUnit per,
+            PostServiceModel? service,
+            PostServiceTypeModel serviceType)?
+        forSale,
+    TResult? Function(
+            int id,
+            String phoneNumber,
+            String? address,
+            String postedAgo,
+            String content,
+            List<PostImageModel> images,
+            PostUserModel user,
+            PostCarForRentalData? postCarForRental,
+            int? price,
+            CarPerUnit per,
+            PostServiceModel? service,
+            PostServiceTypeModel serviceType)?
+        forRental,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(
+            int id,
+            String phoneNumber,
+            String? address,
+            String postedAgo,
+            String content,
+            List<PostImageModel> images,
+            PostUserModel user,
+            PostCarForSaleData postCarForSale,
+            int? price,
+            CarPerUnit per,
+            PostServiceModel? service,
+            PostServiceTypeModel serviceType)?
+        forSale,
+    TResult Function(
+            int id,
+            String phoneNumber,
+            String? address,
+            String postedAgo,
+            String content,
+            List<PostImageModel> images,
+            PostUserModel user,
+            PostCarForRentalData? postCarForRental,
+            int? price,
+            CarPerUnit per,
+            PostServiceModel? service,
+            PostServiceTypeModel serviceType)?
+        forRental,
+    required TResult orElse(),
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(PostCarForSaleModel value) forSale,
+    required TResult Function(PostCarForRentalModel value) forRental,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(PostCarForSaleModel value)? forSale,
+    TResult? Function(PostCarForRentalModel value)? forRental,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(PostCarForSaleModel value)? forSale,
+    TResult Function(PostCarForRentalModel value)? forRental,
+    required TResult orElse(),
+  }) =>
+      throw _privateConstructorUsedError;
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
   $PostModelCopyWith<PostModel> get copyWith =>
@@ -54,32 +169,20 @@ abstract class $PostModelCopyWith<$Res> {
   @useResult
   $Res call(
       {int id,
-      String content,
-      int userId,
-      PostStatus status,
-      String? price,
-      CarPerUnit per,
-      int serviceTypeId,
-      int? serviceId,
-      PostModelToLoad modelToLoad,
-      DateTime createdAt,
-      String? phoneNumber,
+      String phoneNumber,
       String? address,
       String postedAgo,
-      PostUserModel? user,
-      PostServiceModel? service,
-      PostServiceTypeModel serviceType,
+      String content,
       List<PostImageModel> images,
-      PostCarForSaleModel? postCarForSale,
-      PostCarForRent? postSparePart,
-      PostSparePart? postModel});
+      PostUserModel user,
+      int? price,
+      CarPerUnit per,
+      PostServiceModel? service,
+      PostServiceTypeModel serviceType});
 
-  $PostUserModelCopyWith<$Res>? get user;
+  $PostUserModelCopyWith<$Res> get user;
   $PostServiceModelCopyWith<$Res>? get service;
   $PostServiceTypeModelCopyWith<$Res> get serviceType;
-  $PostCarForSaleModelCopyWith<$Res>? get postCarForSale;
-  $PostCarForRentCopyWith<$Res>? get postSparePart;
-  $PostSparePartCopyWith<$Res>? get postModel;
 }
 
 /// @nodoc
@@ -96,71 +199,26 @@ class _$PostModelCopyWithImpl<$Res, $Val extends PostModel>
   @override
   $Res call({
     Object? id = null,
-    Object? content = null,
-    Object? userId = null,
-    Object? status = null,
-    Object? price = freezed,
-    Object? per = null,
-    Object? serviceTypeId = null,
-    Object? serviceId = freezed,
-    Object? modelToLoad = null,
-    Object? createdAt = null,
-    Object? phoneNumber = freezed,
+    Object? phoneNumber = null,
     Object? address = freezed,
     Object? postedAgo = null,
-    Object? user = freezed,
+    Object? content = null,
+    Object? images = null,
+    Object? user = null,
+    Object? price = freezed,
+    Object? per = null,
     Object? service = freezed,
     Object? serviceType = null,
-    Object? images = null,
-    Object? postCarForSale = freezed,
-    Object? postSparePart = freezed,
-    Object? postModel = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
               as int,
-      content: null == content
-          ? _value.content
-          : content // ignore: cast_nullable_to_non_nullable
-              as String,
-      userId: null == userId
-          ? _value.userId
-          : userId // ignore: cast_nullable_to_non_nullable
-              as int,
-      status: null == status
-          ? _value.status
-          : status // ignore: cast_nullable_to_non_nullable
-              as PostStatus,
-      price: freezed == price
-          ? _value.price
-          : price // ignore: cast_nullable_to_non_nullable
-              as String?,
-      per: null == per
-          ? _value.per
-          : per // ignore: cast_nullable_to_non_nullable
-              as CarPerUnit,
-      serviceTypeId: null == serviceTypeId
-          ? _value.serviceTypeId
-          : serviceTypeId // ignore: cast_nullable_to_non_nullable
-              as int,
-      serviceId: freezed == serviceId
-          ? _value.serviceId
-          : serviceId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      modelToLoad: null == modelToLoad
-          ? _value.modelToLoad
-          : modelToLoad // ignore: cast_nullable_to_non_nullable
-              as PostModelToLoad,
-      createdAt: null == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-      phoneNumber: freezed == phoneNumber
+      phoneNumber: null == phoneNumber
           ? _value.phoneNumber
           : phoneNumber // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as String,
       address: freezed == address
           ? _value.address
           : address // ignore: cast_nullable_to_non_nullable
@@ -169,10 +227,26 @@ class _$PostModelCopyWithImpl<$Res, $Val extends PostModel>
           ? _value.postedAgo
           : postedAgo // ignore: cast_nullable_to_non_nullable
               as String,
-      user: freezed == user
+      content: null == content
+          ? _value.content
+          : content // ignore: cast_nullable_to_non_nullable
+              as String,
+      images: null == images
+          ? _value.images
+          : images // ignore: cast_nullable_to_non_nullable
+              as List<PostImageModel>,
+      user: null == user
           ? _value.user
           : user // ignore: cast_nullable_to_non_nullable
-              as PostUserModel?,
+              as PostUserModel,
+      price: freezed == price
+          ? _value.price
+          : price // ignore: cast_nullable_to_non_nullable
+              as int?,
+      per: null == per
+          ? _value.per
+          : per // ignore: cast_nullable_to_non_nullable
+              as CarPerUnit,
       service: freezed == service
           ? _value.service
           : service // ignore: cast_nullable_to_non_nullable
@@ -181,33 +255,13 @@ class _$PostModelCopyWithImpl<$Res, $Val extends PostModel>
           ? _value.serviceType
           : serviceType // ignore: cast_nullable_to_non_nullable
               as PostServiceTypeModel,
-      images: null == images
-          ? _value.images
-          : images // ignore: cast_nullable_to_non_nullable
-              as List<PostImageModel>,
-      postCarForSale: freezed == postCarForSale
-          ? _value.postCarForSale
-          : postCarForSale // ignore: cast_nullable_to_non_nullable
-              as PostCarForSaleModel?,
-      postSparePart: freezed == postSparePart
-          ? _value.postSparePart
-          : postSparePart // ignore: cast_nullable_to_non_nullable
-              as PostCarForRent?,
-      postModel: freezed == postModel
-          ? _value.postModel
-          : postModel // ignore: cast_nullable_to_non_nullable
-              as PostSparePart?,
     ) as $Val);
   }
 
   @override
   @pragma('vm:prefer-inline')
-  $PostUserModelCopyWith<$Res>? get user {
-    if (_value.user == null) {
-      return null;
-    }
-
-    return $PostUserModelCopyWith<$Res>(_value.user!, (value) {
+  $PostUserModelCopyWith<$Res> get user {
+    return $PostUserModelCopyWith<$Res>(_value.user, (value) {
       return _then(_value.copyWith(user: value) as $Val);
     });
   }
@@ -231,165 +285,72 @@ class _$PostModelCopyWithImpl<$Res, $Val extends PostModel>
       return _then(_value.copyWith(serviceType: value) as $Val);
     });
   }
-
-  @override
-  @pragma('vm:prefer-inline')
-  $PostCarForSaleModelCopyWith<$Res>? get postCarForSale {
-    if (_value.postCarForSale == null) {
-      return null;
-    }
-
-    return $PostCarForSaleModelCopyWith<$Res>(_value.postCarForSale!, (value) {
-      return _then(_value.copyWith(postCarForSale: value) as $Val);
-    });
-  }
-
-  @override
-  @pragma('vm:prefer-inline')
-  $PostCarForRentCopyWith<$Res>? get postSparePart {
-    if (_value.postSparePart == null) {
-      return null;
-    }
-
-    return $PostCarForRentCopyWith<$Res>(_value.postSparePart!, (value) {
-      return _then(_value.copyWith(postSparePart: value) as $Val);
-    });
-  }
-
-  @override
-  @pragma('vm:prefer-inline')
-  $PostSparePartCopyWith<$Res>? get postModel {
-    if (_value.postModel == null) {
-      return null;
-    }
-
-    return $PostSparePartCopyWith<$Res>(_value.postModel!, (value) {
-      return _then(_value.copyWith(postModel: value) as $Val);
-    });
-  }
 }
 
 /// @nodoc
-abstract class _$$PostModelImplCopyWith<$Res>
+abstract class _$$PostCarForSaleModelImplCopyWith<$Res>
     implements $PostModelCopyWith<$Res> {
-  factory _$$PostModelImplCopyWith(
-          _$PostModelImpl value, $Res Function(_$PostModelImpl) then) =
-      __$$PostModelImplCopyWithImpl<$Res>;
+  factory _$$PostCarForSaleModelImplCopyWith(_$PostCarForSaleModelImpl value,
+          $Res Function(_$PostCarForSaleModelImpl) then) =
+      __$$PostCarForSaleModelImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call(
       {int id,
-      String content,
-      int userId,
-      PostStatus status,
-      String? price,
-      CarPerUnit per,
-      int serviceTypeId,
-      int? serviceId,
-      PostModelToLoad modelToLoad,
-      DateTime createdAt,
-      String? phoneNumber,
+      String phoneNumber,
       String? address,
       String postedAgo,
-      PostUserModel? user,
-      PostServiceModel? service,
-      PostServiceTypeModel serviceType,
+      String content,
       List<PostImageModel> images,
-      PostCarForSaleModel? postCarForSale,
-      PostCarForRent? postSparePart,
-      PostSparePart? postModel});
+      PostUserModel user,
+      PostCarForSaleData postCarForSale,
+      int? price,
+      CarPerUnit per,
+      PostServiceModel? service,
+      PostServiceTypeModel serviceType});
 
   @override
-  $PostUserModelCopyWith<$Res>? get user;
+  $PostUserModelCopyWith<$Res> get user;
+  $PostCarForSaleDataCopyWith<$Res> get postCarForSale;
   @override
   $PostServiceModelCopyWith<$Res>? get service;
   @override
   $PostServiceTypeModelCopyWith<$Res> get serviceType;
-  @override
-  $PostCarForSaleModelCopyWith<$Res>? get postCarForSale;
-  @override
-  $PostCarForRentCopyWith<$Res>? get postSparePart;
-  @override
-  $PostSparePartCopyWith<$Res>? get postModel;
 }
 
 /// @nodoc
-class __$$PostModelImplCopyWithImpl<$Res>
-    extends _$PostModelCopyWithImpl<$Res, _$PostModelImpl>
-    implements _$$PostModelImplCopyWith<$Res> {
-  __$$PostModelImplCopyWithImpl(
-      _$PostModelImpl _value, $Res Function(_$PostModelImpl) _then)
+class __$$PostCarForSaleModelImplCopyWithImpl<$Res>
+    extends _$PostModelCopyWithImpl<$Res, _$PostCarForSaleModelImpl>
+    implements _$$PostCarForSaleModelImplCopyWith<$Res> {
+  __$$PostCarForSaleModelImplCopyWithImpl(_$PostCarForSaleModelImpl _value,
+      $Res Function(_$PostCarForSaleModelImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? id = null,
-    Object? content = null,
-    Object? userId = null,
-    Object? status = null,
-    Object? price = freezed,
-    Object? per = null,
-    Object? serviceTypeId = null,
-    Object? serviceId = freezed,
-    Object? modelToLoad = null,
-    Object? createdAt = null,
-    Object? phoneNumber = freezed,
+    Object? phoneNumber = null,
     Object? address = freezed,
     Object? postedAgo = null,
-    Object? user = freezed,
+    Object? content = null,
+    Object? images = null,
+    Object? user = null,
+    Object? postCarForSale = null,
+    Object? price = freezed,
+    Object? per = null,
     Object? service = freezed,
     Object? serviceType = null,
-    Object? images = null,
-    Object? postCarForSale = freezed,
-    Object? postSparePart = freezed,
-    Object? postModel = freezed,
   }) {
-    return _then(_$PostModelImpl(
+    return _then(_$PostCarForSaleModelImpl(
       id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
               as int,
-      content: null == content
-          ? _value.content
-          : content // ignore: cast_nullable_to_non_nullable
-              as String,
-      userId: null == userId
-          ? _value.userId
-          : userId // ignore: cast_nullable_to_non_nullable
-              as int,
-      status: null == status
-          ? _value.status
-          : status // ignore: cast_nullable_to_non_nullable
-              as PostStatus,
-      price: freezed == price
-          ? _value.price
-          : price // ignore: cast_nullable_to_non_nullable
-              as String?,
-      per: null == per
-          ? _value.per
-          : per // ignore: cast_nullable_to_non_nullable
-              as CarPerUnit,
-      serviceTypeId: null == serviceTypeId
-          ? _value.serviceTypeId
-          : serviceTypeId // ignore: cast_nullable_to_non_nullable
-              as int,
-      serviceId: freezed == serviceId
-          ? _value.serviceId
-          : serviceId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      modelToLoad: null == modelToLoad
-          ? _value.modelToLoad
-          : modelToLoad // ignore: cast_nullable_to_non_nullable
-              as PostModelToLoad,
-      createdAt: null == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-      phoneNumber: freezed == phoneNumber
+      phoneNumber: null == phoneNumber
           ? _value.phoneNumber
           : phoneNumber // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as String,
       address: freezed == address
           ? _value.address
           : address // ignore: cast_nullable_to_non_nullable
@@ -398,10 +359,30 @@ class __$$PostModelImplCopyWithImpl<$Res>
           ? _value.postedAgo
           : postedAgo // ignore: cast_nullable_to_non_nullable
               as String,
-      user: freezed == user
+      content: null == content
+          ? _value.content
+          : content // ignore: cast_nullable_to_non_nullable
+              as String,
+      images: null == images
+          ? _value._images
+          : images // ignore: cast_nullable_to_non_nullable
+              as List<PostImageModel>,
+      user: null == user
           ? _value.user
           : user // ignore: cast_nullable_to_non_nullable
-              as PostUserModel?,
+              as PostUserModel,
+      postCarForSale: null == postCarForSale
+          ? _value.postCarForSale
+          : postCarForSale // ignore: cast_nullable_to_non_nullable
+              as PostCarForSaleData,
+      price: freezed == price
+          ? _value.price
+          : price // ignore: cast_nullable_to_non_nullable
+              as int?,
+      per: null == per
+          ? _value.per
+          : per // ignore: cast_nullable_to_non_nullable
+              as CarPerUnit,
       service: freezed == service
           ? _value.service
           : service // ignore: cast_nullable_to_non_nullable
@@ -410,88 +391,52 @@ class __$$PostModelImplCopyWithImpl<$Res>
           ? _value.serviceType
           : serviceType // ignore: cast_nullable_to_non_nullable
               as PostServiceTypeModel,
-      images: null == images
-          ? _value._images
-          : images // ignore: cast_nullable_to_non_nullable
-              as List<PostImageModel>,
-      postCarForSale: freezed == postCarForSale
-          ? _value.postCarForSale
-          : postCarForSale // ignore: cast_nullable_to_non_nullable
-              as PostCarForSaleModel?,
-      postSparePart: freezed == postSparePart
-          ? _value.postSparePart
-          : postSparePart // ignore: cast_nullable_to_non_nullable
-              as PostCarForRent?,
-      postModel: freezed == postModel
-          ? _value.postModel
-          : postModel // ignore: cast_nullable_to_non_nullable
-              as PostSparePart?,
     ));
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $PostCarForSaleDataCopyWith<$Res> get postCarForSale {
+    return $PostCarForSaleDataCopyWith<$Res>(_value.postCarForSale, (value) {
+      return _then(_value.copyWith(postCarForSale: value));
+    });
   }
 }
 
 /// @nodoc
 
 @jsonSerializable
-class _$PostModelImpl implements _PostModel {
-  const _$PostModelImpl(
+class _$PostCarForSaleModelImpl implements PostCarForSaleModel {
+  const _$PostCarForSaleModelImpl(
       {required this.id,
-      required this.content,
-      required this.userId,
-      required this.status,
-      required this.price,
-      required this.per,
-      required this.serviceTypeId,
-      required this.serviceId,
-      required this.modelToLoad,
-      required this.createdAt,
       required this.phoneNumber,
       required this.address,
       required this.postedAgo,
+      required this.content,
+      required final List<PostImageModel> images,
       required this.user,
+      required this.postCarForSale,
+      required this.price,
+      required this.per,
       required this.service,
       required this.serviceType,
-      required final List<PostImageModel> images,
-      required this.postCarForSale,
-      required this.postSparePart,
-      required this.postModel})
-      : _images = images;
+      final String? $type})
+      : _images = images,
+        $type = $type ?? 'postCarForSale';
 
-  factory _$PostModelImpl.fromJson(Map<String, dynamic> json) =>
-      _$$PostModelImplFromJson(json);
+  factory _$PostCarForSaleModelImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PostCarForSaleModelImplFromJson(json);
 
   @override
   final int id;
   @override
-  final String content;
-  @override
-  final int userId;
-  @override
-  final PostStatus status;
-  @override
-  final String? price;
-  @override
-  final CarPerUnit per;
-  @override
-  final int serviceTypeId;
-  @override
-  final int? serviceId;
-  @override
-  final PostModelToLoad modelToLoad;
-  @override
-  final DateTime createdAt;
-  @override
-  final String? phoneNumber;
+  final String phoneNumber;
   @override
   final String? address;
   @override
   final String postedAgo;
   @override
-  final PostUserModel? user;
-  @override
-  final PostServiceModel? service;
-  @override
-  final PostServiceTypeModel serviceType;
+  final String content;
   final List<PostImageModel> _images;
   @override
   List<PostImageModel> get images {
@@ -501,164 +446,703 @@ class _$PostModelImpl implements _PostModel {
   }
 
   @override
-  final PostCarForSaleModel? postCarForSale;
+  final PostUserModel user;
+//
   @override
-  final PostCarForRent? postSparePart;
+  final PostCarForSaleData postCarForSale;
   @override
-  final PostSparePart? postModel;
+  final int? price;
+  @override
+  final CarPerUnit per;
+  @override
+  final PostServiceModel? service;
+  @override
+  final PostServiceTypeModel serviceType;
+
+  @JsonKey(name: 'model_to_load')
+  final String $type;
 
   @override
   String toString() {
-    return 'PostModel(id: $id, content: $content, userId: $userId, status: $status, price: $price, per: $per, serviceTypeId: $serviceTypeId, serviceId: $serviceId, modelToLoad: $modelToLoad, createdAt: $createdAt, phoneNumber: $phoneNumber, address: $address, postedAgo: $postedAgo, user: $user, service: $service, serviceType: $serviceType, images: $images, postCarForSale: $postCarForSale, postSparePart: $postSparePart, postModel: $postModel)';
+    return 'PostModel.forSale(id: $id, phoneNumber: $phoneNumber, address: $address, postedAgo: $postedAgo, content: $content, images: $images, user: $user, postCarForSale: $postCarForSale, price: $price, per: $per, service: $service, serviceType: $serviceType)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$PostModelImpl &&
+            other is _$PostCarForSaleModelImpl &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.content, content) || other.content == content) &&
-            (identical(other.userId, userId) || other.userId == userId) &&
-            (identical(other.status, status) || other.status == status) &&
-            (identical(other.price, price) || other.price == price) &&
-            (identical(other.per, per) || other.per == per) &&
-            (identical(other.serviceTypeId, serviceTypeId) ||
-                other.serviceTypeId == serviceTypeId) &&
-            (identical(other.serviceId, serviceId) ||
-                other.serviceId == serviceId) &&
-            (identical(other.modelToLoad, modelToLoad) ||
-                other.modelToLoad == modelToLoad) &&
-            (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt) &&
             (identical(other.phoneNumber, phoneNumber) ||
                 other.phoneNumber == phoneNumber) &&
             (identical(other.address, address) || other.address == address) &&
             (identical(other.postedAgo, postedAgo) ||
                 other.postedAgo == postedAgo) &&
-            (identical(other.user, user) || other.user == user) &&
-            (identical(other.service, service) || other.service == service) &&
-            (identical(other.serviceType, serviceType) ||
-                other.serviceType == serviceType) &&
+            (identical(other.content, content) || other.content == content) &&
             const DeepCollectionEquality().equals(other._images, _images) &&
+            (identical(other.user, user) || other.user == user) &&
             (identical(other.postCarForSale, postCarForSale) ||
                 other.postCarForSale == postCarForSale) &&
-            (identical(other.postSparePart, postSparePart) ||
-                other.postSparePart == postSparePart) &&
-            (identical(other.postModel, postModel) ||
-                other.postModel == postModel));
+            (identical(other.price, price) || other.price == price) &&
+            (identical(other.per, per) || other.per == per) &&
+            (identical(other.service, service) || other.service == service) &&
+            (identical(other.serviceType, serviceType) ||
+                other.serviceType == serviceType));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hashAll([
-        runtimeType,
-        id,
-        content,
-        userId,
-        status,
-        price,
-        per,
-        serviceTypeId,
-        serviceId,
-        modelToLoad,
-        createdAt,
-        phoneNumber,
-        address,
-        postedAgo,
-        user,
-        service,
-        serviceType,
-        const DeepCollectionEquality().hash(_images),
-        postCarForSale,
-        postSparePart,
-        postModel
-      ]);
+  int get hashCode => Object.hash(
+      runtimeType,
+      id,
+      phoneNumber,
+      address,
+      postedAgo,
+      content,
+      const DeepCollectionEquality().hash(_images),
+      user,
+      postCarForSale,
+      price,
+      per,
+      service,
+      serviceType);
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$PostModelImplCopyWith<_$PostModelImpl> get copyWith =>
-      __$$PostModelImplCopyWithImpl<_$PostModelImpl>(this, _$identity);
+  _$$PostCarForSaleModelImplCopyWith<_$PostCarForSaleModelImpl> get copyWith =>
+      __$$PostCarForSaleModelImplCopyWithImpl<_$PostCarForSaleModelImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(
+            int id,
+            String phoneNumber,
+            String? address,
+            String postedAgo,
+            String content,
+            List<PostImageModel> images,
+            PostUserModel user,
+            PostCarForSaleData postCarForSale,
+            int? price,
+            CarPerUnit per,
+            PostServiceModel? service,
+            PostServiceTypeModel serviceType)
+        forSale,
+    required TResult Function(
+            int id,
+            String phoneNumber,
+            String? address,
+            String postedAgo,
+            String content,
+            List<PostImageModel> images,
+            PostUserModel user,
+            PostCarForRentalData? postCarForRental,
+            int? price,
+            CarPerUnit per,
+            PostServiceModel? service,
+            PostServiceTypeModel serviceType)
+        forRental,
+  }) {
+    return forSale(id, phoneNumber, address, postedAgo, content, images, user,
+        postCarForSale, price, per, service, serviceType);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(
+            int id,
+            String phoneNumber,
+            String? address,
+            String postedAgo,
+            String content,
+            List<PostImageModel> images,
+            PostUserModel user,
+            PostCarForSaleData postCarForSale,
+            int? price,
+            CarPerUnit per,
+            PostServiceModel? service,
+            PostServiceTypeModel serviceType)?
+        forSale,
+    TResult? Function(
+            int id,
+            String phoneNumber,
+            String? address,
+            String postedAgo,
+            String content,
+            List<PostImageModel> images,
+            PostUserModel user,
+            PostCarForRentalData? postCarForRental,
+            int? price,
+            CarPerUnit per,
+            PostServiceModel? service,
+            PostServiceTypeModel serviceType)?
+        forRental,
+  }) {
+    return forSale?.call(id, phoneNumber, address, postedAgo, content, images,
+        user, postCarForSale, price, per, service, serviceType);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(
+            int id,
+            String phoneNumber,
+            String? address,
+            String postedAgo,
+            String content,
+            List<PostImageModel> images,
+            PostUserModel user,
+            PostCarForSaleData postCarForSale,
+            int? price,
+            CarPerUnit per,
+            PostServiceModel? service,
+            PostServiceTypeModel serviceType)?
+        forSale,
+    TResult Function(
+            int id,
+            String phoneNumber,
+            String? address,
+            String postedAgo,
+            String content,
+            List<PostImageModel> images,
+            PostUserModel user,
+            PostCarForRentalData? postCarForRental,
+            int? price,
+            CarPerUnit per,
+            PostServiceModel? service,
+            PostServiceTypeModel serviceType)?
+        forRental,
+    required TResult orElse(),
+  }) {
+    if (forSale != null) {
+      return forSale(id, phoneNumber, address, postedAgo, content, images, user,
+          postCarForSale, price, per, service, serviceType);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(PostCarForSaleModel value) forSale,
+    required TResult Function(PostCarForRentalModel value) forRental,
+  }) {
+    return forSale(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(PostCarForSaleModel value)? forSale,
+    TResult? Function(PostCarForRentalModel value)? forRental,
+  }) {
+    return forSale?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(PostCarForSaleModel value)? forSale,
+    TResult Function(PostCarForRentalModel value)? forRental,
+    required TResult orElse(),
+  }) {
+    if (forSale != null) {
+      return forSale(this);
+    }
+    return orElse();
+  }
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$PostModelImplToJson(
+    return _$$PostCarForSaleModelImplToJson(
       this,
     );
   }
 }
 
-abstract class _PostModel implements PostModel {
-  const factory _PostModel(
-      {required final int id,
-      required final String content,
-      required final int userId,
-      required final PostStatus status,
-      required final String? price,
-      required final CarPerUnit per,
-      required final int serviceTypeId,
-      required final int? serviceId,
-      required final PostModelToLoad modelToLoad,
-      required final DateTime createdAt,
-      required final String? phoneNumber,
-      required final String? address,
-      required final String postedAgo,
-      required final PostUserModel? user,
-      required final PostServiceModel? service,
-      required final PostServiceTypeModel serviceType,
-      required final List<PostImageModel> images,
-      required final PostCarForSaleModel? postCarForSale,
-      required final PostCarForRent? postSparePart,
-      required final PostSparePart? postModel}) = _$PostModelImpl;
+abstract class PostCarForSaleModel implements PostModel {
+  const factory PostCarForSaleModel(
+          {required final int id,
+          required final String phoneNumber,
+          required final String? address,
+          required final String postedAgo,
+          required final String content,
+          required final List<PostImageModel> images,
+          required final PostUserModel user,
+          required final PostCarForSaleData postCarForSale,
+          required final int? price,
+          required final CarPerUnit per,
+          required final PostServiceModel? service,
+          required final PostServiceTypeModel serviceType}) =
+      _$PostCarForSaleModelImpl;
 
-  factory _PostModel.fromJson(Map<String, dynamic> json) =
-      _$PostModelImpl.fromJson;
+  factory PostCarForSaleModel.fromJson(Map<String, dynamic> json) =
+      _$PostCarForSaleModelImpl.fromJson;
 
   @override
   int get id;
   @override
-  String get content;
-  @override
-  int get userId;
-  @override
-  PostStatus get status;
-  @override
-  String? get price;
-  @override
-  CarPerUnit get per;
-  @override
-  int get serviceTypeId;
-  @override
-  int? get serviceId;
-  @override
-  PostModelToLoad get modelToLoad;
-  @override
-  DateTime get createdAt;
-  @override
-  String? get phoneNumber;
+  String get phoneNumber;
   @override
   String? get address;
   @override
   String get postedAgo;
   @override
-  PostUserModel? get user;
+  String get content;
+  @override
+  List<PostImageModel> get images;
+  @override
+  PostUserModel get user; //
+  PostCarForSaleData get postCarForSale;
+  @override
+  int? get price;
+  @override
+  CarPerUnit get per;
   @override
   PostServiceModel? get service;
   @override
   PostServiceTypeModel get serviceType;
   @override
+  @JsonKey(ignore: true)
+  _$$PostCarForSaleModelImplCopyWith<_$PostCarForSaleModelImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$PostCarForRentalModelImplCopyWith<$Res>
+    implements $PostModelCopyWith<$Res> {
+  factory _$$PostCarForRentalModelImplCopyWith(
+          _$PostCarForRentalModelImpl value,
+          $Res Function(_$PostCarForRentalModelImpl) then) =
+      __$$PostCarForRentalModelImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {int id,
+      String phoneNumber,
+      String? address,
+      String postedAgo,
+      String content,
+      List<PostImageModel> images,
+      PostUserModel user,
+      PostCarForRentalData? postCarForRental,
+      int? price,
+      CarPerUnit per,
+      PostServiceModel? service,
+      PostServiceTypeModel serviceType});
+
+  @override
+  $PostUserModelCopyWith<$Res> get user;
+  $PostCarForRentalDataCopyWith<$Res>? get postCarForRental;
+  @override
+  $PostServiceModelCopyWith<$Res>? get service;
+  @override
+  $PostServiceTypeModelCopyWith<$Res> get serviceType;
+}
+
+/// @nodoc
+class __$$PostCarForRentalModelImplCopyWithImpl<$Res>
+    extends _$PostModelCopyWithImpl<$Res, _$PostCarForRentalModelImpl>
+    implements _$$PostCarForRentalModelImplCopyWith<$Res> {
+  __$$PostCarForRentalModelImplCopyWithImpl(_$PostCarForRentalModelImpl _value,
+      $Res Function(_$PostCarForRentalModelImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? phoneNumber = null,
+    Object? address = freezed,
+    Object? postedAgo = null,
+    Object? content = null,
+    Object? images = null,
+    Object? user = null,
+    Object? postCarForRental = freezed,
+    Object? price = freezed,
+    Object? per = null,
+    Object? service = freezed,
+    Object? serviceType = null,
+  }) {
+    return _then(_$PostCarForRentalModelImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      phoneNumber: null == phoneNumber
+          ? _value.phoneNumber
+          : phoneNumber // ignore: cast_nullable_to_non_nullable
+              as String,
+      address: freezed == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as String?,
+      postedAgo: null == postedAgo
+          ? _value.postedAgo
+          : postedAgo // ignore: cast_nullable_to_non_nullable
+              as String,
+      content: null == content
+          ? _value.content
+          : content // ignore: cast_nullable_to_non_nullable
+              as String,
+      images: null == images
+          ? _value._images
+          : images // ignore: cast_nullable_to_non_nullable
+              as List<PostImageModel>,
+      user: null == user
+          ? _value.user
+          : user // ignore: cast_nullable_to_non_nullable
+              as PostUserModel,
+      postCarForRental: freezed == postCarForRental
+          ? _value.postCarForRental
+          : postCarForRental // ignore: cast_nullable_to_non_nullable
+              as PostCarForRentalData?,
+      price: freezed == price
+          ? _value.price
+          : price // ignore: cast_nullable_to_non_nullable
+              as int?,
+      per: null == per
+          ? _value.per
+          : per // ignore: cast_nullable_to_non_nullable
+              as CarPerUnit,
+      service: freezed == service
+          ? _value.service
+          : service // ignore: cast_nullable_to_non_nullable
+              as PostServiceModel?,
+      serviceType: null == serviceType
+          ? _value.serviceType
+          : serviceType // ignore: cast_nullable_to_non_nullable
+              as PostServiceTypeModel,
+    ));
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $PostCarForRentalDataCopyWith<$Res>? get postCarForRental {
+    if (_value.postCarForRental == null) {
+      return null;
+    }
+
+    return $PostCarForRentalDataCopyWith<$Res>(_value.postCarForRental!,
+        (value) {
+      return _then(_value.copyWith(postCarForRental: value));
+    });
+  }
+}
+
+/// @nodoc
+
+@jsonSerializable
+class _$PostCarForRentalModelImpl implements PostCarForRentalModel {
+  const _$PostCarForRentalModelImpl(
+      {required this.id,
+      required this.phoneNumber,
+      required this.address,
+      required this.postedAgo,
+      required this.content,
+      required final List<PostImageModel> images,
+      required this.user,
+      required this.postCarForRental,
+      required this.price,
+      required this.per,
+      required this.service,
+      required this.serviceType,
+      final String? $type})
+      : _images = images,
+        $type = $type ?? 'postCarForRental';
+
+  factory _$PostCarForRentalModelImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PostCarForRentalModelImplFromJson(json);
+
+  @override
+  final int id;
+  @override
+  final String phoneNumber;
+  @override
+  final String? address;
+  @override
+  final String postedAgo;
+  @override
+  final String content;
+  final List<PostImageModel> _images;
+  @override
+  List<PostImageModel> get images {
+    if (_images is EqualUnmodifiableListView) return _images;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_images);
+  }
+
+  @override
+  final PostUserModel user;
+//
+  @override
+  final PostCarForRentalData? postCarForRental;
+  @override
+  final int? price;
+  @override
+  final CarPerUnit per;
+  @override
+  final PostServiceModel? service;
+  @override
+  final PostServiceTypeModel serviceType;
+
+  @JsonKey(name: 'model_to_load')
+  final String $type;
+
+  @override
+  String toString() {
+    return 'PostModel.forRental(id: $id, phoneNumber: $phoneNumber, address: $address, postedAgo: $postedAgo, content: $content, images: $images, user: $user, postCarForRental: $postCarForRental, price: $price, per: $per, service: $service, serviceType: $serviceType)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PostCarForRentalModelImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.phoneNumber, phoneNumber) ||
+                other.phoneNumber == phoneNumber) &&
+            (identical(other.address, address) || other.address == address) &&
+            (identical(other.postedAgo, postedAgo) ||
+                other.postedAgo == postedAgo) &&
+            (identical(other.content, content) || other.content == content) &&
+            const DeepCollectionEquality().equals(other._images, _images) &&
+            (identical(other.user, user) || other.user == user) &&
+            (identical(other.postCarForRental, postCarForRental) ||
+                other.postCarForRental == postCarForRental) &&
+            (identical(other.price, price) || other.price == price) &&
+            (identical(other.per, per) || other.per == per) &&
+            (identical(other.service, service) || other.service == service) &&
+            (identical(other.serviceType, serviceType) ||
+                other.serviceType == serviceType));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(
+      runtimeType,
+      id,
+      phoneNumber,
+      address,
+      postedAgo,
+      content,
+      const DeepCollectionEquality().hash(_images),
+      user,
+      postCarForRental,
+      price,
+      per,
+      service,
+      serviceType);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PostCarForRentalModelImplCopyWith<_$PostCarForRentalModelImpl>
+      get copyWith => __$$PostCarForRentalModelImplCopyWithImpl<
+          _$PostCarForRentalModelImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(
+            int id,
+            String phoneNumber,
+            String? address,
+            String postedAgo,
+            String content,
+            List<PostImageModel> images,
+            PostUserModel user,
+            PostCarForSaleData postCarForSale,
+            int? price,
+            CarPerUnit per,
+            PostServiceModel? service,
+            PostServiceTypeModel serviceType)
+        forSale,
+    required TResult Function(
+            int id,
+            String phoneNumber,
+            String? address,
+            String postedAgo,
+            String content,
+            List<PostImageModel> images,
+            PostUserModel user,
+            PostCarForRentalData? postCarForRental,
+            int? price,
+            CarPerUnit per,
+            PostServiceModel? service,
+            PostServiceTypeModel serviceType)
+        forRental,
+  }) {
+    return forRental(id, phoneNumber, address, postedAgo, content, images, user,
+        postCarForRental, price, per, service, serviceType);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(
+            int id,
+            String phoneNumber,
+            String? address,
+            String postedAgo,
+            String content,
+            List<PostImageModel> images,
+            PostUserModel user,
+            PostCarForSaleData postCarForSale,
+            int? price,
+            CarPerUnit per,
+            PostServiceModel? service,
+            PostServiceTypeModel serviceType)?
+        forSale,
+    TResult? Function(
+            int id,
+            String phoneNumber,
+            String? address,
+            String postedAgo,
+            String content,
+            List<PostImageModel> images,
+            PostUserModel user,
+            PostCarForRentalData? postCarForRental,
+            int? price,
+            CarPerUnit per,
+            PostServiceModel? service,
+            PostServiceTypeModel serviceType)?
+        forRental,
+  }) {
+    return forRental?.call(id, phoneNumber, address, postedAgo, content, images,
+        user, postCarForRental, price, per, service, serviceType);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(
+            int id,
+            String phoneNumber,
+            String? address,
+            String postedAgo,
+            String content,
+            List<PostImageModel> images,
+            PostUserModel user,
+            PostCarForSaleData postCarForSale,
+            int? price,
+            CarPerUnit per,
+            PostServiceModel? service,
+            PostServiceTypeModel serviceType)?
+        forSale,
+    TResult Function(
+            int id,
+            String phoneNumber,
+            String? address,
+            String postedAgo,
+            String content,
+            List<PostImageModel> images,
+            PostUserModel user,
+            PostCarForRentalData? postCarForRental,
+            int? price,
+            CarPerUnit per,
+            PostServiceModel? service,
+            PostServiceTypeModel serviceType)?
+        forRental,
+    required TResult orElse(),
+  }) {
+    if (forRental != null) {
+      return forRental(id, phoneNumber, address, postedAgo, content, images,
+          user, postCarForRental, price, per, service, serviceType);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(PostCarForSaleModel value) forSale,
+    required TResult Function(PostCarForRentalModel value) forRental,
+  }) {
+    return forRental(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(PostCarForSaleModel value)? forSale,
+    TResult? Function(PostCarForRentalModel value)? forRental,
+  }) {
+    return forRental?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(PostCarForSaleModel value)? forSale,
+    TResult Function(PostCarForRentalModel value)? forRental,
+    required TResult orElse(),
+  }) {
+    if (forRental != null) {
+      return forRental(this);
+    }
+    return orElse();
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PostCarForRentalModelImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class PostCarForRentalModel implements PostModel {
+  const factory PostCarForRentalModel(
+          {required final int id,
+          required final String phoneNumber,
+          required final String? address,
+          required final String postedAgo,
+          required final String content,
+          required final List<PostImageModel> images,
+          required final PostUserModel user,
+          required final PostCarForRentalData? postCarForRental,
+          required final int? price,
+          required final CarPerUnit per,
+          required final PostServiceModel? service,
+          required final PostServiceTypeModel serviceType}) =
+      _$PostCarForRentalModelImpl;
+
+  factory PostCarForRentalModel.fromJson(Map<String, dynamic> json) =
+      _$PostCarForRentalModelImpl.fromJson;
+
+  @override
+  int get id;
+  @override
+  String get phoneNumber;
+  @override
+  String? get address;
+  @override
+  String get postedAgo;
+  @override
+  String get content;
+  @override
   List<PostImageModel> get images;
   @override
-  PostCarForSaleModel? get postCarForSale;
+  PostUserModel get user; //
+  PostCarForRentalData? get postCarForRental;
   @override
-  PostCarForRent? get postSparePart;
+  int? get price;
   @override
-  PostSparePart? get postModel;
+  CarPerUnit get per;
+  @override
+  PostServiceModel? get service;
+  @override
+  PostServiceTypeModel get serviceType;
   @override
   @JsonKey(ignore: true)
-  _$$PostModelImplCopyWith<_$PostModelImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  _$$PostCarForRentalModelImplCopyWith<_$PostCarForRentalModelImpl>
+      get copyWith => throw _privateConstructorUsedError;
 }
 
 PostUserModel _$PostUserModelFromJson(Map<String, dynamic> json) {
@@ -670,7 +1154,7 @@ mixin _$PostUserModel {
   int get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   UserType get userType => throw _privateConstructorUsedError;
-  String get phone => throw _privateConstructorUsedError;
+  String? get phone => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -684,7 +1168,7 @@ abstract class $PostUserModelCopyWith<$Res> {
           PostUserModel value, $Res Function(PostUserModel) then) =
       _$PostUserModelCopyWithImpl<$Res, PostUserModel>;
   @useResult
-  $Res call({int id, String name, UserType userType, String phone});
+  $Res call({int id, String name, UserType userType, String? phone});
 }
 
 /// @nodoc
@@ -703,7 +1187,7 @@ class _$PostUserModelCopyWithImpl<$Res, $Val extends PostUserModel>
     Object? id = null,
     Object? name = null,
     Object? userType = null,
-    Object? phone = null,
+    Object? phone = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -718,10 +1202,10 @@ class _$PostUserModelCopyWithImpl<$Res, $Val extends PostUserModel>
           ? _value.userType
           : userType // ignore: cast_nullable_to_non_nullable
               as UserType,
-      phone: null == phone
+      phone: freezed == phone
           ? _value.phone
           : phone // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
     ) as $Val);
   }
 }
@@ -734,7 +1218,7 @@ abstract class _$$PostUserModelImplCopyWith<$Res>
       __$$PostUserModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int id, String name, UserType userType, String phone});
+  $Res call({int id, String name, UserType userType, String? phone});
 }
 
 /// @nodoc
@@ -751,7 +1235,7 @@ class __$$PostUserModelImplCopyWithImpl<$Res>
     Object? id = null,
     Object? name = null,
     Object? userType = null,
-    Object? phone = null,
+    Object? phone = freezed,
   }) {
     return _then(_$PostUserModelImpl(
       id: null == id
@@ -766,10 +1250,10 @@ class __$$PostUserModelImplCopyWithImpl<$Res>
           ? _value.userType
           : userType // ignore: cast_nullable_to_non_nullable
               as UserType,
-      phone: null == phone
+      phone: freezed == phone
           ? _value.phone
           : phone // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
     ));
   }
 }
@@ -794,7 +1278,7 @@ class _$PostUserModelImpl implements _PostUserModel {
   @override
   final UserType userType;
   @override
-  final String phone;
+  final String? phone;
 
   @override
   String toString() {
@@ -836,7 +1320,7 @@ abstract class _PostUserModel implements PostUserModel {
       {required final int id,
       required final String name,
       required final UserType userType,
-      required final String phone}) = _$PostUserModelImpl;
+      required final String? phone}) = _$PostUserModelImpl;
 
   factory _PostUserModel.fromJson(Map<String, dynamic> json) =
       _$PostUserModelImpl.fromJson;
@@ -848,7 +1332,7 @@ abstract class _PostUserModel implements PostUserModel {
   @override
   UserType get userType;
   @override
-  String get phone;
+  String? get phone;
   @override
   @JsonKey(ignore: true)
   _$$PostUserModelImplCopyWith<_$PostUserModelImpl> get copyWith =>
@@ -1692,12 +2176,12 @@ abstract class _PostModelModel implements PostModelModel {
       throw _privateConstructorUsedError;
 }
 
-PostCarForSaleModel _$PostCarForSaleModelFromJson(Map<String, dynamic> json) {
-  return _PostCarForSaleModel.fromJson(json);
+PostCarForSaleData _$PostCarForSaleDataFromJson(Map<String, dynamic> json) {
+  return _PostCarForSaleData.fromJson(json);
 }
 
 /// @nodoc
-mixin _$PostCarForSaleModel {
+mixin _$PostCarForSaleData {
   int get id => throw _privateConstructorUsedError;
   String get year => throw _privateConstructorUsedError;
   String get color => throw _privateConstructorUsedError;
@@ -1708,15 +2192,15 @@ mixin _$PostCarForSaleModel {
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
-  $PostCarForSaleModelCopyWith<PostCarForSaleModel> get copyWith =>
+  $PostCarForSaleDataCopyWith<PostCarForSaleData> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $PostCarForSaleModelCopyWith<$Res> {
-  factory $PostCarForSaleModelCopyWith(
-          PostCarForSaleModel value, $Res Function(PostCarForSaleModel) then) =
-      _$PostCarForSaleModelCopyWithImpl<$Res, PostCarForSaleModel>;
+abstract class $PostCarForSaleDataCopyWith<$Res> {
+  factory $PostCarForSaleDataCopyWith(
+          PostCarForSaleData value, $Res Function(PostCarForSaleData) then) =
+      _$PostCarForSaleDataCopyWithImpl<$Res, PostCarForSaleData>;
   @useResult
   $Res call(
       {int id,
@@ -1732,9 +2216,9 @@ abstract class $PostCarForSaleModelCopyWith<$Res> {
 }
 
 /// @nodoc
-class _$PostCarForSaleModelCopyWithImpl<$Res, $Val extends PostCarForSaleModel>
-    implements $PostCarForSaleModelCopyWith<$Res> {
-  _$PostCarForSaleModelCopyWithImpl(this._value, this._then);
+class _$PostCarForSaleDataCopyWithImpl<$Res, $Val extends PostCarForSaleData>
+    implements $PostCarForSaleDataCopyWith<$Res> {
+  _$PostCarForSaleDataCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
@@ -1802,11 +2286,11 @@ class _$PostCarForSaleModelCopyWithImpl<$Res, $Val extends PostCarForSaleModel>
 }
 
 /// @nodoc
-abstract class _$$PostCarForSaleModelImplCopyWith<$Res>
-    implements $PostCarForSaleModelCopyWith<$Res> {
-  factory _$$PostCarForSaleModelImplCopyWith(_$PostCarForSaleModelImpl value,
-          $Res Function(_$PostCarForSaleModelImpl) then) =
-      __$$PostCarForSaleModelImplCopyWithImpl<$Res>;
+abstract class _$$PostCarForSaleDataImplCopyWith<$Res>
+    implements $PostCarForSaleDataCopyWith<$Res> {
+  factory _$$PostCarForSaleDataImplCopyWith(_$PostCarForSaleDataImpl value,
+          $Res Function(_$PostCarForSaleDataImpl) then) =
+      __$$PostCarForSaleDataImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call(
@@ -1825,11 +2309,11 @@ abstract class _$$PostCarForSaleModelImplCopyWith<$Res>
 }
 
 /// @nodoc
-class __$$PostCarForSaleModelImplCopyWithImpl<$Res>
-    extends _$PostCarForSaleModelCopyWithImpl<$Res, _$PostCarForSaleModelImpl>
-    implements _$$PostCarForSaleModelImplCopyWith<$Res> {
-  __$$PostCarForSaleModelImplCopyWithImpl(_$PostCarForSaleModelImpl _value,
-      $Res Function(_$PostCarForSaleModelImpl) _then)
+class __$$PostCarForSaleDataImplCopyWithImpl<$Res>
+    extends _$PostCarForSaleDataCopyWithImpl<$Res, _$PostCarForSaleDataImpl>
+    implements _$$PostCarForSaleDataImplCopyWith<$Res> {
+  __$$PostCarForSaleDataImplCopyWithImpl(_$PostCarForSaleDataImpl _value,
+      $Res Function(_$PostCarForSaleDataImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -1843,7 +2327,7 @@ class __$$PostCarForSaleModelImplCopyWithImpl<$Res>
     Object? brand = null,
     Object? model = null,
   }) {
-    return _then(_$PostCarForSaleModelImpl(
+    return _then(_$PostCarForSaleDataImpl(
       id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
@@ -1879,8 +2363,8 @@ class __$$PostCarForSaleModelImplCopyWithImpl<$Res>
 /// @nodoc
 
 @jsonSerializable
-class _$PostCarForSaleModelImpl implements _PostCarForSaleModel {
-  const _$PostCarForSaleModelImpl(
+class _$PostCarForSaleDataImpl implements _PostCarForSaleData {
+  const _$PostCarForSaleDataImpl(
       {required this.id,
       required this.year,
       required this.color,
@@ -1889,8 +2373,8 @@ class _$PostCarForSaleModelImpl implements _PostCarForSaleModel {
       required this.brand,
       required this.model});
 
-  factory _$PostCarForSaleModelImpl.fromJson(Map<String, dynamic> json) =>
-      _$$PostCarForSaleModelImplFromJson(json);
+  factory _$PostCarForSaleDataImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PostCarForSaleDataImplFromJson(json);
 
   @override
   final int id;
@@ -1909,14 +2393,14 @@ class _$PostCarForSaleModelImpl implements _PostCarForSaleModel {
 
   @override
   String toString() {
-    return 'PostCarForSaleModel(id: $id, year: $year, color: $color, distanceValue: $distanceValue, unit: $unit, brand: $brand, model: $model)';
+    return 'PostCarForSaleData(id: $id, year: $year, color: $color, distanceValue: $distanceValue, unit: $unit, brand: $brand, model: $model)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$PostCarForSaleModelImpl &&
+            other is _$PostCarForSaleDataImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.year, year) || other.year == year) &&
             (identical(other.color, color) || other.color == color) &&
@@ -1935,30 +2419,30 @@ class _$PostCarForSaleModelImpl implements _PostCarForSaleModel {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$PostCarForSaleModelImplCopyWith<_$PostCarForSaleModelImpl> get copyWith =>
-      __$$PostCarForSaleModelImplCopyWithImpl<_$PostCarForSaleModelImpl>(
+  _$$PostCarForSaleDataImplCopyWith<_$PostCarForSaleDataImpl> get copyWith =>
+      __$$PostCarForSaleDataImplCopyWithImpl<_$PostCarForSaleDataImpl>(
           this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$PostCarForSaleModelImplToJson(
+    return _$$PostCarForSaleDataImplToJson(
       this,
     );
   }
 }
 
-abstract class _PostCarForSaleModel implements PostCarForSaleModel {
-  const factory _PostCarForSaleModel(
+abstract class _PostCarForSaleData implements PostCarForSaleData {
+  const factory _PostCarForSaleData(
       {required final int id,
       required final String year,
       required final String color,
       required final String? distanceValue,
       required final CarDistanceUnit unit,
       required final PostBrandModel brand,
-      required final PostModelModel model}) = _$PostCarForSaleModelImpl;
+      required final PostModelModel model}) = _$PostCarForSaleDataImpl;
 
-  factory _PostCarForSaleModel.fromJson(Map<String, dynamic> json) =
-      _$PostCarForSaleModelImpl.fromJson;
+  factory _PostCarForSaleData.fromJson(Map<String, dynamic> json) =
+      _$PostCarForSaleDataImpl.fromJson;
 
   @override
   int get id;
@@ -1976,30 +2460,31 @@ abstract class _PostCarForSaleModel implements PostCarForSaleModel {
   PostModelModel get model;
   @override
   @JsonKey(ignore: true)
-  _$$PostCarForSaleModelImplCopyWith<_$PostCarForSaleModelImpl> get copyWith =>
+  _$$PostCarForSaleDataImplCopyWith<_$PostCarForSaleDataImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
-PostCarForRent _$PostCarForRentFromJson(Map<String, dynamic> json) {
-  return _PostCarForRent.fromJson(json);
+PostCarForRentalData _$PostCarForRentalDataFromJson(Map<String, dynamic> json) {
+  return _PostCarForRentalData.fromJson(json);
 }
 
 /// @nodoc
-mixin _$PostCarForRent {
+mixin _$PostCarForRentalData {
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $PostCarForRentCopyWith<$Res> {
-  factory $PostCarForRentCopyWith(
-          PostCarForRent value, $Res Function(PostCarForRent) then) =
-      _$PostCarForRentCopyWithImpl<$Res, PostCarForRent>;
+abstract class $PostCarForRentalDataCopyWith<$Res> {
+  factory $PostCarForRentalDataCopyWith(PostCarForRentalData value,
+          $Res Function(PostCarForRentalData) then) =
+      _$PostCarForRentalDataCopyWithImpl<$Res, PostCarForRentalData>;
 }
 
 /// @nodoc
-class _$PostCarForRentCopyWithImpl<$Res, $Val extends PostCarForRent>
-    implements $PostCarForRentCopyWith<$Res> {
-  _$PostCarForRentCopyWithImpl(this._value, this._then);
+class _$PostCarForRentalDataCopyWithImpl<$Res,
+        $Val extends PostCarForRentalData>
+    implements $PostCarForRentalDataCopyWith<$Res> {
+  _$PostCarForRentalDataCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
@@ -2008,39 +2493,40 @@ class _$PostCarForRentCopyWithImpl<$Res, $Val extends PostCarForRent>
 }
 
 /// @nodoc
-abstract class _$$PostCarForRentImplCopyWith<$Res> {
-  factory _$$PostCarForRentImplCopyWith(_$PostCarForRentImpl value,
-          $Res Function(_$PostCarForRentImpl) then) =
-      __$$PostCarForRentImplCopyWithImpl<$Res>;
+abstract class _$$PostCarForRentalDataImplCopyWith<$Res> {
+  factory _$$PostCarForRentalDataImplCopyWith(_$PostCarForRentalDataImpl value,
+          $Res Function(_$PostCarForRentalDataImpl) then) =
+      __$$PostCarForRentalDataImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$PostCarForRentImplCopyWithImpl<$Res>
-    extends _$PostCarForRentCopyWithImpl<$Res, _$PostCarForRentImpl>
-    implements _$$PostCarForRentImplCopyWith<$Res> {
-  __$$PostCarForRentImplCopyWithImpl(
-      _$PostCarForRentImpl _value, $Res Function(_$PostCarForRentImpl) _then)
+class __$$PostCarForRentalDataImplCopyWithImpl<$Res>
+    extends _$PostCarForRentalDataCopyWithImpl<$Res, _$PostCarForRentalDataImpl>
+    implements _$$PostCarForRentalDataImplCopyWith<$Res> {
+  __$$PostCarForRentalDataImplCopyWithImpl(_$PostCarForRentalDataImpl _value,
+      $Res Function(_$PostCarForRentalDataImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
 @jsonSerializable
-class _$PostCarForRentImpl implements _PostCarForRent {
-  const _$PostCarForRentImpl();
+class _$PostCarForRentalDataImpl implements _PostCarForRentalData {
+  const _$PostCarForRentalDataImpl();
 
-  factory _$PostCarForRentImpl.fromJson(Map<String, dynamic> json) =>
-      _$$PostCarForRentImplFromJson(json);
+  factory _$PostCarForRentalDataImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PostCarForRentalDataImplFromJson(json);
 
   @override
   String toString() {
-    return 'PostCarForRent()';
+    return 'PostCarForRentalData()';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$PostCarForRentImpl);
+        (other.runtimeType == runtimeType &&
+            other is _$PostCarForRentalDataImpl);
   }
 
   @JsonKey(ignore: true)
@@ -2049,17 +2535,17 @@ class _$PostCarForRentImpl implements _PostCarForRent {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$PostCarForRentImplToJson(
+    return _$$PostCarForRentalDataImplToJson(
       this,
     );
   }
 }
 
-abstract class _PostCarForRent implements PostCarForRent {
-  const factory _PostCarForRent() = _$PostCarForRentImpl;
+abstract class _PostCarForRentalData implements PostCarForRentalData {
+  const factory _PostCarForRentalData() = _$PostCarForRentalDataImpl;
 
-  factory _PostCarForRent.fromJson(Map<String, dynamic> json) =
-      _$PostCarForRentImpl.fromJson;
+  factory _PostCarForRentalData.fromJson(Map<String, dynamic> json) =
+      _$PostCarForRentalDataImpl.fromJson;
 }
 
 PostSparePart _$PostSparePartFromJson(Map<String, dynamic> json) {

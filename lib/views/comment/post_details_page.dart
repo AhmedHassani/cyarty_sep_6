@@ -56,7 +56,7 @@ class PostDetailsPage extends HookConsumerWidget {
                     children: [
                       Text(
                         post.service == null
-                            ? post.user!.name.toUpperCase()
+                            ? post.user.name.toUpperCase()
                             : post.service!.name.toUpperCase(),
                         style: TextStyle(
                           fontSize: 14,
@@ -136,7 +136,7 @@ class PostDetailsPage extends HookConsumerWidget {
                       borderRadius: BorderRadius.circular(16.0),
                     ),
                     child: Text(
-                      "${priceFormatter.format(double.parse(price))} \$",
+                      "${priceFormatter.format(price)} \$",
                       style: const TextStyle(
                         fontSize: 10,
                         color: Colors.green,
@@ -163,7 +163,7 @@ class PostDetailsPage extends HookConsumerWidget {
                 Directionality(
                   textDirection: TextDirection.ltr,
                   child: DataChip(
-                    labelText: post.user?.phone ?? "",
+                    labelText: post.user.phone ?? "",
                   ),
                 ),
               ],
@@ -208,8 +208,12 @@ class PostDetailsPage extends HookConsumerWidget {
               onTap: () {
                 ifAuthenticated(
                   ref: ref,
-                  authenticated: (authentication) =>
-                      launchPhoneCall(post.user!.phone),
+                  authenticated: (authentication) {
+                    final phone = post.user.phone;
+                    if (phone != null) {
+                      launchPhoneCall(phone);
+                    }
+                  },
                   orElse: () {},
                 );
               },
@@ -232,8 +236,8 @@ class PostDetailsPage extends HookConsumerWidget {
                   ref: ref,
                   authenticated: (authentication) => Get.to(
                     () => ChatPage(
-                      recipientId: post.userId,
-                      name: post.user!.name,
+                      recipientId: post.user.id,
+                      name: post.user.name,
                     ),
                   ),
                   orElse: () {},

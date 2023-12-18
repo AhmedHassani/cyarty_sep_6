@@ -36,6 +36,17 @@ class PostsRepository2 {
         .toList();
   }
 
+  Future<List<PostModel>> getCurrentUserPosts({
+    required int offset,
+    required int limit,
+  }) async {
+    final response = await _dio.get("users/posts/myPosts?offset:0&limit=10");
+
+    return (response.data["data"] as List)
+        .map((item) => PostModel.fromJson(item))
+        .toList();
+  }
+
   Future<Map<String, dynamic>> addCarPost(CarPostAddRequest body) async {
     final map = body.toJson();
 

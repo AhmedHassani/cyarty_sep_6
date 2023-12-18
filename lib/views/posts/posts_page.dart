@@ -160,7 +160,7 @@ class PostListTile1 extends HookConsumerWidget {
                                 children: [
                                   Text(
                                     post.service == null
-                                        ? post.user!.name.toUpperCase()
+                                        ? post.user.name.toUpperCase()
                                         : post.service!.name.toUpperCase(),
                                     style: TextStyle(
                                       fontSize: 14,
@@ -305,7 +305,7 @@ class PostListTile1 extends HookConsumerWidget {
                       borderRadius: BorderRadius.circular(16.0),
                     ),
                     child: Text(
-                      "${priceFormatter.format(double.parse(price))} \$",
+                      "${priceFormatter.format(price)} \$",
                       style: const TextStyle(
                         fontSize: 10,
                         color: Colors.green,
@@ -356,8 +356,12 @@ class PostListTile1 extends HookConsumerWidget {
                           onTap: () {
                             ifAuthenticated(
                               ref: ref,
-                              authenticated: (authentication) =>
-                                  launchPhoneCall(post.user!.phone),
+                              authenticated: (authentication) {
+                                final phone = post.user.phone;
+                                if (phone != null) {
+                                  launchPhoneCall(phone);
+                                }
+                              },
                               orElse: () {},
                             );
                           },
@@ -377,8 +381,8 @@ class PostListTile1 extends HookConsumerWidget {
                               authenticated: (authentication) {
                                 return Get.to(
                                   () => ChatPage(
-                                    recipientId: post.userId,
-                                    name: post.user!.name,
+                                    recipientId: post.user.id,
+                                    name: post.user.name,
                                   ),
                                 );
                               },
