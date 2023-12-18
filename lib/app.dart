@@ -1,5 +1,4 @@
 import "package:cyarty/controller/auth_controller.dart";
-import "package:cyarty/controller/binding.dart";
 import "package:cyarty/l10n/lib.dart";
 import "package:flutter/material.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
@@ -29,7 +28,6 @@ class _MainAppState extends State<MainApp> {
       supportedLocales: AppLocalizations.supportedLocales,
       locale: Locale(settingBox.get("lang", defaultValue: "ar")),
       navigatorKey: alice.getNavigatorKey(),
-      initialBinding: MyBinding(),
       title: "Cyerty",
       debugShowCheckedModeBanner: false,
       themeMode: ThemeMode.light,

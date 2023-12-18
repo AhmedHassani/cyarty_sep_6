@@ -3,7 +3,6 @@ import "dart:io";
 import "package:cyarty/config/functions.dart";
 import "package:cyarty/l10n/extension.dart";
 import "package:cyarty/model/response/brand_model.dart";
-import "package:cyarty/repository/brand_repository.dart";
 import "package:cyarty/repository/post_repository.dart";
 import "package:cyarty/views/tabs/tabs.dart";
 import "package:flutter/material.dart";
@@ -28,24 +27,6 @@ class SparePartController extends GetxController {
 
   RxString status = "".obs;
   RxBool sending = false.obs;
-  @override
-  void onInit() {
-    fetchBrands();
-    super.onInit();
-  }
-
-  void fetchBrands() async {
-    final result = await brandRepository.fetchBrands();
-
-    result.fold((l) {}, (r) {
-      print(r);
-      List result = r.data;
-
-      for (var element in result) {
-        brands.add(BrandModel.fromJson(element));
-      }
-    });
-  }
 
   void setBrand(BrandModel? brand) {
     print(brand);

@@ -1,25 +1,23 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/controller/car_for_sale_controller.dart";
 import "package:cyarty/model/response/brand_model.dart";
 import "package:dropdown_search/dropdown_search.dart";
-import "package:get/get.dart";
 
 class CarModelsPicker extends StatelessWidget {
   const CarModelsPicker({
     super.key,
+    required this.data,
     required this.value,
     required this.onChanged,
   });
 
+  final List<CarModelsModel> data;
   final CarModelsModel? value;
   final ValueChanged<CarModelsModel?> onChanged;
 
   @override
   Widget build(BuildContext context) {
-    final c = Get.put(CarForSaleController());
-
     return DropdownSearch<CarModelsModel>(
-      items: c.models,
+      items: data,
       dropdownBuilder: (context, selectedItem) {
         return Text(
           selectedItem == null ? context.l10n.model : selectedItem.name,

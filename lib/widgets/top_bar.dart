@@ -6,7 +6,12 @@ import "package:get/get.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 class DefaultAppBar extends HookConsumerWidget implements PreferredSizeWidget {
-  const DefaultAppBar({super.key});
+  const DefaultAppBar({
+    super.key,
+    this.actions = const [],
+  });
+
+  final List<Widget> actions;
 
   @override
   Size get preferredSize => AppBar().preferredSize;
@@ -35,6 +40,7 @@ class DefaultAppBar extends HookConsumerWidget implements PreferredSizeWidget {
             },
             icon: const Icon(Icons.chat),
           ),
+          ...actions,
         ],
       ),
     );

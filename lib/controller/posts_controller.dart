@@ -34,7 +34,6 @@ class PostsController extends GetxController {
 
   @override
   void onInit() {
-    fetchPost();
     scrollController.addListener(() {
       if (scrollController.position.maxScrollExtent ==
           scrollController.offset) {

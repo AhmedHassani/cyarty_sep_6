@@ -4,7 +4,6 @@ import "package:cyarty/config/functions.dart";
 import "package:cyarty/controller/controller_shared.dart";
 import "package:cyarty/l10n/extension.dart";
 import "package:cyarty/model/response/brand_model.dart";
-import "package:cyarty/repository/brand_repository.dart";
 import "package:cyarty/repository/post_repository.dart";
 import "package:cyarty/views/tabs/tabs.dart";
 import "package:flutter/material.dart";
@@ -23,25 +22,6 @@ class CarsForRentalController extends GetxController
   final sending = false.obs;
   final selectedYear = DateTime.now().obs;
   final selectedYearString = "".obs;
-
-  @override
-  void onInit() {
-    fetchBrands();
-    super.onInit();
-  }
-
-  Future<void> fetchBrands() async {
-    final result = await brandRepository.fetchBrands();
-
-    result.fold((l) {}, (r) {
-      print(r);
-      List result = r.data;
-
-      for (var element in result) {
-        brands.add(BrandModel.fromJson(element));
-      }
-    });
-  }
 
   void setBrand(BrandModel? brand) {
     print(brand);

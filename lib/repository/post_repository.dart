@@ -4,6 +4,7 @@ import "dart:io";
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/database/user.dart";
+import "package:cyarty/model/response/car_add_request.dart";
 import "package:cyarty/model/response/failure.dart";
 import "package:cyarty/model/response/post_model.dart";
 import "package:dartz/dartz.dart";
@@ -35,6 +36,13 @@ class PostsRepository2 {
     return (response.data["data"] as List)
         .map((item) => PostModel.fromJson(item))
         .toList();
+  }
+
+  Future<Map<String, dynamic>> addCarForSale(CarAddRequest body) async {
+    final data = body.toJson();
+    print(data);
+    final response = await _dio.post("posts", data: data);
+    return response.data["data"];
   }
 }
 

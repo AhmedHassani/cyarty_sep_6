@@ -26,7 +26,8 @@ class ServiceTypePicker extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(getAllServiceTypeProvider);
+    final provider = getAllServiceTypeProvider;
+    final state = ref.watch(provider);
 
     return state.when(
       data: (data) {
@@ -78,7 +79,7 @@ class ServiceTypePicker extends ConsumerWidget {
           children: [
             Text(error.toString()),
             TextButton.icon(
-              onPressed: () => ref.refresh(getAllServiceTypeProvider),
+              onPressed: () => ref.refresh(provider),
               icon: const Icon(Icons.refresh),
               label: Text(context.l10n.refresh),
             ),
