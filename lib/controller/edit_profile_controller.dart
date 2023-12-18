@@ -135,20 +135,6 @@ class EditProfileController extends GetxController {
     }
   }
 
-  Future uploadImages2(BuildContext context) async {
-    try {
-      final image = await ImagePicker().pickImage(source: ImageSource.camera);
-      if (files.length < 4) {
-        files.add(File(image!.path));
-      } else {
-        showError(context: context, message: "لا يمكنك اختيار اكثر من 4 صور");
-      }
-      Get.back();
-    } on PlatformException catch (e) {
-      print("Failed to pick image: $e");
-    }
-  }
-
   List<File> selectedFiles(BuildContext context, List<XFile> images) {
     for (var element in images) {
       if (files.length < 4) {
