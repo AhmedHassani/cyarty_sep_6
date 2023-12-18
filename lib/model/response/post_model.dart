@@ -1,5 +1,6 @@
 import "package:cyarty/config/user_type.dart";
 import "package:cyarty/model/request/json_serializable.dart";
+import "package:cyarty/model/response/car_add_request.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
 
 import "../id.dart";
@@ -9,10 +10,6 @@ part "post_model.g.dart";
 
 enum PostStatus {
   published,
-}
-
-enum PostPerType {
-  otp,
 }
 
 enum PostModelToLoad {
@@ -30,9 +27,9 @@ class PostModel with _$PostModel {
     required ID userId,
     required PostStatus status,
     required String? price,
-    required PostPerType per,
+    required CarPerUnit per,
     required ID serviceTypeId,
-    required ID serviceId,
+    required ID? serviceId,
     required PostModelToLoad modelToLoad,
     required DateTime createdAt,
     required String? phoneNumber,
@@ -133,13 +130,10 @@ class PostCarForSaleModel with _$PostCarForSaleModel {
   @jsonSerializable
   const factory PostCarForSaleModel({
     required ID id,
-    required ID postId,
-    required ID brandId,
-    required ID modelId,
     required String year,
     required String color,
-    required String distanceValue,
-    required String unit,
+    required String? distanceValue,
+    required CarDistanceUnit unit,
     required PostBrandModel brand,
     required PostModelModel model,
   }) = _PostCarForSaleModel;
@@ -162,9 +156,6 @@ class PostSparePart with _$PostSparePart {
   @jsonSerializable
   const factory PostSparePart({
     required ID id,
-    required ID postId,
-    required ID brandId,
-    required ID modelId,
     required String fromYear,
     required String toYear,
     required PostBrandModel brand,

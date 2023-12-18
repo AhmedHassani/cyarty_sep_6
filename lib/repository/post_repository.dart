@@ -37,7 +37,17 @@ class PostsRepository2 {
   }
 
   Future<Map<String, dynamic>> addCarPost(CarPostAddRequest body) async {
-    final data = FormData.fromMap(body.toJson());
+    final map = body.toJson();
+
+    final data = FormData.fromMap(
+      {
+        ...map
+          ..update(
+            postAddUnionKey,
+            (value) => int.parse(map[postAddUnionKey]),
+          ),
+      },
+    );
     final response = await _dio.post("posts", data: data);
     return response.data["data"];
   }

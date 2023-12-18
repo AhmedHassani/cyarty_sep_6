@@ -1,65 +1,41 @@
 import "package:cached_network_image/cached_network_image.dart";
 import "package:carousel_slider/carousel_slider.dart";
 import "package:cyarty/config/constant.dart";
-import "package:cyarty/controller/my_post_controller.dart";
 import "package:cyarty/model/response/post_model.dart";
 import "package:cyarty/widgets/drawer.dart";
 import "package:cyarty/widgets/top_bar.dart";
 import "package:flutter/material.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
-import "package:get/get.dart";
+import "package:hooks_riverpod/hooks_riverpod.dart";
 
-class MyPosts extends StatelessWidget {
+class MyPosts extends HookConsumerWidget {
   const MyPosts({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final postsController = Get.put(MyPostsController());
-
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      drawer: const Drawer(
-        child: AppDrawer(
-          active: "My Posts",
-        ),
-      ),
-      body: SafeArea(
-        child: Obx(
-          () {
-            if (postsController.loading.value) {
-              return const Center(
-                child: CircularProgressIndicator(color: secondaryColor),
-              );
-            }
+      drawer: const AppDrawer(active: DrawerDestinations.myPosts),
+      appBar: const DefaultAppBar(),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox.square(dimension: 25),
+          ListView.separated(
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+            itemBuilder: (context, int index) {
+              return null;
 
-            return SingleChildScrollView(
-              child: Padding(
-                padding: const EdgeInsets.all(14.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const DefaultAppBar(),
-                    const SizedBox.square(dimension: 25),
-                    ListView.separated(
-                      physics: const NeverScrollableScrollPhysics(),
-                      shrinkWrap: true,
-                      itemBuilder: (context, int index) {
-                        return null;
-
-                        // final post = postsController.posts[index];
-                        // return PostListTile(post: post);
-                      },
-                      separatorBuilder: (context, int index) {
-                        return const SizedBox.square(dimension: 15);
-                      },
-                      itemCount: postsController.posts.length,
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        ),
+              // final post = postsController.posts[index];
+              // return PostListTile(post: post);
+            },
+            separatorBuilder: (context, int index) {
+              return const SizedBox.square(dimension: 15);
+            },
+            itemCount: 10,
+          ),
+        ],
       ),
     );
   }

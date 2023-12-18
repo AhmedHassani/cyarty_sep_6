@@ -19,9 +19,9 @@ _$PostModelImpl _$$PostModelImplFromJson(Map<String, dynamic> json) =>
               'status', (v) => $enumDecode(_$PostStatusEnumMap, v)),
           price: $checkedConvert('price', (v) => v as String?),
           per: $checkedConvert(
-              'per', (v) => $enumDecode(_$PostPerTypeEnumMap, v)),
+              'per', (v) => $enumDecode(_$CarPerUnitEnumMap, v)),
           serviceTypeId: $checkedConvert('service_type_id', (v) => v as int),
-          serviceId: $checkedConvert('service_id', (v) => v as int),
+          serviceId: $checkedConvert('service_id', (v) => v as int?),
           modelToLoad: $checkedConvert(
               'model_to_load', (v) => $enumDecode(_$PostModelToLoadEnumMap, v)),
           createdAt:
@@ -87,7 +87,7 @@ Map<String, dynamic> _$$PostModelImplToJson(_$PostModelImpl instance) =>
       'user_id': instance.userId,
       'status': _$PostStatusEnumMap[instance.status]!,
       'price': instance.price,
-      'per': _$PostPerTypeEnumMap[instance.per]!,
+      'per': _$CarPerUnitEnumMap[instance.per]!,
       'service_type_id': instance.serviceTypeId,
       'service_id': instance.serviceId,
       'model_to_load': _$PostModelToLoadEnumMap[instance.modelToLoad]!,
@@ -108,8 +108,13 @@ const _$PostStatusEnumMap = {
   PostStatus.published: 'published',
 };
 
-const _$PostPerTypeEnumMap = {
-  PostPerType.otp: 'otp',
+const _$CarPerUnitEnumMap = {
+  CarPerUnit.otp: 'otp',
+  CarPerUnit.hour: 'hour',
+  CarPerUnit.day: 'day',
+  CarPerUnit.week: 'week',
+  CarPerUnit.month: 'month',
+  CarPerUnit.year: 'year',
 };
 
 const _$PostModelToLoadEnumMap = {
@@ -266,13 +271,11 @@ _$PostCarForSaleModelImpl _$$PostCarForSaleModelImplFromJson(
       ($checkedConvert) {
         final val = _$PostCarForSaleModelImpl(
           id: $checkedConvert('id', (v) => v as int),
-          postId: $checkedConvert('post_id', (v) => v as int),
-          brandId: $checkedConvert('brand_id', (v) => v as int),
-          modelId: $checkedConvert('model_id', (v) => v as int),
           year: $checkedConvert('year', (v) => v as String),
           color: $checkedConvert('color', (v) => v as String),
-          distanceValue: $checkedConvert('distance_value', (v) => v as String),
-          unit: $checkedConvert('unit', (v) => v as String),
+          distanceValue: $checkedConvert('distance_value', (v) => v as String?),
+          unit: $checkedConvert(
+              'unit', (v) => $enumDecode(_$CarDistanceUnitEnumMap, v)),
           brand: $checkedConvert('brand',
               (v) => PostBrandModel.fromJson(v as Map<String, dynamic>)),
           model: $checkedConvert('model',
@@ -280,28 +283,25 @@ _$PostCarForSaleModelImpl _$$PostCarForSaleModelImplFromJson(
         );
         return val;
       },
-      fieldKeyMap: const {
-        'postId': 'post_id',
-        'brandId': 'brand_id',
-        'modelId': 'model_id',
-        'distanceValue': 'distance_value'
-      },
+      fieldKeyMap: const {'distanceValue': 'distance_value'},
     );
 
 Map<String, dynamic> _$$PostCarForSaleModelImplToJson(
         _$PostCarForSaleModelImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'post_id': instance.postId,
-      'brand_id': instance.brandId,
-      'model_id': instance.modelId,
       'year': instance.year,
       'color': instance.color,
       'distance_value': instance.distanceValue,
-      'unit': instance.unit,
+      'unit': _$CarDistanceUnitEnumMap[instance.unit]!,
       'brand': instance.brand.toJson(),
       'model': instance.model.toJson(),
     };
+
+const _$CarDistanceUnitEnumMap = {
+  CarDistanceUnit.km: 'km',
+  CarDistanceUnit.mi: 'mi',
+};
 
 _$PostCarForRentImpl _$$PostCarForRentImplFromJson(Map<String, dynamic> json) =>
     $checkedCreate(
@@ -324,9 +324,6 @@ _$PostSparePartImpl _$$PostSparePartImplFromJson(Map<String, dynamic> json) =>
       ($checkedConvert) {
         final val = _$PostSparePartImpl(
           id: $checkedConvert('id', (v) => v as int),
-          postId: $checkedConvert('post_id', (v) => v as int),
-          brandId: $checkedConvert('brand_id', (v) => v as int),
-          modelId: $checkedConvert('model_id', (v) => v as int),
           fromYear: $checkedConvert('from_year', (v) => v as String),
           toYear: $checkedConvert('to_year', (v) => v as String),
           brand: $checkedConvert('brand',
@@ -336,21 +333,12 @@ _$PostSparePartImpl _$$PostSparePartImplFromJson(Map<String, dynamic> json) =>
         );
         return val;
       },
-      fieldKeyMap: const {
-        'postId': 'post_id',
-        'brandId': 'brand_id',
-        'modelId': 'model_id',
-        'fromYear': 'from_year',
-        'toYear': 'to_year'
-      },
+      fieldKeyMap: const {'fromYear': 'from_year', 'toYear': 'to_year'},
     );
 
 Map<String, dynamic> _$$PostSparePartImplToJson(_$PostSparePartImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'post_id': instance.postId,
-      'brand_id': instance.brandId,
-      'model_id': instance.modelId,
       'from_year': instance.fromYear,
       'to_year': instance.toYear,
       'brand': instance.brand.toJson(),

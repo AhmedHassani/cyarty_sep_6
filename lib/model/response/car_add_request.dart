@@ -16,7 +16,9 @@ mixin _CarPostMixin {
   String get content;
 }
 
-@Freezed(unionKey: "service_type_id")
+const String postAddUnionKey = "service_type_id";
+
+@Freezed(unionKey: postAddUnionKey)
 class CarPostAddRequest with _$CarPostAddRequest, _CarPostMixin {
   @FreezedUnionValue("1")
   @jsonSerializable
@@ -36,6 +38,7 @@ class CarPostAddRequest with _$CarPostAddRequest, _CarPostMixin {
     @JsonKey(name: "images[]") required List<File> images,
   }) = CarForSalePostAddRequest;
 
+  @FreezedUnionValue("2")
   @jsonSerializable
   const factory CarPostAddRequest.forRental({
     @Default("supply") String type,
@@ -51,16 +54,7 @@ class CarPostAddRequest with _$CarPostAddRequest, _CarPostMixin {
     @JsonKey(name: "images[]") required List<File> images,
   }) = CarForRentalPostAddRequest;
 
-  @jsonSerializable
-  const factory CarPostAddRequest.workshops({
-    @Default("supply") String type,
-    required String phoneNumber,
-    required String? address,
-    required String content,
-    required CarPerUnit per,
-    @JsonKey(name: "images[]") required List<File> images,
-  }) = CarWorkshopsPostAddRequest;
-
+  @FreezedUnionValue("3")
   @jsonSerializable
   const factory CarPostAddRequest.roadAssistant({
     @Default("supply") String type,
@@ -72,6 +66,7 @@ class CarPostAddRequest with _$CarPostAddRequest, _CarPostMixin {
     @JsonKey(name: "images[]") required List<File> images,
   }) = CarRoadAssistantPostAddRequest;
 
+  @FreezedUnionValue("4")
   @jsonSerializable
   const factory CarPostAddRequest.spareParts({
     @Default("supply") String type,
@@ -87,6 +82,17 @@ class CarPostAddRequest with _$CarPostAddRequest, _CarPostMixin {
     required SparePartsType status,
     @JsonKey(name: "images[]") required List<File> images,
   }) = CarSparePartsPostAddRequest;
+
+  @FreezedUnionValue("5")
+  @jsonSerializable
+  const factory CarPostAddRequest.workshops({
+    @Default("supply") String type,
+    required String phoneNumber,
+    required String? address,
+    required String content,
+    required CarPerUnit per,
+    @JsonKey(name: "images[]") required List<File> images,
+  }) = CarWorkshopsPostAddRequest;
 
   factory CarPostAddRequest.fromJson(Map<String, dynamic> json) =>
       _$CarPostAddRequestFromJson(json);

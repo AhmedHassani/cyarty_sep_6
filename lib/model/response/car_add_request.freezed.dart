@@ -15,21 +15,24 @@ final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
 
 CarPostAddRequest _$CarPostAddRequestFromJson(Map<String, dynamic> json) {
-  switch (json['serviceTypeId']) {
+  switch (json['service_type_id']) {
     case '1':
       return CarForSalePostAddRequest.fromJson(json);
-    case 'for_rental':
+    case 'forRental':
       return CarForRentalPostAddRequest.fromJson(json);
     case 'workshops':
       return CarWorkshopsPostAddRequest.fromJson(json);
-    case 'road_assistant':
+    case 'roadAssistant':
       return CarRoadAssistantPostAddRequest.fromJson(json);
-    case 'spare_parts':
+    case 'spareParts':
       return CarSparePartsPostAddRequest.fromJson(json);
 
     default:
-      throw CheckedFromJsonException(json, 'serviceTypeId', 'CarPostAddRequest',
-          'Invalid union type "${json['serviceTypeId']}"!');
+      throw CheckedFromJsonException(
+          json,
+          'service_type_id',
+          'CarPostAddRequest',
+          'Invalid union type "${json['service_type_id']}"!');
   }
 }
 
@@ -501,7 +504,7 @@ class _$CarForSalePostAddRequestImpl
     return EqualUnmodifiableListView(_images);
   }
 
-  @JsonKey(name: 'serviceTypeId')
+  @JsonKey(name: 'service_type_id')
   final String $type;
 
   @override
@@ -993,7 +996,7 @@ class _$CarForRentalPostAddRequestImpl
       @JsonKey(name: "images[]") required final List<File> images,
       final String? $type})
       : _images = images,
-        $type = $type ?? 'for_rental';
+        $type = $type ?? 'forRental';
 
   factory _$CarForRentalPostAddRequestImpl.fromJson(
           Map<String, dynamic> json) =>
@@ -1029,7 +1032,7 @@ class _$CarForRentalPostAddRequestImpl
     return EqualUnmodifiableListView(_images);
   }
 
-  @JsonKey(name: 'serviceTypeId')
+  @JsonKey(name: 'service_type_id')
   final String $type;
 
   @override
@@ -1501,7 +1504,7 @@ class _$CarWorkshopsPostAddRequestImpl
     return EqualUnmodifiableListView(_images);
   }
 
-  @JsonKey(name: 'serviceTypeId')
+  @JsonKey(name: 'service_type_id')
   final String $type;
 
   @override
@@ -1920,7 +1923,7 @@ class _$CarRoadAssistantPostAddRequestImpl
       @JsonKey(name: "images[]") required final List<File> images,
       final String? $type})
       : _images = images,
-        $type = $type ?? 'road_assistant';
+        $type = $type ?? 'roadAssistant';
 
   factory _$CarRoadAssistantPostAddRequestImpl.fromJson(
           Map<String, dynamic> json) =>
@@ -1948,7 +1951,7 @@ class _$CarRoadAssistantPostAddRequestImpl
     return EqualUnmodifiableListView(_images);
   }
 
-  @JsonKey(name: 'serviceTypeId')
+  @JsonKey(name: 'service_type_id')
   final String $type;
 
   @override
@@ -2411,7 +2414,7 @@ class _$CarSparePartsPostAddRequestImpl
       @JsonKey(name: "images[]") required final List<File> images,
       final String? $type})
       : _images = images,
-        $type = $type ?? 'spare_parts';
+        $type = $type ?? 'spareParts';
 
   factory _$CarSparePartsPostAddRequestImpl.fromJson(
           Map<String, dynamic> json) =>
@@ -2449,7 +2452,7 @@ class _$CarSparePartsPostAddRequestImpl
     return EqualUnmodifiableListView(_images);
   }
 
-  @JsonKey(name: 'serviceTypeId')
+  @JsonKey(name: 'service_type_id')
   final String $type;
 
   @override

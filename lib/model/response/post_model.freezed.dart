@@ -25,9 +25,9 @@ mixin _$PostModel {
   int get userId => throw _privateConstructorUsedError;
   PostStatus get status => throw _privateConstructorUsedError;
   String? get price => throw _privateConstructorUsedError;
-  PostPerType get per => throw _privateConstructorUsedError;
+  CarPerUnit get per => throw _privateConstructorUsedError;
   int get serviceTypeId => throw _privateConstructorUsedError;
-  int get serviceId => throw _privateConstructorUsedError;
+  int? get serviceId => throw _privateConstructorUsedError;
   PostModelToLoad get modelToLoad => throw _privateConstructorUsedError;
   DateTime get createdAt => throw _privateConstructorUsedError;
   String? get phoneNumber => throw _privateConstructorUsedError;
@@ -58,9 +58,9 @@ abstract class $PostModelCopyWith<$Res> {
       int userId,
       PostStatus status,
       String? price,
-      PostPerType per,
+      CarPerUnit per,
       int serviceTypeId,
-      int serviceId,
+      int? serviceId,
       PostModelToLoad modelToLoad,
       DateTime createdAt,
       String? phoneNumber,
@@ -102,7 +102,7 @@ class _$PostModelCopyWithImpl<$Res, $Val extends PostModel>
     Object? price = freezed,
     Object? per = null,
     Object? serviceTypeId = null,
-    Object? serviceId = null,
+    Object? serviceId = freezed,
     Object? modelToLoad = null,
     Object? createdAt = null,
     Object? phoneNumber = freezed,
@@ -140,15 +140,15 @@ class _$PostModelCopyWithImpl<$Res, $Val extends PostModel>
       per: null == per
           ? _value.per
           : per // ignore: cast_nullable_to_non_nullable
-              as PostPerType,
+              as CarPerUnit,
       serviceTypeId: null == serviceTypeId
           ? _value.serviceTypeId
           : serviceTypeId // ignore: cast_nullable_to_non_nullable
               as int,
-      serviceId: null == serviceId
+      serviceId: freezed == serviceId
           ? _value.serviceId
           : serviceId // ignore: cast_nullable_to_non_nullable
-              as int,
+              as int?,
       modelToLoad: null == modelToLoad
           ? _value.modelToLoad
           : modelToLoad // ignore: cast_nullable_to_non_nullable
@@ -283,9 +283,9 @@ abstract class _$$PostModelImplCopyWith<$Res>
       int userId,
       PostStatus status,
       String? price,
-      PostPerType per,
+      CarPerUnit per,
       int serviceTypeId,
-      int serviceId,
+      int? serviceId,
       PostModelToLoad modelToLoad,
       DateTime createdAt,
       String? phoneNumber,
@@ -331,7 +331,7 @@ class __$$PostModelImplCopyWithImpl<$Res>
     Object? price = freezed,
     Object? per = null,
     Object? serviceTypeId = null,
-    Object? serviceId = null,
+    Object? serviceId = freezed,
     Object? modelToLoad = null,
     Object? createdAt = null,
     Object? phoneNumber = freezed,
@@ -369,15 +369,15 @@ class __$$PostModelImplCopyWithImpl<$Res>
       per: null == per
           ? _value.per
           : per // ignore: cast_nullable_to_non_nullable
-              as PostPerType,
+              as CarPerUnit,
       serviceTypeId: null == serviceTypeId
           ? _value.serviceTypeId
           : serviceTypeId // ignore: cast_nullable_to_non_nullable
               as int,
-      serviceId: null == serviceId
+      serviceId: freezed == serviceId
           ? _value.serviceId
           : serviceId // ignore: cast_nullable_to_non_nullable
-              as int,
+              as int?,
       modelToLoad: null == modelToLoad
           ? _value.modelToLoad
           : modelToLoad // ignore: cast_nullable_to_non_nullable
@@ -471,11 +471,11 @@ class _$PostModelImpl implements _PostModel {
   @override
   final String? price;
   @override
-  final PostPerType per;
+  final CarPerUnit per;
   @override
   final int serviceTypeId;
   @override
-  final int serviceId;
+  final int? serviceId;
   @override
   final PostModelToLoad modelToLoad;
   @override
@@ -596,9 +596,9 @@ abstract class _PostModel implements PostModel {
       required final int userId,
       required final PostStatus status,
       required final String? price,
-      required final PostPerType per,
+      required final CarPerUnit per,
       required final int serviceTypeId,
-      required final int serviceId,
+      required final int? serviceId,
       required final PostModelToLoad modelToLoad,
       required final DateTime createdAt,
       required final String? phoneNumber,
@@ -626,11 +626,11 @@ abstract class _PostModel implements PostModel {
   @override
   String? get price;
   @override
-  PostPerType get per;
+  CarPerUnit get per;
   @override
   int get serviceTypeId;
   @override
-  int get serviceId;
+  int? get serviceId;
   @override
   PostModelToLoad get modelToLoad;
   @override
@@ -1699,13 +1699,10 @@ PostCarForSaleModel _$PostCarForSaleModelFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$PostCarForSaleModel {
   int get id => throw _privateConstructorUsedError;
-  int get postId => throw _privateConstructorUsedError;
-  int get brandId => throw _privateConstructorUsedError;
-  int get modelId => throw _privateConstructorUsedError;
   String get year => throw _privateConstructorUsedError;
   String get color => throw _privateConstructorUsedError;
-  String get distanceValue => throw _privateConstructorUsedError;
-  String get unit => throw _privateConstructorUsedError;
+  String? get distanceValue => throw _privateConstructorUsedError;
+  CarDistanceUnit get unit => throw _privateConstructorUsedError;
   PostBrandModel get brand => throw _privateConstructorUsedError;
   PostModelModel get model => throw _privateConstructorUsedError;
 
@@ -1723,13 +1720,10 @@ abstract class $PostCarForSaleModelCopyWith<$Res> {
   @useResult
   $Res call(
       {int id,
-      int postId,
-      int brandId,
-      int modelId,
       String year,
       String color,
-      String distanceValue,
-      String unit,
+      String? distanceValue,
+      CarDistanceUnit unit,
       PostBrandModel brand,
       PostModelModel model});
 
@@ -1751,12 +1745,9 @@ class _$PostCarForSaleModelCopyWithImpl<$Res, $Val extends PostCarForSaleModel>
   @override
   $Res call({
     Object? id = null,
-    Object? postId = null,
-    Object? brandId = null,
-    Object? modelId = null,
     Object? year = null,
     Object? color = null,
-    Object? distanceValue = null,
+    Object? distanceValue = freezed,
     Object? unit = null,
     Object? brand = null,
     Object? model = null,
@@ -1766,18 +1757,6 @@ class _$PostCarForSaleModelCopyWithImpl<$Res, $Val extends PostCarForSaleModel>
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
               as int,
-      postId: null == postId
-          ? _value.postId
-          : postId // ignore: cast_nullable_to_non_nullable
-              as int,
-      brandId: null == brandId
-          ? _value.brandId
-          : brandId // ignore: cast_nullable_to_non_nullable
-              as int,
-      modelId: null == modelId
-          ? _value.modelId
-          : modelId // ignore: cast_nullable_to_non_nullable
-              as int,
       year: null == year
           ? _value.year
           : year // ignore: cast_nullable_to_non_nullable
@@ -1786,14 +1765,14 @@ class _$PostCarForSaleModelCopyWithImpl<$Res, $Val extends PostCarForSaleModel>
           ? _value.color
           : color // ignore: cast_nullable_to_non_nullable
               as String,
-      distanceValue: null == distanceValue
+      distanceValue: freezed == distanceValue
           ? _value.distanceValue
           : distanceValue // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       unit: null == unit
           ? _value.unit
           : unit // ignore: cast_nullable_to_non_nullable
-              as String,
+              as CarDistanceUnit,
       brand: null == brand
           ? _value.brand
           : brand // ignore: cast_nullable_to_non_nullable
@@ -1832,13 +1811,10 @@ abstract class _$$PostCarForSaleModelImplCopyWith<$Res>
   @useResult
   $Res call(
       {int id,
-      int postId,
-      int brandId,
-      int modelId,
       String year,
       String color,
-      String distanceValue,
-      String unit,
+      String? distanceValue,
+      CarDistanceUnit unit,
       PostBrandModel brand,
       PostModelModel model});
 
@@ -1860,12 +1836,9 @@ class __$$PostCarForSaleModelImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
-    Object? postId = null,
-    Object? brandId = null,
-    Object? modelId = null,
     Object? year = null,
     Object? color = null,
-    Object? distanceValue = null,
+    Object? distanceValue = freezed,
     Object? unit = null,
     Object? brand = null,
     Object? model = null,
@@ -1875,18 +1848,6 @@ class __$$PostCarForSaleModelImplCopyWithImpl<$Res>
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
               as int,
-      postId: null == postId
-          ? _value.postId
-          : postId // ignore: cast_nullable_to_non_nullable
-              as int,
-      brandId: null == brandId
-          ? _value.brandId
-          : brandId // ignore: cast_nullable_to_non_nullable
-              as int,
-      modelId: null == modelId
-          ? _value.modelId
-          : modelId // ignore: cast_nullable_to_non_nullable
-              as int,
       year: null == year
           ? _value.year
           : year // ignore: cast_nullable_to_non_nullable
@@ -1895,14 +1856,14 @@ class __$$PostCarForSaleModelImplCopyWithImpl<$Res>
           ? _value.color
           : color // ignore: cast_nullable_to_non_nullable
               as String,
-      distanceValue: null == distanceValue
+      distanceValue: freezed == distanceValue
           ? _value.distanceValue
           : distanceValue // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       unit: null == unit
           ? _value.unit
           : unit // ignore: cast_nullable_to_non_nullable
-              as String,
+              as CarDistanceUnit,
       brand: null == brand
           ? _value.brand
           : brand // ignore: cast_nullable_to_non_nullable
@@ -1921,9 +1882,6 @@ class __$$PostCarForSaleModelImplCopyWithImpl<$Res>
 class _$PostCarForSaleModelImpl implements _PostCarForSaleModel {
   const _$PostCarForSaleModelImpl(
       {required this.id,
-      required this.postId,
-      required this.brandId,
-      required this.modelId,
       required this.year,
       required this.color,
       required this.distanceValue,
@@ -1937,19 +1895,13 @@ class _$PostCarForSaleModelImpl implements _PostCarForSaleModel {
   @override
   final int id;
   @override
-  final int postId;
-  @override
-  final int brandId;
-  @override
-  final int modelId;
-  @override
   final String year;
   @override
   final String color;
   @override
-  final String distanceValue;
+  final String? distanceValue;
   @override
-  final String unit;
+  final CarDistanceUnit unit;
   @override
   final PostBrandModel brand;
   @override
@@ -1957,7 +1909,7 @@ class _$PostCarForSaleModelImpl implements _PostCarForSaleModel {
 
   @override
   String toString() {
-    return 'PostCarForSaleModel(id: $id, postId: $postId, brandId: $brandId, modelId: $modelId, year: $year, color: $color, distanceValue: $distanceValue, unit: $unit, brand: $brand, model: $model)';
+    return 'PostCarForSaleModel(id: $id, year: $year, color: $color, distanceValue: $distanceValue, unit: $unit, brand: $brand, model: $model)';
   }
 
   @override
@@ -1966,9 +1918,6 @@ class _$PostCarForSaleModelImpl implements _PostCarForSaleModel {
         (other.runtimeType == runtimeType &&
             other is _$PostCarForSaleModelImpl &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.postId, postId) || other.postId == postId) &&
-            (identical(other.brandId, brandId) || other.brandId == brandId) &&
-            (identical(other.modelId, modelId) || other.modelId == modelId) &&
             (identical(other.year, year) || other.year == year) &&
             (identical(other.color, color) || other.color == color) &&
             (identical(other.distanceValue, distanceValue) ||
@@ -1980,8 +1929,8 @@ class _$PostCarForSaleModelImpl implements _PostCarForSaleModel {
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, id, postId, brandId, modelId,
-      year, color, distanceValue, unit, brand, model);
+  int get hashCode => Object.hash(
+      runtimeType, id, year, color, distanceValue, unit, brand, model);
 
   @JsonKey(ignore: true)
   @override
@@ -2001,13 +1950,10 @@ class _$PostCarForSaleModelImpl implements _PostCarForSaleModel {
 abstract class _PostCarForSaleModel implements PostCarForSaleModel {
   const factory _PostCarForSaleModel(
       {required final int id,
-      required final int postId,
-      required final int brandId,
-      required final int modelId,
       required final String year,
       required final String color,
-      required final String distanceValue,
-      required final String unit,
+      required final String? distanceValue,
+      required final CarDistanceUnit unit,
       required final PostBrandModel brand,
       required final PostModelModel model}) = _$PostCarForSaleModelImpl;
 
@@ -2017,19 +1963,13 @@ abstract class _PostCarForSaleModel implements PostCarForSaleModel {
   @override
   int get id;
   @override
-  int get postId;
-  @override
-  int get brandId;
-  @override
-  int get modelId;
-  @override
   String get year;
   @override
   String get color;
   @override
-  String get distanceValue;
+  String? get distanceValue;
   @override
-  String get unit;
+  CarDistanceUnit get unit;
   @override
   PostBrandModel get brand;
   @override
@@ -2129,9 +2069,6 @@ PostSparePart _$PostSparePartFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$PostSparePart {
   int get id => throw _privateConstructorUsedError;
-  int get postId => throw _privateConstructorUsedError;
-  int get brandId => throw _privateConstructorUsedError;
-  int get modelId => throw _privateConstructorUsedError;
   String get fromYear => throw _privateConstructorUsedError;
   String get toYear => throw _privateConstructorUsedError;
   PostBrandModel get brand => throw _privateConstructorUsedError;
@@ -2151,9 +2088,6 @@ abstract class $PostSparePartCopyWith<$Res> {
   @useResult
   $Res call(
       {int id,
-      int postId,
-      int brandId,
-      int modelId,
       String fromYear,
       String toYear,
       PostBrandModel brand,
@@ -2177,9 +2111,6 @@ class _$PostSparePartCopyWithImpl<$Res, $Val extends PostSparePart>
   @override
   $Res call({
     Object? id = null,
-    Object? postId = null,
-    Object? brandId = null,
-    Object? modelId = null,
     Object? fromYear = null,
     Object? toYear = null,
     Object? brand = null,
@@ -2189,18 +2120,6 @@ class _$PostSparePartCopyWithImpl<$Res, $Val extends PostSparePart>
       id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      postId: null == postId
-          ? _value.postId
-          : postId // ignore: cast_nullable_to_non_nullable
-              as int,
-      brandId: null == brandId
-          ? _value.brandId
-          : brandId // ignore: cast_nullable_to_non_nullable
-              as int,
-      modelId: null == modelId
-          ? _value.modelId
-          : modelId // ignore: cast_nullable_to_non_nullable
               as int,
       fromYear: null == fromYear
           ? _value.fromYear
@@ -2248,9 +2167,6 @@ abstract class _$$PostSparePartImplCopyWith<$Res>
   @useResult
   $Res call(
       {int id,
-      int postId,
-      int brandId,
-      int modelId,
       String fromYear,
       String toYear,
       PostBrandModel brand,
@@ -2274,9 +2190,6 @@ class __$$PostSparePartImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
-    Object? postId = null,
-    Object? brandId = null,
-    Object? modelId = null,
     Object? fromYear = null,
     Object? toYear = null,
     Object? brand = null,
@@ -2286,18 +2199,6 @@ class __$$PostSparePartImplCopyWithImpl<$Res>
       id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      postId: null == postId
-          ? _value.postId
-          : postId // ignore: cast_nullable_to_non_nullable
-              as int,
-      brandId: null == brandId
-          ? _value.brandId
-          : brandId // ignore: cast_nullable_to_non_nullable
-              as int,
-      modelId: null == modelId
-          ? _value.modelId
-          : modelId // ignore: cast_nullable_to_non_nullable
               as int,
       fromYear: null == fromYear
           ? _value.fromYear
@@ -2325,9 +2226,6 @@ class __$$PostSparePartImplCopyWithImpl<$Res>
 class _$PostSparePartImpl implements _PostSparePart {
   const _$PostSparePartImpl(
       {required this.id,
-      required this.postId,
-      required this.brandId,
-      required this.modelId,
       required this.fromYear,
       required this.toYear,
       required this.brand,
@@ -2339,12 +2237,6 @@ class _$PostSparePartImpl implements _PostSparePart {
   @override
   final int id;
   @override
-  final int postId;
-  @override
-  final int brandId;
-  @override
-  final int modelId;
-  @override
   final String fromYear;
   @override
   final String toYear;
@@ -2355,7 +2247,7 @@ class _$PostSparePartImpl implements _PostSparePart {
 
   @override
   String toString() {
-    return 'PostSparePart(id: $id, postId: $postId, brandId: $brandId, modelId: $modelId, fromYear: $fromYear, toYear: $toYear, brand: $brand, model: $model)';
+    return 'PostSparePart(id: $id, fromYear: $fromYear, toYear: $toYear, brand: $brand, model: $model)';
   }
 
   @override
@@ -2364,9 +2256,6 @@ class _$PostSparePartImpl implements _PostSparePart {
         (other.runtimeType == runtimeType &&
             other is _$PostSparePartImpl &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.postId, postId) || other.postId == postId) &&
-            (identical(other.brandId, brandId) || other.brandId == brandId) &&
-            (identical(other.modelId, modelId) || other.modelId == modelId) &&
             (identical(other.fromYear, fromYear) ||
                 other.fromYear == fromYear) &&
             (identical(other.toYear, toYear) || other.toYear == toYear) &&
@@ -2376,8 +2265,8 @@ class _$PostSparePartImpl implements _PostSparePart {
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, id, postId, brandId, modelId,
-      fromYear, toYear, brand, model);
+  int get hashCode =>
+      Object.hash(runtimeType, id, fromYear, toYear, brand, model);
 
   @JsonKey(ignore: true)
   @override
@@ -2396,9 +2285,6 @@ class _$PostSparePartImpl implements _PostSparePart {
 abstract class _PostSparePart implements PostSparePart {
   const factory _PostSparePart(
       {required final int id,
-      required final int postId,
-      required final int brandId,
-      required final int modelId,
       required final String fromYear,
       required final String toYear,
       required final PostBrandModel brand,
@@ -2409,12 +2295,6 @@ abstract class _PostSparePart implements PostSparePart {
 
   @override
   int get id;
-  @override
-  int get postId;
-  @override
-  int get brandId;
-  @override
-  int get modelId;
   @override
   String get fromYear;
   @override
