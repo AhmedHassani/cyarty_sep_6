@@ -10,9 +10,9 @@ part "car_add_request.freezed.dart";
 part "car_add_request.g.dart";
 
 @freezed
-class CarAddRequest with _$CarAddRequest {
+class CarForSalePostAddRequest with _$CarForSalePostAddRequest {
   @jsonSerializable
-  const factory CarAddRequest({
+  const factory CarForSalePostAddRequest({
     required String type,
     required String content,
     required CarPerUnit per,
@@ -29,17 +29,57 @@ class CarAddRequest with _$CarAddRequest {
     @JsonKey(name: "images[]")
     @FileMultipartFileConvertor()
     required List<File> images,
-  }) = _CarAddRequest;
+  }) = _CarForSalePostAddRequest;
 
-  factory CarAddRequest.fromJson(Map<String, dynamic> json) =>
-      _$CarAddRequestFromJson(json);
+  factory CarForSalePostAddRequest.fromJson(Map<String, dynamic> json) =>
+      _$CarForSalePostAddRequestFromJson(json);
+}
+
+@freezed
+class CarForRentalPostAddRequest with _$CarForRentalPostAddRequest {
+  @jsonSerializable
+  const factory CarForRentalPostAddRequest({
+    required String type,
+    required String content,
+    required CarPerUnit per,
+    required int year,
+    required String color,
+    required CarServiceType serviceTypeId,
+    required int price,
+    required ID brandId,
+    required ID modelId,
+    required String phoneNumber,
+    required String? address,
+    @JsonKey(name: "images[]")
+    @FileMultipartFileConvertor()
+    required List<File> images,
+  }) = _CarForRentalPostAddRequest;
+
+  factory CarForRentalPostAddRequest.fromJson(Map<String, dynamic> json) =>
+      _$CarForRentalPostAddRequestFromJson(json);
 }
 
 @JsonEnum()
 enum CarDistanceUnit { km, mi }
 
 @JsonEnum()
-enum CarPerUnit { otp, hour, day, week, month, year }
+enum CarPerUnit {
+  otp,
+  hour,
+  day,
+  week,
+  month,
+  year;
+
+  localize(AppLocalizations l10n) => switch (this) {
+        otp => l10n.otp,
+        hour => l10n.hour,
+        day => l10n.day,
+        week => l10n.week,
+        month => l10n.month,
+        year => l10n.year,
+      };
+}
 
 class FileMultipartFileConvertor extends JsonConverter<File, MultipartFile> {
   const FileMultipartFileConvertor();

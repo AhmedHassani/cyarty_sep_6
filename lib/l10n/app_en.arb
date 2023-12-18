@@ -118,6 +118,7 @@
   "networkError": "Something went wrong",
   "error": "Error",
   "info": "Info",
+  "carPerUnit":"pre",
   "uploadOneImageValidation": "Upload at least one image",
   "postAddedSuccessfully": "Post added successfully",
   "maxFilesValidation": "You can upload only $n images",

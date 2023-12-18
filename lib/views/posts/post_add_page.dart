@@ -1,9 +1,9 @@
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/controller/edit_profile_controller.dart";
-import "package:cyarty/views/posts/cars_for_rental.dart";
+import "package:cyarty/views/posts/cars_for_rental_post_page.dart";
 import "package:cyarty/views/posts/cars_for_sale_post_page.dart";
 import "package:cyarty/views/posts/road_assistant_post.dart";
-import 'package:cyarty/views/posts/spare_parts_post_add_page.dart';
+import "package:cyarty/views/posts/spare_parts_post_add_page.dart";
 import "package:cyarty/views/posts/workshop_post.dart";
 import "package:get/get.dart";
 import "package:hive/hive.dart";
@@ -76,7 +76,7 @@ class _PostAddPageState extends State<PostAddPage> {
               PostServiceTile(
                 labelText: l10n.carsRental,
                 onTap: () {
-                  Get.offAll(CarsOfRentalPost.new);
+                  Get.offAll(CarsOfRentalPostAddPage.new);
                 },
               ),
           ],

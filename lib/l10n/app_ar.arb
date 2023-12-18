@@ -55,6 +55,7 @@
   "image": "صورة",
   "updateProfile": "تحديث الملف الشخصي",
   "field": "النطاق",
+  "carPerUnit": "مدة",
   "incorrectEmailFormat": "صيغة البريد الالكتروني غير صحيحة",
   "governorate": "المحافظة",
   "city": "المدينة",

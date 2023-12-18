@@ -3,7 +3,6 @@ import "dart:io";
 
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/core/network_manager.dart";
-import "package:cyarty/database/user.dart";
 import "package:cyarty/model/response/car_add_request.dart";
 import "package:cyarty/model/response/failure.dart";
 import "package:cyarty/model/response/post_model.dart";
@@ -38,7 +37,17 @@ class PostsRepository2 {
         .toList();
   }
 
-  Future<Map<String, dynamic>> addCarForSale(CarAddRequest body) async {
+  Future<Map<String, dynamic>> addCarForSale(
+    CarForSalePostAddRequest body,
+  ) async {
+    final data = FormData.fromMap(body.toJson());
+    final response = await _dio.post("posts", data: data);
+    return response.data["data"];
+  }
+
+  Future<Map<String, dynamic>> addCarForRental(
+    CarForRentalPostAddRequest body,
+  ) async {
     final data = FormData.fromMap(body.toJson());
     final response = await _dio.post("posts", data: data);
     return response.data["data"];
@@ -98,141 +107,6 @@ class PostRepository {
       print(e.message);
 
       return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
-    }
-  }
-
-  Future<Either<Failure, Response>> postCarForSale(
-    String content,
-    int price,
-    int brandId,
-    int modelId,
-    int year,
-    String color,
-    int distance,
-    List<File> files,
-  ) async {
-    final UserResult loggedUser = users.get("user");
-
-    print("important ${loggedUser.serviceID}");
-    var formData = FormData.fromMap({
-      "type": "supply",
-      "content": content,
-      "per": "otp",
-      "service_type_id": 1,
-      "unit": "km",
-      "price": price,
-      "brand_id": brandId,
-      "model_id": modelId,
-      "year": year == 0 ? null : year,
-      "color": color.isEmpty ? null : color,
-      "distance_value": distance == 0 ? null : distance,
-      "images[]": files
-          .map(
-            (item) => MultipartFile.fromFileSync(
-              item.path,
-              filename: item.path.split("/").last,
-            ),
-          )
-          .toList(),
-    });
-    try {
-      final response = await NetworkClient.dio.post("posts", data: formData);
-      return Right(response);
-    } on DioException catch (e) {
-      return Left(
-        Failure(
-          message: e.message,
-          errors: {"error": e.message},
-          statusCode: "",
-        ),
-      );
-    }
-  }
-
-  Future<Either<Failure, Response>> postCarForRent(
-    String content,
-    int price,
-    int brandId,
-    int modelId,
-    int year,
-    String color,
-    String per,
-    List<File> files,
-  ) async {
-    var formData = FormData.fromMap({
-      "type": "supply",
-      "content": content,
-      "per": per,
-      "year": year,
-      "color": color,
-      "service_type_id": 2,
-      "price": price,
-      "brand_id": brandId,
-      "model_id": modelId,
-      "images[]": files
-          .map(
-            (item) => MultipartFile.fromFileSync(
-              item.path,
-              filename: item.path.split("/").last,
-            ),
-          )
-          .toList(),
-    });
-    try {
-      final response = await NetworkClient.dio.post("posts", data: formData);
-      return Right(response);
-    } on DioException catch (e) {
-      return Left(
-        Failure(
-          message: e.message,
-          errors: {"error": ""},
-          statusCode: "",
-        ),
-      );
-    }
-  }
-
-  Future<Either<Failure, Response>> postSparePart(
-    String content,
-    int price,
-    String status,
-    int brandId,
-    int modelId,
-    int yearForm,
-    int yearTo,
-    List<File> files,
-  ) async {
-    var formData = FormData.fromMap({
-      "type": "supply",
-      "content": content,
-      "per": "otp",
-      "service_type_id": 4,
-      "price": price,
-      "brand_id": brandId,
-      "model_id": modelId,
-      "from_year": yearForm == 0 ? null : yearForm,
-      "to_year": yearTo == 0 ? null : yearTo,
-      "status": status,
-      "images[]": files
-          .map(
-            (item) => MultipartFile.fromFileSync(
-              item.path,
-              filename: item.path.split("/").last,
-            ),
-          )
-          .toList(),
-    });
-    try {
-      final response = await NetworkClient.dio.post("posts", data: formData);
-      return Right(response);
-    } on DioException catch (e) {
-      return Left(
-        Failure(
-          message: e.message,
-          errors: {"error": ""},
-          statusCode: "",
-        ),
-      );
     }
   }
 

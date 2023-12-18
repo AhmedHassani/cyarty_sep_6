@@ -83,13 +83,7 @@ class CarForSalePostAddPage extends HookWidget {
             onChanged: model.update,
           ),
           CarPostYearPicker(year),
-          TextFormField(
-            controller: color,
-            decoration: InputDecoration(
-              labelText: context.l10n.color,
-              prefixIcon: const Icon(Iconsax.color_swatch),
-            ),
-          ),
+          CarPostColorPicker(color),
           TextFormField(
             controller: distance,
             validator: context.validator(optional: true).build(),
@@ -103,7 +97,7 @@ class CarForSalePostAddPage extends HookWidget {
             ),
           ),
           CarPostAddressFormField(address),
-          ImagesFormField(
+          ImagesPicker(
             controller: images,
             min: 1,
             max: 5,
@@ -116,7 +110,7 @@ class CarForSalePostAddPage extends HookWidget {
                       return;
                     }
 
-                    final body = CarAddRequest(
+                    final body = CarForSalePostAddRequest(
                       type: "supply",
                       content: description.text,
                       per: CarPerUnit.otp,
@@ -165,6 +159,22 @@ class CarForSalePostAddPage extends HookWidget {
                 : Text(context.l10n.post),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class CarPostColorPicker extends StatelessWidget {
+  const CarPostColorPicker(this.controller, {super.key});
+  final TextEditingController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      controller: controller,
+      decoration: InputDecoration(
+        labelText: context.l10n.color,
+        prefixIcon: const Icon(Iconsax.color_swatch),
       ),
     );
   }

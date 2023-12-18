@@ -72,7 +72,7 @@ class SparePartsPostAddPage extends HookConsumerWidget {
               Expanded(child: CarPostYearPicker(toYear)),
             ],
           ),
-          ImagesFormField(
+          ImagesPicker(
             controller: images,
             min: 1,
             max: 5,
@@ -158,7 +158,7 @@ class CarSparePartsTypePicker extends StatelessWidget {
       dropdownDecoratorProps: DropDownDecoratorProps(
         baseStyle: const TextStyle(color: Colors.grey),
         dropdownSearchDecoration: InputDecoration(
-          hintText: "Item Status".tr,
+          hintText: context.l10n.itemStatus,
           alignLabelWithHint: true,
           filled: true,
           fillColor: Colors.white,
