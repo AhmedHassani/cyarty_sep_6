@@ -15,6 +15,8 @@ import "package:get/get.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:image_picker/image_picker.dart";
 
+import "post_validation.dart";
+
 class SparePartsPostAddPage extends HookConsumerWidget {
   const SparePartsPostAddPage({super.key});
 
@@ -74,8 +76,8 @@ class SparePartsPostAddPage extends HookConsumerWidget {
           ),
           ImagesPicker(
             controller: images,
-            min: 1,
-            max: 5,
+            min: PostValidation.minImages,
+            max: PostValidation.maxImages,
           ),
           PhoneNumberFormField(controller: phoneNumber),
           FilledButton(

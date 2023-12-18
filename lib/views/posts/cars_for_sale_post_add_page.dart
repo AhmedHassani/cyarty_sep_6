@@ -17,6 +17,8 @@ import "package:get/get.dart";
 import "package:iconsax/iconsax.dart";
 import "package:image_picker/image_picker.dart";
 
+import "post_validation.dart";
+
 class CarForSalePostAddPage extends HookWidget {
   const CarForSalePostAddPage({super.key});
 
@@ -99,8 +101,8 @@ class CarForSalePostAddPage extends HookWidget {
           CarPostAddressFormField(address),
           ImagesPicker(
             controller: images,
-            min: 1,
-            max: 5,
+            min: PostValidation.minImages,
+            max: PostValidation.maxImages,
           ),
           FilledButton(
             onPressed: state.value.isLoading

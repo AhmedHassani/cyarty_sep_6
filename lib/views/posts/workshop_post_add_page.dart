@@ -10,6 +10,8 @@ import "package:cyarty/views/tabs/tabs.dart";
 import "package:get/get.dart";
 import "package:image_picker/image_picker.dart";
 
+import "post_validation.dart";
+
 class WorkshopPostAddPage extends HookWidget {
   const WorkshopPostAddPage({super.key});
 
@@ -35,7 +37,11 @@ class WorkshopPostAddPage extends HookWidget {
           CarPostDescriptionFormField(description),
           PhoneNumberFormField(controller: phoneNumber),
           CarPostAddressFormField(address),
-          ImagesPicker(controller: images, min: 1, max: 5),
+          ImagesPicker(
+            controller: images,
+            min: PostValidation.minImages,
+            max: PostValidation.maxImages,
+          ),
           FilledButton(
             onPressed: state.value.isLoading
                 ? null

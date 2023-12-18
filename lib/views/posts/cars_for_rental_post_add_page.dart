@@ -14,6 +14,8 @@ import "package:dropdown_search/dropdown_search.dart";
 import "package:get/get.dart";
 import "package:image_picker/image_picker.dart";
 
+import "post_validation.dart";
+
 class CarsOfRentalPostAddPage extends HookWidget {
   const CarsOfRentalPostAddPage({super.key});
 
@@ -79,8 +81,8 @@ class CarsOfRentalPostAddPage extends HookWidget {
           CarPostColorPicker(color),
           ImagesPicker(
             controller: images,
-            min: 1,
-            max: 5,
+            min: PostValidation.minImages,
+            max: PostValidation.maxImages,
           ),
           CarPrePicker(
             value: pre.value,
