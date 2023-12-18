@@ -46,7 +46,9 @@
   "confirmPassword": "Confirm PASSWORD",
   "customer": "Customer",
   "serviceProvider": "Service provider",
-  "welcomeTo": "WELCOME \nTO",
+  "welcomeTo": "WELCOME\nTO",
+  "image": "Image",
+  "imageDeletedSuccessfully": "Image deleted successfully",
   "postDeletedSuccessfully": "Post deleted successfully",
   "field": "Field",
   "incorrectEmailFormat": "incorrect email format",
@@ -61,7 +63,7 @@
   "selectServiceType": "select service type",
   "selectBrand": "please select brand",
   "selectModel": "please select model",
-  "selectGovernante": "select Governante",
+  "selectGovernorate": "select Governorate",
   "serviceName": "please enter service name in correct way!",
   "leaveAComment": "Leave a comment",
   "commentEmpty": "please enter at least one char to send comment",
@@ -123,5 +125,25 @@
     "placeholders": {
       "n": {}
     }
-  }
+  },
+  "validationMaxLength": "Max length is {n}",
+  "@validationMaxLength": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "validationMinLength": "Min length is {n}",
+  "@validationMinLength": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "validationRequired": "This field is required",
+  "validationUrl": "Invalid url",
+  "validationEmail": "Invalid email",
+  "validationPhoneNumberIQ": "Invalid phone number"
 }

@@ -161,17 +161,7 @@ class EditProfileController extends GetxController {
   }
 
   Future<void> updateProfile(BuildContext context) async {
-    if (fullNameController.value.text.length < 5) {
-      showError(
-        context: context,
-        message: context.l10n.pleaseEnterYourFullName,
-      );
-    } else if (phoneController.value.text.length < 10) {
-      showError(
-        context: context,
-        message: context.l10n.pleaseMakeSureThePhoneNumberIsCorrect,
-      );
-    } else if (activeServiceType.value == 0) {
+    if (activeServiceType.value == 0) {
       showError(
         context: context,
         message: context.l10n.pleaseSelectTheServiceType,

@@ -15,10 +15,12 @@ Future<List<ServiceTypeModel>> getAllServiceType(GetAllServiceTypeRef ref) {
 class ServiceTypePicker extends ConsumerWidget {
   const ServiceTypePicker({
     super.key,
+    required this.optional,
     required this.value,
     required this.onChanged,
   });
 
+  final bool optional;
   final ServiceTypeModel? value;
   final ValueChanged<ServiceTypeModel?> onChanged;
 
@@ -37,6 +39,13 @@ class ServiceTypePicker extends ConsumerWidget {
                 color: Colors.grey,
               ),
             );
+          },
+          validator: (value) {
+            if (value == null && !optional) {
+              return context.l10n.requiredValidation;
+            }
+
+            return null;
           },
           selectedItem: data.isNotEmpty ? value : null,
           itemAsString: (item) => item.name,

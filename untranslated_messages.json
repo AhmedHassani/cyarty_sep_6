@@ -1,6 +1,10 @@
 {
   "ar": [
-    "refresh",
-    "requiredValidation"
+    "validationMaxLength",
+    "validationMinLength",
+    "validationRequired",
+    "validationUrl",
+    "validationEmail",
+    "validationPhoneNumberIQ"
   ]
 }
