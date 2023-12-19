@@ -1,6 +1,6 @@
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/model/response/service_type_model.dart";
-import "package:cyarty/repository/profile_repository.dart";
+import "package:cyarty/repository/service_type_repository.dart";
 import "package:dropdown_search/dropdown_search.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:riverpod_annotation/riverpod_annotation.dart";

@@ -1,10 +1,8 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/controller/posts_controller.dart";
 import "package:cyarty/model/response/post_model.dart";
 import "package:cyarty/repository/post_repository.dart";
 import "package:cyarty/views/login/authentication_provider.dart";
-import "package:cyarty/views/posts/component/posts_category.dart";
-import "package:get/get.dart";
+import "package:cyarty/views/posts/posts_category.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 import "post_list_tile.dart";
@@ -15,7 +13,6 @@ class PostsPage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final authentication = ref.watch(authenticationProvider);
-    final postsController = Get.put(PostsController());
 
     final controller = useTextEditingController();
     final category = useState(CategoryType.all);
@@ -47,10 +44,10 @@ class PostsPage extends HookConsumerWidget {
                 child: SearchField(
                   controller: controller,
                   onSearchPressed: () {
-                    postsController.searchPost(controller.text);
+                    // postsController.searchPost(controller.text);
                   },
                   onClearPressed: () {
-                    postsController.clearSearch();
+                    // postsController.clearSearch();
                     controller.text = "";
                   },
                 ),

@@ -1,19 +1,23 @@
+import "dart:io";
+
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/config/user_type.dart";
-import "package:cyarty/controller/edit_profile_controller.dart";
+import "package:cyarty/model/request/profile_update_request.dart";
 import "package:cyarty/model/response/governorate_details_model.dart";
 import "package:cyarty/model/response/profile_model.dart";
 import "package:cyarty/model/response/service_type_model.dart";
+import "package:cyarty/repository/profile_repository.dart";
 import "package:cyarty/views/chat/image_picker.dart";
+import "package:cyarty/views/login/authentication_provider.dart";
 import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/login/form_body.dart";
+import "package:cyarty/views/posts/posts_page.dart";
 import "package:cyarty/views/profile/city_picker.dart";
 import "package:cyarty/views/profile/governorate_picker.dart";
 import "package:cyarty/views/profile/service_type_picker.dart";
 import "package:get/get.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
-import "package:image_picker/image_picker.dart";
 import "package:quickalert/models/quickalert_type.dart";
 import "package:quickalert/widgets/quickalert_dialog.dart";
 
@@ -22,18 +26,13 @@ class EditProfilePage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final c = Get.put(EditProfileController());
+    final state = useAsyncState();
     final colorScheme = Theme.of(context).colorScheme;
 
-    final userType = c.profile.value.type;
-    final images = c.profile.value.service?.images ??
-        [
-          const ProfileServiceImagesModel(
-            id: 0,
-            imagePath: "",
-            serviceId: 1,
-          ),
-        ];
+    final authentication = ref.watch(authenticationProvider);
+    if (authentication == null) return Container();
+
+    final userType = authentication.type;
     final formKey = useFormKey();
     final fullName = useTextEditingController();
     final phone = useTextEditingController();
@@ -44,14 +43,62 @@ class EditProfilePage extends HookConsumerWidget {
     final city = useState<GovernorateDetailsCityModel?>(null);
     final serviceType = useState<ServiceTypeModel?>(null);
 
-    final files = useState(<XFile>[]);
+    final images = useState(<File>[]);
+
+    update() async {
+      await state(
+        ProfileRepository.instance.updateProfile(
+          id: authentication.id,
+          body: ProfileUpdateRequest(
+            name: fullName.text,
+            serviceName: service.text,
+            serviceGovernorateId: governorate.value!.id,
+            serviceCityId: city.value!.id,
+            serviceTypeId: serviceType.value!.id,
+            serviceAddress: address.text,
+            serviceDescription: description.text,
+            servicePhone: phone.text,
+            serviceImages: images.value,
+          ),
+        ),
+      );
+
+      state.value.whenOrNull(
+        data: (data) {
+          Get.back();
+
+          Get.offAll(PostsPage.new);
+        },
+        error: (error, stackTrace) {
+          Get.back();
+          castDioException(
+            error: error,
+            stackTrace: stackTrace,
+            apiError: (response) {
+              Get.snackbar(
+                response.userMessage,
+                response.message["error"]!.first,
+                snackPosition: SnackPosition.BOTTOM,
+              );
+            },
+            orElse: () {
+              Get.snackbar(
+                context.l10n.error,
+                context.l10n.defaultErrorMessage,
+                snackPosition: SnackPosition.BOTTOM,
+              );
+            },
+          );
+        },
+      );
+    }
 
     final l10n = context.l10n;
-    files.value.isEmpty
-        ? ElevatedButton.icon(
+    images.value.isEmpty
+        ? FilledButton.icon(
             onPressed: () {
               const int max = 4;
-              if (files.value.length >= max) {
+              if (images.value.length >= max) {
                 showError(
                   context: context,
                   message: l10n.maxFilesValidation(max),
@@ -60,7 +107,7 @@ class EditProfilePage extends HookConsumerWidget {
                 showAdaptiveImagePicker(
                   context: context,
                   onFilePicked: (value) {
-                    files.value.add(value);
+                    images.value = [...images.value..add(value.toFile())];
                   },
                 );
               }
@@ -78,7 +125,7 @@ class EditProfilePage extends HookConsumerWidget {
                   crossAxisCount: 3,
                 ),
                 children: [
-                  for (final file in files.value)
+                  for (final file in images.value)
                     Padding(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 6,
@@ -87,7 +134,7 @@ class EditProfilePage extends HookConsumerWidget {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(4.0),
                         child: Image.file(
-                          file.toFile(),
+                          file,
                           fit: BoxFit.fill,
                         ),
                       ),
@@ -112,8 +159,8 @@ class EditProfilePage extends HookConsumerWidget {
                   ),
                 ],
               ),
-              ElevatedButton(
-                onPressed: () => c.updateProfileData(),
+              FilledButton(
+                onPressed: update,
                 child: Text(l10n.updateProfile),
               ),
             ],
@@ -200,21 +247,19 @@ class EditProfilePage extends HookConsumerWidget {
                 hintText: l10n.description,
               ),
             ),
-            if (images.isNotEmpty)
-              ProfileImagePicker(
-                images: images,
-                onRemovePressed: () {
-                  Get.back();
-                  showSuccess(
-                    context: context,
-                    message: l10n.imageDeletedSuccessfully,
-                  );
-                },
-              ),
+            // if (images.value.isNotEmpty)
+            //   ProfileImagePicker(
+            //     images: images,
+            //     onRemovePressed: () {
+            //       Get.back();
+            //       showSuccess(
+            //         context: context,
+            //         message: l10n.imageDeletedSuccessfully,
+            //       );
+            //     },
+            //   ),
             FilledButton(
-              onPressed: () {
-                c.updateProfile(context);
-              },
+              onPressed: update,
               child: Text(l10n.updateProfile),
             ),
           ],

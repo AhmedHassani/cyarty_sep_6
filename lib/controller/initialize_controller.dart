@@ -1,7 +1,6 @@
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/config/user_type.dart";
 import "package:cyarty/model/response/logged_user.dart";
-import "package:cyarty/repository/profile_repository.dart";
 import "package:get/get.dart";
 import "package:hive/hive.dart";
 
@@ -28,14 +27,7 @@ class InitializeController extends GetxController {
     String token = tokenBox.get(tokenTag, defaultValue: "") ?? "";
     if (token != "") {
       if (id != 0) {
-        final result = await profileRepository.fetchUser(id);
-
-        result.fold((l) {
-          print(l);
-        }, (r) {
-          print(r);
-          user.value = LoggedUser.fromJson(r.data["data"]);
-        });
+        // user.value = LoggedUser.fromJson(r.data["data"]);
       }
     }
   }
@@ -48,14 +40,7 @@ class InitializeController extends GetxController {
     String token = tokenBox.get(tokenTag, defaultValue: "") ?? "";
     if (token != "") {
       if (id != 0) {
-        final result = await profileRepository.fetchUser(id);
-
-        result.fold((l) {
-          print(l);
-        }, (r) {
-          print(r);
-          user.value = LoggedUser.fromJson(r.data["data"]);
-        });
+        // final result = await profileRepository.getUser(id);
       }
     }
   }

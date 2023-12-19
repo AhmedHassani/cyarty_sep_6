@@ -102,7 +102,7 @@ class ProfileServiceImagesModel with _$ProfileServiceImagesModel {
 
   String get imageURL {
     return faker.image.image();
-    return getFullImageURL(imagePath);
+    // return getFullImageURL(imagePath);
   }
 
   factory ProfileServiceImagesModel.fromJson(Map<String, dynamic> json) =>

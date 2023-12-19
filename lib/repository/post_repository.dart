@@ -1,14 +1,11 @@
 import "dart:convert";
 
-import "package:cyarty/config/constant.dart";
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/model/response/car_add_request.dart";
 import "package:cyarty/model/response/failure.dart";
 import "package:cyarty/model/response/post_model.dart";
 import "package:dartz/dartz.dart";
 import "package:dio/dio.dart";
-import "package:get/get.dart" as getx;
-import "package:hive/hive.dart";
 
 import "../config/functions.dart";
 
@@ -40,7 +37,7 @@ class PostsRepository2 {
     required int offset,
     required int limit,
   }) async {
-    final response = await _dio.get("users/posts/myPosts?offset:0&limit=10");
+    final response = await _dio.get("users/posts/myPosts?offset=0&limit=10");
 
     return (response.data["data"] as List)
         .map((item) => PostModel.fromJson(item))
@@ -65,8 +62,6 @@ class PostsRepository2 {
 }
 
 class PostRepository {
-  Box users = getx.Get.find<Box>(tag: userTag);
-
   Future<Either<Failure, Response>> fetchPosts(int offset, int limit) async {
     try {
       final response = await NetworkClient.dio.get(
@@ -107,7 +102,7 @@ class PostRepository {
   Future<Either<Failure, Response>> fetchMyPosts(int offset, int limit) async {
     try {
       final response =
-          await NetworkClient.dio.get("users/posts/myPosts?offset:0&limit=10");
+          await NetworkClient.dio.get("users/posts/myPosts?offset=0&limit=10");
       return Right(response);
     } on DioException {
       return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));

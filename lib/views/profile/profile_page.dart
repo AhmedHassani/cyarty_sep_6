@@ -472,9 +472,41 @@ class ProfilePage extends HookConsumerWidget {
                                 ),
                               ),
                               onPressed: () {
-                                profileController.updateProfile(
-                                  context,
-                                );
+                                // final result = await profileRepository.updateProfile(
+                                //   ProfileRequest(
+                                //     name: fullNameProfileController.value.text,
+                                //     serviceName: serviceController.value.text,
+                                //     serviceGovernorateID: activeServiceGovernorate.value.toString(),
+                                //     serviceCityID: activeServiceCity.value.toString(),
+                                //     serviceAddress: addressController.value.text,
+                                //     serviceDescription: descriptionController.value.text,
+                                //     serviceTypeID: activeServiceType.value.toString(),
+                                //     servicePhone: phoneController.value.text,
+                                //     serviceImages: files,
+                                //   ),
+                                //   userResult.id.toString(),
+                                // );
+                                // result.fold((l) {
+                                //   Get.back();
+
+                                //   showError(context: context, message: l.message);
+                                //   if (l.errors.isNotEmpty) {
+                                //     l.errors.forEach((key, value) {
+                                //       Get.snackbar(
+                                //         "خطآ",
+                                //         value.first,
+                                //         snackPosition: SnackPosition.BOTTOM,
+                                //       );
+                                //     });
+                                //   }
+                                // }, (r) {
+                                //   Get.back();
+                                //   if (r.data["success"]) {
+                                //     Get.offAll(() => const PostsPage());
+                                //   }
+
+                                //   print(r.data);
+                                // });
                               },
                               child: Center(
                                 child: Text(

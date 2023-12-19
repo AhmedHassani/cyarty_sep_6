@@ -1,7 +1,7 @@
 import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
 import "package:cached_network_image/cached_network_image.dart";
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/controller/my_post_controller.dart";
+
 import "package:cyarty/model/response/post_model.dart";
 import "package:cyarty/phone_number.dart";
 import "package:cyarty/views/chat/chat_page.dart";
@@ -96,8 +96,8 @@ class PostListTile extends HookConsumerWidget {
                                     style: const TextStyle(fontSize: 14),
                                   ),
                                   onPressed: (context) {
-                                    Get.put(MyPostsController())
-                                        .deletePost(context, post.id);
+                                    // Get.put(MyPostsController())
+                                    //     .deletePost(context, post.id);
                                   },
                                 ),
                               ],

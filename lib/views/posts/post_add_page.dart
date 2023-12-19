@@ -1,5 +1,5 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/controller/edit_profile_controller.dart";
+
 import "package:cyarty/views/posts/cars_for_rental_post_add_page.dart";
 import "package:cyarty/views/posts/cars_for_sale_post_add_page.dart";
 import "package:cyarty/views/posts/road_assistant_post.dart";
@@ -20,12 +20,8 @@ class _PostAddPageState extends State<PostAddPage> {
 
   @override
   Widget build(BuildContext context) {
-    final c = Get.put(EditProfileController());
-
     final l10n = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
-
-    final serviceTypeId = c.profile.value.service?.serviceTypeId;
 
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
@@ -44,41 +40,36 @@ class _PostAddPageState extends State<PostAddPage> {
                 color: colorScheme.secondary,
               ),
             ),
-            if (serviceTypeId == null || serviceTypeId == 1)
-              PostServiceTile(
-                labelText: l10n.carsForSale,
-                onTap: () {
-                  Get.to(CarForSalePostAddPage.new);
-                },
-              ),
-            if (serviceTypeId == null || serviceTypeId == 4)
-              PostServiceTile(
-                labelText: l10n.spareParts,
-                onTap: () {
-                  Get.to(SparePartsPostAddPage.new);
-                },
-              ),
-            if (serviceTypeId == null || serviceTypeId == 5)
-              PostServiceTile(
-                labelText: l10n.workshops,
-                onTap: () {
-                  Get.to(WorkshopPostAddPage.new);
-                },
-              ),
-            if (serviceTypeId == null || serviceTypeId == 3)
-              PostServiceTile(
-                labelText: l10n.roadAssistance,
-                onTap: () {
-                  Get.to(RoadAssistant.new);
-                },
-              ),
-            if (serviceTypeId == null || serviceTypeId == 2)
-              PostServiceTile(
-                labelText: l10n.carsRental,
-                onTap: () {
-                  Get.offAll(CarsOfRentalPostAddPage.new);
-                },
-              ),
+            PostServiceTile(
+              labelText: l10n.carsForSale,
+              onTap: () {
+                Get.to(CarForSalePostAddPage.new);
+              },
+            ),
+            PostServiceTile(
+              labelText: l10n.spareParts,
+              onTap: () {
+                Get.to(SparePartsPostAddPage.new);
+              },
+            ),
+            PostServiceTile(
+              labelText: l10n.workshops,
+              onTap: () {
+                Get.to(WorkshopPostAddPage.new);
+              },
+            ),
+            PostServiceTile(
+              labelText: l10n.roadAssistance,
+              onTap: () {
+                Get.to(RoadAssistant.new);
+              },
+            ),
+            PostServiceTile(
+              labelText: l10n.carsRental,
+              onTap: () {
+                Get.offAll(CarsOfRentalPostAddPage.new);
+              },
+            ),
           ],
         ),
       ),

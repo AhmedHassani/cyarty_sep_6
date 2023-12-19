@@ -3,11 +3,8 @@ import "dart:io";
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/config/functions.dart";
 import "package:cyarty/database/user.dart";
-import "package:cyarty/model/request/profile_request.dart";
 import "package:cyarty/model/response/governorate_details_model.dart";
 import "package:cyarty/model/response/service_type_model.dart";
-import "package:cyarty/repository/profile_repository.dart";
-import "package:cyarty/views/posts/posts_page.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:get/get.dart";
@@ -98,47 +95,5 @@ class ProfileController extends GetxController {
     return files;
   }
 
-  Future<void> updateProfile(BuildContext context) async {
-    UserResult userResult = users.get("user");
-
-    Get.defaultDialog(
-      title: "",
-      content: const Center(child: CircularProgressIndicator()),
-    );
-    final result = await profileRepository.updateProfile(
-      ProfileRequest(
-        name: fullNameProfileController.value.text,
-        serviceName: serviceController.value.text,
-        serviceGovernorateID: activeServiceGovernorate.value.toString(),
-        serviceCityID: activeServiceCity.value.toString(),
-        serviceAddress: addressController.value.text,
-        serviceDescription: descriptionController.value.text,
-        serviceTypeID: activeServiceType.value.toString(),
-        servicePhone: phoneController.value.text,
-        serviceImages: files,
-      ),
-      userResult.id.toString(),
-    );
-    result.fold((l) {
-      Get.back();
-
-      showError(context: context, message: l.message);
-      if (l.errors.isNotEmpty) {
-        l.errors.forEach((key, value) {
-          Get.snackbar(
-            "خطآ",
-            value.first,
-            snackPosition: SnackPosition.BOTTOM,
-          );
-        });
-      }
-    }, (r) {
-      Get.back();
-      if (r.data["success"]) {
-        Get.offAll(() => const PostsPage());
-      }
-
-      print(r.data);
-    });
-  }
+  Future<void> updateProfile(BuildContext context) async {}
 }

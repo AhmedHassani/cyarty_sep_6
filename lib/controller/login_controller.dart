@@ -1,7 +1,6 @@
 import "package:cyarty/config/constant.dart";
 import "package:cyarty/config/functions.dart";
 import "package:cyarty/controller/initialize_controller.dart";
-import "package:cyarty/controller/posts_controller.dart";
 import "package:cyarty/database/user.dart";
 import "package:cyarty/model/request/login_request.dart";
 import "package:cyarty/model/request/new_password_request.dart";
@@ -46,7 +45,6 @@ class LoginController extends GetxController {
 
     result.fold((l) {
       l.errors.forEach((key, value) {
-        print(value.first["error"]);
         if (value.first["error"] == "Verify your account") {
           Get.offAll(
             () => ReverifyPage(
@@ -98,14 +96,7 @@ class LoginController extends GetxController {
         );
       }
 
-      PostsController postsController = PostsController();
-      Get.put<PostsController>(postsController);
-      // NewsController newsController = NewsController();
-      // Get.put<NewsController>(newsController);
-
       initializeController.fetchUserProfileById(user.value.id!);
-
-      print(user.value);
 
       if (user.value.type == "customer") {
         await FirebaseMessaging.instance.getToken().then((value) async {
@@ -116,16 +107,14 @@ class LoginController extends GetxController {
         await FirebaseMessaging.instance.getToken().then((value) async {
           await loginRepository.updateToken(value!);
         });
-        print(user.value.service);
+
         Get.offAll(() => const MainPage());
       } else {
         await FirebaseMessaging.instance.getToken().then((value) async {
           await loginRepository.updateToken(value!);
         });
-        // ProfilePage
-        Get.offAll(
-          () => const ProfilePage(),
-        );
+
+        Get.offAll(() => const ProfilePage());
       }
     });
   }
