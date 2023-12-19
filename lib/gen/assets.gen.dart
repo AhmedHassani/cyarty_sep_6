@@ -10,42 +10,27 @@ import 'package:flutter/widgets.dart';
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
-  /// File path: assets/images/car_parts.png
+  /// File path: assets/images/car-parts.png
   AssetGenImage get carParts =>
-      const AssetGenImage('assets/images/car_parts.png');
+      const AssetGenImage('assets/images/car-parts.png');
 
-  /// File path: assets/images/cyarty.png
-  AssetGenImage get cyarty => const AssetGenImage('assets/images/cyarty.png');
-
-  /// File path: assets/images/cyarty2.png
-  AssetGenImage get cyarty2 => const AssetGenImage('assets/images/cyarty2.png');
-
-  /// File path: assets/images/cyarty_logo.png
+  /// File path: assets/images/cyarty-logo.png
   AssetGenImage get cyartyLogo =>
-      const AssetGenImage('assets/images/cyarty_logo.png');
+      const AssetGenImage('assets/images/cyarty-logo.png');
 
-  /// File path: assets/images/drawer.png
-  AssetGenImage get drawer => const AssetGenImage('assets/images/drawer.png');
+  /// File path: assets/images/editnew_ltr.jpg
+  AssetGenImage get editnewLtr =>
+      const AssetGenImage('assets/images/editnew_ltr.jpg');
 
-  /// File path: assets/images/editnew.png
-  AssetGenImage get editnew => const AssetGenImage('assets/images/editnew.png');
-
-  /// File path: assets/images/editnew2.jpg
-  AssetGenImage get editnew2 =>
-      const AssetGenImage('assets/images/editnew2.jpg');
+  /// File path: assets/images/editnew_rtl.png
+  AssetGenImage get editnewRtl =>
+      const AssetGenImage('assets/images/editnew_rtl.png');
 
   /// File path: assets/images/iraq.png
   AssetGenImage get iraq => const AssetGenImage('assets/images/iraq.png');
 
   /// File path: assets/images/logo.png
   AssetGenImage get logo => const AssetGenImage('assets/images/logo.png');
-
-  /// File path: assets/images/logo2.png
-  AssetGenImage get logo2 => const AssetGenImage('assets/images/logo2.png');
-
-  /// File path: assets/images/spare-parts.png
-  AssetGenImage get spareParts =>
-      const AssetGenImage('assets/images/spare-parts.png');
 
   /// File path: assets/images/user.png
   AssetGenImage get user => const AssetGenImage('assets/images/user.png');
