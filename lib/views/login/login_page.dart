@@ -1,6 +1,5 @@
-import "package:cyarty/common_lib.dart";
 import 'package:cyarty/api/models/user_type.dart';
-import 'package:cyarty/api/models/requests/login_request.dart';
+import "package:cyarty/common_lib.dart";
 import "package:cyarty/repository/login_repository.dart";
 import "package:cyarty/views/forget/forgot_password_page.dart";
 import "package:cyarty/views/login/authentication_provider.dart";
@@ -10,7 +9,6 @@ import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/register/register_page.dart";
 import "package:cyarty/views/verify/verify_page.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
-
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 class LoginPage extends HookConsumerWidget {

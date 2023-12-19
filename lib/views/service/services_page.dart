@@ -1,6 +1,5 @@
 import "package:cached_network_image/cached_network_image.dart";
 import "package:cyarty/common_lib.dart";
-import 'package:cyarty/api/models/responses/services_model.dart';
 import "package:cyarty/repository/services_repository.dart";
 import "package:cyarty/views/comment/post_details_page.dart";
 import "package:cyarty/views/posts/posts_category.dart";

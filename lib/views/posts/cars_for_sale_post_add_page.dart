@@ -1,19 +1,16 @@
 import "dart:math";
 
 import "package:cyarty/common_lib.dart";
-import 'package:cyarty/api/models/responses/brand_model.dart';
-import 'package:cyarty/api/models/responses/car_add_request.dart';
 import "package:cyarty/repository/post_repository.dart";
-import "package:cyarty/widgets/image_picker.dart";
 import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/posts/car_brand_picker.dart";
 import "package:cyarty/views/posts/car_models_picker.dart";
 import "package:cyarty/views/posts/images_form_field.dart";
 import "package:cyarty/views/tabs/main_page.dart";
+import "package:cyarty/widgets/image_picker.dart";
 import "package:faker/faker.dart";
 import "package:flutter/services.dart";
-
 import "package:iconsax/iconsax.dart";
 import "package:image_picker/image_picker.dart";
 

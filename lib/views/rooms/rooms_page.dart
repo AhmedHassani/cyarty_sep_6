@@ -1,5 +1,4 @@
 import "package:cyarty/common_lib.dart";
-import 'package:cyarty/api/models/responses/room_model.dart';
 import "package:cyarty/repository/chat_repository.dart";
 import "package:cyarty/src/chat/chat_page.dart";
 import "package:cyarty/views/posts/post_list_tile.dart";

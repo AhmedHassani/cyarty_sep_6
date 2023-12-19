@@ -1,5 +1,4 @@
 import "package:cyarty/common_lib.dart";
-import 'package:cyarty/api/models/responses/message_model.dart';
 import "package:cyarty/repository/chat_repository.dart";
 import "package:cyarty/widgets/image_picker.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";

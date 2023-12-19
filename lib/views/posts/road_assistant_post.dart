@@ -1,5 +1,4 @@
 import "package:cyarty/common_lib.dart";
-import 'package:cyarty/api/models/responses/car_add_request.dart';
 import "package:cyarty/repository/post_repository.dart";
 import "package:cyarty/widgets/image_picker.dart";
 import "package:cyarty/views/login/fields.dart";
