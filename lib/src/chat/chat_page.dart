@@ -1,6 +1,5 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/repository/chat_repository.dart";
-import "package:cyarty/widgets/image_picker.dart";
+import 'package:cyarty/src/chat/chat_repository.dart';
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:image_picker/image_picker.dart";

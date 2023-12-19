@@ -1,6 +1,4 @@
-import "package:cyarty/l10n/l10n.dart";
-import "package:flutter/material.dart";
-import "package:infinite_scroll_pagination/infinite_scroll_pagination.dart";
+import "package:cyarty/common_lib.dart";
 
 PagedChildBuilderDelegate<ItemType> defaultPagedChildBuilderDelegate<ItemType>(
   BuildContext context, {

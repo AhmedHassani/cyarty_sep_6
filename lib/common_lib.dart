@@ -6,7 +6,7 @@ export "package:useful_hook/useful_hook.dart";
 
 export "api/api.dart";
 export "app.dart";
-export "authentication_guard.dart";
+export "authentication_provider.dart";
 export "date_time.dart";
 export "device_id.dart";
 export "gen/assets.gen.dart";

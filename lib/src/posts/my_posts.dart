@@ -1,0 +1,55 @@
+import "package:cyarty/common_lib.dart";
+import 'package:cyarty/src/posts/post_repository.dart';
+import "package:hooks_riverpod/hooks_riverpod.dart";
+
+import "post_list_tile.dart";
+
+class MyPosts extends HookConsumerWidget {
+  const MyPosts({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final authentication = ref.watch(authenticationProvider);
+
+    final pagingController = usePagingController<PostModel>(
+      listen: (page) async => PaginationModel(
+        data: await PostsRepository2.instance.getCurrentUserPosts(
+          offset: page,
+          limit: ApiClient.limit,
+        ),
+      ),
+    );
+    return Scaffold(
+      drawer: const AppDrawer(active: DrawerDestinations.myPosts),
+      appBar: const DefaultAppBar(),
+      body: RefreshIndicator(
+        onRefresh: () async {
+          pagingController.refresh();
+        },
+        child: ColumnPadded(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: PagedListView<int, PostModel>.separated(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                pagingController: pagingController,
+                separatorBuilder: (BuildContext context, int index) {
+                  return const SizedBox.square(dimension: 16);
+                },
+                builderDelegate: defaultPagedChildBuilderDelegate(
+                  context,
+                  itemBuilder: (context, item, index) {
+                    return PostListTile(
+                      post: item,
+                      currentUserPost: authentication?.id == item.user.id,
+                    );
+                  },
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

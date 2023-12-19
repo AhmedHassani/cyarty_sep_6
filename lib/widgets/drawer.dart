@@ -1,15 +1,15 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/api/models/user_type.dart';
-import "package:cyarty/views/login/authentication_provider.dart";
-import "package:cyarty/views/login/login_page.dart";
-import "package:cyarty/views/my_posts/my_posts.dart";
-import "package:cyarty/views/profile/edit_profile_page.dart";
-import "package:cyarty/views/settings/settings_page.dart";
-import "package:cyarty/views/tabs/main_page.dart";
+
+import 'package:cyarty/src/authentication/login_page.dart';
+import 'package:cyarty/src/posts/my_posts.dart';
+import 'package:cyarty/src/profile/edit_profile_page.dart';
+import 'package:cyarty/src/settings/settings_page.dart';
+import 'package:cyarty/src/main_page.dart';
 
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
-import "../views/service/services_page.dart";
+import '../src/service/services_page.dart';
 
 class AppDrawer extends HookConsumerWidget {
   final String active;
