@@ -1,4 +1,4 @@
-import "package:cyarty/config/constant.dart";
+import "package:cyarty/common_lib.dart";
 import "package:cyarty/controller/initialize_controller.dart";
 import "package:cyarty/model/response/logged_user.dart";
 import "package:cyarty/model/user_type.dart";

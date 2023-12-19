@@ -1,8 +1,4 @@
-import "package:cyarty/config/constant.dart";
-import "package:cyarty/config/snack_bar.dart";
-import "package:cyarty/core/api_response.dart";
-import "package:cyarty/core/network_manager.dart";
-import "package:cyarty/l10n/l10n.dart";
+import "package:cyarty/common_lib.dart";
 import "package:cyarty/model/request/new_password_request.dart";
 import "package:cyarty/phone_number.dart";
 import "package:cyarty/repository/login_repository.dart";
@@ -10,12 +6,9 @@ import "package:cyarty/views/login/faker.dart";
 import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/login/login_page.dart";
-import "package:flutter/material.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
-import "package:flutter_hooks/flutter_hooks.dart";
 import "package:get/get.dart";
 import "package:iconsax/iconsax.dart";
-import "package:useful_hook/useful_hook.dart";
 
 class ResetPasswordPage extends HookWidget {
   const ResetPasswordPage({

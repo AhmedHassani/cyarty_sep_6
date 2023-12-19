@@ -1,11 +1,8 @@
 import "package:awesome_dio_interceptor/awesome_dio_interceptor.dart";
-import "package:cyarty/config/constant.dart";
+import "package:cyarty/common_lib.dart";
 import "package:dio/dio.dart";
-import "package:flutter/material.dart";
 import "package:get/get.dart";
 import "package:hive_flutter/hive_flutter.dart";
-
-import "api_response.dart";
 
 R castDioException<R>({
   required Object? error,

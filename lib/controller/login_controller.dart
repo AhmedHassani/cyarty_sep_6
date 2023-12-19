@@ -1,5 +1,4 @@
-import "package:cyarty/config/constant.dart";
-import "package:cyarty/config/snack_bar.dart";
+import "package:cyarty/common_lib.dart";
 import "package:cyarty/controller/initialize_controller.dart";
 import "package:cyarty/database/user.dart";
 import "package:cyarty/model/request/login_request.dart";
@@ -12,7 +11,6 @@ import "package:cyarty/views/reset/reset_password_page.dart";
 import "package:cyarty/views/tabs/tabs.dart";
 import "package:cyarty/views/verify/reverify.dart";
 import "package:firebase_messaging/firebase_messaging.dart";
-import "package:flutter/material.dart";
 import "package:get/get.dart";
 import "package:hive/hive.dart";
 

@@ -1,8 +1,6 @@
-import "package:cyarty/config/snack_bar.dart";
-
+import "package:cyarty/common_lib.dart";
 import "package:cyarty/model/request/verify_request.dart";
 import "package:cyarty/repository/register_repository.dart";
-import "package:flutter/material.dart";
 import "package:get/get.dart";
 
 class VerifyController extends GetxController {

@@ -1,17 +1,9 @@
-import "package:cyarty/config/date_time.dart";
-import "package:cyarty/core/network_manager.dart";
+import "package:cyarty/common_lib.dart";
 import "package:cyarty/model/response/news_model.dart";
-import "package:cyarty/pagination/pagination.dart";
 import "package:cyarty/repository/news_repository.dart";
 import "package:cyarty/views/chat/chat_page.dart";
 import "package:cyarty/views/comment/comments_page.dart";
-import "package:cyarty/widgets/drawer.dart";
-import "package:cyarty/widgets/top_bar.dart";
-import "package:flutter/material.dart";
-import "package:flutter_hooks/flutter_hooks.dart";
 import "package:get/get.dart";
-import "package:infinite_scroll_pagination/infinite_scroll_pagination.dart";
-import "package:useful_hook/useful_hook.dart";
 
 class NewsPage extends HookWidget {
   const NewsPage({super.key});

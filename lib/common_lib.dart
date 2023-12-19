@@ -5,7 +5,6 @@ export "package:infinite_scroll_pagination/infinite_scroll_pagination.dart";
 export "package:useful_hook/useful_hook.dart";
 
 export "config/config.dart";
-export "config/constant.dart";
 export "core/api_response.dart";
 export "core/network_manager.dart";
 export "gen/assets.gen.dart";

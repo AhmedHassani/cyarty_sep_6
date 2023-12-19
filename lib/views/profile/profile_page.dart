@@ -14,11 +14,6 @@ class ProfilePage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final nameNode = FocusNode();
-    final phoneNode = FocusNode();
-    final serviceNode = FocusNode();
-    final addressNode = FocusNode();
-    final descriptionNode = FocusNode();
     final users = Get.find<Box>(tag: userTag);
     final userResult = users.get("user");
     final profileController = Get.put(ProfileController());
@@ -55,33 +50,33 @@ class ProfilePage extends HookConsumerWidget {
                   color: Color(0xff707070),
                 ),
                 const SizedBox.square(dimension: 10),
-                CustomInput(
-                  iconData: Iconsax.user,
-                  hint: "FULLNAME".tr,
-                  myFunction: (String? z) {
-                    if (z!.length < 4) {
-                      return "full name should not be empty".tr;
-                    }
-                    return null;
-                  },
-                  node: nameNode,
-                  textEditingController:
-                      profileController.fullNameProfileController.value,
-                ),
+                // TextFormField(
+                //   iconData: Iconsax.user,
+                //   hint: "FULLNAME".tr,
+                //   myFunction: (String? z) {
+                //     if (z!.length < 4) {
+                //       return "full name should not be empty".tr;
+                //     }
+                //     return null;
+                //   },
+                //   node: nameNode,
+                //   textEditingController:
+                //       profileController.fullNameProfileController.value,
+                // ),
                 const SizedBox.square(dimension: 10),
-                CustomInput(
-                  iconData: Iconsax.mobile,
-                  hint: "PHONE NUMBER".tr,
-                  myFunction: (String? z) {
-                    if (GetUtils.isEmail(z!)) {
-                      return "incorrect email format";
-                    }
-                    return null;
-                  },
-                  node: phoneNode,
-                  textEditingController:
-                      profileController.phoneController.value,
-                ),
+                // TextFormField(
+                //   iconData: Iconsax.mobile,
+                //   hint: "PHONE NUMBER".tr,
+                //   myFunction: (String? z) {
+                //     if (GetUtils.isEmail(z!)) {
+                //       return "incorrect email format";
+                //     }
+                //     return null;
+                //   },
+                //   node: phoneNode,
+                //   textEditingController:
+                //       profileController.phoneController.value,
+                // ),
                 const SizedBox.square(dimension: 10),
                 DropdownSearch<ServiceTypeModel>(
                   items: profileController.serviceTypes,
@@ -116,19 +111,19 @@ class ProfilePage extends HookConsumerWidget {
                   ),
                 ),
                 const SizedBox.square(dimension: 10),
-                CustomInput(
-                  iconData: Iconsax.category_2,
-                  hint: context.l10n.serviceName,
-                  myFunction: (String? z) {
-                    if (z!.isEmpty) {
-                      return "";
-                    }
-                    return null;
-                  },
-                  node: serviceNode,
-                  textEditingController:
-                      profileController.serviceController.value,
-                ),
+                // TextFormField(
+                //   iconData: Iconsax.category_2,
+                //   hint: context.l10n.serviceName,
+                //   myFunction: (String? z) {
+                //     if (z!.isEmpty) {
+                //       return "";
+                //     }
+                //     return null;
+                //   },
+                //   node: serviceNode,
+                //   textEditingController:
+                //       profileController.serviceController.value,
+                // ),
                 const SizedBox.square(dimension: 10),
                 DropdownSearch<GovernorateDetailsModel>(
                   items: profileController.governorates,
@@ -196,33 +191,33 @@ class ProfilePage extends HookConsumerWidget {
                   ),
                 ),
                 const SizedBox.square(dimension: 10),
-                CustomInput(
-                  iconData: Iconsax.location,
-                  hint: "Address".tr,
-                  myFunction: (String? z) {
-                    if (GetUtils.isEmail(z!)) {
-                      return "";
-                    }
-                    return null;
-                  },
-                  node: addressNode,
-                  textEditingController:
-                      profileController.addressController.value,
-                ),
+                // TextFormField(
+                //   iconData: Iconsax.location,
+                //   hint: "Address".tr,
+                //   myFunction: (String? z) {
+                //     if (GetUtils.isEmail(z!)) {
+                //       return "";
+                //     }
+                //     return null;
+                //   },
+                //   node: addressNode,
+                //   textEditingController:
+                //       profileController.addressController.value,
+                // ),
                 const SizedBox.square(dimension: 10),
-                CustomInput(
-                  iconData: Iconsax.user_octagon,
-                  hint: "Description".tr,
-                  myFunction: (String? z) {
-                    if (GetUtils.isEmail(z!)) {
-                      return "";
-                    }
-                    return null;
-                  },
-                  node: descriptionNode,
-                  textEditingController:
-                      profileController.descriptionController.value,
-                ),
+                // TextFormField(
+                //   iconData: Iconsax.user_octagon,
+                //   hint: "Description".tr,
+                //   myFunction: (String? z) {
+                //     if (GetUtils.isEmail(z!)) {
+                //       return "";
+                //     }
+                //     return null;
+                //   },
+                //   node: descriptionNode,
+                //   textEditingController:
+                //       profileController.descriptionController.value,
+                // ),
                 const SizedBox.square(dimension: 10),
                 SizedBox(
                   width: size.width,

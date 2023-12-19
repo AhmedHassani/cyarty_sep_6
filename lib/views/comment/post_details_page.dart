@@ -1,23 +1,14 @@
 import "package:cached_network_image/cached_network_image.dart";
-import "package:cyarty/config/date_time.dart";
-import "package:cyarty/config/launch.dart";
-import "package:cyarty/core/network_manager.dart";
-import "package:cyarty/gen/assets.gen.dart";
-import "package:cyarty/l10n/extension.dart";
+import "package:cyarty/common_lib.dart";
 import "package:cyarty/model/response/post_model.dart";
 import "package:cyarty/phone_number.dart";
-import "package:cyarty/src/authentication_guard.dart";
 import "package:cyarty/views/chat/chat_page.dart";
 import "package:cyarty/views/comment/comments_page.dart";
-import "package:cyarty/widgets/top_bar.dart";
-import "package:flutter/material.dart";
-import "package:flutter_hooks/flutter_hooks.dart";
 import "package:flutter_swiper_plus/flutter_swiper_plus.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:get/get.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
-import "package:useful_hook/useful_hook.dart";
 
 class PostDetailsPage extends HookConsumerWidget {
   const PostDetailsPage({
@@ -116,7 +107,8 @@ class PostDetailsPage extends HookConsumerWidget {
                               fit: BoxFit.cover,
                               image: CachedNetworkImageProvider(
                                 ApiClient.getFullImageURL(
-                                    images[index].imagePath,),
+                                  images[index].imagePath,
+                                ),
                               ),
                               colorFilter: ColorFilter.mode(
                                 Colors.black.withOpacity(0.1),

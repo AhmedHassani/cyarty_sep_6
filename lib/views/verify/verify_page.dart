@@ -1,12 +1,10 @@
 import "dart:async";
 
-import "package:cyarty/config/constant.dart";
+import "package:cyarty/common_lib.dart";
 import "package:cyarty/controller/login_controller.dart";
 import "package:cyarty/controller/register_controller.dart";
 import "package:cyarty/views/login/login_page.dart";
-import "package:flutter/material.dart";
 import "package:flutter/services.dart";
-
 import "package:get/get.dart";
 
 class VerifyPage extends StatefulWidget {

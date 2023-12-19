@@ -1,11 +1,9 @@
+import "package:cyarty/common_lib.dart";
 import "package:cyarty/controller/auth_controller.dart";
-import "package:cyarty/l10n/lib.dart";
-import "package:flutter/material.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:get/get.dart";
 import "package:hive/hive.dart";
 
-import "config/constant.dart";
 import "views/tabs/tabs.dart";
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();

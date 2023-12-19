@@ -1,11 +1,9 @@
 import "dart:io";
 
-import "package:cyarty/config/constant.dart";
-import "package:cyarty/config/snack_bar.dart";
+import "package:cyarty/common_lib.dart";
 import "package:cyarty/database/user.dart";
 import "package:cyarty/model/response/governorate_details_model.dart";
 import "package:cyarty/model/response/service_type_model.dart";
-import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:get/get.dart";
 import "package:hive/hive.dart";
