@@ -15,7 +15,7 @@ _$RoomModelImpl _$$RoomModelImplFromJson(Map<String, dynamic> json) =>
           roomId: $checkedConvert('room_id', (v) => v as int),
           userId: $checkedConvert('user_id', (v) => v as int),
           userName: $checkedConvert('user_name', (v) => v as String),
-          userImage: $checkedConvert('user_image', (v) => v as String),
+          userImage: $checkedConvert('user_image', (v) => v as String?),
         );
         return val;
       },

@@ -41,7 +41,7 @@ class RoomsPage extends HookConsumerWidget {
                 onSearchPressed: () {},
               ),
               Expanded(
-                child: PagedListView<int, RoomModel>(
+                child: PagedListView<int, RoomModel>.separated(
                   pagingController: pagingController,
                   builderDelegate: defaultPagedChildBuilderDelegate(
                     context,
@@ -71,6 +71,9 @@ class RoomsPage extends HookConsumerWidget {
                       );
                     },
                   ),
+                  separatorBuilder: (context, index) {
+                    return const SizedBox.square(dimension: 8);
+                  },
                 ),
               ),
             ],

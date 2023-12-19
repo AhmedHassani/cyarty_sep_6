@@ -12,7 +12,7 @@ class RoomModel with _$RoomModel {
     required ID roomId,
     required ID userId,
     required String userName,
-    required String userImage,
+    required String? userImage,
   }) = _RoomModel;
 
   factory RoomModel.fromJson(Map<String, dynamic> json) =>

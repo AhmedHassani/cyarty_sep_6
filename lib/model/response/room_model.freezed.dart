@@ -23,7 +23,7 @@ mixin _$RoomModel {
   int get roomId => throw _privateConstructorUsedError;
   int get userId => throw _privateConstructorUsedError;
   String get userName => throw _privateConstructorUsedError;
-  String get userImage => throw _privateConstructorUsedError;
+  String? get userImage => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -36,7 +36,7 @@ abstract class $RoomModelCopyWith<$Res> {
   factory $RoomModelCopyWith(RoomModel value, $Res Function(RoomModel) then) =
       _$RoomModelCopyWithImpl<$Res, RoomModel>;
   @useResult
-  $Res call({int roomId, int userId, String userName, String userImage});
+  $Res call({int roomId, int userId, String userName, String? userImage});
 }
 
 /// @nodoc
@@ -55,7 +55,7 @@ class _$RoomModelCopyWithImpl<$Res, $Val extends RoomModel>
     Object? roomId = null,
     Object? userId = null,
     Object? userName = null,
-    Object? userImage = null,
+    Object? userImage = freezed,
   }) {
     return _then(_value.copyWith(
       roomId: null == roomId
@@ -70,10 +70,10 @@ class _$RoomModelCopyWithImpl<$Res, $Val extends RoomModel>
           ? _value.userName
           : userName // ignore: cast_nullable_to_non_nullable
               as String,
-      userImage: null == userImage
+      userImage: freezed == userImage
           ? _value.userImage
           : userImage // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
     ) as $Val);
   }
 }
@@ -86,7 +86,7 @@ abstract class _$$RoomModelImplCopyWith<$Res>
       __$$RoomModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int roomId, int userId, String userName, String userImage});
+  $Res call({int roomId, int userId, String userName, String? userImage});
 }
 
 /// @nodoc
@@ -103,7 +103,7 @@ class __$$RoomModelImplCopyWithImpl<$Res>
     Object? roomId = null,
     Object? userId = null,
     Object? userName = null,
-    Object? userImage = null,
+    Object? userImage = freezed,
   }) {
     return _then(_$RoomModelImpl(
       roomId: null == roomId
@@ -118,10 +118,10 @@ class __$$RoomModelImplCopyWithImpl<$Res>
           ? _value.userName
           : userName // ignore: cast_nullable_to_non_nullable
               as String,
-      userImage: null == userImage
+      userImage: freezed == userImage
           ? _value.userImage
           : userImage // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
     ));
   }
 }
@@ -146,7 +146,7 @@ class _$RoomModelImpl implements _RoomModel {
   @override
   final String userName;
   @override
-  final String userImage;
+  final String? userImage;
 
   @override
   String toString() {
@@ -190,7 +190,7 @@ abstract class _RoomModel implements RoomModel {
       {required final int roomId,
       required final int userId,
       required final String userName,
-      required final String userImage}) = _$RoomModelImpl;
+      required final String? userImage}) = _$RoomModelImpl;
 
   factory _RoomModel.fromJson(Map<String, dynamic> json) =
       _$RoomModelImpl.fromJson;
@@ -202,7 +202,7 @@ abstract class _RoomModel implements RoomModel {
   @override
   String get userName;
   @override
-  String get userImage;
+  String? get userImage;
   @override
   @JsonKey(ignore: true)
   _$$RoomModelImplCopyWith<_$RoomModelImpl> get copyWith =>

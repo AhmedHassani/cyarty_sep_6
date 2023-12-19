@@ -14,7 +14,7 @@ _$PostCarForSaleModelImpl _$$PostCarForSaleModelImplFromJson(
       ($checkedConvert) {
         final val = _$PostCarForSaleModelImpl(
           id: $checkedConvert('id', (v) => v as int),
-          phoneNumber: $checkedConvert('phone_number', (v) => v as String),
+          phoneNumber: $checkedConvert('phone_number', (v) => v as String?),
           address: $checkedConvert('address', (v) => v as String?),
           postedAgo: $checkedConvert('posted_ago', (v) => v as String),
           content: $checkedConvert('content', (v) => v as String),
@@ -28,7 +28,7 @@ _$PostCarForSaleModelImpl _$$PostCarForSaleModelImplFromJson(
               'user', (v) => PostUserModel.fromJson(v as Map<String, dynamic>)),
           postCarForSale: $checkedConvert('post_car_for_sale',
               (v) => PostCarForSaleData.fromJson(v as Map<String, dynamic>)),
-          price: $checkedConvert('price', (v) => v as int?),
+          price: $checkedConvert('price', (v) => _priceFromJson(v)),
           per: $checkedConvert(
               'per', (v) => $enumDecode(_$CarPerUnitEnumMap, v)),
           service: $checkedConvert(
@@ -86,7 +86,7 @@ _$PostCarForRentalModelImpl _$$PostCarForRentalModelImplFromJson(
       ($checkedConvert) {
         final val = _$PostCarForRentalModelImpl(
           id: $checkedConvert('id', (v) => v as int),
-          phoneNumber: $checkedConvert('phone_number', (v) => v as String),
+          phoneNumber: $checkedConvert('phone_number', (v) => v as String?),
           address: $checkedConvert('address', (v) => v as String?),
           postedAgo: $checkedConvert('posted_ago', (v) => v as String),
           content: $checkedConvert('content', (v) => v as String),
@@ -103,7 +103,7 @@ _$PostCarForRentalModelImpl _$$PostCarForRentalModelImplFromJson(
               (v) => v == null
                   ? null
                   : PostCarForRentalData.fromJson(v as Map<String, dynamic>)),
-          price: $checkedConvert('price', (v) => v as int?),
+          price: $checkedConvert('price', (v) => _priceFromJson(v)),
           per: $checkedConvert(
               'per', (v) => $enumDecode(_$CarPerUnitEnumMap, v)),
           service: $checkedConvert(
@@ -137,6 +137,127 @@ Map<String, dynamic> _$$PostCarForRentalModelImplToJson(
       'images': instance.images.map((e) => e.toJson()).toList(),
       'user': instance.user.toJson(),
       'post_car_for_rental': instance.postCarForRental?.toJson(),
+      'price': instance.price,
+      'per': _$CarPerUnitEnumMap[instance.per]!,
+      'service': instance.service?.toJson(),
+      'service_type': instance.serviceType.toJson(),
+      'model_to_load': instance.$type,
+    };
+
+_$PostSparePartModelImpl _$$PostSparePartModelImplFromJson(
+        Map<String, dynamic> json) =>
+    $checkedCreate(
+      r'_$PostSparePartModelImpl',
+      json,
+      ($checkedConvert) {
+        final val = _$PostSparePartModelImpl(
+          id: $checkedConvert('id', (v) => v as int),
+          phoneNumber: $checkedConvert('phone_number', (v) => v as String?),
+          address: $checkedConvert('address', (v) => v as String?),
+          postedAgo: $checkedConvert('posted_ago', (v) => v as String),
+          content: $checkedConvert('content', (v) => v as String),
+          images: $checkedConvert(
+              'images',
+              (v) => (v as List<dynamic>)
+                  .map(
+                      (e) => PostImageModel.fromJson(e as Map<String, dynamic>))
+                  .toList()),
+          user: $checkedConvert(
+              'user', (v) => PostUserModel.fromJson(v as Map<String, dynamic>)),
+          postSparePart: $checkedConvert('post_spare_part',
+              (v) => PostSparePartsData.fromJson(v as Map<String, dynamic>)),
+          price: $checkedConvert('price', (v) => _priceFromJson(v)),
+          per: $checkedConvert(
+              'per', (v) => $enumDecode(_$CarPerUnitEnumMap, v)),
+          service: $checkedConvert(
+              'service',
+              (v) => v == null
+                  ? null
+                  : PostServiceModel.fromJson(v as Map<String, dynamic>)),
+          serviceType: $checkedConvert('service_type',
+              (v) => PostServiceTypeModel.fromJson(v as Map<String, dynamic>)),
+          $type: $checkedConvert('model_to_load', (v) => v as String?),
+        );
+        return val;
+      },
+      fieldKeyMap: const {
+        'phoneNumber': 'phone_number',
+        'postedAgo': 'posted_ago',
+        'postSparePart': 'post_spare_part',
+        'serviceType': 'service_type',
+        r'$type': 'model_to_load'
+      },
+    );
+
+Map<String, dynamic> _$$PostSparePartModelImplToJson(
+        _$PostSparePartModelImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'phone_number': instance.phoneNumber,
+      'address': instance.address,
+      'posted_ago': instance.postedAgo,
+      'content': instance.content,
+      'images': instance.images.map((e) => e.toJson()).toList(),
+      'user': instance.user.toJson(),
+      'post_spare_part': instance.postSparePart.toJson(),
+      'price': instance.price,
+      'per': _$CarPerUnitEnumMap[instance.per]!,
+      'service': instance.service?.toJson(),
+      'service_type': instance.serviceType.toJson(),
+      'model_to_load': instance.$type,
+    };
+
+_$PostOtherModelImpl _$$PostOtherModelImplFromJson(Map<String, dynamic> json) =>
+    $checkedCreate(
+      r'_$PostOtherModelImpl',
+      json,
+      ($checkedConvert) {
+        final val = _$PostOtherModelImpl(
+          id: $checkedConvert('id', (v) => v as int),
+          phoneNumber: $checkedConvert('phone_number', (v) => v as String?),
+          address: $checkedConvert('address', (v) => v as String?),
+          postedAgo: $checkedConvert('posted_ago', (v) => v as String),
+          content: $checkedConvert('content', (v) => v as String),
+          images: $checkedConvert(
+              'images',
+              (v) => (v as List<dynamic>)
+                  .map(
+                      (e) => PostImageModel.fromJson(e as Map<String, dynamic>))
+                  .toList()),
+          user: $checkedConvert(
+              'user', (v) => PostUserModel.fromJson(v as Map<String, dynamic>)),
+          price: $checkedConvert('price', (v) => _priceFromJson(v)),
+          per: $checkedConvert(
+              'per', (v) => $enumDecode(_$CarPerUnitEnumMap, v)),
+          service: $checkedConvert(
+              'service',
+              (v) => v == null
+                  ? null
+                  : PostServiceModel.fromJson(v as Map<String, dynamic>)),
+          serviceType: $checkedConvert('service_type',
+              (v) => PostServiceTypeModel.fromJson(v as Map<String, dynamic>)),
+          $type: $checkedConvert('model_to_load', (v) => v as String?),
+        );
+        return val;
+      },
+      fieldKeyMap: const {
+        'phoneNumber': 'phone_number',
+        'postedAgo': 'posted_ago',
+        'serviceType': 'service_type',
+        r'$type': 'model_to_load'
+      },
+    );
+
+Map<String, dynamic> _$$PostOtherModelImplToJson(
+        _$PostOtherModelImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'phone_number': instance.phoneNumber,
+      'address': instance.address,
+      'posted_ago': instance.postedAgo,
+      'content': instance.content,
+      'images': instance.images.map((e) => e.toJson()).toList(),
+      'user': instance.user.toJson(),
       'price': instance.price,
       'per': _$CarPerUnitEnumMap[instance.per]!,
       'service': instance.service?.toJson(),

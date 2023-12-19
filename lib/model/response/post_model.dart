@@ -8,15 +8,9 @@ import "../id.dart";
 part "post_model.freezed.dart";
 part "post_model.g.dart";
 
-enum PostModelToLoad {
-  postCarForSale,
-  postCarForRent,
-  postSparePart,
-}
-
 mixin PostModelMixin {
   ID get id;
-  String get phoneNumber;
+  String? get phoneNumber;
   String? get address;
   String get postedAgo;
   String get content;
@@ -26,13 +20,14 @@ mixin PostModelMixin {
 @Freezed(
   unionKey: "model_to_load",
   unionValueCase: FreezedUnionCase.pascal,
+  fallbackUnion: "other",
 )
 class PostModel with _$PostModel {
   @FreezedUnionValue("postCarForSale")
   @jsonSerializable
   const factory PostModel.forSale({
     required ID id,
-    required String phoneNumber,
+    required String? phoneNumber,
     required String? address,
     required String postedAgo,
     required String content,
@@ -40,7 +35,7 @@ class PostModel with _$PostModel {
     required PostUserModel user,
     //
     required PostCarForSaleData postCarForSale,
-    required int? price,
+    @JsonKey(fromJson: _priceFromJson) required double? price,
     required CarPerUnit per,
     required PostServiceModel? service,
     required PostServiceTypeModel serviceType,
@@ -50,7 +45,7 @@ class PostModel with _$PostModel {
   @jsonSerializable
   const factory PostModel.forRental({
     required ID id,
-    required String phoneNumber,
+    required String? phoneNumber,
     required String? address,
     required String postedAgo,
     required String content,
@@ -58,14 +53,61 @@ class PostModel with _$PostModel {
     required PostUserModel user,
     //
     required PostCarForRentalData? postCarForRental,
-    required int? price,
+    @JsonKey(fromJson: _priceFromJson) required double? price,
     required CarPerUnit per,
     required PostServiceModel? service,
     required PostServiceTypeModel serviceType,
   }) = PostCarForRentalModel;
 
+  @FreezedUnionValue("postSparePart")
+  @jsonSerializable
+  const factory PostModel.sparePart({
+    required ID id,
+    required String? phoneNumber,
+    required String? address,
+    required String postedAgo,
+    required String content,
+    required List<PostImageModel> images,
+    required PostUserModel user,
+    //
+    required PostSparePartsData postSparePart,
+    @JsonKey(fromJson: _priceFromJson) required double? price,
+    required CarPerUnit per,
+    required PostServiceModel? service,
+    required PostServiceTypeModel serviceType,
+  }) = PostSparePartModel;
+
+  @FreezedUnionValue("other")
+  @jsonSerializable
+  const factory PostModel.other({
+    required ID id,
+    required String? phoneNumber,
+    required String? address,
+    required String postedAgo,
+    required String content,
+    required List<PostImageModel> images,
+    required PostUserModel user,
+    //
+    @JsonKey(fromJson: _priceFromJson) required double? price,
+    required CarPerUnit per,
+    required PostServiceModel? service,
+    required PostServiceTypeModel serviceType,
+  }) = PostOtherModel;
+
   factory PostModel.fromJson(Map<String, dynamic> json) =>
       _$PostModelFromJson(json);
+}
+
+double? _priceFromJson(dynamic value) {
+  if (value == null) {
+    return value;
+  } else if (value is num) {
+    return value.toDouble();
+  } else if (value is String) {
+    return double.tryParse(value);
+  } else {
+    return null;
+  }
 }
 
 @freezed
@@ -172,9 +214,9 @@ class PostCarForRentalData with _$PostCarForRentalData {
 }
 
 @freezed
-class PostSparePart with _$PostSparePart {
+class PostSparePartsData with _$PostSparePartsData {
   @jsonSerializable
-  const factory PostSparePart({
+  const factory PostSparePartsData({
     required ID id,
     required String fromYear,
     required String toYear,
@@ -182,6 +224,6 @@ class PostSparePart with _$PostSparePart {
     required PostModelModel model,
   }) = _PostSparePart;
 
-  factory PostSparePart.fromJson(Map<String, dynamic> json) =>
-      _$PostSparePartFromJson(json);
+  factory PostSparePartsData.fromJson(Map<String, dynamic> json) =>
+      _$PostSparePartsDataFromJson(json);
 }
