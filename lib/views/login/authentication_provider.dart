@@ -1,5 +1,5 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/models/request/login_request.dart";
+import 'package:cyarty/api/models/requests/login_request.dart';
 import "package:riverpod_annotation/riverpod_annotation.dart";
 
 part "authentication_provider.g.dart";

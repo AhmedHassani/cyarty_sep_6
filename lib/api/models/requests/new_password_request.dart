@@ -1,4 +1,4 @@
-import "package:cyarty/models/request/json_serializable.dart";
+import 'package:cyarty/api/json_serializable.dart';
 import "package:freezed_annotation/freezed_annotation.dart";
 
 part "new_password_request.freezed.dart";

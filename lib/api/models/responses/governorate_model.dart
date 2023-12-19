@@ -1,5 +1,5 @@
-import "package:cyarty/models/id.dart";
-import "package:cyarty/models/request/json_serializable.dart";
+import 'package:cyarty/api/models/id.dart';
+import 'package:cyarty/api/json_serializable.dart';
 import "package:freezed_annotation/freezed_annotation.dart";
 
 part "governorate_model.freezed.dart";

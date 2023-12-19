@@ -1,5 +1,5 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/models/response/governorate_details_model.dart";
+import 'package:cyarty/api/models/responses/governorate_details_model.dart';
 import "package:cyarty/widgets/drop_down.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 

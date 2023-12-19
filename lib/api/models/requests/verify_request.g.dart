@@ -7,9 +7,16 @@ part of 'verify_request.dart';
 // **************************************************************************
 
 _$VerifyRequestImpl _$$VerifyRequestImplFromJson(Map<String, dynamic> json) =>
-    _$VerifyRequestImpl(
-      phone: json['phone'] as String,
-      otp: json['otp'] as String,
+    $checkedCreate(
+      r'_$VerifyRequestImpl',
+      json,
+      ($checkedConvert) {
+        final val = _$VerifyRequestImpl(
+          phone: $checkedConvert('phone', (v) => v as String),
+          otp: $checkedConvert('otp', (v) => v as String),
+        );
+        return val;
+      },
     );
 
 Map<String, dynamic> _$$VerifyRequestImplToJson(_$VerifyRequestImpl instance) =>

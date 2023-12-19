@@ -1,5 +1,5 @@
 import "package:cyarty/api/network_manager.dart";
-import "package:cyarty/models/response/services_model.dart";
+import 'package:cyarty/api/models/responses/services_model.dart';
 import "package:dio/dio.dart";
 
 class ServicesRepository {

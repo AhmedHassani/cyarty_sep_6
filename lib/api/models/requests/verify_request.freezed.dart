@@ -106,9 +106,10 @@ class __$$VerifyRequestImplCopyWithImpl<$Res>
 }
 
 /// @nodoc
-@JsonSerializable()
+
+@jsonSerializable
 class _$VerifyRequestImpl implements _VerifyRequest {
-  _$VerifyRequestImpl({required this.phone, required this.otp});
+  const _$VerifyRequestImpl({required this.phone, required this.otp});
 
   factory _$VerifyRequestImpl.fromJson(Map<String, dynamic> json) =>
       _$$VerifyRequestImplFromJson(json);
@@ -151,7 +152,7 @@ class _$VerifyRequestImpl implements _VerifyRequest {
 }
 
 abstract class _VerifyRequest implements VerifyRequest {
-  factory _VerifyRequest(
+  const factory _VerifyRequest(
       {required final String phone,
       required final String otp}) = _$VerifyRequestImpl;
 

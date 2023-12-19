@@ -1,5 +1,5 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/models/user_type.dart";
+import 'package:cyarty/api/models/user_type.dart';
 import "package:cyarty/views/login/authentication_provider.dart";
 import "package:cyarty/views/login/login_page.dart";
 import "package:cyarty/views/my_posts/my_posts.dart";

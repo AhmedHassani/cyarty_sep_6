@@ -1,9 +1,9 @@
-import "package:cyarty/models/request/json_serializable.dart";
-import "package:cyarty/models/user_type.dart";
+import 'package:cyarty/api/json_serializable.dart';
+import 'package:cyarty/api/models/user_type.dart';
 import "package:faker/faker.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
 
-import "../id.dart";
+import '../id.dart';
 
 part "profile_model.freezed.dart";
 part "profile_model.g.dart";

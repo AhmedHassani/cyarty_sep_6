@@ -1,5 +1,5 @@
 import "package:cyarty/api/network_manager.dart";
-import "package:cyarty/models/response/governorate_details_model.dart";
+import 'package:cyarty/api/models/responses/governorate_details_model.dart';
 import "package:dio/dio.dart";
 
 class GovernorateRepository {

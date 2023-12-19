@@ -1,9 +1,9 @@
-import "package:cyarty/models/request/json_serializable.dart";
-import "package:cyarty/models/response/car_add_request.dart";
-import "package:cyarty/models/user_type.dart";
+import 'package:cyarty/api/json_serializable.dart';
+import 'package:cyarty/api/models/responses/car_add_request.dart';
+import 'package:cyarty/api/models/user_type.dart';
 import "package:freezed_annotation/freezed_annotation.dart";
 
-import "../id.dart";
+import '../id.dart';
 
 part "post_model.freezed.dart";
 part "post_model.g.dart";

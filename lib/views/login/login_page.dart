@@ -1,6 +1,6 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/models/user_type.dart";
-import "package:cyarty/models/request/login_request.dart";
+import 'package:cyarty/api/models/user_type.dart';
+import 'package:cyarty/api/models/requests/login_request.dart';
 import "package:cyarty/repository/login_repository.dart";
 import "package:cyarty/views/forget/forgot_password_page.dart";
 import "package:cyarty/views/login/authentication_provider.dart";

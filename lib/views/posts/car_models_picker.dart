@@ -1,5 +1,5 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/models/response/brand_model.dart";
+import 'package:cyarty/api/models/responses/brand_model.dart';
 import "package:cyarty/widgets/drop_down.dart";
 
 class CarModelsPicker extends StatelessWidget {

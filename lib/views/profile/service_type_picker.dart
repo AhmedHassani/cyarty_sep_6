@@ -1,5 +1,5 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/models/response/service_type_model.dart";
+import 'package:cyarty/api/models/responses/service_type_model.dart';
 import "package:cyarty/repository/service_type_repository.dart";
 import "package:cyarty/widgets/drop_down.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";

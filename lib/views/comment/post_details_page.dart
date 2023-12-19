@@ -1,6 +1,6 @@
 import "package:cached_network_image/cached_network_image.dart";
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/models/response/post_model.dart";
+import 'package:cyarty/api/models/responses/post_model.dart';
 import "package:cyarty/src/chat/chat_page.dart";
 import "package:cyarty/views/comment/comments_page.dart";
 import "package:flutter_swiper_plus/flutter_swiper_plus.dart";

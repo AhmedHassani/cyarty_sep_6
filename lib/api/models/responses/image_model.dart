@@ -1,8 +1,8 @@
 import "package:cyarty/api/network_manager.dart";
-import "package:cyarty/models/request/json_serializable.dart";
+import 'package:cyarty/api/json_serializable.dart';
 import "package:freezed_annotation/freezed_annotation.dart";
 
-import "../id.dart";
+import '../id.dart';
 
 part "image_model.freezed.dart";
 part "image_model.g.dart";

@@ -1,8 +1,8 @@
 import "package:cyarty/api/api_response.dart";
 import "package:cyarty/api/network_manager.dart";
-import "package:cyarty/models/id.dart";
-import "package:cyarty/models/request/comment_add.dart";
-import "package:cyarty/models/response/comment_model.dart";
+import 'package:cyarty/api/models/id.dart';
+import 'package:cyarty/api/models/requests/comment_add.dart';
+import 'package:cyarty/api/models/responses/comment_model.dart';
 import "package:dio/dio.dart";
 
 class CommentsRepository {

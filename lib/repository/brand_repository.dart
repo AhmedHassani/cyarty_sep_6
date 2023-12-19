@@ -1,5 +1,5 @@
 import "package:cyarty/api/network_manager.dart";
-import "package:cyarty/models/response/brand_model.dart";
+import 'package:cyarty/api/models/responses/brand_model.dart';
 import "package:dio/dio.dart";
 
 class BrandRepository {

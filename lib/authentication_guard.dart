@@ -1,4 +1,4 @@
-import "package:cyarty/models/request/login_request.dart";
+import 'package:cyarty/api/models/requests/login_request.dart';
 import "package:cyarty/views/login/authentication_provider.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 

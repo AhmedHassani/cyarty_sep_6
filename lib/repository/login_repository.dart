@@ -1,7 +1,7 @@
 import "package:cyarty/api/network_manager.dart";
-import "package:cyarty/models/request/forgot_password.dart";
-import "package:cyarty/models/request/login_request.dart";
-import "package:cyarty/models/request/new_password_request.dart";
+import 'package:cyarty/api/models/requests/forgot_password.dart';
+import 'package:cyarty/api/models/requests/login_request.dart';
+import 'package:cyarty/api/models/requests/new_password_request.dart';
 import "package:dio/dio.dart";
 
 class LoginRepository2 {

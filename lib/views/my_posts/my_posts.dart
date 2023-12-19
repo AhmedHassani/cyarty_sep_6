@@ -1,5 +1,5 @@
 import "package:cyarty/api/network_manager.dart";
-import "package:cyarty/models/response/post_model.dart";
+import 'package:cyarty/api/models/responses/post_model.dart';
 import "package:cyarty/pagination/pagination.dart";
 import "package:cyarty/repository/post_repository.dart";
 import "package:cyarty/views/login/authentication_provider.dart";
