@@ -1,9 +1,9 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/controller/initialize_controller.dart";
 import "package:cyarty/database/user.dart";
 import "package:cyarty/model/request/login_request.dart";
 import "package:cyarty/model/request/new_password_request.dart";
 import "package:cyarty/model/response/user.dart";
+import "package:cyarty/phone_number.dart";
 import "package:cyarty/repository/login_repository.dart";
 import "package:cyarty/views/login/login_page.dart";
 import "package:cyarty/views/profile/profile_page.dart";
@@ -15,7 +15,6 @@ import "package:get/get.dart";
 import "package:hive/hive.dart";
 
 class LoginController extends GetxController {
-  final phoneController = TextEditingController().obs;
   final phoneResetController = TextEditingController().obs;
   final passwordController = TextEditingController().obs;
   final otpResetController = TextEditingController().obs;
@@ -26,18 +25,17 @@ class LoginController extends GetxController {
   final isLoading = false.obs;
 
   final tokenBox = Get.find<Box>(tag: tokenTag);
-  final initializeController = InitializeController();
 
   final phone = "".obs;
 
-  Future<void> login2(String phone, String pass) async {
-    phone =
-        phone.startsWith("0") ? phone.replaceFirst("0", "+964") : "+964$phone";
-
+  Future<void> verify({
+    required String phone,
+    required String password,
+  }) async {
     final result = await loginRepository.login(
       LoginRequest(
-        phone: phone,
-        password: pass,
+        phone: PhoneNumber.toCountryIraq(phone),
+        password: password,
       ),
     );
 
@@ -61,56 +59,52 @@ class LoginController extends GetxController {
       tokenBox.delete("password");
 
       Box users = Get.find<Box>(tag: userTag);
-      user.value = User.fromMap(r.data["data"]);
+      final userData = User.fromMap(r.data["data"]);
+      user.value = userData;
       tokenBox.put(tokenTag, user.value.token);
       tokenBox.put(idTag, user.value.id);
       tokenBox.put(typeTag, user.value.type);
-      if (User.fromMap(r.data["data"]).type == "vendor") {
+      if (userData.type == "vendor") {
         users.put(
           "user",
           UserResult(
-            id: User.fromMap(r.data["data"]).id!,
-            name: User.fromMap(r.data["data"]).name!,
-            type: User.fromMap(r.data["data"]).type!,
-            phone: User.fromMap(r.data["data"]).phone!,
-            token: User.fromMap(r.data["data"]).token!,
-            serviceType: User.fromMap(r.data["data"]).serviceType == null
-                ? ""
-                : User.fromMap(r.data["data"]).serviceType!.name,
-            serviceID: User.fromMap(r.data["data"]).service?["id"],
+            id: userData.id!,
+            name: userData.name!,
+            type: userData.type!,
+            phone: userData.phone!,
+            token: userData.token!,
+            serviceType:
+                userData.serviceType == null ? "" : userData.serviceType!.name,
+            serviceID: userData.service?["id"],
           ),
         );
       } else {
         users.put(
           "user",
           UserResult(
-            id: User.fromMap(r.data["data"]).id!,
-            name: User.fromMap(r.data["data"]).name!,
-            type: User.fromMap(r.data["data"]).type!,
-            phone: User.fromMap(r.data["data"]).phone!,
-            token: User.fromMap(r.data["data"]).token!,
+            id: userData.id!,
+            name: userData.name!,
+            type: userData.type!,
+            phone: userData.phone!,
+            token: userData.token!,
             serviceType: "",
           ),
         );
       }
 
-      initializeController.fetchUserProfileById(user.value.id!);
-
       if (user.value.type == "customer") {
-        await FirebaseMessaging.instance.getToken().then((value) async {
-          await loginRepository.updateToken(value!);
-        });
+        final value = await FirebaseMessaging.instance.getToken();
+        await loginRepository.updateToken(value!);
+
         Get.offAll(() => const MainPage());
       } else if (user.value.service != null) {
-        await FirebaseMessaging.instance.getToken().then((value) async {
-          await loginRepository.updateToken(value!);
-        });
+        final value = await FirebaseMessaging.instance.getToken();
+        await loginRepository.updateToken(value!);
 
         Get.offAll(() => const MainPage());
       } else {
-        await FirebaseMessaging.instance.getToken().then((value) async {
-          await loginRepository.updateToken(value!);
-        });
+        final value = await FirebaseMessaging.instance.getToken();
+        await loginRepository.updateToken(value!);
 
         Get.offAll(() => const ProfilePage());
       }
@@ -173,7 +167,7 @@ class LoginController extends GetxController {
   @override
   void onClose() {
     super.onClose();
-    phoneController.value.dispose();
+
     phoneResetController.value.dispose();
     passwordController.value.dispose();
     otpResetController.value.dispose();

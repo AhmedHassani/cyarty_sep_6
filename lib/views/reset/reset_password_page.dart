@@ -114,7 +114,7 @@ class ResetPasswordPage extends HookWidget {
                     error: error,
                     stackTrace: stackTrace,
                     apiError: (response) {
-                      errorMessages.value = response.message;
+                      errorMessages.value = response.messages;
                       showError(
                         context: context,
                         message: response.userMessage,

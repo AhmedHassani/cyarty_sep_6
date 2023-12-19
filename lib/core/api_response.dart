@@ -17,6 +17,14 @@ class ApiErrorResponseConverter
           (value as List<dynamic>).map((e) => e.toString()).toList(),
         ),
       );
+    } else if (json is List) {
+      final list = json.map((e) => e as Map<String, dynamic>).toList();
+
+      return {
+        "error": [
+          list.first["error"],
+        ],
+      };
     } else {
       return {};
     }
@@ -34,7 +42,9 @@ class ApiErrorResponse with _$ApiErrorResponse {
   const factory ApiErrorResponse({
     required bool success,
     required String userMessage,
-    @ApiErrorResponseConverter() required Map<String, List<String>> message,
+    @JsonKey(name: "message")
+    @ApiErrorResponseConverter()
+    required Map<String, List<String>> messages,
   }) = _ApiErrorResponse;
 
   factory ApiErrorResponse.fromJson(Map<String, dynamic> json) =>

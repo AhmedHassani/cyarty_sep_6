@@ -48,6 +48,7 @@ class Authenticator extends Interceptor {
 }
 
 class ApiClient {
+  const ApiClient._();
   static const int offset = 0;
   static const int limit = 15;
 

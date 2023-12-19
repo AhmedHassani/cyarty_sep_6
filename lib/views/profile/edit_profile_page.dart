@@ -77,7 +77,7 @@ class EditProfilePage extends HookConsumerWidget {
             apiError: (response) {
               Get.snackbar(
                 response.userMessage,
-                response.message["error"]!.first,
+                response.messages["error"]!.first,
                 snackPosition: SnackPosition.BOTTOM,
               );
             },

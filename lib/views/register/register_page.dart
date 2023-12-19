@@ -6,6 +6,7 @@ import "package:cyarty/repository/register_repository.dart";
 import "package:cyarty/views/login/faker.dart";
 import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/login/form_body.dart";
+import "package:cyarty/views/verify/verify_page.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:get/get.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
@@ -20,7 +21,7 @@ class RegisterPage extends HookConsumerWidget {
     final formKey = useFormKey();
     final errorMessages = useState<Map<String, List<String>>>({});
 
-    final userType = useState(UserType.customer);
+    final userType = useState(UserType.values.first);
     final fullName = useTextEditingController();
     final phone = useTextEditingController();
     final password = useTextEditingController();
@@ -40,6 +41,19 @@ class RegisterPage extends HookConsumerWidget {
           ),
           onPressed: Get.back,
         ),
+        actions: [
+          if (kDebugMode)
+            IconButton(
+              onPressed: () {
+                fullName.text = "Mohammed";
+                phone.text = "07724455998";
+                password.text = "12345678";
+                confirmPassword.text = password.text;
+                userType.value = UserType.customer;
+              },
+              icon: const Icon(Icons.flutter_dash),
+            ),
+        ],
       ),
       body: FormBody(
         formKey: formKey,
@@ -160,13 +174,24 @@ class RegisterPage extends HookConsumerWidget {
                 data: (data) {
                   errorMessages.value = {};
                   EasyLoading.showSuccess(l10n.registeredSuccessfully);
+
+                  Get.to(() => VerifyPage(phone: phone.text));
                 },
                 error: (error, stackTrace) => castDioException(
                   error: error,
                   stackTrace: stackTrace,
                   apiError: (response) {
-                    errorMessages.value = response.message;
+                    errorMessages.value = response.messages;
                     EasyLoading.showError(response.userMessage);
+                    print(response.toJson());
+                    final errorMessage =
+                        response.messages["error"]?.firstOrNull;
+
+                    switch (errorMessage) {
+                      case RegisterExceptions.isNotVerifiedError:
+                        Get.to(() => VerifyPage(phone: phone.text));
+                        break;
+                    }
                   },
                   orElse: () {
                     EasyLoading.showError(l10n.defaultErrorMessage);
@@ -180,4 +205,8 @@ class RegisterPage extends HookConsumerWidget {
       ),
     );
   }
+}
+
+class RegisterExceptions {
+  static const String isNotVerifiedError = "Verify your account";
 }

@@ -1,18 +1,12 @@
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/model/request/register_request.dart";
 import "package:cyarty/model/request/verify_request.dart";
-import "package:cyarty/model/user_type.dart";
 import "package:cyarty/repository/register_repository.dart";
-import "package:cyarty/views/verify/verify_page.dart";
-import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:get/get.dart";
 import "package:hive/hive.dart";
 import "package:otp_text_field/otp_text_field.dart";
 
 class RegisterController extends GetxController {
-  final userType = UserType.customer.obs;
-  final fullNameController = TextEditingController().obs;
-  final phoneController = TextEditingController().obs;
   final passwordController = TextEditingController().obs;
   final confirmPasswordController = TextEditingController().obs;
   final otpController = TextEditingController().obs;
@@ -21,49 +15,6 @@ class RegisterController extends GetxController {
       const RegisterResponse(id: 1, otp: "", phone: "", email: "").obs;
   final otpFieldController = OtpFieldController().obs;
   final tokenBox = Get.find<Box>(tag: tokenTag);
-  Future<void> register() async {
-    EasyLoading.show();
-
-    var phone = phoneController.value.text;
-
-    phone =
-        phone.startsWith("0") ? phone.replaceFirst("0", "+964") : "+964$phone";
-    var response = await registerRepository.register(
-      RegisterRequest(
-        name: fullNameController.value.text,
-        phone: phone,
-        password: passwordController.value.text,
-        cPassword: passwordController.value.text,
-        userType: userType.value,
-        email: "",
-        deviceId: "",
-      ),
-    );
-    response.fold((l) {
-      EasyLoading.dismiss();
-      if (l.errors.isNotEmpty) {
-        l.errors.forEach((key, value) {
-          Get.snackbar(
-            "خطآ",
-            value.first,
-            snackPosition: SnackPosition.BOTTOM,
-          );
-        });
-      }
-      print(l.message);
-    }, (r) async {
-      EasyLoading.dismiss();
-      print(r.data);
-      var data = r.data;
-      registerResponse.value = RegisterResponse.fromJson(data["data"]);
-
-      tokenBox.put("register", true);
-      tokenBox.put("phone", phoneController.value.text);
-      tokenBox.put("password", passwordController.value.text);
-
-      Get.offAll(VerifyPage.new);
-    });
-  }
 
   Future<bool> resendOtp(BuildContext context) async {
     Get.defaultDialog(

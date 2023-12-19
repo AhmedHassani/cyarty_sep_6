@@ -39,6 +39,7 @@ class LoginPage extends HookConsumerWidget {
         backgroundColor: Colors.transparent,
         foregroundColor: colorScheme.onSurface,
       ),
+      backgroundColor: Colors.white,
       body: FormBody(
         padding: const EdgeInsets.symmetric(vertical: 12.0),
         formKey: formKey,
@@ -153,7 +154,7 @@ class LoginPage extends HookConsumerWidget {
                           error: error,
                           stackTrace: stackTrace,
                           apiError: (response) {
-                            errorMessages.value = response.message;
+                            errorMessages.value = response.messages;
                             EasyLoading.showError(response.userMessage);
                             if (response.userMessage == "Verify your account") {
                               Get.to(VerifyPage.new);

@@ -22,8 +22,9 @@ ApiErrorResponse _$ApiErrorResponseFromJson(Map<String, dynamic> json) {
 mixin _$ApiErrorResponse {
   bool get success => throw _privateConstructorUsedError;
   String get userMessage => throw _privateConstructorUsedError;
+  @JsonKey(name: "message")
   @ApiErrorResponseConverter()
-  Map<String, List<String>> get message => throw _privateConstructorUsedError;
+  Map<String, List<String>> get messages => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -40,7 +41,9 @@ abstract class $ApiErrorResponseCopyWith<$Res> {
   $Res call(
       {bool success,
       String userMessage,
-      @ApiErrorResponseConverter() Map<String, List<String>> message});
+      @JsonKey(name: "message")
+      @ApiErrorResponseConverter()
+      Map<String, List<String>> messages});
 }
 
 /// @nodoc
@@ -58,7 +61,7 @@ class _$ApiErrorResponseCopyWithImpl<$Res, $Val extends ApiErrorResponse>
   $Res call({
     Object? success = null,
     Object? userMessage = null,
-    Object? message = null,
+    Object? messages = null,
   }) {
     return _then(_value.copyWith(
       success: null == success
@@ -69,9 +72,9 @@ class _$ApiErrorResponseCopyWithImpl<$Res, $Val extends ApiErrorResponse>
           ? _value.userMessage
           : userMessage // ignore: cast_nullable_to_non_nullable
               as String,
-      message: null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
+      messages: null == messages
+          ? _value.messages
+          : messages // ignore: cast_nullable_to_non_nullable
               as Map<String, List<String>>,
     ) as $Val);
   }
@@ -88,7 +91,9 @@ abstract class _$$ApiErrorResponseImplCopyWith<$Res>
   $Res call(
       {bool success,
       String userMessage,
-      @ApiErrorResponseConverter() Map<String, List<String>> message});
+      @JsonKey(name: "message")
+      @ApiErrorResponseConverter()
+      Map<String, List<String>> messages});
 }
 
 /// @nodoc
@@ -104,7 +109,7 @@ class __$$ApiErrorResponseImplCopyWithImpl<$Res>
   $Res call({
     Object? success = null,
     Object? userMessage = null,
-    Object? message = null,
+    Object? messages = null,
   }) {
     return _then(_$ApiErrorResponseImpl(
       success: null == success
@@ -115,9 +120,9 @@ class __$$ApiErrorResponseImplCopyWithImpl<$Res>
           ? _value.userMessage
           : userMessage // ignore: cast_nullable_to_non_nullable
               as String,
-      message: null == message
-          ? _value._message
-          : message // ignore: cast_nullable_to_non_nullable
+      messages: null == messages
+          ? _value._messages
+          : messages // ignore: cast_nullable_to_non_nullable
               as Map<String, List<String>>,
     ));
   }
@@ -130,9 +135,10 @@ class _$ApiErrorResponseImpl implements _ApiErrorResponse {
   const _$ApiErrorResponseImpl(
       {required this.success,
       required this.userMessage,
+      @JsonKey(name: "message")
       @ApiErrorResponseConverter()
-      required final Map<String, List<String>> message})
-      : _message = message;
+      required final Map<String, List<String>> messages})
+      : _messages = messages;
 
   factory _$ApiErrorResponseImpl.fromJson(Map<String, dynamic> json) =>
       _$$ApiErrorResponseImplFromJson(json);
@@ -141,18 +147,19 @@ class _$ApiErrorResponseImpl implements _ApiErrorResponse {
   final bool success;
   @override
   final String userMessage;
-  final Map<String, List<String>> _message;
+  final Map<String, List<String>> _messages;
   @override
+  @JsonKey(name: "message")
   @ApiErrorResponseConverter()
-  Map<String, List<String>> get message {
-    if (_message is EqualUnmodifiableMapView) return _message;
+  Map<String, List<String>> get messages {
+    if (_messages is EqualUnmodifiableMapView) return _messages;
     // ignore: implicit_dynamic_type
-    return EqualUnmodifiableMapView(_message);
+    return EqualUnmodifiableMapView(_messages);
   }
 
   @override
   String toString() {
-    return 'ApiErrorResponse(success: $success, userMessage: $userMessage, message: $message)';
+    return 'ApiErrorResponse(success: $success, userMessage: $userMessage, messages: $messages)';
   }
 
   @override
@@ -163,13 +170,13 @@ class _$ApiErrorResponseImpl implements _ApiErrorResponse {
             (identical(other.success, success) || other.success == success) &&
             (identical(other.userMessage, userMessage) ||
                 other.userMessage == userMessage) &&
-            const DeepCollectionEquality().equals(other._message, _message));
+            const DeepCollectionEquality().equals(other._messages, _messages));
   }
 
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(runtimeType, success, userMessage,
-      const DeepCollectionEquality().hash(_message));
+      const DeepCollectionEquality().hash(_messages));
 
   @JsonKey(ignore: true)
   @override
@@ -190,8 +197,9 @@ abstract class _ApiErrorResponse implements ApiErrorResponse {
   const factory _ApiErrorResponse(
           {required final bool success,
           required final String userMessage,
+          @JsonKey(name: "message")
           @ApiErrorResponseConverter()
-          required final Map<String, List<String>> message}) =
+          required final Map<String, List<String>> messages}) =
       _$ApiErrorResponseImpl;
 
   factory _ApiErrorResponse.fromJson(Map<String, dynamic> json) =
@@ -202,8 +210,9 @@ abstract class _ApiErrorResponse implements ApiErrorResponse {
   @override
   String get userMessage;
   @override
+  @JsonKey(name: "message")
   @ApiErrorResponseConverter()
-  Map<String, List<String>> get message;
+  Map<String, List<String>> get messages;
   @override
   @JsonKey(ignore: true)
   _$$ApiErrorResponseImplCopyWith<_$ApiErrorResponseImpl> get copyWith =>

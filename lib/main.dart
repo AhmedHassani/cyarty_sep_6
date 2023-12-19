@@ -1,7 +1,6 @@
 import "package:cyarty/app.dart";
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/controller/auth_controller.dart";
-import "package:cyarty/controller/initialize_controller.dart";
 import "package:cyarty/controller/login_controller.dart";
 import "package:cyarty/database/user.dart";
 import "package:firebase_core/firebase_core.dart";
@@ -34,8 +33,7 @@ Future<void> main() async {
   );
 }
 
-_initControllers() {
-  Get.put(InitializeController());
+void _initControllers() {
   Get.put(AuthController());
   Get.put(LoginController());
 }

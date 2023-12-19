@@ -66,11 +66,12 @@ class LoginRepository2 {
 }
 
 class LoginRepository {
-  Future<Either<Failure, Response>> login(LoginRequest loginRequest) async {
+  Future<Either<Failure, Response>> login(LoginRequest body) async {
     try {
-      var formData = json.encode(
-        {"phone": loginRequest.phone, "password": loginRequest.password},
-      );
+      var formData = json.encode({
+        "phone": body.phone,
+        "password": body.password,
+      });
       final response = await ApiClient.dio.post("auth/login", data: formData);
 
       return Right(response);

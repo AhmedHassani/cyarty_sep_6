@@ -103,7 +103,7 @@ class ForgotPasswordPage extends HookConsumerWidget {
                     error: error,
                     stackTrace: stackTrace,
                     apiError: (response) {
-                      errorMessages.value = response.message;
+                      errorMessages.value = response.messages;
                       EasyLoading.showError(response.userMessage);
                     },
                     orElse: () {

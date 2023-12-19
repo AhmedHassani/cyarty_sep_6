@@ -1,4 +1,14 @@
 {
+  "otpMessageBody": "We have sent a 6 digit OTP to your phone",
+  "otpIsNotValid": "OTP is not valid",
+  "otpPageDidNotGetCode": "Didn't get the code?",
+  "otpPageResendCode": "Resend",
+  "otpPageCountDown": "Resend in {n} seconds",
+  "@otpPageCountDown": {
+    "placeholders": {
+      "n": {}
+    }
+  },
   "systemLanguage": "System Language",
   "language": "Language",
   "systemTheme": "System Theme",

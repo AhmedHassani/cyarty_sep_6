@@ -15,12 +15,12 @@ _$ApiErrorResponseImpl _$$ApiErrorResponseImplFromJson(
         final val = _$ApiErrorResponseImpl(
           success: $checkedConvert('success', (v) => v as bool),
           userMessage: $checkedConvert('user_message', (v) => v as String),
-          message: $checkedConvert(
+          messages: $checkedConvert(
               'message', (v) => const ApiErrorResponseConverter().fromJson(v)),
         );
         return val;
       },
-      fieldKeyMap: const {'userMessage': 'user_message'},
+      fieldKeyMap: const {'userMessage': 'user_message', 'messages': 'message'},
     );
 
 Map<String, dynamic> _$$ApiErrorResponseImplToJson(
@@ -28,7 +28,7 @@ Map<String, dynamic> _$$ApiErrorResponseImplToJson(
     <String, dynamic>{
       'success': instance.success,
       'user_message': instance.userMessage,
-      'message': const ApiErrorResponseConverter().toJson(instance.message),
+      'message': const ApiErrorResponseConverter().toJson(instance.messages),
     };
 
 _$ApiDataResponseImpl<T> _$$ApiDataResponseImplFromJson<T>(

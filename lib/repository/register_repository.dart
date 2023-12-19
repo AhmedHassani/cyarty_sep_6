@@ -1,5 +1,3 @@
-import "dart:convert";
-
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/model/request/register_request.dart";
@@ -25,44 +23,19 @@ class RegisterRepository2 {
     return RegisterResponse.fromJson(response.data["data"]);
   }
 
-  Future<Either<Failure, Response>> verify(VerifyRequest verifyRequest) async {
-    try {
-      var formData = jsonEncode({
-        "otp": verifyRequest.otp,
-        "phone": verifyRequest.phone,
-      });
-      print(formData);
-      var response = await ApiClient.dio.post("auth/verify", data: formData);
-      return Right(response);
-    } on DioException catch (e) {
-      return Left(
-        Failure(
-          message: e.response!.data["user_message"],
-          errors: {"error": e.response!.data["message"]},
-          statusCode: e.response!.statusCode.toString(),
-        ),
-      );
-    }
-  }
+  Future<Map<String, dynamic>> verify(VerifyRequest body) async {
+    final data = body.toJson();
 
-  Future<Either<Failure, Response>> resendOtp(String phone) async {
-    try {
-      var formData = jsonEncode({
-        "phone": phone,
-      });
-      print(formData);
-      var response = await ApiClient.dio.post("auth/resend", data: formData);
-      return Right(response);
-    } on DioException catch (e) {
-      return Left(
-        Failure(
-          message: e.response!.data["user_message"],
-          errors: {"error": e.response!.data["message"]},
-          statusCode: e.response!.statusCode.toString(),
-        ),
-      );
-    }
+    var response = await ApiClient.dio.post("auth/verify", data: data);
+    return response.data["data"];
   }
+}
+
+Future<Map<String, dynamic>> resendOtp({required String phone}) async {
+  var data = {"phone": phone};
+
+  var response = await ApiClient.dio.post("auth/resend", data: data);
+  return response.data["data"];
 }
 
 class RegisterRepository {
@@ -70,7 +43,7 @@ class RegisterRepository {
     RegisterRequest registerRequest,
   ) async {
     try {
-      var formData = jsonEncode({
+      var formData = {
         "name": registerRequest.name,
         "email": "",
         "password": registerRequest.password,
@@ -80,7 +53,7 @@ class RegisterRepository {
         "device_id": "1234",
         // TODO: get device id
         // ref.read(getDeviceIdProvider),
-      });
+      };
 
       var response = await ApiClient.dio.post("auth/register", data: formData);
 
@@ -100,10 +73,10 @@ class RegisterRepository {
 
   Future<Either<Failure, Response>> verify(VerifyRequest verifyRequest) async {
     try {
-      var formData = jsonEncode({
+      var formData = {
         "otp": verifyRequest.otp,
         "phone": verifyRequest.phone,
-      });
+      };
       print(formData);
       var response = await ApiClient.dio.post("auth/verify", data: formData);
       return Right(response);
@@ -120,9 +93,7 @@ class RegisterRepository {
 
   Future<Either<Failure, Response>> resendOtp(String phone) async {
     try {
-      var formData = jsonEncode({
-        "phone": phone,
-      });
+      var formData = {"phone": phone};
       print(formData);
       var response = await ApiClient.dio.post("auth/resend", data: formData);
       return Right(response);
