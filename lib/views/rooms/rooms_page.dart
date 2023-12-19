@@ -1,8 +1,8 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/controller/room_controller.dart";
-import "package:cyarty/model/response/room.dart";
+import "package:cyarty/model/response/room_model.dart";
+import "package:cyarty/repository/chat_repository.dart";
+import "package:cyarty/views/chat/chat_page.dart";
 import "package:cyarty/views/posts/posts_page.dart";
-import "package:cyarty/views/room_chat/room_chat.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:get/get.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
@@ -13,42 +13,68 @@ class RoomsPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final c = Get.put(RoomController());
-    final size = MediaQuery.sizeOf(context);
+    final state = useAsyncState();
 
     final controller = useTextEditingController();
+
+    final pagingController = usePagingController<RoomModel>(
+      listen: (page) async => PaginationModel(
+        data: await ChatRepository2.instance.getAllRooms(),
+      ),
+    );
+
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
       drawer: const AppDrawer(active: DrawerDestinations.home),
       appBar: const DefaultAppBar(),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
-        child: ColumnPadded(
-          children: [
-            PostSearchField(
-              controller: controller,
-              onClearPressed: () {},
-              onSearchPressed: () {},
-            ),
-            Expanded(
-              child: ListView.separated(
-                itemBuilder: (context, index) {
-                  final room = c.rooms[index];
-
-                  return RoomListTile(
-                    room: room,
-                    onDeletePressed: () {
-                      c.deleteRoom(context, room.roomID, index);
-                    },
-                  );
-                },
-                separatorBuilder: (context, index) {
-                  return const SizedBox.square(dimension: 12);
-                },
-                itemCount: c.rooms.length,
+        child: RefreshIndicator(
+          onRefresh: () async {
+            pagingController.refresh();
+          },
+          child: ColumnPadded(
+            children: [
+              PostSearchField(
+                controller: controller,
+                onClearPressed: () {},
+                onSearchPressed: () {},
               ),
-            ),
-          ],
+              Expanded(
+                child: PagedListView<int, RoomModel>(
+                  pagingController: pagingController,
+                  builderDelegate: defaultPagedChildBuilderDelegate(
+                    context,
+                    itemBuilder: (context, item, index) {
+                      return RoomListTile(
+                        room: item,
+                        onDeletePressed: () async {
+                          await state(
+                            ChatRepository2.instance.deleteRoom(
+                              id: item.userId,
+                            ),
+                          );
+
+                          state.value.whenOrNull(
+                            data: (data) {},
+                            error: (error, stackTrace) {
+                              QuickAlert.show(
+                                context: context,
+                                type: QuickAlertType.error,
+                                title: "",
+                                text: error.toString(),
+                              );
+                            },
+                            loading: () {},
+                          );
+                        },
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -62,19 +88,25 @@ class RoomListTile extends StatelessWidget {
     required this.onDeletePressed,
   });
 
-  final Room room;
+  final RoomModel room;
   final VoidCallback onDeletePressed;
 
   @override
   Widget build(BuildContext context) {
     final borderRadius = BorderRadius.circular(8);
     return Card(
+      margin: const EdgeInsets.all(0),
       shape: RoundedRectangleBorder(borderRadius: borderRadius),
       elevation: 0,
       child: InkWell(
         borderRadius: borderRadius,
         onTap: () {
-          Get.to(() => RoomChatPage(room: room));
+          Get.to(
+            () => ChatPage(
+              recipientId: room.userId,
+              name: room.userName,
+            ),
+          );
         },
         child: Padding(
           padding: const EdgeInsets.all(8.0),
@@ -106,6 +138,7 @@ class RoomListTile extends StatelessWidget {
                   );
                 },
                 icon: const Icon(
+                  size: 18,
                   FontAwesomeIcons.trash,
                   color: Colors.redAccent,
                 ),

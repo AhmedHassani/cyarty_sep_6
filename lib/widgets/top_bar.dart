@@ -1,6 +1,6 @@
 import "package:cyarty/gen/assets.gen.dart";
 import "package:cyarty/src/authentication_guard.dart";
-import 'package:cyarty/views/rooms/rooms_page.dart';
+import "package:cyarty/views/rooms/rooms_page.dart";
 import "package:flutter/material.dart";
 import "package:get/get.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";

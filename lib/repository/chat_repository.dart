@@ -5,6 +5,7 @@ import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/model/id.dart";
 import "package:cyarty/model/response/failure.dart";
 import "package:cyarty/model/response/message_model.dart";
+import "package:cyarty/model/response/room_model.dart";
 import "package:dartz/dartz.dart";
 import "package:dio/dio.dart";
 
@@ -44,9 +45,11 @@ class ChatRepository2 {
         .toList();
   }
 
-  Future<Map<String, dynamic>> getAllRooms() async {
+  Future<List<RoomModel>> getAllRooms() async {
     final response = await _dio.get("chat/rooms");
-    return response.data["data"];
+    return (response.data["data"] as List)
+        .map((e) => RoomModel.fromJson(e))
+        .toList();
   }
 
   Future<Map<String, dynamic>> deleteRoom({
@@ -74,6 +77,11 @@ class ChatRepository2 {
     final response = await _dio.post("chat/messages", data: data);
 
     return response.data["data"];
+  }
+
+  Future<Map<String, dynamic>> delete() async {
+    final result = await _dio.delete("chat/rooms/$id");
+    return result.data["data"];
   }
 }
 
@@ -124,22 +132,6 @@ class ChatRepository {
   Future<Either<Failure, Response>> fetchChatRooms() async {
     try {
       final result = await NetworkClient.dio.get("chat/rooms");
-
-      return Right(result);
-    } on DioException catch (e) {
-      return Left(
-        Failure(
-          message: e.message,
-          errors: e.response!.data["messages"],
-          statusCode: e.response!.statusCode.toString(),
-        ),
-      );
-    }
-  }
-
-  Future<Either<Failure, Response>> deleteChatRooms(int id) async {
-    try {
-      final result = await NetworkClient.dio.delete("chat/rooms/$id");
 
       return Right(result);
     } on DioException catch (e) {

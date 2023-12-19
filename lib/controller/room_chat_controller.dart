@@ -2,7 +2,7 @@ import "dart:io";
 
 import "package:cyarty/config/functions.dart";
 import "package:cyarty/model/response/message_model.dart";
-import "package:cyarty/model/response/room.dart";
+import "package:cyarty/model/response/room_model.dart";
 import "package:cyarty/repository/chat_repository.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
@@ -10,7 +10,7 @@ import "package:get/get.dart";
 import "package:image_picker/image_picker.dart";
 
 class RoomChatController extends GetxController {
-  final Room room;
+  final RoomModel room;
 
   RoomChatController(this.room);
 
@@ -33,7 +33,7 @@ class RoomChatController extends GetxController {
   }
 
   Future<bool> sendMessage(String text) async {
-    final result = await chatRepository.sendTextMessage(room.userID, text);
+    final result = await chatRepository.sendTextMessage(room.userId, text);
 
     result.fold((l) {
       print(l);
@@ -50,7 +50,7 @@ class RoomChatController extends GetxController {
   }
 
   Future<void> fetchMessages() async {
-    final result = await chatRepository.fetchChatMessages(room.userID);
+    final result = await chatRepository.fetchChatMessages(room.userId);
 
     result.fold((l) {
       loading.value = false;
@@ -69,7 +69,7 @@ class RoomChatController extends GetxController {
 
   Future<bool> sendFileMessage() async {
     final result =
-        await chatRepository.sendFileMessage(room.userID, image.value);
+        await chatRepository.sendFileMessage(room.userId, image.value);
 
     result.fold((l) {
       print(l);
