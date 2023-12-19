@@ -1,7 +1,7 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/model/response/news_model.dart";
+import "package:cyarty/models/response/news_model.dart";
 import "package:cyarty/repository/news_repository.dart";
-import "package:cyarty/views/chat/chat_page.dart";
+import "package:cyarty/src/chat/chat_page.dart";
 import "package:cyarty/views/comment/comments_page.dart";
 
 class NewsPage extends HookWidget {

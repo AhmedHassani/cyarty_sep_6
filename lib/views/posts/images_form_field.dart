@@ -1,5 +1,5 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/views/chat/image_picker.dart";
+import "package:cyarty/widgets/image_picker.dart";
 import "package:iconsax/iconsax.dart";
 import "package:image_picker/image_picker.dart";
 

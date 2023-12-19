@@ -1,6 +1,6 @@
-import "package:cyarty/core/network_manager.dart";
-import "package:cyarty/model/id.dart";
-import "package:cyarty/model/request/profile_update_request.dart";
+import "package:cyarty/api/network_manager.dart";
+import "package:cyarty/models/id.dart";
+import "package:cyarty/models/request/profile_update_request.dart";
 import "package:dio/dio.dart";
 
 class ProfileRepository {

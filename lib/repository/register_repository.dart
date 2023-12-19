@@ -1,7 +1,7 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/core/network_manager.dart";
-import "package:cyarty/model/request/register_request.dart";
-import "package:cyarty/model/request/verify_request.dart";
+import "package:cyarty/api/network_manager.dart";
+import "package:cyarty/models/request/register_request.dart";
+import "package:cyarty/models/request/verify_request.dart";
 import "package:dio/dio.dart";
 
 class RegisterRepository2 {

@@ -1,7 +1,7 @@
 import "package:cached_network_image/cached_network_image.dart";
 import "package:carousel_slider/carousel_slider.dart";
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/model/response/services_model.dart";
+import "package:cyarty/models/response/services_model.dart";
 import "package:cyarty/views/comment/post_details_page.dart";
 
 class ServiceDetailsPage extends StatelessWidget {

@@ -1,9 +1,9 @@
 import "dart:io";
 
-import "package:cyarty/core/network_manager.dart";
-import "package:cyarty/model/id.dart";
-import "package:cyarty/model/response/message_model.dart";
-import "package:cyarty/model/response/room_model.dart";
+import "package:cyarty/api/network_manager.dart";
+import "package:cyarty/models/id.dart";
+import "package:cyarty/models/response/message_model.dart";
+import "package:cyarty/models/response/room_model.dart";
 import "package:dio/dio.dart";
 
 class ChatRepository2 {

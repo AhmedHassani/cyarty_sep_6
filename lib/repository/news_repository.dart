@@ -1,5 +1,5 @@
-import "package:cyarty/core/network_manager.dart";
-import "package:cyarty/model/response/news_model.dart";
+import "package:cyarty/api/network_manager.dart";
+import "package:cyarty/models/response/news_model.dart";
 import "package:dio/dio.dart";
 
 class NewsRepository {

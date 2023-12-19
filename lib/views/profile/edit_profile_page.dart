@@ -1,13 +1,13 @@
 import "dart:io";
 
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/model/request/profile_update_request.dart";
-import "package:cyarty/model/response/governorate_details_model.dart";
-import "package:cyarty/model/response/profile_model.dart";
-import "package:cyarty/model/response/service_type_model.dart";
-import "package:cyarty/model/user_type.dart";
+import "package:cyarty/models/request/profile_update_request.dart";
+import "package:cyarty/models/response/governorate_details_model.dart";
+import "package:cyarty/models/response/profile_model.dart";
+import "package:cyarty/models/response/service_type_model.dart";
+import "package:cyarty/models/user_type.dart";
 import "package:cyarty/repository/profile_repository.dart";
-import "package:cyarty/views/chat/image_picker.dart";
+import "package:cyarty/widgets/image_picker.dart";
 import "package:cyarty/views/login/authentication_provider.dart";
 import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/login/form_body.dart";

@@ -1,5 +1,4 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/theme.dart";
 import "package:cyarty/views/login/settings_provider.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";

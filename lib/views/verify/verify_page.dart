@@ -1,6 +1,5 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/model/request/verify_request.dart";
-import "package:cyarty/phone_number.dart";
+import "package:cyarty/models/request/verify_request.dart";
 import "package:cyarty/repository/register_repository.dart";
 import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/verify/otp/otp.dart";

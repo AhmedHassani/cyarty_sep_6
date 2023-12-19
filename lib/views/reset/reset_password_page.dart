@@ -1,6 +1,5 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/model/request/new_password_request.dart";
-import "package:cyarty/phone_number.dart";
+import "package:cyarty/models/request/new_password_request.dart";
 import "package:cyarty/repository/login_repository.dart";
 import "package:cyarty/views/login/faker.dart";
 import "package:cyarty/views/login/fields.dart";

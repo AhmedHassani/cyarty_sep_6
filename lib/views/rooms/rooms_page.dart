@@ -1,7 +1,7 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/model/response/room_model.dart";
+import "package:cyarty/models/response/room_model.dart";
 import "package:cyarty/repository/chat_repository.dart";
-import "package:cyarty/views/chat/chat_page.dart";
+import "package:cyarty/src/chat/chat_page.dart";
 import "package:cyarty/views/posts/post_list_tile.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 

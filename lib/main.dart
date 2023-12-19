@@ -1,4 +1,3 @@
-import "package:cyarty/app.dart";
 import "package:cyarty/common_lib.dart";
 import "package:firebase_core/firebase_core.dart";
 import "package:firebase_messaging/firebase_messaging.dart";
