@@ -1,1 +1,10 @@
-{}
+{
+  "ar": [
+    "systemLanguage",
+    "language",
+    "systemTheme",
+    "lightTheme",
+    "darkTheme",
+    "theme"
+  ]
+}

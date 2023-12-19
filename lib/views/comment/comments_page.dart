@@ -1,5 +1,5 @@
-import "package:cyarty/config/constant.dart";
-import "package:cyarty/config/functions.dart";
+import "package:cyarty/config/date_time.dart";
+import "package:cyarty/config/snack_bar.dart";
 import "package:cyarty/core/api_response.dart";
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/gen/assets.gen.dart";
@@ -102,10 +102,11 @@ class CommentsPage extends HookConsumerWidget {
                   ),
                   onTap: () async {
                     if (controller.text.isEmpty) {
-                      return showError(
+                      showError(
                         context: context,
                         message: context.l10n.commentEmpty,
                       );
+                      return;
                     }
                     ifAuthenticated(
                       ref: ref,

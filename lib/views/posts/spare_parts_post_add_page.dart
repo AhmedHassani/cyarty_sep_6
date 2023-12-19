@@ -38,7 +38,6 @@ class SparePartsPostAddPage extends HookConsumerWidget {
     final images = useState(<XFile>[]);
 
     return Scaffold(
-      backgroundColor: scaffoldBackgroundColor,
       drawer: const AppDrawer(active: DrawerDestinations.home),
       appBar: const DefaultAppBar(),
       body: FormBody(

@@ -14,7 +14,7 @@ class ChatRepository2 {
 
   ChatRepository2._(this._dio);
 
-  static ChatRepository2 get _instance => ChatRepository2._(NetworkClient.dio);
+  static ChatRepository2 get _instance => ChatRepository2._(ApiClient.dio);
   static ChatRepository2 get instance => _instance;
 
   Future<Map<String, dynamic>> sendTextMessage({
@@ -99,7 +99,7 @@ class ChatRepository {
     );
 
     try {
-      final result = await NetworkClient.dio.post("chat/messages", data: data);
+      final result = await ApiClient.dio.post("chat/messages", data: data);
 
       return Right(result);
     } on DioException catch (e) {
@@ -115,7 +115,7 @@ class ChatRepository {
 
   Future<Either<Failure, Response>> fetchChatMessages(int userId) async {
     try {
-      final result = await NetworkClient.dio.get("chat/user/$userId/messages");
+      final result = await ApiClient.dio.get("chat/user/$userId/messages");
 
       return Right(result);
     } on DioException catch (e) {
@@ -131,7 +131,7 @@ class ChatRepository {
 
   Future<Either<Failure, Response>> fetchChatRooms() async {
     try {
-      final result = await NetworkClient.dio.get("chat/rooms");
+      final result = await ApiClient.dio.get("chat/rooms");
 
       return Right(result);
     } on DioException catch (e) {
@@ -161,8 +161,7 @@ class ChatRepository {
     );
 
     try {
-      final result =
-          await NetworkClient.dio.post("chat/messages", data: formData);
+      final result = await ApiClient.dio.post("chat/messages", data: formData);
 
       return Right(result);
     } on DioException catch (e) {

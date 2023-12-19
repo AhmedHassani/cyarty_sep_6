@@ -1,4 +1,3 @@
-import "package:cyarty/config/constant.dart";
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/model/response/post_model.dart";
 import "package:cyarty/pagination/pagination.dart";
@@ -23,12 +22,11 @@ class MyPosts extends HookConsumerWidget {
       listen: (page) async => PaginationModel(
         data: await PostsRepository2.instance.getCurrentUserPosts(
           offset: page,
-          limit: NetworkClient.limit,
+          limit: ApiClient.limit,
         ),
       ),
     );
     return Scaffold(
-      backgroundColor: scaffoldBackgroundColor,
       drawer: const AppDrawer(active: DrawerDestinations.myPosts),
       appBar: const DefaultAppBar(),
       body: RefreshIndicator(

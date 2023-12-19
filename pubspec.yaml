@@ -57,7 +57,6 @@ dependencies:
   url_launcher: ^6.1.11
   unique_identifier: ^0.3.0
   flutter_phone_direct_caller: ^2.1.1
-  alice: ^0.3.2
 
   # firebase
   firebase_core: ^2.13.0

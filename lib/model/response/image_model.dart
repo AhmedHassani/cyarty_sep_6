@@ -1,4 +1,4 @@
-import "package:cyarty/config/constant.dart";
+import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/model/request/json_serializable.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
 
@@ -18,7 +18,7 @@ class ImageModel with _$ImageModel {
     required String imagePath,
   }) = _ImageModel;
 
-  String get imageURL => getFullImageURL(imagePath);
+  String get imageURL => ApiClient.getFullImageURL(imagePath);
 
   factory ImageModel.fromJson(Map<String, dynamic> json) =>
       _$ImageModelFromJson(json);

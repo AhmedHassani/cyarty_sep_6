@@ -41,7 +41,6 @@ class CarForSalePostAddPage extends HookWidget {
     final model = useState<CarModelsModel?>(null);
 
     return Scaffold(
-      backgroundColor: scaffoldBackgroundColor,
       drawer: const AppDrawer(active: DrawerDestinations.home),
       appBar: DefaultAppBar(
         actions: [

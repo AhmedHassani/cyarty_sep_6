@@ -7,7 +7,7 @@ class NewsRepository {
 
   NewsRepository._(this._dio);
 
-  static NewsRepository get _instance => NewsRepository._(NetworkClient.dio);
+  static NewsRepository get _instance => NewsRepository._(ApiClient.dio);
   static NewsRepository get instance => _instance;
 
   Future<List<NewsModel>> getAll({

@@ -50,16 +50,22 @@ class Authenticator extends Interceptor {
   }
 }
 
-class NetworkClient {
+class ApiClient {
   static const int offset = 0;
   static const int limit = 15;
+
+  static const String baseURL = "https://cyarty.com";
+
+  static String getFullImageURL(String path) {
+    return "$baseURL/storage/$path";
+  }
 
   static Dio get dio {
     const Duration duration = Duration(seconds: 10);
 
     final dio = Dio(
       BaseOptions(
-        baseUrl: "https://cyarty.com/api/v1/",
+        baseUrl: "$baseURL/api/v1/",
         sendTimeout: duration,
         receiveTimeout: duration,
         connectTimeout: duration,

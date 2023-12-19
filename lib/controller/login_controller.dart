@@ -1,5 +1,5 @@
 import "package:cyarty/config/constant.dart";
-import "package:cyarty/config/functions.dart";
+import "package:cyarty/config/snack_bar.dart";
 import "package:cyarty/controller/initialize_controller.dart";
 import "package:cyarty/database/user.dart";
 import "package:cyarty/model/request/login_request.dart";

@@ -20,7 +20,7 @@ AppSettings _$AppSettingsFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$AppSettings {
-  Locale get locale => throw _privateConstructorUsedError;
+  Locale? get locale => throw _privateConstructorUsedError;
   ThemeMode get themeMode => throw _privateConstructorUsedError;
   Color get seedColor => throw _privateConstructorUsedError;
 
@@ -36,7 +36,7 @@ abstract class $AppSettingsCopyWith<$Res> {
           AppSettings value, $Res Function(AppSettings) then) =
       _$AppSettingsCopyWithImpl<$Res, AppSettings>;
   @useResult
-  $Res call({Locale locale, ThemeMode themeMode, Color seedColor});
+  $Res call({Locale? locale, ThemeMode themeMode, Color seedColor});
 }
 
 /// @nodoc
@@ -52,15 +52,15 @@ class _$AppSettingsCopyWithImpl<$Res, $Val extends AppSettings>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? locale = null,
+    Object? locale = freezed,
     Object? themeMode = null,
     Object? seedColor = null,
   }) {
     return _then(_value.copyWith(
-      locale: null == locale
+      locale: freezed == locale
           ? _value.locale
           : locale // ignore: cast_nullable_to_non_nullable
-              as Locale,
+              as Locale?,
       themeMode: null == themeMode
           ? _value.themeMode
           : themeMode // ignore: cast_nullable_to_non_nullable
@@ -81,7 +81,7 @@ abstract class _$$AppSettingsImplCopyWith<$Res>
       __$$AppSettingsImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({Locale locale, ThemeMode themeMode, Color seedColor});
+  $Res call({Locale? locale, ThemeMode themeMode, Color seedColor});
 }
 
 /// @nodoc
@@ -95,15 +95,15 @@ class __$$AppSettingsImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? locale = null,
+    Object? locale = freezed,
     Object? themeMode = null,
     Object? seedColor = null,
   }) {
     return _then(_$AppSettingsImpl(
-      locale: null == locale
+      locale: freezed == locale
           ? _value.locale
           : locale // ignore: cast_nullable_to_non_nullable
-              as Locale,
+              as Locale?,
       themeMode: null == themeMode
           ? _value.themeMode
           : themeMode // ignore: cast_nullable_to_non_nullable
@@ -135,7 +135,7 @@ class _$AppSettingsImpl extends _AppSettings {
 
   @override
   @JsonKey()
-  final Locale locale;
+  final Locale? locale;
   @override
   @JsonKey()
   final ThemeMode themeMode;
@@ -180,7 +180,7 @@ class _$AppSettingsImpl extends _AppSettings {
 
 abstract class _AppSettings extends AppSettings {
   factory _AppSettings(
-      {final Locale locale,
+      {final Locale? locale,
       final ThemeMode themeMode,
       final Color seedColor}) = _$AppSettingsImpl;
   _AppSettings._() : super._();
@@ -189,7 +189,7 @@ abstract class _AppSettings extends AppSettings {
       _$AppSettingsImpl.fromJson;
 
   @override
-  Locale get locale;
+  Locale? get locale;
   @override
   ThemeMode get themeMode;
   @override

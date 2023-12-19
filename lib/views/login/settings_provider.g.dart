@@ -8,9 +8,9 @@ part of 'settings_provider.dart';
 
 _$AppSettingsImpl _$$AppSettingsImplFromJson(Map<String, dynamic> json) =>
     _$AppSettingsImpl(
-      locale: json['locale'] == null
-          ? defaultLocale
-          : const LocalStringJsonConverter().fromJson(json['locale'] as String),
+      locale: _$JsonConverterFromJson<String, Locale>(
+              json['locale'], const LocalStringJsonConverter().fromJson) ??
+          defaultLocale,
       themeMode: json['themeMode'] == null
           ? defaultThemeMode
           : const ThemeModeStringJsonConverter()
@@ -23,18 +23,31 @@ _$AppSettingsImpl _$$AppSettingsImplFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$$AppSettingsImplToJson(_$AppSettingsImpl instance) =>
     <String, dynamic>{
-      'locale': const LocalStringJsonConverter().toJson(instance.locale),
+      'locale': _$JsonConverterToJson<String, Locale>(
+          instance.locale, const LocalStringJsonConverter().toJson),
       'themeMode':
           const ThemeModeStringJsonConverter().toJson(instance.themeMode),
       'seedColor': const ColorStringJsonConverter().toJson(instance.seedColor),
     };
+
+Value? _$JsonConverterFromJson<Json, Value>(
+  Object? json,
+  Value? Function(Json json) fromJson,
+) =>
+    json == null ? null : fromJson(json as Json);
+
+Json? _$JsonConverterToJson<Json, Value>(
+  Value? value,
+  Json? Function(Value value) toJson,
+) =>
+    value == null ? null : toJson(value);
 
 // **************************************************************************
 // RiverpodGenerator
 // **************************************************************************
 
 String _$settingsPreferenceHash() =>
-    r'28a7d770f47e5c0641e0893e17ae95f1572cd8a4';
+    r'badb898f7e601c68c88e1077148e494a79cf039e';
 
 /// See also [SettingsPreference].
 @ProviderFor(SettingsPreference)

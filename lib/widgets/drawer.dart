@@ -1,9 +1,10 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/config/user_type.dart";
+import "package:cyarty/model/user_type.dart";
 import "package:cyarty/views/login/authentication_provider.dart";
 import "package:cyarty/views/login/login_page.dart";
 import "package:cyarty/views/my_posts/my_posts.dart";
 import "package:cyarty/views/profile/edit_profile_page.dart";
+import "package:cyarty/views/settings/settings_page.dart";
 import "package:cyarty/views/tabs/tabs.dart";
 import "package:get/get.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
@@ -144,7 +145,7 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.settings,
                 isSelected: active != DrawerDestinations.settings,
                 onTap: () {
-                  Get.offAll(MyPosts.new);
+                  Get.offAll(SettingsPage.new);
                 },
               ),
               const Spacer(),

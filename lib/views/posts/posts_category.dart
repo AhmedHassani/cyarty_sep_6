@@ -1,4 +1,3 @@
-import "package:cyarty/config/constant.dart";
 import "package:cyarty/l10n/extension.dart";
 import "package:flutter/material.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
@@ -43,8 +42,9 @@ class CategoryPicker extends StatelessWidget {
             final category = CategoryType.values[index];
             final foreground = value == category ? Colors.white : Colors.black;
 
-            final background =
-                value == category ? secondaryColor : Colors.white;
+            final background = value == category
+                ? Theme.of(context).colorScheme.secondary
+                : Colors.white;
 
             return ActionChip(
               backgroundColor: background,

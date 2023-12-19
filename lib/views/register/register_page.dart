@@ -1,8 +1,8 @@
-import "package:cyarty/config/functions.dart";
-import "package:cyarty/config/user_type.dart";
+import "package:cyarty/config/config.dart";
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/l10n/extension.dart";
 import "package:cyarty/model/request/register_request.dart";
+import "package:cyarty/model/user_type.dart";
 import "package:cyarty/phone_number.dart";
 import "package:cyarty/repository/register_repository.dart";
 import "package:cyarty/views/login/faker.dart";
@@ -13,14 +13,15 @@ import "package:flutter/material.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:flutter_hooks/flutter_hooks.dart";
 import "package:get/get.dart";
+import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
 import "package:useful_hook/useful_hook.dart";
 
-class RegisterPage extends HookWidget {
+class RegisterPage extends HookConsumerWidget {
   const RegisterPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final state = useAsyncState<RegisterResponse>();
     final formKey = useFormKey();
     final errorMessages = useState<Map<String, List<String>>>({});
@@ -146,12 +147,12 @@ class RegisterPage extends HookWidget {
               if (!formKey.currentState!.validate()) {
                 return;
               }
-              EasyLoading.show();
 
+              EasyLoading.show();
               final body = RegisterRequest(
                 name: fullName.text,
                 email: null,
-                deviceId: deviceIdentifier,
+                deviceId: ref.read(getDeviceIdProvider),
                 phone: PhoneNumber.toCountryIraq(phone.text),
                 password: password.text,
                 cPassword: password.text,
@@ -159,6 +160,7 @@ class RegisterPage extends HookWidget {
               );
 
               await state(RegisterRepository2.instance.register(body));
+
               EasyLoading.dismiss();
               state.value.whenOrNull(
                 data: (data) {

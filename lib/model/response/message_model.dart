@@ -31,7 +31,7 @@ class MessageModel with _$MessageModel {
       keywords: ["nature", "water", "mountain", "forest", "sky"],
       random: true,
     );
-    // return getFullImageURL(mediaPath!);
+    // return ApiClient.getFullImageURL(mediaPath!);
   }
 
   factory MessageModel.fromJson(Map<String, dynamic> json) =>

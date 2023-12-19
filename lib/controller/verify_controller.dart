@@ -1,4 +1,4 @@
-import "package:cyarty/config/functions.dart";
+import "package:cyarty/config/snack_bar.dart";
 
 import "package:cyarty/model/request/verify_request.dart";
 import "package:cyarty/repository/register_repository.dart";

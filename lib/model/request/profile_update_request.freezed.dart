@@ -22,12 +22,13 @@ ProfileUpdateRequest _$ProfileUpdateRequestFromJson(Map<String, dynamic> json) {
 mixin _$ProfileUpdateRequest {
   String get name => throw _privateConstructorUsedError;
   String get serviceName => throw _privateConstructorUsedError;
-  String get serviceGovernorateId => throw _privateConstructorUsedError;
-  String get serviceCityId => throw _privateConstructorUsedError;
+  int get serviceGovernorateId => throw _privateConstructorUsedError;
+  int get serviceCityId => throw _privateConstructorUsedError;
+  int get serviceTypeId => throw _privateConstructorUsedError;
   String get serviceAddress => throw _privateConstructorUsedError;
   String get serviceDescription => throw _privateConstructorUsedError;
-  String get serviceTypeId => throw _privateConstructorUsedError;
   String get servicePhone => throw _privateConstructorUsedError;
+  @JsonKey(name: "serviceImages[]")
   List<File> get serviceImages => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -45,13 +46,13 @@ abstract class $ProfileUpdateRequestCopyWith<$Res> {
   $Res call(
       {String name,
       String serviceName,
-      String serviceGovernorateId,
-      String serviceCityId,
+      int serviceGovernorateId,
+      int serviceCityId,
+      int serviceTypeId,
       String serviceAddress,
       String serviceDescription,
-      String serviceTypeId,
       String servicePhone,
-      List<File> serviceImages});
+      @JsonKey(name: "serviceImages[]") List<File> serviceImages});
 }
 
 /// @nodoc
@@ -72,9 +73,9 @@ class _$ProfileUpdateRequestCopyWithImpl<$Res,
     Object? serviceName = null,
     Object? serviceGovernorateId = null,
     Object? serviceCityId = null,
+    Object? serviceTypeId = null,
     Object? serviceAddress = null,
     Object? serviceDescription = null,
-    Object? serviceTypeId = null,
     Object? servicePhone = null,
     Object? serviceImages = null,
   }) {
@@ -90,11 +91,15 @@ class _$ProfileUpdateRequestCopyWithImpl<$Res,
       serviceGovernorateId: null == serviceGovernorateId
           ? _value.serviceGovernorateId
           : serviceGovernorateId // ignore: cast_nullable_to_non_nullable
-              as String,
+              as int,
       serviceCityId: null == serviceCityId
           ? _value.serviceCityId
           : serviceCityId // ignore: cast_nullable_to_non_nullable
-              as String,
+              as int,
+      serviceTypeId: null == serviceTypeId
+          ? _value.serviceTypeId
+          : serviceTypeId // ignore: cast_nullable_to_non_nullable
+              as int,
       serviceAddress: null == serviceAddress
           ? _value.serviceAddress
           : serviceAddress // ignore: cast_nullable_to_non_nullable
@@ -102,10 +107,6 @@ class _$ProfileUpdateRequestCopyWithImpl<$Res,
       serviceDescription: null == serviceDescription
           ? _value.serviceDescription
           : serviceDescription // ignore: cast_nullable_to_non_nullable
-              as String,
-      serviceTypeId: null == serviceTypeId
-          ? _value.serviceTypeId
-          : serviceTypeId // ignore: cast_nullable_to_non_nullable
               as String,
       servicePhone: null == servicePhone
           ? _value.servicePhone
@@ -130,13 +131,13 @@ abstract class _$$ProfileUpdateRequestImplCopyWith<$Res>
   $Res call(
       {String name,
       String serviceName,
-      String serviceGovernorateId,
-      String serviceCityId,
+      int serviceGovernorateId,
+      int serviceCityId,
+      int serviceTypeId,
       String serviceAddress,
       String serviceDescription,
-      String serviceTypeId,
       String servicePhone,
-      List<File> serviceImages});
+      @JsonKey(name: "serviceImages[]") List<File> serviceImages});
 }
 
 /// @nodoc
@@ -154,9 +155,9 @@ class __$$ProfileUpdateRequestImplCopyWithImpl<$Res>
     Object? serviceName = null,
     Object? serviceGovernorateId = null,
     Object? serviceCityId = null,
+    Object? serviceTypeId = null,
     Object? serviceAddress = null,
     Object? serviceDescription = null,
-    Object? serviceTypeId = null,
     Object? servicePhone = null,
     Object? serviceImages = null,
   }) {
@@ -172,11 +173,15 @@ class __$$ProfileUpdateRequestImplCopyWithImpl<$Res>
       serviceGovernorateId: null == serviceGovernorateId
           ? _value.serviceGovernorateId
           : serviceGovernorateId // ignore: cast_nullable_to_non_nullable
-              as String,
+              as int,
       serviceCityId: null == serviceCityId
           ? _value.serviceCityId
           : serviceCityId // ignore: cast_nullable_to_non_nullable
-              as String,
+              as int,
+      serviceTypeId: null == serviceTypeId
+          ? _value.serviceTypeId
+          : serviceTypeId // ignore: cast_nullable_to_non_nullable
+              as int,
       serviceAddress: null == serviceAddress
           ? _value.serviceAddress
           : serviceAddress // ignore: cast_nullable_to_non_nullable
@@ -184,10 +189,6 @@ class __$$ProfileUpdateRequestImplCopyWithImpl<$Res>
       serviceDescription: null == serviceDescription
           ? _value.serviceDescription
           : serviceDescription // ignore: cast_nullable_to_non_nullable
-              as String,
-      serviceTypeId: null == serviceTypeId
-          ? _value.serviceTypeId
-          : serviceTypeId // ignore: cast_nullable_to_non_nullable
               as String,
       servicePhone: null == servicePhone
           ? _value.servicePhone
@@ -210,10 +211,11 @@ class _$ProfileUpdateRequestImpl implements _ProfileUpdateRequest {
       required this.serviceName,
       required this.serviceGovernorateId,
       required this.serviceCityId,
+      required this.serviceTypeId,
       required this.serviceAddress,
       required this.serviceDescription,
-      required this.serviceTypeId,
       required this.servicePhone,
+      @JsonKey(name: "serviceImages[]")
       required final List<File> serviceImages})
       : _serviceImages = serviceImages;
 
@@ -225,19 +227,20 @@ class _$ProfileUpdateRequestImpl implements _ProfileUpdateRequest {
   @override
   final String serviceName;
   @override
-  final String serviceGovernorateId;
+  final int serviceGovernorateId;
   @override
-  final String serviceCityId;
+  final int serviceCityId;
+  @override
+  final int serviceTypeId;
   @override
   final String serviceAddress;
   @override
   final String serviceDescription;
   @override
-  final String serviceTypeId;
-  @override
   final String servicePhone;
   final List<File> _serviceImages;
   @override
+  @JsonKey(name: "serviceImages[]")
   List<File> get serviceImages {
     if (_serviceImages is EqualUnmodifiableListView) return _serviceImages;
     // ignore: implicit_dynamic_type
@@ -246,7 +249,7 @@ class _$ProfileUpdateRequestImpl implements _ProfileUpdateRequest {
 
   @override
   String toString() {
-    return 'ProfileUpdateRequest(name: $name, serviceName: $serviceName, serviceGovernorateId: $serviceGovernorateId, serviceCityId: $serviceCityId, serviceAddress: $serviceAddress, serviceDescription: $serviceDescription, serviceTypeId: $serviceTypeId, servicePhone: $servicePhone, serviceImages: $serviceImages)';
+    return 'ProfileUpdateRequest(name: $name, serviceName: $serviceName, serviceGovernorateId: $serviceGovernorateId, serviceCityId: $serviceCityId, serviceTypeId: $serviceTypeId, serviceAddress: $serviceAddress, serviceDescription: $serviceDescription, servicePhone: $servicePhone, serviceImages: $serviceImages)';
   }
 
   @override
@@ -261,12 +264,12 @@ class _$ProfileUpdateRequestImpl implements _ProfileUpdateRequest {
                 other.serviceGovernorateId == serviceGovernorateId) &&
             (identical(other.serviceCityId, serviceCityId) ||
                 other.serviceCityId == serviceCityId) &&
+            (identical(other.serviceTypeId, serviceTypeId) ||
+                other.serviceTypeId == serviceTypeId) &&
             (identical(other.serviceAddress, serviceAddress) ||
                 other.serviceAddress == serviceAddress) &&
             (identical(other.serviceDescription, serviceDescription) ||
                 other.serviceDescription == serviceDescription) &&
-            (identical(other.serviceTypeId, serviceTypeId) ||
-                other.serviceTypeId == serviceTypeId) &&
             (identical(other.servicePhone, servicePhone) ||
                 other.servicePhone == servicePhone) &&
             const DeepCollectionEquality()
@@ -281,9 +284,9 @@ class _$ProfileUpdateRequestImpl implements _ProfileUpdateRequest {
       serviceName,
       serviceGovernorateId,
       serviceCityId,
+      serviceTypeId,
       serviceAddress,
       serviceDescription,
-      serviceTypeId,
       servicePhone,
       const DeepCollectionEquality().hash(_serviceImages));
 
@@ -307,12 +310,13 @@ abstract class _ProfileUpdateRequest implements ProfileUpdateRequest {
   const factory _ProfileUpdateRequest(
       {required final String name,
       required final String serviceName,
-      required final String serviceGovernorateId,
-      required final String serviceCityId,
+      required final int serviceGovernorateId,
+      required final int serviceCityId,
+      required final int serviceTypeId,
       required final String serviceAddress,
       required final String serviceDescription,
-      required final String serviceTypeId,
       required final String servicePhone,
+      @JsonKey(name: "serviceImages[]")
       required final List<File> serviceImages}) = _$ProfileUpdateRequestImpl;
 
   factory _ProfileUpdateRequest.fromJson(Map<String, dynamic> json) =
@@ -323,18 +327,19 @@ abstract class _ProfileUpdateRequest implements ProfileUpdateRequest {
   @override
   String get serviceName;
   @override
-  String get serviceGovernorateId;
+  int get serviceGovernorateId;
   @override
-  String get serviceCityId;
+  int get serviceCityId;
+  @override
+  int get serviceTypeId;
   @override
   String get serviceAddress;
   @override
   String get serviceDescription;
   @override
-  String get serviceTypeId;
-  @override
   String get servicePhone;
   @override
+  @JsonKey(name: "serviceImages[]")
   List<File> get serviceImages;
   @override
   @JsonKey(ignore: true)

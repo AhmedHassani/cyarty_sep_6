@@ -1,5 +1,5 @@
-import "package:cyarty/config/user_type.dart";
 import "package:cyarty/model/request/json_serializable.dart";
+import "package:cyarty/model/user_type.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
 
 part "register_request.freezed.dart";

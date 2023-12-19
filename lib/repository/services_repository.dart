@@ -8,7 +8,7 @@ class ServicesRepository {
   ServicesRepository._(this._dio);
 
   static ServicesRepository get _instance =>
-      ServicesRepository._(NetworkClient.dio);
+      ServicesRepository._(ApiClient.dio);
   static ServicesRepository get instance => _instance;
 
   Future<List<ServiceDetailsModel>> getAll() async {

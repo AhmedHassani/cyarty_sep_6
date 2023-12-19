@@ -1,6 +1,6 @@
 import "package:cyarty/config/constant.dart";
-import "package:cyarty/config/user_type.dart";
 import "package:cyarty/model/response/logged_user.dart";
+import "package:cyarty/model/user_type.dart";
 import "package:get/get.dart";
 import "package:hive/hive.dart";
 

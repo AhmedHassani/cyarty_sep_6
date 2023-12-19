@@ -25,7 +25,6 @@ class ProfilePage extends HookConsumerWidget {
 
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
-      backgroundColor: scaffoldBackgroundColor,
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(8.0),
         child: IndexedStack(

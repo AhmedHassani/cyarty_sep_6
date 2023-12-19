@@ -7,26 +7,19 @@ import "package:cyarty/model/response/post_model.dart";
 import "package:dartz/dartz.dart";
 import "package:dio/dio.dart";
 
-import "../config/functions.dart";
-
 class PostsRepository2 {
   final Dio _dio;
 
   PostsRepository2(this._dio);
 
-  static PostsRepository2 get _instance => PostsRepository2(NetworkClient.dio);
+  static PostsRepository2 get _instance => PostsRepository2(ApiClient.dio);
   static PostsRepository2 get instance => _instance;
 
   Future<List<PostModel>> getAll({
     required int offset,
     required int limit,
   }) async {
-    final response = await _dio.get(
-      "posts?offset=$offset&limit=$limit",
-      options: Options(
-        headers: {"Device-UID": deviceIdentifier},
-      ),
-    );
+    final response = await _dio.get("posts?offset=$offset&limit=$limit");
 
     return (response.data["data"] as List)
         .map((item) => PostModel.fromJson(item))
@@ -62,47 +55,10 @@ class PostsRepository2 {
 }
 
 class PostRepository {
-  Future<Either<Failure, Response>> fetchPosts(int offset, int limit) async {
-    try {
-      final response = await NetworkClient.dio.get(
-        "posts?offset=$offset&limit=$limit",
-        options: Options(
-          headers: {
-            "Device-UID": deviceIdentifier,
-          },
-        ),
-      );
-
-      return Right(response);
-    } on DioException {
-      return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
-    }
-  }
-
-  Future<Either<Failure, Response>> fetchSearchPosts(
-    String word,
-    int offset,
-    int limit,
-  ) async {
-    try {
-      final response = await NetworkClient.dio.get(
-        "posts?offset=$offset&limit=$limit&keyword=$word",
-        options: Options(
-          headers: {
-            "Device-UID": deviceIdentifier,
-          },
-        ),
-      );
-      return Right(response);
-    } on DioException {
-      return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
-    }
-  }
-
   Future<Either<Failure, Response>> fetchMyPosts(int offset, int limit) async {
     try {
       final response =
-          await NetworkClient.dio.get("users/posts/myPosts?offset=0&limit=10");
+          await ApiClient.dio.get("users/posts/myPosts?offset=0&limit=10");
       return Right(response);
     } on DioException {
       return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
@@ -115,7 +71,7 @@ class PostRepository {
   ) async {
     try {
       final response =
-          await NetworkClient.dio.delete("users/$userId/posts/$postId");
+          await ApiClient.dio.delete("users/$userId/posts/$postId");
       return Right(response);
     } on DioException {
       return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
@@ -129,7 +85,7 @@ class PostRepository {
     try {
       final data = jsonEncode({"content": content});
       final response =
-          await NetworkClient.dio.post("posts/$postId/comments", data: data);
+          await ApiClient.dio.post("posts/$postId/comments", data: data);
       return Right(response);
     } on DioException {
       return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));

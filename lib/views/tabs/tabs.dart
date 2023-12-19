@@ -1,7 +1,7 @@
 import "package:cyarty/l10n/l10n.dart";
+import "package:cyarty/src/authentication_guard.dart";
 import "package:cyarty/views/news/news_page.dart";
 import "package:cyarty/views/posts/post_add_page.dart";
-import "package:cyarty/src/authentication_guard.dart";
 import "package:cyarty/views/posts/posts_page.dart";
 import "package:flutter/material.dart";
 import "package:flutter_hooks/flutter_hooks.dart";
@@ -9,8 +9,6 @@ import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:get/get.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:useful_hook/useful_hook.dart";
-
-import "../../config/constant.dart";
 
 class MainPage extends HookConsumerWidget {
   const MainPage({super.key});
@@ -36,7 +34,7 @@ class MainPage extends HookConsumerWidget {
     return Scaffold(
       body: pages[index.value].widget,
       floatingActionButton: FloatingActionButton(
-        backgroundColor: secondaryColor,
+        backgroundColor: Theme.of(context).colorScheme.secondary,
         onPressed: () {
           ifAuthenticated(
             ref: ref,

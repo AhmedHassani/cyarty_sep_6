@@ -24,7 +24,6 @@ class RoomsPage extends HookConsumerWidget {
     );
 
     return Scaffold(
-      backgroundColor: scaffoldBackgroundColor,
       drawer: const AppDrawer(active: DrawerDestinations.home),
       appBar: const DefaultAppBar(),
       body: Padding(

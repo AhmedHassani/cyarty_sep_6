@@ -16,7 +16,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Firebase.initializeApp();
-  await initUniqueIdentifierState();
+
   await Hive.initFlutter();
 
   EasyLoading.instance
@@ -61,11 +61,13 @@ Future<void> main() async {
   Get.put(LoginController());
 
   final sharedPreferences = await SharedPreferences.getInstance();
+  final deviceId = await initUniqueIdentifierState();
 
   runApp(
     ProviderScope(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(sharedPreferences),
+        getDeviceIdProvider.overrideWithValue(deviceId),
       ],
       child: const MainApp(),
     ),

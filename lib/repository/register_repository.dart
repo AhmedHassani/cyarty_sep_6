@@ -1,6 +1,6 @@
 import "dart:convert";
 
-import "package:cyarty/config/functions.dart";
+import "package:cyarty/common_lib.dart";
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/model/request/register_request.dart";
 import "package:cyarty/model/request/verify_request.dart";
@@ -14,16 +14,13 @@ class RegisterRepository2 {
   RegisterRepository2._(this._dio);
 
   static RegisterRepository2 get _instance =>
-      RegisterRepository2._(NetworkClient.dio);
+      RegisterRepository2._(ApiClient.dio);
   static RegisterRepository2 get instance => _instance;
 
   Future<RegisterResponse> register(RegisterRequest body) async {
     final Map<String, dynamic> data = body.toJson();
 
-    final response = await _dio.post(
-      "auth/register",
-      data: data,
-    );
+    final response = await _dio.post("auth/register", data: data);
 
     return RegisterResponse.fromJson(response.data["data"]);
   }
@@ -35,14 +32,13 @@ class RegisterRepository2 {
         "phone": verifyRequest.phone,
       });
       print(formData);
-      var response =
-          await NetworkClient.dio.post("auth/verify", data: formData);
+      var response = await ApiClient.dio.post("auth/verify", data: formData);
       return Right(response);
     } on DioException catch (e) {
       return Left(
         Failure(
           message: e.response!.data["user_message"],
-          errors: {"erroe": e.response!.data["message"]},
+          errors: {"error": e.response!.data["message"]},
           statusCode: e.response!.statusCode.toString(),
         ),
       );
@@ -55,14 +51,13 @@ class RegisterRepository2 {
         "phone": phone,
       });
       print(formData);
-      var response =
-          await NetworkClient.dio.post("auth/resend", data: formData);
+      var response = await ApiClient.dio.post("auth/resend", data: formData);
       return Right(response);
     } on DioException catch (e) {
       return Left(
         Failure(
           message: e.response!.data["user_message"],
-          errors: {"erroe": e.response!.data["message"]},
+          errors: {"error": e.response!.data["message"]},
           statusCode: e.response!.statusCode.toString(),
         ),
       );
@@ -82,11 +77,12 @@ class RegisterRepository {
         "c_password": registerRequest.cPassword,
         "phone": registerRequest.phone,
         "user_type": registerRequest.userType,
-        "device_id": deviceIdentifier,
+        "device_id": "1234",
+        // TODO: get device id
+        // ref.read(getDeviceIdProvider),
       });
 
-      var response =
-          await NetworkClient.dio.post("auth/register", data: formData);
+      var response = await ApiClient.dio.post("auth/register", data: formData);
 
       return Right(response);
     } on DioException catch (e) {
@@ -109,14 +105,13 @@ class RegisterRepository {
         "phone": verifyRequest.phone,
       });
       print(formData);
-      var response =
-          await NetworkClient.dio.post("auth/verify", data: formData);
+      var response = await ApiClient.dio.post("auth/verify", data: formData);
       return Right(response);
     } on DioException catch (e) {
       return Left(
         Failure(
           message: e.response!.data["user_message"],
-          errors: {"erroe": e.response!.data["message"]},
+          errors: {"error": e.response!.data["message"]},
           statusCode: e.response!.statusCode.toString(),
         ),
       );
@@ -129,14 +124,13 @@ class RegisterRepository {
         "phone": phone,
       });
       print(formData);
-      var response =
-          await NetworkClient.dio.post("auth/resend", data: formData);
+      var response = await ApiClient.dio.post("auth/resend", data: formData);
       return Right(response);
     } on DioException catch (e) {
       return Left(
         Failure(
           message: e.response!.data["user_message"],
-          errors: {"erroe": e.response!.data["message"]},
+          errors: {"error": e.response!.data["message"]},
           statusCode: e.response!.statusCode.toString(),
         ),
       );

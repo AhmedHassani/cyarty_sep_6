@@ -21,7 +21,7 @@ class PostsPage extends HookConsumerWidget {
       listen: (page) async => PaginationModel(
         data: await PostsRepository2.instance.getAll(
           offset: page,
-          limit: NetworkClient.limit,
+          limit: ApiClient.limit,
         ),
       ),
     );
@@ -31,7 +31,6 @@ class PostsPage extends HookConsumerWidget {
       horizontal: 8.0,
     );
     return Scaffold(
-      backgroundColor: scaffoldBackgroundColor,
       appBar: const DefaultAppBar(),
       drawer: const AppDrawer(active: DrawerDestinations.home),
       body: RefreshIndicator(

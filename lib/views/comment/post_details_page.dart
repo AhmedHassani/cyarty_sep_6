@@ -1,5 +1,7 @@
 import "package:cached_network_image/cached_network_image.dart";
-import "package:cyarty/config/constant.dart";
+import "package:cyarty/config/date_time.dart";
+import "package:cyarty/config/launch.dart";
+import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/gen/assets.gen.dart";
 import "package:cyarty/l10n/extension.dart";
 import "package:cyarty/model/response/post_model.dart";
@@ -35,7 +37,6 @@ class PostDetailsPage extends HookConsumerWidget {
     final l10n = context.l10n;
 
     return Scaffold(
-      backgroundColor: scaffoldBackgroundColor,
       appBar: const DefaultAppBar(),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
@@ -89,7 +90,9 @@ class PostDetailsPage extends HookConsumerWidget {
                               image: DecorationImage(
                                 fit: BoxFit.cover,
                                 image: CachedNetworkImageProvider(
-                                  getFullImageURL(images.first.imagePath),
+                                  ApiClient.getFullImageURL(
+                                    images.first.imagePath,
+                                  ),
                                 ),
                                 colorFilter: ColorFilter.mode(
                                   Colors.black.withOpacity(0.1),
@@ -112,7 +115,8 @@ class PostDetailsPage extends HookConsumerWidget {
                             image: DecorationImage(
                               fit: BoxFit.cover,
                               image: CachedNetworkImageProvider(
-                                getFullImageURL(images[index].imagePath),
+                                ApiClient.getFullImageURL(
+                                    images[index].imagePath,),
                               ),
                               colorFilter: ColorFilter.mode(
                                 Colors.black.withOpacity(0.1),

@@ -1,7 +1,7 @@
-import "package:cyarty/config/user_type.dart";
 import "package:cyarty/model/id.dart";
 import "package:cyarty/model/request/json_serializable.dart";
 import "package:cyarty/model/response/service_model.dart";
+import "package:cyarty/model/user_type.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
 
 part "logged_user.freezed.dart";

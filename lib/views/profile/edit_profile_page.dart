@@ -1,7 +1,7 @@
 import "dart:io";
 
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/config/user_type.dart";
+import "package:cyarty/model/user_type.dart";
 import "package:cyarty/model/request/profile_update_request.dart";
 import "package:cyarty/model/response/governorate_details_model.dart";
 import "package:cyarty/model/response/profile_model.dart";
@@ -167,7 +167,6 @@ class EditProfilePage extends HookConsumerWidget {
           );
 
     return Scaffold(
-      backgroundColor: scaffoldBackgroundColor,
       appBar: const DefaultAppBar(),
       drawer: const AppDrawer(active: DrawerDestinations.profile),
       body: FormBody(

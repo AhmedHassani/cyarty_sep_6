@@ -24,7 +24,6 @@ class _PostAddPageState extends State<PostAddPage> {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: scaffoldBackgroundColor,
       drawer: const AppDrawer(active: DrawerDestinations.home),
       appBar: const DefaultAppBar(),
       body: SingleChildScrollView(

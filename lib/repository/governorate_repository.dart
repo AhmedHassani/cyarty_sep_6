@@ -8,7 +8,7 @@ class GovernorateRepository {
   GovernorateRepository._(this._dio);
 
   static GovernorateRepository get _instance =>
-      GovernorateRepository._(NetworkClient.dio);
+      GovernorateRepository._(ApiClient.dio);
   static GovernorateRepository get instance => _instance;
 
   Future<List<GovernorateDetailsModel>> getAll() async {

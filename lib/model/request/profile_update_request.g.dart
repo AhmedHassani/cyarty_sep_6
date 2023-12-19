@@ -16,16 +16,16 @@ _$ProfileUpdateRequestImpl _$$ProfileUpdateRequestImplFromJson(
           name: $checkedConvert('name', (v) => v as String),
           serviceName: $checkedConvert('service_name', (v) => v as String),
           serviceGovernorateId:
-              $checkedConvert('service_governorate_id', (v) => v as String),
-          serviceCityId: $checkedConvert('service_city_id', (v) => v as String),
+              $checkedConvert('service_governorate_id', (v) => v as int),
+          serviceCityId: $checkedConvert('service_city_id', (v) => v as int),
+          serviceTypeId: $checkedConvert('service_type_id', (v) => v as int),
           serviceAddress:
               $checkedConvert('service_address', (v) => v as String),
           serviceDescription:
               $checkedConvert('service_description', (v) => v as String),
-          serviceTypeId: $checkedConvert('service_type_id', (v) => v as String),
           servicePhone: $checkedConvert('service_phone', (v) => v as String),
           serviceImages: $checkedConvert(
-              'service_images',
+              'serviceImages[]',
               (v) => (v as List<dynamic>)
                   .map((e) => const FileMultipartFileConvertor()
                       .fromJson(e as MultipartFile))
@@ -37,11 +37,11 @@ _$ProfileUpdateRequestImpl _$$ProfileUpdateRequestImplFromJson(
         'serviceName': 'service_name',
         'serviceGovernorateId': 'service_governorate_id',
         'serviceCityId': 'service_city_id',
+        'serviceTypeId': 'service_type_id',
         'serviceAddress': 'service_address',
         'serviceDescription': 'service_description',
-        'serviceTypeId': 'service_type_id',
         'servicePhone': 'service_phone',
-        'serviceImages': 'service_images'
+        'serviceImages': 'serviceImages[]'
       },
     );
 
@@ -52,11 +52,11 @@ Map<String, dynamic> _$$ProfileUpdateRequestImplToJson(
       'service_name': instance.serviceName,
       'service_governorate_id': instance.serviceGovernorateId,
       'service_city_id': instance.serviceCityId,
+      'service_type_id': instance.serviceTypeId,
       'service_address': instance.serviceAddress,
       'service_description': instance.serviceDescription,
-      'service_type_id': instance.serviceTypeId,
       'service_phone': instance.servicePhone,
-      'service_images': instance.serviceImages
+      'serviceImages[]': instance.serviceImages
           .map(const FileMultipartFileConvertor().toJson)
           .toList(),
     };

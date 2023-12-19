@@ -1,7 +1,6 @@
 import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
 import "package:cached_network_image/cached_network_image.dart";
 import "package:cyarty/common_lib.dart";
-
 import "package:cyarty/model/response/post_model.dart";
 import "package:cyarty/phone_number.dart";
 import "package:cyarty/views/chat/chat_page.dart";
@@ -169,7 +168,9 @@ class PostListTile extends HookConsumerWidget {
                               image: DecorationImage(
                                 fit: BoxFit.cover,
                                 image: CachedNetworkImageProvider(
-                                  getFullImageURL(images.first.imagePath),
+                                  ApiClient.getFullImageURL(
+                                    images.first.imagePath,
+                                  ),
                                 ),
                                 colorFilter: ColorFilter.mode(
                                   Colors.black.withOpacity(0.1),
@@ -192,7 +193,9 @@ class PostListTile extends HookConsumerWidget {
                             image: DecorationImage(
                               fit: BoxFit.cover,
                               image: CachedNetworkImageProvider(
-                                getFullImageURL(images[index].imagePath),
+                                ApiClient.getFullImageURL(
+                                  images[index].imagePath,
+                                ),
                               ),
                               colorFilter: ColorFilter.mode(
                                 Colors.black.withOpacity(0.1),

@@ -1,6 +1,5 @@
-import "package:cyarty/config/constant.dart";
-import "package:cyarty/config/user_type.dart";
 import "package:cyarty/model/request/json_serializable.dart";
+import "package:cyarty/model/user_type.dart";
 import "package:faker/faker.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
 
@@ -102,7 +101,7 @@ class ProfileServiceImagesModel with _$ProfileServiceImagesModel {
 
   String get imageURL {
     return faker.image.image();
-    // return getFullImageURL(imagePath);
+    // return ApiClient.getFullImageURL(imagePath);
   }
 
   factory ProfileServiceImagesModel.fromJson(Map<String, dynamic> json) =>

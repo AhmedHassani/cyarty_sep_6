@@ -1,5 +1,5 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/config/user_type.dart";
+import "package:cyarty/model/user_type.dart";
 import "package:cyarty/model/request/login_request.dart";
 import "package:cyarty/phone_number.dart";
 import "package:cyarty/repository/login_repository.dart";

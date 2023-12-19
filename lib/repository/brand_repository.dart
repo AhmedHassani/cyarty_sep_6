@@ -7,7 +7,7 @@ class BrandRepository {
 
   BrandRepository._(this._dio);
 
-  static BrandRepository get _instance => BrandRepository._(NetworkClient.dio);
+  static BrandRepository get _instance => BrandRepository._(ApiClient.dio);
   static BrandRepository get instance => _instance;
 
   Future<List<BrandModel>> getAll() async {

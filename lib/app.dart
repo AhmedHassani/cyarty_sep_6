@@ -8,6 +8,8 @@ import "package:hive/hive.dart";
 import "config/constant.dart";
 import "views/tabs/tabs.dart";
 
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
 class MainApp extends StatefulWidget {
   const MainApp({super.key});
 
@@ -27,7 +29,7 @@ class _MainAppState extends State<MainApp> {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       locale: Locale(settingBox.get("lang", defaultValue: "ar")),
-      navigatorKey: alice.getNavigatorKey(),
+      navigatorKey: navigatorKey,
       title: "Cyerty",
       debugShowCheckedModeBanner: false,
       themeMode: ThemeMode.light,
@@ -62,7 +64,7 @@ class MainTheme {
 
     return ThemeData(
       useMaterial3: false,
-      scaffoldBackgroundColor: Colors.white,
+      scaffoldBackgroundColor: const Color(0xffE8ECF0),
       fontFamily: "MONTSERRAT",
       brightness: brightness,
       filledButtonTheme: FilledButtonThemeData(

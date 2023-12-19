@@ -1,4 +1,4 @@
-import "package:cyarty/config/constant.dart";
+import "package:cyarty/config/date_time.dart";
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/model/response/news_model.dart";
 import "package:cyarty/pagination/pagination.dart";
@@ -22,13 +22,12 @@ class NewsPage extends HookWidget {
       listen: (page) async => PaginationModel(
         data: await NewsRepository.instance.getAll(
           offset: page,
-          limit: NetworkClient.limit,
+          limit: ApiClient.limit,
         ),
       ),
     );
 
     return Scaffold(
-      backgroundColor: scaffoldBackgroundColor,
       appBar: const DefaultAppBar(),
       drawer: const AppDrawer(active: DrawerDestinations.home),
       body: RefreshIndicator(

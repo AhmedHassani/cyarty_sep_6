@@ -8,8 +8,7 @@ class ProfileRepository {
 
   ProfileRepository._(this._dio);
 
-  static ProfileRepository get _instance =>
-      ProfileRepository._(NetworkClient.dio);
+  static ProfileRepository get _instance => ProfileRepository._(ApiClient.dio);
   static ProfileRepository get instance => _instance;
 
   Future<Map<String, dynamic>> deleteServiceImage({

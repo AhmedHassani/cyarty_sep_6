@@ -16,7 +16,6 @@ class ServiceDetailsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     return Scaffold(
-      backgroundColor: scaffoldBackgroundColor,
       appBar: const DefaultAppBar(),
       drawer: const AppDrawer(active: DrawerDestinations.services),
       body: Padding(
@@ -42,7 +41,7 @@ class ServiceDetailsPage extends StatelessWidget {
                 for (final image in service.images)
                   if (validImageExtension(image.imagePath))
                     CachedNetworkImage(
-                      imageUrl: getFullImageURL(image.imagePath),
+                      imageUrl: ApiClient.getFullImageURL(image.imagePath),
                       fit: BoxFit.cover,
                     )
                   else

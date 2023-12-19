@@ -23,7 +23,6 @@ class ServicesPage extends HookConsumerWidget {
     );
 
     return Scaffold(
-      backgroundColor: scaffoldBackgroundColor,
       appBar: const DefaultAppBar(),
       drawer: const AppDrawer(active: DrawerDestinations.services),
       body: SingleChildScrollView(

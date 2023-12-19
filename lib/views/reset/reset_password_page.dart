@@ -1,5 +1,5 @@
 import "package:cyarty/config/constant.dart";
-import "package:cyarty/config/functions.dart";
+import "package:cyarty/config/snack_bar.dart";
 import "package:cyarty/core/api_response.dart";
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/l10n/l10n.dart";

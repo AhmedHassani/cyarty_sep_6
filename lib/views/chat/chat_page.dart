@@ -40,7 +40,6 @@ class ChatPage extends HookConsumerWidget {
     );
 
     return Scaffold(
-      backgroundColor: scaffoldBackgroundColor,
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
         elevation: 0,
