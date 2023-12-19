@@ -1,6 +1,7 @@
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/model/response/brand_model.dart";
 import "package:cyarty/model/response/car_add_request.dart";
+import "package:cyarty/phone_number.dart";
 import "package:cyarty/repository/post_repository.dart";
 import "package:cyarty/views/chat/image_picker.dart";
 import "package:cyarty/views/login/fields.dart";
@@ -97,7 +98,7 @@ class SparePartsPostAddPage extends HookConsumerWidget {
                 images: images.value.map((e) => e.toFile()).toList(),
                 address: address.text,
                 status: sparePartsType.value,
-                phoneNumber: toIraqCountryPhoneNumber(phoneNumber.text),
+                phoneNumber: PhoneNumber.toCountryIraq(phoneNumber.text),
               );
 
               await state(PostsRepository2.instance.addCarPost(body));

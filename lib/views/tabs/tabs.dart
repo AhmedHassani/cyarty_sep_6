@@ -43,7 +43,7 @@ class MainPage extends HookConsumerWidget {
             authenticated: (authentication) {
               Get.offAll(PostAddPage.new);
             },
-            orElse: () {},
+            notAuthenticated: () {},
           );
         },
         child: const Icon(

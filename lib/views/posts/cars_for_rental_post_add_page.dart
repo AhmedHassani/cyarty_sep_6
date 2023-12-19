@@ -1,9 +1,9 @@
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/model/response/brand_model.dart";
 import "package:cyarty/model/response/car_add_request.dart";
+import "package:cyarty/phone_number.dart";
 import "package:cyarty/repository/post_repository.dart";
 import "package:cyarty/views/chat/image_picker.dart";
-import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/posts/car_brand_picker.dart";
 import "package:cyarty/views/posts/car_models_picker.dart";
@@ -105,7 +105,7 @@ class CarsOfRentalPostAddPage extends HookWidget {
                       year: year.value.year,
                       color: color.text,
                       images: images.value.map((e) => e.toFile()).toList(),
-                      phoneNumber: toIraqCountryPhoneNumber(phone.text),
+                      phoneNumber: PhoneNumber.toCountryIraq(phone.text),
                       address: address.text,
                     );
 

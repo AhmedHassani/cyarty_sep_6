@@ -3,6 +3,7 @@ import "package:cyarty/config/user_type.dart";
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/l10n/extension.dart";
 import "package:cyarty/model/request/register_request.dart";
+import "package:cyarty/phone_number.dart";
 import "package:cyarty/repository/register_repository.dart";
 import "package:cyarty/views/login/faker.dart";
 import "package:cyarty/views/login/fields.dart";
@@ -151,7 +152,7 @@ class RegisterPage extends HookWidget {
                 name: fullName.text,
                 email: null,
                 deviceId: deviceIdentifier,
-                phone: toIraqCountryPhoneNumber(phone.text),
+                phone: PhoneNumber.toCountryIraq(phone.text),
                 password: password.text,
                 cPassword: password.text,
                 userType: userType.value,

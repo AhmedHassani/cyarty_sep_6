@@ -3,6 +3,7 @@ import "dart:math";
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/model/response/brand_model.dart";
 import "package:cyarty/model/response/car_add_request.dart";
+import "package:cyarty/phone_number.dart";
 import "package:cyarty/repository/post_repository.dart";
 import "package:cyarty/views/chat/image_picker.dart";
 import "package:cyarty/views/login/fields.dart";
@@ -123,7 +124,7 @@ class CarForSalePostAddPage extends HookWidget {
                       color: color.text,
                       distanceValue: int.tryParse(distance.text) ?? 0,
                       images: images.value.map((e) => e.toFile()).toList(),
-                      phoneNumber: toIraqCountryPhoneNumber(phone.text),
+                      phoneNumber: PhoneNumber.toCountryIraq(phone.text),
                       address: address.text,
                     );
 

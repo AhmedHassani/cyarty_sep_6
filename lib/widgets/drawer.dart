@@ -53,7 +53,7 @@ class AppDrawer extends HookConsumerWidget {
                         ),
                       );
                     },
-                    orElse: () => Assets.images.user.image(
+                    notAuthenticated: () => Assets.images.user.image(
                       width: 46,
                       height: 46,
                       fit: BoxFit.cover,

@@ -1,6 +1,7 @@
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/l10n/l10n.dart";
 import "package:cyarty/model/request/forgot_password.dart";
+import "package:cyarty/phone_number.dart";
 import "package:cyarty/repository/login_repository.dart";
 import "package:cyarty/views/login/faker.dart";
 import "package:cyarty/views/login/fields.dart";
@@ -81,7 +82,7 @@ class ForgotPasswordPage extends HookConsumerWidget {
               await state(
                 LoginRepository2.instance.forgetPassword(
                   ForgotPasswordRequest(
-                    phone: toIraqCountryPhoneNumber(phone.text),
+                    phone: PhoneNumber.toCountryIraq(phone.text),
                   ),
                 ),
               );

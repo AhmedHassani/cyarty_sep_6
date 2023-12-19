@@ -145,7 +145,7 @@ class CommentsPage extends HookConsumerWidget {
                           },
                         );
                       },
-                      orElse: () {},
+                      notAuthenticated: () {},
                     );
                   },
                 ),

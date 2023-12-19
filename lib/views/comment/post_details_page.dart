@@ -3,6 +3,7 @@ import "package:cyarty/config/constant.dart";
 import "package:cyarty/gen/assets.gen.dart";
 import "package:cyarty/l10n/extension.dart";
 import "package:cyarty/model/response/post_model.dart";
+import "package:cyarty/phone_number.dart";
 import "package:cyarty/src/authentication_guard.dart";
 import "package:cyarty/views/chat/chat_page.dart";
 import "package:cyarty/views/comment/comments_page.dart";
@@ -56,11 +57,11 @@ class PostDetailsPage extends HookConsumerWidget {
                     children: [
                       Text(
                         post.service == null
-                            ? post.user.name.toUpperCase()
-                            : post.service!.name.toUpperCase(),
+                            ? post.user.name
+                            : post.service!.name,
                         style: TextStyle(
                           fontSize: 14,
-                          color: colorScheme.onSurfaceVariant,
+                          color: colorScheme.onSurface,
                         ),
                       ),
                       Text(
@@ -151,21 +152,32 @@ class PostDetailsPage extends HookConsumerWidget {
               children: [
                 DataChip(
                   labelText: post.serviceType.name,
-                ),
-                if (post.service?.name != null)
-                  DataChip(
-                    labelText: post.service!.name,
-                  ),
-                if (post.service?.address != null)
-                  DataChip(
-                    labelText: post.service!.address ?? "",
-                  ),
-                Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: DataChip(
-                    labelText: post.user.phone ?? "",
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: colorScheme.secondary,
                   ),
                 ),
+                if (post.address != null)
+                  DataChip(
+                    labelText: post.address!,
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: colorScheme.secondary,
+                    ),
+                  ),
+                if (post.phoneNumber != null)
+                  Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: DataChip(
+                      labelText: PhoneNumber.fromLocaleIraq(
+                        post.phoneNumber!,
+                      ),
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: colorScheme.secondary,
+                      ),
+                    ),
+                  ),
               ],
             ),
             Text(
@@ -214,7 +226,7 @@ class PostDetailsPage extends HookConsumerWidget {
                       launchPhoneCall(phone);
                     }
                   },
-                  orElse: () {},
+                  notAuthenticated: () {},
                 );
               },
               child: Container(
@@ -240,7 +252,7 @@ class PostDetailsPage extends HookConsumerWidget {
                       name: post.user.name,
                     ),
                   ),
-                  orElse: () {},
+                  notAuthenticated: () {},
                 );
               },
               child: Container(
@@ -267,9 +279,11 @@ class DataChip extends StatelessWidget {
   const DataChip({
     super.key,
     required this.labelText,
+    this.style,
   });
 
   final String labelText;
+  final TextStyle? style;
 
   @override
   Widget build(BuildContext context) {
@@ -285,10 +299,11 @@ class DataChip extends StatelessWidget {
       ),
       child: Text(
         labelText,
-        style: TextStyle(
-          fontSize: 12,
-          color: colorScheme.secondary,
-        ),
+        style: style ??
+            TextStyle(
+              fontSize: 12,
+              color: colorScheme.secondary,
+            ),
       ),
     );
   }

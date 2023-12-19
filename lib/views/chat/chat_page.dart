@@ -135,7 +135,7 @@ class ChatPage extends HookConsumerWidget {
                           onFilePicked: image.update,
                         );
                       },
-                      orElse: () {},
+                      notAuthenticated: () {},
                     );
                   },
                   icon: const Icon(FontAwesomeIcons.newspaper),
@@ -164,7 +164,7 @@ class ChatPage extends HookConsumerWidget {
                           if (result) chatController.image.value = File("");
                         }
                       },
-                      orElse: () {},
+                      notAuthenticated: () {},
                     );
                   },
                   icon: Icon(

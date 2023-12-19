@@ -3,7 +3,8 @@ import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/model/response/post_model.dart";
 import "package:cyarty/pagination/pagination.dart";
 import "package:cyarty/repository/post_repository.dart";
-import "package:cyarty/views/posts/posts_page.dart";
+import "package:cyarty/views/login/authentication_provider.dart";
+import "package:cyarty/views/posts/post_list_tile.dart";
 import "package:cyarty/widgets/drawer.dart";
 import "package:cyarty/widgets/top_bar.dart";
 import "package:flutter/material.dart";
@@ -16,6 +17,8 @@ class MyPosts extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final authentication = ref.watch(authenticationProvider);
+
     final pagingController = usePagingController<PostModel>(
       listen: (page) async => PaginationModel(
         data: await PostsRepository2.instance.getCurrentUserPosts(
@@ -45,7 +48,10 @@ class MyPosts extends HookConsumerWidget {
                 builderDelegate: defaultPagedChildBuilderDelegate(
                   context,
                   itemBuilder: (context, item, index) {
-                    return PostListTile1(post: item);
+                    return PostListTile(
+                      post: item,
+                      currentUserPost: authentication?.id == item.user.id,
+                    );
                   },
                 ),
               ),

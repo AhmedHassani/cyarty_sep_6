@@ -9,8 +9,8 @@ import "package:cyarty/model/request/profile_request.dart";
 import "package:cyarty/model/response/governorate_details_model.dart";
 import "package:cyarty/model/response/profile_model.dart";
 import "package:cyarty/model/response/service_type_model.dart";
+import "package:cyarty/phone_number.dart";
 import "package:cyarty/repository/profile_repository.dart";
-import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/posts/posts_page.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
@@ -189,7 +189,7 @@ class EditProfileController extends GetxController {
       title: "",
       content: const Center(child: CircularProgressIndicator()),
     );
-    final phone = toIraqCountryPhoneNumber(phoneController.value.text);
+    final phone = PhoneNumber.toCountryIraq(phoneController.value.text);
     print(phone);
     final result = await profileRepository.updateProfile(
       ProfileRequest(

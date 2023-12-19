@@ -4,6 +4,7 @@ import "package:cyarty/core/api_response.dart";
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/l10n/l10n.dart";
 import "package:cyarty/model/request/new_password_request.dart";
+import "package:cyarty/phone_number.dart";
 import "package:cyarty/repository/login_repository.dart";
 import "package:cyarty/views/login/faker.dart";
 import "package:cyarty/views/login/fields.dart";
@@ -104,7 +105,7 @@ class ResetPasswordPage extends HookWidget {
               );
               final body = ResetPasswordRequest(
                 newPassword: newPassword.value.text,
-                phone: toIraqCountryPhoneNumber(phone),
+                phone: PhoneNumber.toCountryIraq(phone),
                 otp: otpResetController.value.text,
               );
               await state(LoginRepository2.instance.resetPassword(body));

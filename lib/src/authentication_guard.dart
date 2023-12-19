@@ -5,7 +5,7 @@ import "package:hooks_riverpod/hooks_riverpod.dart";
 R ifAuthenticated<R>({
   required R Function(LoginResponse value) authenticated,
   required WidgetRef ref,
-  required R Function() orElse,
+  required R Function() notAuthenticated,
 }) {
   final authentication = ref.watch(authenticationProvider);
   if (authentication == null) {
@@ -78,7 +78,7 @@ R ifAuthenticated<R>({
     //   ),
     // );
 
-    return orElse();
+    return notAuthenticated();
   } else {
     return authenticated(authentication);
   }

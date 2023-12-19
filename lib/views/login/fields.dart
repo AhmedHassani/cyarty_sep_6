@@ -102,12 +102,3 @@ class PhoneNumberFormField extends StatelessWidget {
   }
 }
 
-String toIraqCountryPhoneNumber(String phone) {
-  if (phone.startsWith("0")) {
-    return phone.replaceFirst("0", "+964");
-  } else if (phone.startsWith("+964")) {
-    return phone;
-  } else {
-    return "+964$phone";
-  }
-}
