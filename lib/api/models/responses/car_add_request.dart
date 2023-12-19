@@ -1,8 +1,6 @@
 import "dart:io";
 
 import "package:cyarty/common_lib.dart";
-import 'package:cyarty/api/models/id.dart';
-import 'package:cyarty/api/json_serializable.dart';
 import "package:dio/dio.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
 

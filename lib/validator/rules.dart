@@ -1,4 +1,4 @@
-import "package:cyarty/l10n/lib.dart";
+import "package:cyarty/l10n/l10n.dart";
 import "package:flutter/material.dart";
 import "package:form_validator/form_validator.dart";
 

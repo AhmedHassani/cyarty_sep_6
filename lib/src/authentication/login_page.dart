@@ -1,10 +1,7 @@
-import 'package:cyarty/api/models/user_type.dart';
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/authentication/login_repository.dart';
 import 'package:cyarty/src/authentication/forgot_password_page.dart';
 import 'package:cyarty/faker.dart';
-import 'package:cyarty/widgets/fields.dart';
-import 'package:cyarty/widgets/form_body.dart';
 import 'package:cyarty/src/authentication/register_page.dart';
 import 'package:cyarty/src/authentication/verify_page.dart';
 import "package:flutter_easyloading/flutter_easyloading.dart";

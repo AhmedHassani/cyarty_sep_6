@@ -1,11 +1,8 @@
 import "dart:io";
 
-import 'package:cyarty/api/models/user_type.dart';
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/src/posts/posts_page.dart";
 import 'package:cyarty/src/profile/profile_repository.dart';
-import 'package:cyarty/widgets/fields.dart';
-import 'package:cyarty/widgets/form_body.dart';
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
 import "package:quickalert/models/quickalert_type.dart";
