@@ -1,31 +1,26 @@
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/theme.dart";
+import "package:cyarty/views/login/settings_provider.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
+import "package:hooks_riverpod/hooks_riverpod.dart";
 
 import "views/tabs/main_page.dart";
 
-final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
-
-class MainApp extends StatefulWidget {
+class MainApp extends HookConsumerWidget {
   const MainApp({super.key});
 
   @override
-  State<MainApp> createState() => _MainAppState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final settings = ref.watch(settingsPreferenceProvider);
 
-class _MainAppState extends State<MainApp> {
-  final theme = MainTheme();
+    final theme = MainTheme();
 
-  @override
-  Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      locale: settings.locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      // TODO: settings for navigatorKey
-      navigatorKey: navigatorKey,
-      title: "Cyerty",
-      debugShowCheckedModeBanner: false,
-      themeMode: ThemeMode.light,
+      themeMode: settings.themeMode,
       theme: theme.buildLight(),
       darkTheme: theme.buildDark(),
       home: const MainPage(),

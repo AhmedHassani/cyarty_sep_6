@@ -1,4 +1,5 @@
 import "package:cyarty/common_lib.dart";
+import "package:cyarty/gen/fonts.gen.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
 
 class MainTheme {
@@ -18,28 +19,35 @@ class MainTheme {
       ..dismissOnTap = false;
   }
 
-  ThemeData build(ColorScheme colorScheme) {
+  ThemeData _build({
+    required Color scaffoldBackgroundColor,
+    required ColorScheme colorScheme,
+  }) {
     _buildEasyLoadingTheme();
 
     return ThemeData(
       useMaterial3: false,
-      scaffoldBackgroundColor: const Color(0xffE8ECF0),
-      fontFamily: "MONTSERRAT",
+      scaffoldBackgroundColor: scaffoldBackgroundColor,
+      fontFamily: FontFamily.montserrat,
       brightness: colorScheme.brightness,
-      filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          padding: const EdgeInsets.all(16),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-        ),
-      ),
-      inputDecorationTheme: inputDecorationTheme(colorScheme),
+      filledButtonTheme: _buildFilledButtonTheme(),
+      inputDecorationTheme: _buildInputDecorationTheme(colorScheme),
       colorScheme: colorScheme,
     );
   }
 
-  InputDecorationTheme inputDecorationTheme(ColorScheme colorScheme) {
+  FilledButtonThemeData _buildFilledButtonTheme() {
+    return FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        padding: const EdgeInsets.all(16),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+      ),
+    );
+  }
+
+  InputDecorationTheme _buildInputDecorationTheme(ColorScheme colorScheme) {
     return InputDecorationTheme(
       labelStyle: TextStyle(color: colorScheme.onSurfaceVariant, fontSize: 16),
       prefixIconColor: colorScheme.onSurface,
@@ -62,8 +70,9 @@ class MainTheme {
   );
 
   ThemeData buildDark() {
-    return build(
-      const ColorScheme(
+    return _build(
+      scaffoldBackgroundColor: const Color(0xFF0F1113),
+      colorScheme: const ColorScheme(
         brightness: Brightness.dark,
         primary: Color(0xff252B32),
         onPrimary: Colors.white,
@@ -84,8 +93,9 @@ class MainTheme {
   }
 
   ThemeData buildLight() {
-    return build(
-      const ColorScheme(
+    return _build(
+      scaffoldBackgroundColor: const Color(0xffE8ECF0),
+      colorScheme: const ColorScheme(
         brightness: Brightness.light,
         primary: Color(0xff252B32),
         onPrimary: Colors.white,
