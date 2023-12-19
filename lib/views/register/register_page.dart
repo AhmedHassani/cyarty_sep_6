@@ -175,8 +175,9 @@ class RegisterPage extends HookConsumerWidget {
                   errorMessages.value = {};
                   EasyLoading.showSuccess(l10n.registeredSuccessfully);
 
-                  Navigator.of(context)
-                      .push(() => VerifyPage(phone: phone.text));
+                  Navigator.of(context).pushRoute(
+                    VerifyPage(phone: phone.text),
+                  );
                 },
                 error: (error, stackTrace) => castDioException(
                   error: error,
@@ -190,8 +191,9 @@ class RegisterPage extends HookConsumerWidget {
 
                     switch (errorMessage) {
                       case RegisterExceptions.isNotVerifiedError:
-                        Navigator.of(context)
-                            .push(() => VerifyPage(phone: phone.text));
+                        Navigator.of(context).pushRoute(
+                          VerifyPage(phone: phone.text),
+                        );
                         break;
                     }
                   },

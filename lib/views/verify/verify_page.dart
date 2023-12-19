@@ -93,15 +93,15 @@ class VerifyPage extends HookConsumerWidget {
                     error: error,
                     stackTrace: stackTrace,
                     apiError: (response) {
-                      Get.snackbar(
-                        context.l10n.error,
-                        response.userMessage,
+                      showErrorMessage(
+                        context: context,
+                        message: response.userMessage,
                       );
                     },
                     orElse: () {
-                      Get.snackbar(
-                        context.l10n.error,
-                        context.l10n.otpIsNotValid,
+                      showErrorMessage(
+                        context: context,
+                        message: context.l10n.otpIsNotValid,
                       );
                     },
                   ),

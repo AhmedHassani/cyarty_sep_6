@@ -92,7 +92,7 @@ class ResetPasswordPage extends HookWidget {
           FilledButton(
             onPressed: () async {
               showDefaultDialog(
-                context:context,(
+                context: context,
                 title: "",
                 content: const Center(child: CircularProgressIndicator()),
               );
@@ -108,7 +108,9 @@ class ResetPasswordPage extends HookWidget {
               state.value.whenOrNull(
                 data: (data) {
                   EasyLoading.showSuccess(l10n.passwordResetSuccessfully);
-                  Navigator.of(context).pushRouteAndRemoveUntil(() => const LoginPage());
+                  Navigator.of(context).pushRouteAndRemoveUntil(
+                    const LoginPage(),
+                  );
                 },
                 error: (error, stackTrace) {
                   castDioException(

@@ -104,7 +104,7 @@ class RoomListTile extends StatelessWidget {
         borderRadius: borderRadius,
         onTap: () {
           Navigator.of(context).pushRoute(
-            () => ChatPage(
+            ChatPage(
               recipientId: room.userId,
               name: room.userName,
             ),

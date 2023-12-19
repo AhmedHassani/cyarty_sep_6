@@ -112,7 +112,9 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.home,
                 isSelected: active != DrawerDestinations.home,
                 onTap: () {
-                  Navigator.of(context).pushRouteAndRemoveUntil(MainPage.new);
+                  Navigator.of(context).pushRouteAndRemoveUntil(
+                    const MainPage(),
+                  );
                 },
               ),
               const SizedBox.square(dimension: 10),
@@ -120,8 +122,9 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.services,
                 isSelected: active != DrawerDestinations.services,
                 onTap: () {
-                  Navigator.of(context)
-                      .pushRouteAndRemoveUntil(ServicesPage.new);
+                  Navigator.of(context).pushRouteAndRemoveUntil(
+                    const ServicesPage(),
+                  );
                 },
               ),
               const SizedBox.square(dimension: 10),
@@ -130,8 +133,9 @@ class AppDrawer extends HookConsumerWidget {
                   titleText: l10n.profile,
                   isSelected: active != DrawerDestinations.profile,
                   onTap: () {
-                    Navigator.of(context)
-                        .pushRouteAndRemoveUntil(EditProfilePage.new);
+                    Navigator.of(context).pushRouteAndRemoveUntil(
+                      const EditProfilePage(),
+                    );
                   },
                 ),
               const SizedBox.square(dimension: 10),
@@ -139,7 +143,9 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.myPosts,
                 isSelected: active != DrawerDestinations.myPosts,
                 onTap: () {
-                  Navigator.of(context).pushRouteAndRemoveUntil(MyPosts.new);
+                  Navigator.of(context).pushRouteAndRemoveUntil(
+                    const MyPosts(),
+                  );
                 },
               ),
               const SizedBox.square(dimension: 10),
@@ -147,8 +153,9 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.settings,
                 isSelected: active != DrawerDestinations.settings,
                 onTap: () {
-                  Navigator.of(context)
-                      .pushRouteAndRemoveUntil(SettingsPage.new);
+                  Navigator.of(context).pushRouteAndRemoveUntil(
+                    const SettingsPage(),
+                  );
                 },
               ),
               const Spacer(),
@@ -175,7 +182,9 @@ class AppDrawer extends HookConsumerWidget {
                 )
               else
                 InkWell(
-                  onTap: () => Navigator.of(context).pushRoute(LoginPage.new),
+                  onTap: () => Navigator.of(context).pushRoute(
+                    const LoginPage(),
+                  ),
                   child: Container(
                     width: 200,
                     height: 40,

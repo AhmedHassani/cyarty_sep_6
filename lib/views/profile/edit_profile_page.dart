@@ -1,11 +1,11 @@
 import "dart:io";
 
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/model/user_type.dart";
 import "package:cyarty/model/request/profile_update_request.dart";
 import "package:cyarty/model/response/governorate_details_model.dart";
 import "package:cyarty/model/response/profile_model.dart";
 import "package:cyarty/model/response/service_type_model.dart";
+import "package:cyarty/model/user_type.dart";
 import "package:cyarty/repository/profile_repository.dart";
 import "package:cyarty/views/chat/image_picker.dart";
 import "package:cyarty/views/login/authentication_provider.dart";
@@ -15,7 +15,6 @@ import "package:cyarty/views/posts/posts_page.dart";
 import "package:cyarty/views/profile/city_picker.dart";
 import "package:cyarty/views/profile/governorate_picker.dart";
 import "package:cyarty/views/profile/service_type_picker.dart";
-
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
 import "package:quickalert/models/quickalert_type.dart";
@@ -67,7 +66,7 @@ class EditProfilePage extends HookConsumerWidget {
         data: (data) {
           Navigator.of(context).pop();
 
-          Navigator.of(context).pushRouteAndRemoveUntil(PostsPage.new);
+          Navigator.of(context).pushRouteAndRemoveUntil(const PostsPage());
         },
         error: (error, stackTrace) {
           Navigator.of(context).pop();
@@ -75,17 +74,15 @@ class EditProfilePage extends HookConsumerWidget {
             error: error,
             stackTrace: stackTrace,
             apiError: (response) {
-              Get.snackbar(
-                response.userMessage,
-                response.messages["error"]!.first,
-                snackPosition: SnackPosition.BOTTOM,
+              showErrorMessage(
+                context: context,
+                message: response.messages["error"]!.first,
               );
             },
             orElse: () {
-              Get.snackbar(
-                context.l10n.error,
-                context.l10n.defaultErrorMessage,
-                snackPosition: SnackPosition.BOTTOM,
+              showErrorMessage(
+                context: context,
+                message: context.l10n.defaultErrorMessage,
               );
             },
           );

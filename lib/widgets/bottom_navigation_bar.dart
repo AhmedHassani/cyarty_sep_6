@@ -1,6 +1,6 @@
+import "package:cyarty/common_lib.dart";
 import "package:cyarty/views/news/news_page.dart";
 import "package:cyarty/views/posts/posts_page.dart";
-import "package:flutter/material.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 
 class AppBottomNavigationBar extends StatelessWidget {
@@ -17,10 +17,9 @@ class AppBottomNavigationBar extends StatelessWidget {
       selectedItemColor: Colors.black,
       onTap: (value) {
         if (value == 0) {
-          Navigator.of(context)
-              .pushRouteAndRemoveUntil(() => const PostsPage());
+          Navigator.of(context).pushRouteAndRemoveUntil(const PostsPage());
         } else {
-          Navigator.of(context).pushRouteAndRemoveUntil(() => const NewsPage());
+          Navigator.of(context).pushRouteAndRemoveUntil(const NewsPage());
         }
       },
       unselectedItemColor: Colors.grey,
