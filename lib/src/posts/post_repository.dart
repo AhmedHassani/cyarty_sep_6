@@ -14,8 +14,20 @@ class PostsRepository2 {
   Future<List<PostModel>> getAll({
     required int offset,
     required int limit,
+    required String? filterBy,
+    required String? filterValue,
   }) async {
-    final response = await _dio.get("posts?offset=$offset&limit=$limit");
+    final queries = {
+      "offset": offset,
+      "limit": limit,
+      if (filterBy != null) "filter_by": filterBy,
+      if (filterValue != null) "filter_value": filterValue,
+    };
+
+    final response = await _dio.get(
+      "posts",
+      queryParameters: queries,
+    );
 
     return (response.data["data"] as List)
         .map((item) => PostModel.fromJson(item))
@@ -25,8 +37,20 @@ class PostsRepository2 {
   Future<List<PostModel>> getCurrentUserPosts({
     required int offset,
     required int limit,
+    required String? filterBy,
+    required String? filterValue,
   }) async {
-    final response = await _dio.get("users/posts/myPosts?offset=0&limit=10");
+    final queries = {
+      "offset": offset,
+      "limit": limit,
+      if (filterBy != null) "filter_by": filterBy,
+      if (filterValue != null) "filter_value": filterValue,
+    };
+
+    final response = await _dio.get(
+      "users/posts/myPosts",
+      queryParameters: queries,
+    );
 
     return (response.data["data"] as List)
         .map((item) => PostModel.fromJson(item))

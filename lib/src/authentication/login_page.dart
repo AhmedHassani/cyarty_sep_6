@@ -63,10 +63,10 @@ class LoginPage extends HookConsumerWidget {
           Align(
             alignment: AlignmentDirectional.topEnd,
             child: l10n.localeName == "ar"
-                ? Assets.images.editnew2.image(
+                ? Assets.images.editnewRtl.image(
                     height: size.height * 0.22,
                   )
-                : Assets.images.editnew.image(
+                : Assets.images.editnewLtr.image(
                     height: size.height * 0.22,
                   ),
           ),

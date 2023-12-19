@@ -1,6 +1,5 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/posts/post_repository.dart';
-
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 import "post_list_tile.dart";
@@ -13,13 +12,18 @@ class PostsPage extends HookConsumerWidget {
     final authentication = ref.watch(authenticationProvider);
 
     final controller = useTextEditingController();
-    final category = useState(CategoryType.all);
+    final type = useState<CarPostType?>(null);
+
+    final filterBy = useState<String?>(null);
+    final filterValue = useState<String?>(null);
 
     final pagingController = usePagingController<PostModel>(
       listen: (page) async => PaginationModel(
         data: await PostsRepository2.instance.getAll(
           offset: page,
           limit: ApiClient.limit,
+          filterBy: filterBy.value,
+          filterValue: filterValue.value,
         ),
       ),
     );
@@ -28,6 +32,7 @@ class PostsPage extends HookConsumerWidget {
       vertical: 4.0,
       horizontal: 8.0,
     );
+
     return Scaffold(
       appBar: const DefaultAppBar(),
       drawer: const AppDrawer(active: DrawerDestinations.home),
@@ -41,10 +46,13 @@ class PostsPage extends HookConsumerWidget {
                 child: SearchField(
                   controller: controller,
                   onSearchPressed: () {
-                    // postsController.searchPost(controller.text);
+                    filterBy.value = PostsFilters.content;
+                    filterValue.value = controller.text;
+                    pagingController.refresh();
                   },
                   onClearPressed: () {
-                    // postsController.clearSearch();
+                    filterBy.value = null;
+                    filterValue.value = null;
                     controller.text = "";
                   },
                 ),
@@ -60,9 +68,22 @@ class PostsPage extends HookConsumerWidget {
               ),
             ),
             SliverToBoxAdapter(
-              child: CategoryPicker(
-                value: category.value,
-                onChanged: category.update,
+              child: CarPostPicker(
+                value: type.value,
+                onChanged: (value) {
+                  type.value = value;
+                  switch (value) {
+                    case null:
+                      filterBy.value = null;
+                      filterValue.value = null;
+                      break;
+                    default:
+                      filterBy.value = PostsFilters.serviceTypeId;
+                      filterValue.value = type.value?.toJson().toString();
+                      break;
+                  }
+                  pagingController.refresh();
+                },
               ),
             ),
             SliverPadding(
@@ -88,4 +109,9 @@ class PostsPage extends HookConsumerWidget {
       ),
     );
   }
+}
+
+abstract final class PostsFilters {
+  static const String serviceTypeId = "service_type_id";
+  static const String content = "content";
 }

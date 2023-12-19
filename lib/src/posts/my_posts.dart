@@ -16,6 +16,8 @@ class MyPosts extends HookConsumerWidget {
         data: await PostsRepository2.instance.getCurrentUserPosts(
           offset: page,
           limit: ApiClient.limit,
+          filterBy: null,
+          filterValue: null,
         ),
       ),
     );

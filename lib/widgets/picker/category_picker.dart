@@ -3,30 +3,35 @@ import "package:flutter/material.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
 import "package:useful_hook/useful_hook.dart";
 
-enum CategoryType {
-  @JsonValue("All")
-  all,
-  @JsonValue("Cars For Sale")
-  carsForSale,
-  @JsonValue("Cars Rental")
-  carsRental,
-  @JsonValue("Road Assistance")
-  roadAssistance,
-  @JsonValue("Spare parts")
+part "category_picker.g.dart";
+
+@JsonEnum(
+  alwaysCreate: true,
+)
+enum CarPostType {
+  @JsonValue(1)
+  forSale,
+  @JsonValue(2)
+  forRental,
+  @JsonValue(3)
+  roadAssistant,
+  @JsonValue(4)
   spareParts,
-  @JsonValue("Workshops")
-  workshops,
+  @JsonValue(5)
+  workshops;
+
+  int toJson() => _$CarPostTypeEnumMap[this]!;
 }
 
-class CategoryPicker extends StatelessWidget {
-  const CategoryPicker({
+class CarPostPicker extends StatelessWidget {
+  const CarPostPicker({
     super.key,
     required this.value,
     required this.onChanged,
   });
 
-  final CategoryType value;
-  final ValueChanged<CategoryType> onChanged;
+  final CarPostType? value;
+  final ValueChanged<CarPostType?> onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -36,43 +41,66 @@ class CategoryPicker extends StatelessWidget {
       scrollDirection: Axis.horizontal,
       child: RowPadded(
         gap: 8,
-        children: List.generate(
-          CategoryType.values.length,
-          (index) {
-            final category = CategoryType.values[index];
-            final foreground = value == category ? Colors.white : Colors.black;
-
-            final background = value == category
+        children: [
+          ActionChip(
+            backgroundColor: value == null
                 ? Theme.of(context).colorScheme.secondary
-                : Colors.white;
+                : Theme.of(context).colorScheme.surface,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+              side: const BorderSide(color: Colors.transparent),
+            ),
+            label: Text(
+              l10n.all,
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.normal,
+                color: value == null ? Colors.white : Colors.black,
+              ),
+            ),
+            onPressed: () {
+              onChanged(null);
+            },
+          ),
+          ...List.generate(
+            CarPostType.values.length,
+            (index) {
+              final category = CarPostType.values[index];
+              final foreground = value == category
+                  ? Theme.of(context).colorScheme.onSecondary
+                  : Theme.of(context).colorScheme.onSurface;
 
-            return ActionChip(
-              backgroundColor: background,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-                side: const BorderSide(color: Colors.transparent),
-              ),
-              label: Text(
-                switch (category) {
-                  CategoryType.all => l10n.all,
-                  CategoryType.carsForSale => l10n.carsForSale,
-                  CategoryType.carsRental => l10n.carsRental,
-                  CategoryType.roadAssistance => l10n.roadAssistance,
-                  CategoryType.spareParts => l10n.spareParts,
-                  CategoryType.workshops => l10n.workshops,
-                },
-                style: TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.normal,
-                  color: foreground,
+              final background = value == category
+                  ? Theme.of(context).colorScheme.secondary
+                  : Theme.of(context).colorScheme.surface;
+
+              return ActionChip(
+                backgroundColor: background,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  side: const BorderSide(color: Colors.transparent),
                 ),
-              ),
-              onPressed: () {
-                onChanged(category);
-              },
-            );
-          },
-        ),
+                label: Text(
+                  switch (category) {
+                    CarPostType.forSale => l10n.carsForSale,
+                    CarPostType.forRental => l10n.carsRental,
+                    CarPostType.roadAssistant => l10n.roadAssistance,
+                    CarPostType.spareParts => l10n.spareParts,
+                    CarPostType.workshops => l10n.workshops,
+                  },
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.normal,
+                    color: foreground,
+                  ),
+                ),
+                onPressed: () {
+                  onChanged(category);
+                },
+              );
+            },
+          )
+        ],
       ),
     );
   }

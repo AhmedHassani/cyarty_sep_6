@@ -12,7 +12,7 @@ class ServicesPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final category = useState(CategoryType.all);
+    final category = useState<CarPostType?>(null);
 
     final pagingController = usePagingController<ServiceDetailsModel>(
       listen: (page) async => PaginationModel(
@@ -27,9 +27,9 @@ class ServicesPage extends HookConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CategoryPicker(
+            CarPostPicker(
               value: category.value,
-              onChanged: category.update,
+              onChanged: category.updateNullable,
             ),
             SizedBox(
               height: 275,
