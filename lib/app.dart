@@ -41,7 +41,25 @@ class _MainAppState extends State<MainApp> {
 class MainTheme {
   ThemeData buildLight() => build(Brightness.light);
 
+  void _buildEasyLoadingTheme() {
+    EasyLoading.instance
+      ..displayDuration = const Duration(seconds: 2)
+      ..indicatorType = EasyLoadingIndicatorType.fadingCircle
+      ..loadingStyle = EasyLoadingStyle.dark
+      ..indicatorSize = 45.0
+      ..radius = 10.0
+      ..progressColor = Colors.yellow
+      ..backgroundColor = Colors.green
+      ..indicatorColor = Colors.yellow
+      ..textColor = Colors.yellow
+      ..maskColor = Colors.blue.withOpacity(0.5)
+      ..userInteractions = true
+      ..dismissOnTap = false;
+  }
+
   ThemeData build(Brightness brightness) {
+    _buildEasyLoadingTheme();
+
     final colorScheme = ColorScheme(
       brightness: brightness,
       primary: const Color(0xff252B32),
