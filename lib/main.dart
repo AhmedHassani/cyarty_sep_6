@@ -37,7 +37,5 @@ void _initFirebaseMessaging() {
     sound: true,
   );
   FirebaseMessaging.instance.getToken().then((token) {});
-  FirebaseMessaging.onMessage.listen((message) {
-    if (message.notification != null) {}
-  });
+  FirebaseMessaging.onMessage.listen((message) {});
 }
