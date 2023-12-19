@@ -16,7 +16,6 @@ class VerifyPage extends StatefulWidget {
 class _VerifyPageState extends State<VerifyPage> {
   RegisterController registerController = Get.find<RegisterController>();
 
-  FocusNode focusNode = FocusNode();
   late Timer _timer;
   bool enabled = true;
   Duration myDuration = const Duration(minutes: 1);
@@ -65,7 +64,6 @@ class _VerifyPageState extends State<VerifyPage> {
                   ),
                   const SizedBox.square(dimension: 20),
                   TextFormField(
-                    focusNode: focusNode,
                     controller: registerController.otpController.value,
                     validator: (String? value) {
                       if (value!.length < 6 || value.length > 6) {
@@ -77,26 +75,7 @@ class _VerifyPageState extends State<VerifyPage> {
                     inputFormatters: [
                       FilteringTextInputFormatter.allow(RegExp("[a-zA-Z0-9]")),
                     ],
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: Colors.white,
-                      hintText: "OTP",
-                      hintStyle: const TextStyle(color: Colors.grey),
-                      border: outline,
-                      enabledBorder: outline,
-                      errorBorder: outline,
-                      focusedBorder: outline,
-                      disabledBorder: outline,
-                    ),
-                    onEditingComplete: () {
-                      focusNode.unfocus();
-                    },
-                    onFieldSubmitted: (value) {
-                      focusNode.unfocus();
-                    },
-                    onSaved: (newValue) {
-                      focusNode.unfocus();
-                    },
+                    decoration: const InputDecoration(hintText: "OTP"),
                   ),
                   const SizedBox.square(dimension: 10),
                   Center(
@@ -110,50 +89,41 @@ class _VerifyPageState extends State<VerifyPage> {
                   ),
                   const SizedBox.square(dimension: 10),
                   const Spacer(),
-                  SizedBox(
-                    width: size.width,
-                    height: size.height * 0.055,
-                    child: ElevatedButton(
-                      style: buttonStyle,
-                      onPressed: enabled
-                          ? () async {
-                              if (registerController
-                                      .otpController.value.text.length <
-                                  6) {
-                                Get.snackbar(
-                                  "خطآ",
-                                  "يجب ان يحتوي الرمز على ٦ احرف او ارقام",
-                                  snackPosition: SnackPosition.BOTTOM,
-                                );
-                              } else {
-                                bool success =
-                                    await registerController.verify(context);
-                                if (success) {
-                                  _timer.cancel();
+                  FilledButton(
+                    onPressed: enabled
+                        ? () async {
+                            if (registerController
+                                    .otpController.value.text.length <
+                                6) {
+                              Get.snackbar(
+                                "خطآ",
+                                "يجب ان يحتوي الرمز على ٦ احرف او ارقام",
+                                snackPosition: SnackPosition.BOTTOM,
+                              );
+                            } else {
+                              bool success =
+                                  await registerController.verify(context);
+                              if (success) {
+                                _timer.cancel();
 
-                                  if (registerController.tokenBox
-                                      .get("register")) {
-                                    LoginController controller =
-                                        Get.put<LoginController>(
-                                      LoginController(),
-                                    );
-                                    controller.login2(
-                                      registerController.tokenBox.get("phone"),
-                                      registerController.tokenBox
-                                          .get("password"),
-                                    );
-                                  } else {
-                                    Get.offAll(const LoginPage());
-                                  }
+                                if (registerController.tokenBox
+                                    .get("register")) {
+                                  LoginController controller =
+                                      Get.put<LoginController>(
+                                    LoginController(),
+                                  );
+                                  controller.login2(
+                                    registerController.tokenBox.get("phone"),
+                                    registerController.tokenBox.get("password"),
+                                  );
+                                } else {
+                                  Get.offAll(const LoginPage());
                                 }
                               }
                             }
-                          : null,
-                      child: const Text(
-                        "Verify",
-                        style: TextStyle(fontSize: 16, color: Colors.white),
-                      ),
-                    ),
+                          }
+                        : null,
+                    child: const Text("Verify"),
                   ),
                   const SizedBox.square(dimension: 25),
                   Center(

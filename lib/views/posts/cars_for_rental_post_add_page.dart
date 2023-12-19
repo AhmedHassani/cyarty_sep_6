@@ -10,7 +10,7 @@ import "package:cyarty/views/posts/car_models_picker.dart";
 import "package:cyarty/views/posts/cars_for_sale_post_add_page.dart";
 import "package:cyarty/views/posts/images_form_field.dart";
 import "package:cyarty/views/tabs/tabs.dart";
-import "package:dropdown_search/dropdown_search.dart";
+import "package:cyarty/widgets/drop_down.dart";
 import "package:get/get.dart";
 import "package:image_picker/image_picker.dart";
 
@@ -55,7 +55,7 @@ class CarsOfRentalPostAddPage extends HookWidget {
               Expanded(
                 child: CarPrePicker(
                   value: pre.value,
-                  onChanged: pre.update,
+                  onChanged: pre.updateNullable,
                 ),
               ),
             ],
@@ -85,7 +85,7 @@ class CarsOfRentalPostAddPage extends HookWidget {
           ),
           CarPrePicker(
             value: pre.value,
-            onChanged: pre.update,
+            onChanged: pre.updateNullable,
           ),
           FilledButton(
             onPressed: state.value.isLoading
@@ -155,45 +155,15 @@ class CarPrePicker extends StatelessWidget {
   });
 
   final CarPerUnit value;
-  final ValueChanged<CarPerUnit> onChanged;
+  final ValueChanged<CarPerUnit?> onChanged;
 
   @override
   Widget build(BuildContext context) {
-    return DropdownSearch<CarPerUnit>(
+    return AppDropdown<CarPerUnit>(
       items: CarPerUnit.values,
-      dropdownBuilder: (context, selectedItem) {
-        return Text(
-          selectedItem == null
-              ? context.l10n.carPerUnit
-              : selectedItem.localize(context.l10n),
-          style: const TextStyle(color: Colors.grey),
-        );
-      },
-      itemAsString: (item) => item.localize(context.l10n),
-      onChanged: (value) {
-        onChanged(value!);
-      },
-      dropdownDecoratorProps: DropDownDecoratorProps(
-        baseStyle: const TextStyle(color: Colors.grey),
-        dropdownSearchDecoration: InputDecoration(
-          hintText: context.l10n.carPerUnit,
-          alignLabelWithHint: true,
-          filled: true,
-          fillColor: Colors.white,
-          border: outline,
-          enabledBorder: outline,
-          errorBorder: outline,
-          focusedBorder: outline,
-          disabledBorder: outline,
-        ),
-      ),
-      popupProps: const PopupProps.bottomSheet(
-        showSearchBox: true,
-        bottomSheetProps: BottomSheetProps(
-          elevation: 16,
-          backgroundColor: Colors.white,
-        ),
-      ),
+      itemAsString: (item) => item.name,
+      hintText: context.l10n.brand,
+      onChanged: onChanged,
     );
   }
 }

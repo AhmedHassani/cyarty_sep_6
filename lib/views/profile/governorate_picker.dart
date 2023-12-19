@@ -1,7 +1,7 @@
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/model/response/governorate_details_model.dart";
 import "package:cyarty/repository/governorate_repository.dart";
-import "package:dropdown_search/dropdown_search.dart";
+import "package:cyarty/widgets/drop_down.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:riverpod_annotation/riverpod_annotation.dart";
 
@@ -30,40 +30,11 @@ class GovernoratePicker extends ConsumerWidget {
     final state = ref.watch(provider);
     return state.when(
       data: (data) {
-        return DropdownSearch<GovernorateDetailsModel>(
+        return AppDropdown<GovernorateDetailsModel>(
           items: data,
-          dropdownBuilder: (context, selectedItem) {
-            return Text(
-              selectedItem?.name ?? context.l10n.governorate,
-              style: const TextStyle(color: Colors.grey),
-            );
-          },
+          hintText: context.l10n.governorate,
           itemAsString: (item) => item.name,
           onChanged: onChanged,
-          selectedItem: data.isNotEmpty && value != null
-              ? data.firstWhere((e) => e == value)
-              : null,
-          dropdownDecoratorProps: DropDownDecoratorProps(
-            baseStyle: const TextStyle(color: Colors.grey),
-            dropdownSearchDecoration: InputDecoration(
-              hintText: context.l10n.governorate,
-              alignLabelWithHint: true,
-              filled: true,
-              fillColor: Colors.white,
-              border: outline,
-              enabledBorder: outline,
-              errorBorder: outline,
-              focusedBorder: outline,
-              disabledBorder: outline,
-            ),
-          ),
-          popupProps: const PopupProps.bottomSheet(
-            showSearchBox: true,
-            bottomSheetProps: BottomSheetProps(
-              elevation: 16,
-              backgroundColor: Colors.white,
-            ),
-          ),
         );
       },
       error: (error, stackTrace) {

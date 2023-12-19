@@ -11,7 +11,7 @@ import "package:cyarty/views/posts/car_models_picker.dart";
 import "package:cyarty/views/posts/cars_for_sale_post_add_page.dart";
 import "package:cyarty/views/posts/images_form_field.dart";
 import "package:cyarty/views/tabs/tabs.dart";
-import "package:dropdown_search/dropdown_search.dart";
+import "package:cyarty/widgets/drop_down.dart";
 import "package:get/get.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:image_picker/image_picker.dart";
@@ -56,7 +56,7 @@ class SparePartsPostAddPage extends HookConsumerWidget {
           ),
           CarSparePartsTypePicker(
             value: sparePartsType.value,
-            onChanged: sparePartsType.update,
+            onChanged: sparePartsType.updateNullable,
           ),
           CarBrandPicker(
             value: brand.value,
@@ -140,42 +140,14 @@ class CarSparePartsTypePicker extends StatelessWidget {
   });
 
   final SparePartsType value;
-  final ValueChanged<SparePartsType> onChanged;
+  final ValueChanged<SparePartsType?> onChanged;
   @override
   Widget build(BuildContext context) {
-    return DropdownSearch<SparePartsType>(
+    return AppDropdown<SparePartsType>(
       items: SparePartsType.values,
-      dropdownBuilder: (context, selectedItem) {
-        return Text(
-          selectedItem == null
-              ? context.l10n.itemStatus
-              : selectedItem.localize(context.l10n),
-          style: const TextStyle(color: Colors.grey),
-        );
-      },
+      hintText: context.l10n.itemStatus,
       itemAsString: (item) => item.localize(context.l10n),
-      onChanged: (value) => onChanged(value!),
-      dropdownDecoratorProps: DropDownDecoratorProps(
-        baseStyle: const TextStyle(color: Colors.grey),
-        dropdownSearchDecoration: InputDecoration(
-          hintText: context.l10n.itemStatus,
-          alignLabelWithHint: true,
-          filled: true,
-          fillColor: Colors.white,
-          border: outline,
-          enabledBorder: outline,
-          errorBorder: outline,
-          focusedBorder: outline,
-          disabledBorder: outline,
-        ),
-      ),
-      popupProps: const PopupProps.bottomSheet(
-        showSearchBox: true,
-        bottomSheetProps: BottomSheetProps(
-          elevation: 16,
-          backgroundColor: Colors.white,
-        ),
-      ),
+      onChanged: onChanged,
     );
   }
 }

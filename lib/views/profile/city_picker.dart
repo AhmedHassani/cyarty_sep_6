@@ -1,6 +1,6 @@
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/model/response/governorate_details_model.dart";
-import "package:dropdown_search/dropdown_search.dart";
+import "package:cyarty/widgets/drop_down.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 class CityPicker extends ConsumerWidget {
@@ -17,38 +17,11 @@ class CityPicker extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return DropdownSearch<GovernorateDetailsCityModel>(
+    return AppDropdown(
       items: data,
-      dropdownBuilder: (context, selectedItem) {
-        return Text(
-          selectedItem?.name ?? context.l10n.city,
-          style: const TextStyle(color: Colors.grey),
-        );
-      },
-      itemAsString: (item) => item.name,
+      hintText: context.l10n.city,
       onChanged: onChanged,
-      selectedItem: data.isEmpty && value == null ? null : value,
-      dropdownDecoratorProps: DropDownDecoratorProps(
-        baseStyle: const TextStyle(color: Colors.grey),
-        dropdownSearchDecoration: InputDecoration(
-          hintText: context.l10n.city,
-          alignLabelWithHint: true,
-          filled: true,
-          fillColor: Colors.white,
-          border: outline,
-          enabledBorder: outline,
-          errorBorder: outline,
-          focusedBorder: outline,
-          disabledBorder: outline,
-        ),
-      ),
-      popupProps: const PopupProps.bottomSheet(
-        showSearchBox: true,
-        bottomSheetProps: BottomSheetProps(
-          elevation: 16,
-          backgroundColor: Colors.white,
-        ),
-      ),
+      itemAsString: (item) => item.name,
     );
   }
 }

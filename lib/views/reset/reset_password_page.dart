@@ -90,7 +90,6 @@ class ResetPasswordPage extends HookWidget {
             ),
           ),
           FilledButton(
-            style: buttonStyle,
             onPressed: () async {
               Get.defaultDialog(
                 title: "",

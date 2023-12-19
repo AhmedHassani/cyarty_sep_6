@@ -20,7 +20,7 @@ class ReverifyPage extends StatefulWidget {
 class _ReverifyPageState extends State<ReverifyPage> {
   VerifyController verifyController =
       Get.put<VerifyController>(VerifyController());
-  FocusNode focusNode = FocusNode();
+
   late Timer _timer;
   bool enabled = true;
   Duration myDuration = const Duration(minutes: 1);
@@ -69,35 +69,14 @@ class _ReverifyPageState extends State<ReverifyPage> {
                   ),
                   const SizedBox.square(dimension: 20),
                   TextFormField(
-                    focusNode: focusNode,
                     controller: verifyController.otpController.value,
-                    validator: (String? value) {
-                      if (value!.length < 6 || value.length > 6) {
-                        return "otp should be 6 digits";
-                      }
-                      return null;
-                    },
-                    style: const TextStyle(color: Colors.grey, fontSize: 16),
-                    decoration: InputDecoration(
-                      filled: true, //<
-                      fillColor: Colors.white,
-                      hintText: "OTP",
-                      hintStyle: const TextStyle(color: Colors.grey),
-                      border: outline,
-                      enabledBorder: outline,
-                      errorBorder: outline,
-                      focusedBorder: outline,
-                      disabledBorder: outline,
+                    validator:
+                        context.validator(optional: false).maxLength(6).build(),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      fontSize: 16,
                     ),
-                    onEditingComplete: () {
-                      focusNode.unfocus();
-                    },
-                    onFieldSubmitted: (value) {
-                      focusNode.unfocus();
-                    },
-                    onSaved: (newValue) {
-                      focusNode.unfocus();
-                    },
+                    decoration: InputDecoration(hintText: context.l10n.otp),
                   ),
                   const SizedBox.square(dimension: 10),
                   Center(
@@ -111,28 +90,20 @@ class _ReverifyPageState extends State<ReverifyPage> {
                   ),
                   const SizedBox.square(dimension: 10),
                   const Spacer(),
-                  SizedBox(
-                    width: size.width,
-                    height: size.height * 0.055,
-                    child: ElevatedButton(
-                      style: buttonStyle,
-                      onPressed: enabled
-                          ? () async {
-                              bool success = await verifyController.verify(
-                                context,
-                                widget.phone,
-                              );
-                              if (success) {
-                                _timer.cancel();
-                                Get.offAll(const LoginPage());
-                              }
+                  FilledButton(
+                    onPressed: enabled
+                        ? () async {
+                            bool success = await verifyController.verify(
+                              context,
+                              widget.phone,
+                            );
+                            if (success) {
+                              _timer.cancel();
+                              Get.offAll(const LoginPage());
                             }
-                          : null,
-                      child: const Text(
-                        "Verify",
-                        style: TextStyle(fontSize: 16, color: Colors.black),
-                      ),
-                    ),
+                          }
+                        : null,
+                    child: Text(context.l10n.verify),
                   ),
                   const SizedBox.square(dimension: 25),
                   Center(
