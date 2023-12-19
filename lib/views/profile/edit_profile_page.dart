@@ -15,7 +15,7 @@ import "package:cyarty/views/posts/posts_page.dart";
 import "package:cyarty/views/profile/city_picker.dart";
 import "package:cyarty/views/profile/governorate_picker.dart";
 import "package:cyarty/views/profile/service_type_picker.dart";
-import "package:get/get.dart";
+
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
 import "package:quickalert/models/quickalert_type.dart";
@@ -65,12 +65,12 @@ class EditProfilePage extends HookConsumerWidget {
 
       state.value.whenOrNull(
         data: (data) {
-          Get.back();
+          Navigator.of(context).pop();
 
-          Get.offAll(PostsPage.new);
+          Navigator.of(context).pushRouteAndRemoveUntil(PostsPage.new);
         },
         error: (error, stackTrace) {
-          Get.back();
+          Navigator.of(context).pop();
           castDioException(
             error: error,
             stackTrace: stackTrace,
@@ -99,7 +99,7 @@ class EditProfilePage extends HookConsumerWidget {
             onPressed: () {
               const int max = 4;
               if (images.value.length >= max) {
-                showError(
+                showErrorMessage(
                   context: context,
                   message: l10n.maxFilesValidation(max),
                 );
@@ -250,7 +250,7 @@ class EditProfilePage extends HookConsumerWidget {
             //   ProfileImagePicker(
             //     images: images,
             //     onRemovePressed: () {
-            //       Get.back();
+            //       Navigator.of(context).pop();
             //       showSuccess(
             //         context: context,
             //         message: l10n.imageDeletedSuccessfully,

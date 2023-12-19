@@ -1,8 +1,6 @@
 import "package:awesome_dio_interceptor/awesome_dio_interceptor.dart";
 import "package:cyarty/common_lib.dart";
 import "package:dio/dio.dart";
-import "package:get/get.dart";
-import "package:hive_flutter/hive_flutter.dart";
 
 R castDioException<R>({
   required Object? error,
@@ -30,17 +28,16 @@ class Authenticator extends Interceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    final tokenBox = Get.find<Box>(tag: tokenTag);
-    final settingBox = Get.find<Box>(tag: settingsTag);
+    // final tokenBox = Get.find<Box>(tag: tokenTag);
+    // final settingBox = Get.find<Box>(tag: settingsTag);
+    // final token = tokenBox.get(tokenTag);
 
-    final token = tokenBox.get(tokenTag);
-
-    if (token != null) {
-      options.headers["Authorization"] = "Bearer $token";
-    }
+    // if (token != null) {
+    //   options.headers["Authorization"] = "Bearer $token";
+    // }
 
     options.headers.addAll({
-      "Accept-Language": settingBox.get("lang", defaultValue: "en"),
+      // "Accept-Language": settingBox.get("lang", defaultValue: "en"),
     });
 
     return handler.next(options);

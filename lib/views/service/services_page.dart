@@ -4,7 +4,7 @@ import "package:cyarty/model/response/services_model.dart";
 import "package:cyarty/repository/services_repository.dart";
 import "package:cyarty/views/comment/post_details_page.dart";
 import "package:cyarty/views/posts/posts_category.dart";
-import "package:get/get.dart";
+
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 import "../service_details/service_details_page.dart";

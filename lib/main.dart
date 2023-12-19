@@ -1,10 +1,7 @@
 import "package:cyarty/app.dart";
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/database/user.dart";
 import "package:firebase_core/firebase_core.dart";
 import "package:firebase_messaging/firebase_messaging.dart";
-import "package:get/get.dart";
-import "package:hive_flutter/hive_flutter.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:shared_preferences/shared_preferences.dart";
 
@@ -13,7 +10,6 @@ Future<void> main() async {
 
   await Firebase.initializeApp();
 
-  await _initHive();
   _initFirebaseMessaging();
 
   final sharedPreferences = await SharedPreferences.getInstance();
@@ -28,17 +24,6 @@ Future<void> main() async {
       child: const MainApp(),
     ),
   );
-}
-
-Future<void> _initHive() async {
-  await Hive.initFlutter();
-  Hive.registerAdapter(UserResultAdapter());
-
-  Get.put<Box>(await Hive.openBox(settingsTag), tag: settingsTag);
-  Get.put<Box>(await Hive.openBox(tokenTag), tag: tokenTag);
-
-  Get.put<Box>(await Hive.openBox(userTag), tag: userTag);
-  await Hive.openBox("persons");
 }
 
 void _initFirebaseMessaging() {

@@ -9,7 +9,8 @@ R ifAuthenticated<R>({
 }) {
   final authentication = ref.watch(authenticationProvider);
   if (authentication == null) {
-    // Get.defaultDialog(
+    // showDefaultDialog(
+    //   context:context,
     //   content: SizedBox(
     //     width: 300,
     //     height: 98,
@@ -43,7 +44,7 @@ R ifAuthenticated<R>({
     //                     ),
     //                   ),
     //                 ),
-    //                 onTap: () => Get.to(LoginPage.new),
+    //                 onTap: () => Navigator.of(context).pushRoute(LoginPage.new),
     //               ),
     //               const SizedBox(width: 10),
     //               InkWell(
@@ -62,7 +63,7 @@ R ifAuthenticated<R>({
     //                   ),
     //                 ),
     //                 onTap: () {
-    //                   Get.back();
+    //                   Navigator.of(context).pop();
     //                 },
     //               ),
     //             ],

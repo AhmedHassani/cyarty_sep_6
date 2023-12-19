@@ -11,7 +11,7 @@ import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/register/register_page.dart";
 import "package:cyarty/views/verify/verify_page.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
-import "package:get/get.dart";
+
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 class LoginPage extends HookConsumerWidget {
@@ -91,7 +91,9 @@ class LoginPage extends HookConsumerWidget {
           Padding(
             padding: padding,
             child: InkWell(
-              onTap: () => Get.to(RegisterPage.new),
+              onTap: () {
+                Navigator.of(context).pushRoute(const RegisterPage());
+              },
               child: Text.rich(
                 TextSpan(
                   text: "${l10n.donTHaveAnAccount} ",
@@ -116,7 +118,9 @@ class LoginPage extends HookConsumerWidget {
           Padding(
             padding: padding,
             child: InkWell(
-              onTap: () => Get.to(ForgotPasswordPage.new),
+              onTap: () {
+                Navigator.of(context).pushRoute(const ForgotPasswordPage());
+              },
               child: Text(
                 l10n.forgetPassword,
                 style: TextStyle(color: colorScheme.secondary),
@@ -160,7 +164,7 @@ class LoginPage extends HookConsumerWidget {
                           //   result.fold((l) {
                           //     l.errors.forEach((key, value) {
                           //       if (value.first["error"] == "Verify your account") {
-                          //         Get.offAll(
+                          //         Navigator.of(context).pushRouteAndRemoveUntil(
                           //           () => ReverifyPage(
                           //             phone: phone,
                           //           ),
@@ -214,17 +218,17 @@ class LoginPage extends HookConsumerWidget {
                           //       final value = await FirebaseMessaging.instance.getToken();
                           //       await loginRepository.updateToken(value!);
 
-                          //       Get.offAll(() => const MainPage());
+                          //       Navigator.of(context).pushRouteAndRemoveUntil(() => const MainPage());
                           //     } else if (user.value.service != null) {
                           //       final value = await FirebaseMessaging.instance.getToken();
                           //       await loginRepository.updateToken(value!);
 
-                          //       Get.offAll(() => const MainPage());
+                          //       Navigator.of(context).pushRouteAndRemoveUntil(() => const MainPage());
                           //     } else {
                           //       final value = await FirebaseMessaging.instance.getToken();
                           //       await loginRepository.updateToken(value!);
 
-                          //       Get.offAll(() => const ProfilePage());
+                          //       Navigator.of(context).pushRouteAndRemoveUntil(() => const ProfilePage());
                           //     }
                           //   });
                           // }
@@ -239,7 +243,11 @@ class LoginPage extends HookConsumerWidget {
                             errorMessages.value = response.messages;
                             EasyLoading.showError(response.userMessage);
                             if (response.userMessage == "Verify your account") {
-                              Get.to(VerifyPage.new);
+                              Navigator.of(context).pushRoute(
+                                VerifyPage(
+                                  phone: phone.text,
+                                ),
+                              );
                             }
                           },
                           orElse: () {
@@ -276,7 +284,7 @@ class LoginPage extends HookConsumerWidget {
                             .read(authenticationProvider.notifier)
                             .update((state) => data);
 
-                        Get.back();
+                        Navigator.of(context).pop();
                       },
                 child: const Text("Fake Login"),
               ),

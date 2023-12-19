@@ -3,8 +3,7 @@ import "package:cyarty/views/posts/images_form_field.dart";
 import "package:cyarty/views/profile/city_picker.dart";
 import "package:cyarty/views/profile/governorate_picker.dart";
 import "package:cyarty/views/profile/service_type_picker.dart";
-import "package:get/get.dart";
-import "package:hive/hive.dart";
+
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:image_picker/image_picker.dart";
 
@@ -13,9 +12,6 @@ class ProfilePage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final users = Get.find<Box>(tag: userTag);
-    final userResult = users.get("user");
-    // final c = Get.put(ProfileController());
     final images = useState(<XFile>[]);
 
     return Scaffold(
@@ -33,13 +29,13 @@ class ProfilePage extends HookConsumerWidget {
               ),
             ),
 
-            Text(
-              userResult.name,
-              style: const TextStyle(
-                fontSize: 16,
-                color: Color(0xff999999),
-              ),
-            ),
+            // Text(
+            //   userResult.name,
+            //   style: const TextStyle(
+            //     fontSize: 16,
+            //     color: Color(0xff999999),
+            //   ),
+            // ),
             const Divider(
               thickness: 1,
               color: Color(0xff707070),

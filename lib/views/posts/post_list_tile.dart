@@ -8,7 +8,6 @@ import "package:cyarty/views/comment/comments_page.dart";
 import "package:cyarty/views/comment/post_details_page.dart";
 import "package:flutter_swiper_plus/flutter_swiper_plus.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
-import "package:get/get.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 class PostListTile extends HookConsumerWidget {
@@ -35,7 +34,7 @@ class PostListTile extends HookConsumerWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: InkWell(
         onTap: () {
-          Get.to(() => PostDetailsPage(post: post));
+          Navigator.of(context).pushRoute(PostDetailsPage(post: post));
         },
         child: ColumnPadded(
           gap: 12,
@@ -246,7 +245,9 @@ class PostListTile extends HookConsumerWidget {
                       children: [
                         InkResponse(
                           onTap: () {
-                            Get.offAll(() => CommentsPage(id: post.id));
+                            Navigator.of(context).pushRouteAndRemoveUntil(
+                              CommentsPage(id: post.id),
+                            );
                           },
                           child: const Icon(FontAwesomeIcons.solidMessage),
                         ),
@@ -282,8 +283,8 @@ class PostListTile extends HookConsumerWidget {
                             ifAuthenticated(
                               ref: ref,
                               authenticated: (authentication) {
-                                return Get.to(
-                                  () => ChatPage(
+                                return Navigator.of(context).pushRoute(
+                                  ChatPage(
                                     recipientId: post.user.id,
                                     name: post.user.name,
                                   ),

@@ -90,7 +90,7 @@ class CommentsPage extends HookConsumerWidget {
                   ),
                   onTap: () async {
                     if (controller.text.isEmpty) {
-                      showError(
+                      showErrorMessage(
                         context: context,
                         message: context.l10n.commentEmpty,
                       );
@@ -119,13 +119,13 @@ class CommentsPage extends HookConsumerWidget {
                               error: error,
                               stackTrace: stackTrace,
                               apiError: (response) {
-                                showError(
+                                showErrorMessage(
                                   context: context,
                                   message: response.userMessage,
                                 );
                               },
                               orElse: () {
-                                showError(
+                                showErrorMessage(
                                   context: context,
                                   message: context.l10n.defaultErrorMessage,
                                 );

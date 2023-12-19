@@ -5,7 +5,7 @@ import "package:cyarty/repository/register_repository.dart";
 import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/verify/otp/otp.dart";
 import "package:flutter/services.dart";
-import "package:get/get.dart";
+
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 const int _optLength = 6;
@@ -42,7 +42,7 @@ class VerifyPage extends HookConsumerWidget {
             Icons.adaptive.arrow_back,
             color: colorScheme.onBackground,
           ),
-          onPressed: Get.back,
+          onPressed: Navigator.of(context).pop,
         ),
       ),
       body: SafeArea(

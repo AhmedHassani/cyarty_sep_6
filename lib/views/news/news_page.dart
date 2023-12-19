@@ -3,7 +3,6 @@ import "package:cyarty/model/response/news_model.dart";
 import "package:cyarty/repository/news_repository.dart";
 import "package:cyarty/views/chat/chat_page.dart";
 import "package:cyarty/views/comment/comments_page.dart";
-import "package:get/get.dart";
 
 class NewsPage extends HookWidget {
   const NewsPage({super.key});
@@ -66,10 +65,10 @@ class NewsListTile extends StatelessWidget {
         onTap: () {
           switch (news.type) {
             case NewsType.comment:
-              Get.to(() => CommentsPage(id: news.postId));
+              Navigator.of(context).pushRoute(CommentsPage(id: news.postId));
             default:
-              Get.to(
-                () => ChatPage(
+              Navigator.of(context).pushRoute(
+                ChatPage(
                   recipientId: news.sender.id,
                   name: news.sender.name,
                 ),

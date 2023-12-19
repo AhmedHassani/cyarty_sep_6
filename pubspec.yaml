@@ -39,14 +39,6 @@ dependencies:
   carousel_slider: ^4.2.1
   flutter_image_compress: ^2.0.3
 
-  # state management
-  get: ^4.6.5
-
-  # cache
-  hive: ^2.2.3
-  hive_flutter: ^1.1.0
-  hive_generator: ^2.0.0
-
   # localizations
   flutter_localizations:
     sdk: flutter
@@ -60,6 +52,7 @@ dependencies:
   # firebase
   firebase_core: ^2.13.0
   firebase_messaging: ^14.6.1
+
   # model
   freezed_annotation: ^2.4.1
   json_annotation: ^4.8.1
@@ -82,7 +75,7 @@ dev_dependencies:
   custom_lint: ^0.5.7
   flutter_lints: ^3.0.1
   riverpod_lint: ^2.3.7
-  # 
+  #
   flutter_test:
     sdk: flutter
   freezed: ^2.4.6

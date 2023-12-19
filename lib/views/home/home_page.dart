@@ -1,8 +1,4 @@
-import "package:flutter/material.dart";
-import "package:get/get.dart";
-
-import "package:cyarty/gen/assets.gen.dart";
-import "package:cyarty/l10n/extension.dart";
+import "package:cyarty/common_lib.dart";
 import "package:cyarty/views/login/login_page.dart";
 
 class HomePage extends StatelessWidget {
@@ -50,10 +46,12 @@ class HomePage extends StatelessWidget {
                   backgroundColor: Colors.white,
                 ),
                 onPressed: () {
-                  Get.offAll(const LoginPage());
+                  Navigator.of(context).pushRouteAndRemoveUntil(
+                    const LoginPage(),
+                  );
                 },
                 child: Text(
-                  "GET STARTED".tr,
+                  context.l10n.getStarted,
                   style: const TextStyle(
                     fontSize: 18,
                     color: Colors.black,

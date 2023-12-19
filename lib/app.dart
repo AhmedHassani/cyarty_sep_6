@@ -1,8 +1,6 @@
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/theme.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
-import "package:get/get.dart";
-import "package:hive/hive.dart";
 
 import "views/tabs/tabs.dart";
 
@@ -16,16 +14,14 @@ class MainApp extends StatefulWidget {
 }
 
 class _MainAppState extends State<MainApp> {
-  final settingBox = Get.find<Box>(tag: settingsTag);
-
   final theme = MainTheme();
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
+    return MaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      locale: Locale(settingBox.get("lang", defaultValue: "ar")),
+      // TODO: settings for navigatorKey
       navigatorKey: navigatorKey,
       title: "Cyerty",
       debugShowCheckedModeBanner: false,

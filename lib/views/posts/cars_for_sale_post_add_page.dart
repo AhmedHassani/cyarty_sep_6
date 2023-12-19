@@ -14,7 +14,7 @@ import "package:cyarty/views/posts/images_form_field.dart";
 import "package:cyarty/views/tabs/tabs.dart";
 import "package:faker/faker.dart";
 import "package:flutter/services.dart";
-import "package:get/get.dart";
+
 import "package:iconsax/iconsax.dart";
 import "package:image_picker/image_picker.dart";
 
@@ -131,20 +131,22 @@ class CarForSalePostAddPage extends HookWidget {
 
                     state.value.whenOrNull(
                       data: (data) {
-                        showSuccess(
+                        showSuccessMessage(
                           context: context,
                           message: context.l10n.postAddedSuccessfully,
                         );
-                        Get.offAll(MainPage.new);
+                        Navigator.of(context).pushRouteAndRemoveUntil(
+                          const MainPage(),
+                        );
                       },
                       error: (error, stackTrace) => castDioException(
                         error: error,
                         stackTrace: stackTrace,
-                        apiError: (response) => showError(
+                        apiError: (response) => showErrorMessage(
                           context: context,
                           message: response.userMessage,
                         ),
-                        orElse: () => showError(
+                        orElse: () => showErrorMessage(
                           context: context,
                           message: context.l10n.defaultErrorMessage,
                         ),

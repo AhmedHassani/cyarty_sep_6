@@ -1,5 +1,4 @@
-import "package:cyarty/core/network_manager.dart";
-import "package:cyarty/l10n/l10n.dart";
+import "package:cyarty/common_lib.dart";
 import "package:cyarty/model/request/forgot_password.dart";
 import "package:cyarty/phone_number.dart";
 import "package:cyarty/repository/login_repository.dart";
@@ -7,13 +6,8 @@ import "package:cyarty/views/login/faker.dart";
 import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/reset/reset_password_page.dart";
-import "package:flutter/foundation.dart";
-import "package:flutter/material.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
-import "package:flutter_hooks/flutter_hooks.dart";
-import "package:get/get.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
-import "package:useful_hook/useful_hook.dart";
 
 class ForgotPasswordPage extends HookConsumerWidget {
   const ForgotPasswordPage({super.key});
@@ -38,7 +32,7 @@ class ForgotPasswordPage extends HookConsumerWidget {
             Icons.adaptive.arrow_back,
             color: colorScheme.onBackground,
           ),
-          onPressed: Get.back,
+          onPressed: Navigator.of(context).pop,
         ),
       ),
       body: FormBody(
@@ -74,7 +68,8 @@ class ForgotPasswordPage extends HookConsumerWidget {
             onPressed: () async {
               if (!formKey.currentState!.validate()) return;
 
-              Get.defaultDialog(
+              showDefaultDialog(
+                context: context,
                 title: "",
                 content: const Center(child: CircularProgressIndicator()),
               );
@@ -89,16 +84,16 @@ class ForgotPasswordPage extends HookConsumerWidget {
 
               state.value.whenOrNull(
                 data: (data) {
-                  Get.back();
-                  Get.to(
-                    () => ResetPasswordPage(
+                  Navigator.of(context).pop();
+                  Navigator.of(context).pushRoute(
+                    ResetPasswordPage(
                       phone: phone.text,
                       otp: data.otp,
                     ),
                   );
                 },
                 error: (error, stackTrace) {
-                  Get.back();
+                  Navigator.of(context).pop();
                   return castDioException(
                     error: error,
                     stackTrace: stackTrace,

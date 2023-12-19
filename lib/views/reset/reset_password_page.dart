@@ -7,7 +7,7 @@ import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/login/login_page.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
-import "package:get/get.dart";
+
 import "package:iconsax/iconsax.dart";
 
 class ResetPasswordPage extends HookWidget {
@@ -41,7 +41,7 @@ class ResetPasswordPage extends HookWidget {
             Icons.adaptive.arrow_back,
             color: colorScheme.onBackground,
           ),
-          onPressed: Get.back,
+          onPressed: Navigator.of(context).pop,
         ),
       ),
       body: FormBody(
@@ -91,7 +91,8 @@ class ResetPasswordPage extends HookWidget {
           ),
           FilledButton(
             onPressed: () async {
-              Get.defaultDialog(
+              showDefaultDialog(
+                context:context,(
                 title: "",
                 content: const Center(child: CircularProgressIndicator()),
               );
@@ -102,12 +103,12 @@ class ResetPasswordPage extends HookWidget {
               );
               await state(LoginRepository2.instance.resetPassword(body));
 
-              Get.back();
+              Navigator.of(context).pop();
 
               state.value.whenOrNull(
                 data: (data) {
                   EasyLoading.showSuccess(l10n.passwordResetSuccessfully);
-                  Get.offAll(() => const LoginPage());
+                  Navigator.of(context).pushRouteAndRemoveUntil(() => const LoginPage());
                 },
                 error: (error, stackTrace) {
                   castDioException(
@@ -115,7 +116,7 @@ class ResetPasswordPage extends HookWidget {
                     stackTrace: stackTrace,
                     apiError: (response) {
                       errorMessages.value = response.messages;
-                      showError(
+                      showErrorMessage(
                         context: context,
                         message: response.userMessage,
                       );

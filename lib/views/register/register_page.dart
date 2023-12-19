@@ -8,7 +8,7 @@ import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/verify/verify_page.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
-import "package:get/get.dart";
+
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
 
@@ -39,7 +39,7 @@ class RegisterPage extends HookConsumerWidget {
             Icons.adaptive.arrow_back,
             color: colorScheme.onBackground,
           ),
-          onPressed: Get.back,
+          onPressed: Navigator.of(context).pop,
         ),
         actions: [
           if (kDebugMode)
@@ -175,7 +175,8 @@ class RegisterPage extends HookConsumerWidget {
                   errorMessages.value = {};
                   EasyLoading.showSuccess(l10n.registeredSuccessfully);
 
-                  Get.to(() => VerifyPage(phone: phone.text));
+                  Navigator.of(context)
+                      .push(() => VerifyPage(phone: phone.text));
                 },
                 error: (error, stackTrace) => castDioException(
                   error: error,
@@ -189,7 +190,8 @@ class RegisterPage extends HookConsumerWidget {
 
                     switch (errorMessage) {
                       case RegisterExceptions.isNotVerifiedError:
-                        Get.to(() => VerifyPage(phone: phone.text));
+                        Navigator.of(context)
+                            .push(() => VerifyPage(phone: phone.text));
                         break;
                     }
                   },

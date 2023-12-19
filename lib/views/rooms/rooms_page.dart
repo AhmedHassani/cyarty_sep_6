@@ -4,7 +4,7 @@ import "package:cyarty/repository/chat_repository.dart";
 import "package:cyarty/views/chat/chat_page.dart";
 import "package:cyarty/views/posts/post_list_tile.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
-import "package:get/get.dart";
+
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:quickalert/quickalert.dart";
 
@@ -103,7 +103,7 @@ class RoomListTile extends StatelessWidget {
       child: InkWell(
         borderRadius: borderRadius,
         onTap: () {
-          Get.to(
+          Navigator.of(context).pushRoute(
             () => ChatPage(
               recipientId: room.userId,
               name: room.userName,

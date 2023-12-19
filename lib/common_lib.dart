@@ -13,3 +13,4 @@ export "pagination/pagination.dart";
 export "src/authentication_guard.dart";
 export "validator/validator.dart";
 export "widgets/widgets.dart";
+export "router.dart";

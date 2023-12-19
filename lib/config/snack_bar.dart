@@ -1,27 +1,49 @@
-import "package:cyarty/l10n/extension.dart";
 import "package:flutter/material.dart";
-import "package:get/get.dart";
 
-void showError({
+void showErrorMessage({
   required BuildContext context,
   required String message,
 }) {
-  Get.snackbar(
-    context.l10n.error,
-    message,
-    snackPosition: SnackPosition.BOTTOM,
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text(
+        message,
+        style: TextStyle(
+          color: Theme.of(context).colorScheme.onError,
+        ),
+      ),
+      backgroundColor: Theme.of(context).colorScheme.background,
+    ),
   );
 }
 
-void showSuccess({
+void showSuccessMessage({
   required BuildContext context,
   required String message,
 }) {
-  Get.snackbar(
-    context.l10n.info,
-    message,
-    backgroundColor: Colors.green,
-    colorText: Colors.white,
-    snackPosition: SnackPosition.BOTTOM,
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text(
+        message,
+        style: TextStyle(
+          color: Theme.of(context).colorScheme.onPrimary,
+        ),
+      ),
+      backgroundColor: Theme.of(context).colorScheme.primary,
+    ),
+  );
+}
+
+Future showDefaultDialog({
+  required BuildContext context,
+  required String title,
+  required Widget content,
+}) {
+  return showDialog(
+    context: context,
+    builder: (_) => AlertDialog(
+      title: Text(title),
+      content: content,
+    ),
   );
 }

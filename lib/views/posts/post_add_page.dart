@@ -5,8 +5,6 @@ import "package:cyarty/views/posts/cars_for_sale_post_add_page.dart";
 import "package:cyarty/views/posts/road_assistant_post.dart";
 import "package:cyarty/views/posts/spare_parts_post_add_page.dart";
 import "package:cyarty/views/posts/workshop_post_add_page.dart";
-import "package:get/get.dart";
-import "package:hive/hive.dart";
 
 class PostAddPage extends StatefulWidget {
   const PostAddPage({super.key});
@@ -16,8 +14,6 @@ class PostAddPage extends StatefulWidget {
 }
 
 class _PostAddPageState extends State<PostAddPage> {
-  Box users = Get.find<Box>(tag: userTag);
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -42,31 +38,32 @@ class _PostAddPageState extends State<PostAddPage> {
             PostServiceTile(
               labelText: l10n.carsForSale,
               onTap: () {
-                Get.to(CarForSalePostAddPage.new);
+                Navigator.of(context).pushRoute(const CarForSalePostAddPage());
               },
             ),
             PostServiceTile(
               labelText: l10n.spareParts,
               onTap: () {
-                Get.to(SparePartsPostAddPage.new);
+                Navigator.of(context).pushRoute(const SparePartsPostAddPage());
               },
             ),
             PostServiceTile(
               labelText: l10n.workshops,
               onTap: () {
-                Get.to(WorkshopPostAddPage.new);
+                Navigator.of(context).pushRoute(const WorkshopPostAddPage());
               },
             ),
             PostServiceTile(
               labelText: l10n.roadAssistance,
               onTap: () {
-                Get.to(RoadAssistant.new);
+                Navigator.of(context).pushRoute(const RoadAssistant());
               },
             ),
             PostServiceTile(
               labelText: l10n.carsRental,
               onTap: () {
-                Get.offAll(CarsOfRentalPostAddPage.new);
+                Navigator.of(context)
+                    .pushRouteAndRemoveUntil(const CarsOfRentalPostAddPage());
               },
             ),
           ],
