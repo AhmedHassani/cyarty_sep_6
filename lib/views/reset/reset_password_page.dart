@@ -22,7 +22,7 @@ class ResetPasswordPage extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final state = useAsyncState<ApiDataResponse>();
+    final state = useAsyncState();
     final formKey = useFormKey();
     final errorMessages = useState<Map<String, List<String>>>({});
 

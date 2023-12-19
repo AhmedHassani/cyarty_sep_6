@@ -1,12 +1,9 @@
-import "dart:convert";
 import "dart:io";
 
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/model/id.dart";
-import "package:cyarty/model/response/failure.dart";
 import "package:cyarty/model/response/message_model.dart";
 import "package:cyarty/model/response/room_model.dart";
-import "package:dartz/dartz.dart";
 import "package:dio/dio.dart";
 
 class ChatRepository2 {
@@ -35,7 +32,7 @@ class ChatRepository2 {
     return response.data["data"];
   }
 
-  Future<List<MessageModel>> getAll({
+  Future<List<MessageModel>> getChatMessages({
     required ID userId,
   }) async {
     final response = await _dio.get("chat/user/$userId/messages");
@@ -79,73 +76,20 @@ class ChatRepository2 {
     return response.data["data"];
   }
 
-  Future<Map<String, dynamic>> delete() async {
-    final result = await _dio.delete("chat/rooms/$id");
-    return result.data["data"];
-  }
-}
-
-class ChatRepository {
-  Future<Either<Failure, Response>> sendTextMessage(
-    ID userId,
-    String content,
-  ) async {
-    final data = jsonEncode(
-      {
-        "to_user_id": userId,
-        "content_type": "text",
-        "message": content,
-      },
-    );
-
-    try {
-      final result = await ApiClient.dio.post("chat/messages", data: data);
-
-      return Right(result);
-    } on DioException catch (e) {
-      return Left(
-        Failure(
-          message: e.message,
-          errors: e.response!.data["messages"],
-          statusCode: e.response!.statusCode.toString(),
-        ),
-      );
-    }
+  Future<Map<String, dynamic>> delete({
+    required ID id,
+  }) async {
+    final response = await _dio.delete("chat/rooms/$id");
+    return response.data["data"];
   }
 
-  Future<Either<Failure, Response>> fetchChatMessages(int userId) async {
-    try {
-      final result = await ApiClient.dio.get("chat/user/$userId/messages");
+  Future<dynamic> getAllChatRooms() async {
+    final response = await _dio.get("chat/rooms");
 
-      return Right(result);
-    } on DioException catch (e) {
-      return Left(
-        Failure(
-          message: e.message,
-          errors: e.response!.data["messages"],
-          statusCode: e.response!.statusCode.toString(),
-        ),
-      );
-    }
+    return response.data["data"];
   }
 
-  Future<Either<Failure, Response>> fetchChatRooms() async {
-    try {
-      final result = await ApiClient.dio.get("chat/rooms");
-
-      return Right(result);
-    } on DioException catch (e) {
-      return Left(
-        Failure(
-          message: e.message,
-          errors: e.response!.data["messages"],
-          statusCode: e.response!.statusCode.toString(),
-        ),
-      );
-    }
-  }
-
-  Future<Either<Failure, Response>> sendFileMessage(
+  Future<dynamic> sendFileMessage(
     ID userId,
     File image,
   ) async {
@@ -160,20 +104,8 @@ class ChatRepository {
       },
     );
 
-    try {
-      final result = await ApiClient.dio.post("chat/messages", data: formData);
+    final response = await _dio.post("chat/messages", data: formData);
 
-      return Right(result);
-    } on DioException catch (e) {
-      return Left(
-        Failure(
-          message: e.message,
-          errors: e.response!.data["messages"],
-          statusCode: e.response!.statusCode.toString(),
-        ),
-      );
-    }
+    return response.data["data"];
   }
 }
-
-final chatRepository = ChatRepository();

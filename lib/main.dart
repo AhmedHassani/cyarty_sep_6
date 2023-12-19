@@ -1,7 +1,5 @@
 import "package:cyarty/app.dart";
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/controller/auth_controller.dart";
-import "package:cyarty/controller/login_controller.dart";
 import "package:cyarty/database/user.dart";
 import "package:firebase_core/firebase_core.dart";
 import "package:firebase_messaging/firebase_messaging.dart";
@@ -17,7 +15,6 @@ Future<void> main() async {
 
   await _initHive();
   _initFirebaseMessaging();
-  _initControllers();
 
   final sharedPreferences = await SharedPreferences.getInstance();
   final deviceId = await initUniqueIdentifierState();
@@ -31,11 +28,6 @@ Future<void> main() async {
       child: const MainApp(),
     ),
   );
-}
-
-void _initControllers() {
-  Get.put(AuthController());
-  Get.put(LoginController());
 }
 
 Future<void> _initHive() async {

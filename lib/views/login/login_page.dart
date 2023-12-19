@@ -146,6 +146,88 @@ class LoginPage extends HookConsumerWidget {
 
                       state.value.whenOrNull(
                         data: (data) async {
+                          //                         Future<void> verify({
+                          //   required String phone,
+                          //   required String password,
+                          // }) async {
+                          //   final result = await loginRepository.login(
+                          //     LoginRequest(
+                          //       phone: PhoneNumber.toCountryIraq(phone),
+                          //       password: password,
+                          //     ),
+                          //   );
+
+                          //   result.fold((l) {
+                          //     l.errors.forEach((key, value) {
+                          //       if (value.first["error"] == "Verify your account") {
+                          //         Get.offAll(
+                          //           () => ReverifyPage(
+                          //             phone: phone,
+                          //           ),
+                          //         );
+                          //       }
+                          //       Get.snackbar(
+                          //         "خطآ",
+                          //         value.first["error"],
+                          //         snackPosition: SnackPosition.BOTTOM,
+                          //       );
+                          //     });
+                          //   }, (r) async {
+                          //     tokenBox.delete("register");
+                          //     tokenBox.delete("password");
+
+                          //     Box users = Get.find<Box>(tag: userTag);
+                          //     final userData = User.fromMap(r.data["data"]);
+                          //     user.value = userData;
+                          //     tokenBox.put(tokenTag, user.value.token);
+                          //     tokenBox.put(idTag, user.value.id);
+                          //     tokenBox.put(typeTag, user.value.type);
+                          //     if (userData.type == "vendor") {
+                          //       users.put(
+                          //         "user",
+                          //         UserResult(
+                          //           id: userData.id!,
+                          //           name: userData.name!,
+                          //           type: userData.type!,
+                          //           phone: userData.phone!,
+                          //           token: userData.token!,
+                          //           serviceType:
+                          //               userData.serviceType == null ? "" : userData.serviceType!.name,
+                          //           serviceID: userData.service?["id"],
+                          //         ),
+                          //       );
+                          //     } else {
+                          //       users.put(
+                          //         "user",
+                          //         UserResult(
+                          //           id: userData.id!,
+                          //           name: userData.name!,
+                          //           type: userData.type!,
+                          //           phone: userData.phone!,
+                          //           token: userData.token!,
+                          //           serviceType: "",
+                          //         ),
+                          //       );
+                          //     }
+
+                          //     if (user.value.type == "customer") {
+                          //       final value = await FirebaseMessaging.instance.getToken();
+                          //       await loginRepository.updateToken(value!);
+
+                          //       Get.offAll(() => const MainPage());
+                          //     } else if (user.value.service != null) {
+                          //       final value = await FirebaseMessaging.instance.getToken();
+                          //       await loginRepository.updateToken(value!);
+
+                          //       Get.offAll(() => const MainPage());
+                          //     } else {
+                          //       final value = await FirebaseMessaging.instance.getToken();
+                          //       await loginRepository.updateToken(value!);
+
+                          //       Get.offAll(() => const ProfilePage());
+                          //     }
+                          //   });
+                          // }
                           await ref
                               .read(authenticationProvider.notifier)
                               .update((_) => data);

@@ -1,12 +1,8 @@
-import "dart:io";
-
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/controller/chat_controller.dart";
 import "package:cyarty/model/response/message_model.dart";
 import "package:cyarty/repository/chat_repository.dart";
 import "package:cyarty/views/chat/image_picker.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
-import "package:get/get.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:image_picker/image_picker.dart";
 import "package:intl/intl.dart";
@@ -25,8 +21,6 @@ class ChatPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final chatController = Get.put(ChatController(recipientId: recipientId));
-
     final controller = useTextEditingController();
     final image = useState<XFile?>(null);
 
@@ -35,7 +29,8 @@ class ChatPage extends HookConsumerWidget {
 
     final pagingController = usePagingController<MessageModel>(
       listen: (page) async => PaginationModel(
-        data: await ChatRepository2.instance.getAll(userId: recipientId),
+        data:
+            await ChatRepository2.instance.getChatMessages(userId: recipientId),
       ),
     );
 
@@ -152,16 +147,14 @@ class ChatPage extends HookConsumerWidget {
                     ifAuthenticated(
                       ref: ref,
                       authenticated: (authentication) async {
-                        final text = controller.text;
-                        if (text.isNotEmpty) {
-                          final result = await chatController.sendMessage(
-                            text,
-                          );
-                          if (result) controller.clear();
-                        } else if (chatController.image.value.path.isNotEmpty) {
-                          final result = await chatController.sendFileMessage();
-                          if (result) chatController.image.value = File("");
-                        }
+                        // final text = controller.text;
+                        // if (text.isNotEmpty) {
+                        //   final result = await chatController.sendMessage(text);
+                        //   if (result) controller.clear();
+                        // } else if (chatController.image.value.path.isNotEmpty) {
+                        //   final result = await chatController.sendFileMessage();
+                        //   if (result) chatController.image.value = File("");
+                        // }
                       },
                       notAuthenticated: () {},
                     );

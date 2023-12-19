@@ -1,10 +1,6 @@
-import "dart:convert";
-
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/model/response/car_add_request.dart";
-import "package:cyarty/model/response/failure.dart";
 import "package:cyarty/model/response/post_model.dart";
-import "package:dartz/dartz.dart";
 import "package:dio/dio.dart";
 
 class PostsRepository2 {
@@ -53,44 +49,3 @@ class PostsRepository2 {
     return response.data["data"];
   }
 }
-
-class PostRepository {
-  Future<Either<Failure, Response>> fetchMyPosts(int offset, int limit) async {
-    try {
-      final response =
-          await ApiClient.dio.get("users/posts/myPosts?offset=0&limit=10");
-      return Right(response);
-    } on DioException {
-      return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
-    }
-  }
-
-  Future<Either<Failure, Response>> deleteMyPosts(
-    int userId,
-    int postId,
-  ) async {
-    try {
-      final response =
-          await ApiClient.dio.delete("users/$userId/posts/$postId");
-      return Right(response);
-    } on DioException {
-      return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
-    }
-  }
-
-  Future<Either<Failure, Response>> postComment(
-    String content,
-    int postId,
-  ) async {
-    try {
-      final data = jsonEncode({"content": content});
-      final response =
-          await ApiClient.dio.post("posts/$postId/comments", data: data);
-      return Right(response);
-    } on DioException {
-      return Left(Failure(message: "", errors: {"error": ""}, statusCode: ""));
-    }
-  }
-}
-
-final postRepository = PostRepository();

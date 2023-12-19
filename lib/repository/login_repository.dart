@@ -1,12 +1,7 @@
-import "dart:convert";
-
-import "package:cyarty/core/api_response.dart";
 import "package:cyarty/core/network_manager.dart";
 import "package:cyarty/model/request/forgot_password.dart";
 import "package:cyarty/model/request/login_request.dart";
 import "package:cyarty/model/request/new_password_request.dart";
-import "package:cyarty/model/response/failure.dart";
-import "package:dartz/dartz.dart";
 import "package:dio/dio.dart";
 
 class LoginRepository2 {
@@ -37,117 +32,26 @@ class LoginRepository2 {
     return ForgotPasswordResponse.fromJson(response.data["data"]);
   }
 
-  Future<Map<String, dynamic>> updateToken(String token) async {
-    final Map<String, dynamic> data = {"fcm_token": token};
-    final response = await _dio.put(
-      "users/fcm/update",
-      data: data,
-    );
+  Future<dynamic> updateToken({
+    required String token,
+  }) async {
+    final data = {"fcm_token": token};
+    final response = await _dio.put("users/fcm/update", data: data);
 
-    return response.data;
+    return response.data["data"];
   }
 
-  Future<ApiDataResponse> resetPassword(
+  Future<dynamic> resetPassword(
     ResetPasswordRequest body,
   ) async {
-    final Map<String, dynamic> data = {
+    final data = {
       "new_password": body.newPassword,
       "otp": body.otp,
       "phone": body.phone,
     };
 
-    final response = await _dio.post(
-      "auth/newPassword",
-      data: data,
-    );
+    final response = await _dio.post("auth/newPassword", data: data);
 
-    return ApiDataResponse.fromJson(response.data, (p0) => null);
+    return response.data["data"];
   }
 }
-
-class LoginRepository {
-  Future<Either<Failure, Response>> login(LoginRequest body) async {
-    try {
-      var formData = json.encode({
-        "phone": body.phone,
-        "password": body.password,
-      });
-      final response = await ApiClient.dio.post("auth/login", data: formData);
-
-      return Right(response);
-    } on DioException catch (e) {
-      print(e.response);
-      print(e.error);
-      return Left(
-        Failure(
-          message: e.response!.data["user_message"].toString(),
-          errors: {"error": e.response!.data["message"]},
-          statusCode: e.response!.statusCode.toString(),
-        ),
-      );
-    }
-  }
-
-  Future<Either<Failure, Response>> forgetPassword(String phone) async {
-    try {
-      var formData = json.encode({"phone": phone});
-      final response =
-          await ApiClient.dio.post("auth/forgetPassword", data: formData);
-
-      return Right(response);
-    } on DioException catch (e) {
-      return Left(
-        Failure(
-          message: e.response!.data["user_message"],
-          errors: {"error": e.response!.data["message"]},
-          statusCode: e.response!.statusCode.toString(),
-        ),
-      );
-    }
-  }
-
-  Future<Either<Failure, Response>> updateToken(String token) async {
-    try {
-      var formData = json.encode({"fcm_token": token});
-      final response =
-          await ApiClient.dio.put("users/fcm/update", data: formData);
-
-      return Right(response);
-    } on DioException catch (e) {
-      return Left(
-        Failure(
-          message: e.response!.data["user_message"],
-          errors: {"error": e.response!.data["message"]},
-          statusCode: e.response!.statusCode.toString(),
-        ),
-      );
-    }
-  }
-
-  Future<Either<Failure, Response>> resetPassword(
-    ResetPasswordRequest newPasswordRequest,
-  ) async {
-    try {
-      var formData = json.encode({
-        "new_password": newPasswordRequest.newPassword,
-        "otp": newPasswordRequest.otp,
-        "phone": newPasswordRequest.phone,
-      });
-      print(formData);
-      final response =
-          await ApiClient.dio.post("auth/newPassword", data: formData);
-
-      return Right(response);
-    } on DioException catch (e) {
-      return Left(
-        Failure(
-          message: e.response!.data["user_message"],
-          errors: {"error": e.response!.data["message"]},
-          statusCode: e.response!.statusCode.toString(),
-        ),
-      );
-    }
-  }
-}
-
-final loginRepository = LoginRepository();
