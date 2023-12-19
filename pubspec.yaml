@@ -41,7 +41,6 @@ dependencies:
 
   # state management
   get: ^4.6.5
-  dartz: ^0.10.1
 
   # cache
   hive: ^2.2.3

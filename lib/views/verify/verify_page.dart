@@ -1,5 +1,6 @@
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/model/request/verify_request.dart";
+import "package:cyarty/phone_number.dart";
 import "package:cyarty/repository/register_repository.dart";
 import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/verify/otp/otp.dart";
@@ -77,7 +78,10 @@ class VerifyPage extends HookConsumerWidget {
 
                 await checkOtpState(
                   RegisterRepository2.instance.verify(
-                    VerifyRequest(phone: phone, otp: otpController.text),
+                    VerifyRequest(
+                      phone: PhoneNumber.toCountryIraq(phone),
+                      otp: otpController.text,
+                    ),
                   ),
                 );
 
@@ -88,8 +92,18 @@ class VerifyPage extends HookConsumerWidget {
                   error: (error, stackTrace) => castDioException(
                     error: error,
                     stackTrace: stackTrace,
-                    apiError: (response) {},
-                    orElse: () {},
+                    apiError: (response) {
+                      Get.snackbar(
+                        context.l10n.error,
+                        response.userMessage,
+                      );
+                    },
+                    orElse: () {
+                      Get.snackbar(
+                        context.l10n.error,
+                        context.l10n.otpIsNotValid,
+                      );
+                    },
                   ),
                 );
               },
@@ -101,9 +115,11 @@ class VerifyPage extends HookConsumerWidget {
                 onRestartPressed: resendOtpState.value.isLoading
                     ? null
                     : () async {
-                        // await resendOtpState(
-                        //   c.verify(context),
-                        // );
+                        await resendOtpState(
+                          RegisterRepository2.instance.resendOtp(
+                            phone: PhoneNumber.toCountryIraq(phone),
+                          ),
+                        );
                         if (!context.mounted) return;
 
                         otpController.clear();

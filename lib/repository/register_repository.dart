@@ -23,19 +23,19 @@ class RegisterRepository2 {
     return RegisterResponse.fromJson(response.data["data"]);
   }
 
-  Future<Map<String, dynamic>> verify(VerifyRequest body) async {
+  Future<dynamic> verify(VerifyRequest body) async {
     final data = body.toJson();
 
-    var response = await ApiClient.dio.post("auth/verify", data: data);
+    var response = await _dio.post("auth/verify", data: data);
     return response.data["data"];
   }
-}
 
-Future<Map<String, dynamic>> resendOtp({required String phone}) async {
-  var data = {"phone": phone};
+  Future<dynamic> resendOtp({required String phone}) async {
+    final data = {"phone": phone};
 
-  var response = await ApiClient.dio.post("auth/resend", data: data);
-  return response.data["data"];
+    var response = await _dio.post("auth/resend", data: data);
+    return response.data["data"];
+  }
 }
 
 class RegisterRepository {
