@@ -2,7 +2,7 @@ import "package:cyarty/common_lib.dart";
 import "package:cyarty/theme.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
 
-import "views/tabs/tabs.dart";
+import "views/tabs/main_page.dart";
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 

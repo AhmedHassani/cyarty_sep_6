@@ -6,7 +6,7 @@ import "package:cyarty/views/login/fields.dart";
 import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/posts/cars_for_sale_post_add_page.dart";
 import "package:cyarty/views/posts/images_form_field.dart";
-import "package:cyarty/views/tabs/tabs.dart";
+import "package:cyarty/views/tabs/main_page.dart";
 
 import "package:image_picker/image_picker.dart";
 

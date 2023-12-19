@@ -11,7 +11,7 @@ import "package:cyarty/views/login/form_body.dart";
 import "package:cyarty/views/posts/car_brand_picker.dart";
 import "package:cyarty/views/posts/car_models_picker.dart";
 import "package:cyarty/views/posts/images_form_field.dart";
-import "package:cyarty/views/tabs/tabs.dart";
+import "package:cyarty/views/tabs/main_page.dart";
 import "package:faker/faker.dart";
 import "package:flutter/services.dart";
 

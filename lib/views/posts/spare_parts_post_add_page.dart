@@ -10,7 +10,7 @@ import "package:cyarty/views/posts/car_brand_picker.dart";
 import "package:cyarty/views/posts/car_models_picker.dart";
 import "package:cyarty/views/posts/cars_for_sale_post_add_page.dart";
 import "package:cyarty/views/posts/images_form_field.dart";
-import "package:cyarty/views/tabs/tabs.dart";
+import "package:cyarty/views/tabs/main_page.dart";
 import "package:cyarty/widgets/drop_down.dart";
 
 import "package:hooks_riverpod/hooks_riverpod.dart";

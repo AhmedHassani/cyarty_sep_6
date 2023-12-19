@@ -5,7 +5,7 @@ import "package:cyarty/views/login/login_page.dart";
 import "package:cyarty/views/my_posts/my_posts.dart";
 import "package:cyarty/views/profile/edit_profile_page.dart";
 import "package:cyarty/views/settings/settings_page.dart";
-import "package:cyarty/views/tabs/tabs.dart";
+import "package:cyarty/views/tabs/main_page.dart";
 
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
