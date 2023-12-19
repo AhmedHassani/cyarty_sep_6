@@ -19,7 +19,7 @@ class PostsPage extends HookConsumerWidget {
 
     final pagingController = usePagingController<PostModel>(
       listen: (page) async => PaginationModel(
-        data: await PostsRepository2.instance.getAll(
+        data: await PostsRepository.instance.getAll(
           offset: page,
           limit: ApiClient.limit,
           filterBy: filterBy.value,
@@ -109,9 +109,4 @@ class PostsPage extends HookConsumerWidget {
       ),
     );
   }
-}
-
-abstract final class PostsFilters {
-  static const String serviceTypeId = "service_type_id";
-  static const String content = "content";
 }

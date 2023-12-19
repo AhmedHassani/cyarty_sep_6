@@ -3,13 +3,18 @@ import 'package:cyarty/api/models/responses/car_add_request.dart';
 import 'package:cyarty/api/models/responses/post_model.dart';
 import "package:dio/dio.dart";
 
-class PostsRepository2 {
+abstract final class PostsFilters {
+  static const String serviceTypeId = "service_type_id";
+  static const String content = "content";
+}
+
+class PostsRepository {
   final Dio _dio;
 
-  PostsRepository2(this._dio);
+  PostsRepository(this._dio);
 
-  static PostsRepository2 get _instance => PostsRepository2(ApiClient.dio);
-  static PostsRepository2 get instance => _instance;
+  static PostsRepository get _instance => PostsRepository(ApiClient.dio);
+  static PostsRepository get instance => _instance;
 
   Future<List<PostModel>> getAll({
     required int offset,

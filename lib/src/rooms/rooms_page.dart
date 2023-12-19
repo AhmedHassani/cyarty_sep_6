@@ -17,7 +17,7 @@ class RoomsPage extends HookConsumerWidget {
 
     final pagingController = usePagingController<RoomModel>(
       listen: (page) async => PaginationModel(
-        data: await ChatRepository2.instance.getAllRooms(),
+        data: await ChatRepository.instance.getAllRooms(),
       ),
     );
 
@@ -47,7 +47,7 @@ class RoomsPage extends HookConsumerWidget {
                         room: item,
                         onDeletePressed: () async {
                           await state(
-                            ChatRepository2.instance.deleteRoom(
+                            ChatRepository.instance.deleteRoom(
                               id: item.userId,
                             ),
                           );

@@ -1,14 +1,14 @@
 import "package:cyarty/common_lib.dart";
 import "package:dio/dio.dart";
 
-class RegisterRepository2 {
+class RegisterRepository {
   final Dio _dio;
 
-  RegisterRepository2._(this._dio);
+  RegisterRepository._(this._dio);
 
-  static RegisterRepository2 get _instance =>
-      RegisterRepository2._(ApiClient.dio);
-  static RegisterRepository2 get instance => _instance;
+  static RegisterRepository get _instance =>
+      RegisterRepository._(ApiClient.dio);
+  static RegisterRepository get instance => _instance;
 
   Future<RegisterResponse> register(RegisterRequest body) async {
     final Map<String, dynamic> data = body.toJson();

@@ -131,7 +131,7 @@ class LoginPage extends HookConsumerWidget {
 
                       EasyLoading.show();
                       await state(
-                        LoginRepository2.instance.login(
+                        LoginRepository.instance.login(
                           LoginRequest(
                             phone: PhoneNumber.toCountryIraq(phone.text),
                             password: password.value.text,

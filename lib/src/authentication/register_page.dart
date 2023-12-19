@@ -162,7 +162,7 @@ class RegisterPage extends HookConsumerWidget {
                 userType: userType.value,
               );
 
-              await state(RegisterRepository2.instance.register(body));
+              await state(RegisterRepository.instance.register(body));
 
               EasyLoading.dismiss();
               state.value.whenOrNull(

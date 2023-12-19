@@ -6,13 +6,13 @@ import 'package:cyarty/api/models/responses/message_model.dart';
 import 'package:cyarty/api/models/responses/room_model.dart';
 import "package:dio/dio.dart";
 
-class ChatRepository2 {
+class ChatRepository {
   final Dio _dio;
 
-  ChatRepository2._(this._dio);
+  ChatRepository._(this._dio);
 
-  static ChatRepository2 get _instance => ChatRepository2._(ApiClient.dio);
-  static ChatRepository2 get instance => _instance;
+  static ChatRepository get _instance => ChatRepository._(ApiClient.dio);
+  static ChatRepository get instance => _instance;
 
   Future<Map<String, dynamic>> sendTextMessage({
     required ID userId,

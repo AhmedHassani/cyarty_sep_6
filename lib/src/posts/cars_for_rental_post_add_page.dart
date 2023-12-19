@@ -99,7 +99,7 @@ class CarsOfRentalPostAddPage extends HookWidget {
                     );
 
                     await state(
-                      PostsRepository2.instance.addCarPost(body),
+                      PostsRepository.instance.addCarPost(body),
                     );
 
                     state.value.whenOrNull(

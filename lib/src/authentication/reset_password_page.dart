@@ -97,7 +97,7 @@ class ResetPasswordPage extends HookWidget {
                 phone: PhoneNumber.toCountryIraq(phone),
                 otp: otpResetController.value.text,
               );
-              await state(LoginRepository2.instance.resetPassword(body));
+              await state(LoginRepository.instance.resetPassword(body));
 
               Navigator.of(context).pop();
 

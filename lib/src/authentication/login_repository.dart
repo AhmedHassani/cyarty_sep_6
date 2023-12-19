@@ -4,13 +4,13 @@ import 'package:cyarty/api/models/requests/login_request.dart';
 import 'package:cyarty/api/models/requests/new_password_request.dart';
 import "package:dio/dio.dart";
 
-class LoginRepository2 {
+class LoginRepository {
   final Dio _dio;
 
-  LoginRepository2._(this._dio);
+  LoginRepository._(this._dio);
 
-  static LoginRepository2 get _instance => LoginRepository2._(ApiClient.dio);
-  static LoginRepository2 get instance => _instance;
+  static LoginRepository get _instance => LoginRepository._(ApiClient.dio);
+  static LoginRepository get instance => _instance;
 
   Future<LoginResponse> login(LoginRequest body) async {
     final Map<String, dynamic> data = body.toJson();

@@ -74,7 +74,7 @@ class VerifyPage extends HookConsumerWidget {
                 }
 
                 await checkOtpState(
-                  RegisterRepository2.instance.verify(
+                  RegisterRepository.instance.verify(
                     VerifyRequest(
                       phone: PhoneNumber.toCountryIraq(phone),
                       otp: otpController.text,
@@ -113,7 +113,7 @@ class VerifyPage extends HookConsumerWidget {
                     ? null
                     : () async {
                         await resendOtpState(
-                          RegisterRepository2.instance.resendOtp(
+                          RegisterRepository.instance.resendOtp(
                             phone: PhoneNumber.toCountryIraq(phone),
                           ),
                         );

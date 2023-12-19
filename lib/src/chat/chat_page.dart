@@ -28,7 +28,7 @@ class ChatPage extends HookConsumerWidget {
     final pagingController = usePagingController<MessageModel>(
       listen: (page) async => PaginationModel(
         data:
-            await ChatRepository2.instance.getChatMessages(userId: recipientId),
+            await ChatRepository.instance.getChatMessages(userId: recipientId),
       ),
     );
 
