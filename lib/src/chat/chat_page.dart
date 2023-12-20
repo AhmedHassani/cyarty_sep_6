@@ -74,6 +74,10 @@ class ChatPage extends HookConsumerWidget {
               },
               child: PagedListView<int, MessageModel>.separated(
                 pagingController: pagingController,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12.0,
+                  vertical: 16.0,
+                ),
                 reverse: true,
                 separatorBuilder: (context, index) {
                   return const SizedBox(height: 12);
