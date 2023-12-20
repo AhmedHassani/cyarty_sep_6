@@ -60,8 +60,11 @@ class ServiceDetailsPage extends StatelessWidget {
                 DataChip(
                   labelText: service.city.name,
                 ),
-                DataChip(
-                  labelText: service.phone,
+                Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: DataChip(
+                    labelText: service.phone,
+                  ),
                 ),
               ],
             ),
