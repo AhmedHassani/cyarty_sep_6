@@ -33,10 +33,13 @@ class ChatPage extends HookConsumerWidget {
 
     final pagingController = usePagingController<MessageModel>(
       listen: (page) async => PaginationModel(
-        data:
-            await ChatRepository.instance.getChatMessages(userId: recipientId),
+        data: await ChatRepository.instance.getChatMessages(
+          recipientId: recipientId,
+        ),
       ),
     );
+
+    final authentication = ref.watch(authenticationProvider);
 
     return Scaffold(
       resizeToAvoidBottomInset: false,
@@ -81,7 +84,7 @@ class ChatPage extends HookConsumerWidget {
             itemBuilder: (context, item, index) {
               return MessageListTile(
                 data: item,
-                isCurrentUser: recipientId == item.from.id,
+                isCurrentUser: item.from.id == authentication?.id,
               );
             },
           ),

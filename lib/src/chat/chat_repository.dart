@@ -26,9 +26,9 @@ class ChatRepository {
   }
 
   Future<List<MessageModel>> getChatMessages({
-    required ID userId,
+    required ID recipientId,
   }) async {
-    final response = await _dio.get("chat/user/$userId/messages");
+    final response = await _dio.get("chat/user/$recipientId/messages");
 
     return response.data["data"]
         .map<MessageModel>((e) => MessageModel.fromJson(e))

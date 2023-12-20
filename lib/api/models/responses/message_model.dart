@@ -56,7 +56,7 @@ class MessageModel with _$MessageModel, MessageModelMixin {
 }
 
 extension MessageImageModelX on MessageImageModel {
-  String get image => ApiClient.baseURL + mediaPath;
+  String get image => ApiClient.getFullImageURL(mediaPath);
 }
 
 @freezed
