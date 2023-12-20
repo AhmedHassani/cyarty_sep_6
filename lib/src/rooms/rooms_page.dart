@@ -48,21 +48,38 @@ class RoomsPage extends HookConsumerWidget {
                         onDeletePressed: () async {
                           await state(
                             ChatRepository.instance.deleteRoom(
-                              id: item.userId,
+                              id: item.roomId,
                             ),
                           );
 
+                          Navigator.of(context).pop();
+
                           state.value.whenOrNull(
-                            data: (data) {},
-                            error: (error, stackTrace) {
+                            data: (data) {
                               QuickAlert.show(
+                                context: context,
+                                type: QuickAlertType.success,
+                                title: "",
+                                text: context.l10n.roomDeletedSuccessfully,
+                              );
+                              pagingController.refresh();
+                            },
+                            error: (error, stackTrace) => castDioException(
+                              error: error,
+                              stackTrace: stackTrace,
+                              apiError: (response) => QuickAlert.show(
                                 context: context,
                                 type: QuickAlertType.error,
                                 title: "",
-                                text: error.toString(),
-                              );
-                            },
-                            loading: () {},
+                                text: response.userMessage,
+                              ),
+                              orElse: () => QuickAlert.show(
+                                context: context,
+                                type: QuickAlertType.error,
+                                title: "",
+                                text: context.l10n.defaultErrorMessage,
+                              ),
+                            ),
                           );
                         },
                       );
