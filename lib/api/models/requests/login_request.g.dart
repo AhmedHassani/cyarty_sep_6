@@ -41,14 +41,15 @@ _$LoginResponseImpl _$$LoginResponseImplFromJson(Map<String, dynamic> json) =>
           storagePrefix: $checkedConvert('storage_prefix', (v) => v as String?),
           images: $checkedConvert('images',
               (v) => (v as List<dynamic>).map((e) => e as String).toList()),
-          serviceType: $checkedConvert('service_type', (v) => v),
-          service: $checkedConvert('service', (v) => v),
+          serviceType: $checkedConvert('service_type', (v) => v as String?),
+          serviceId: $checkedConvert('service_id', (v) => v as String?),
         );
         return val;
       },
       fieldKeyMap: const {
         'storagePrefix': 'storage_prefix',
-        'serviceType': 'service_type'
+        'serviceType': 'service_type',
+        'serviceId': 'service_id'
       },
     );
 
@@ -63,7 +64,7 @@ Map<String, dynamic> _$$LoginResponseImplToJson(_$LoginResponseImpl instance) =>
       'storage_prefix': instance.storagePrefix,
       'images': instance.images,
       'service_type': instance.serviceType,
-      'service': instance.service,
+      'service_id': instance.serviceId,
     };
 
 const _$UserTypeEnumMap = {

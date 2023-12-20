@@ -184,8 +184,8 @@ mixin _$LoginResponse {
   String? get email => throw _privateConstructorUsedError;
   String? get storagePrefix => throw _privateConstructorUsedError;
   List<String> get images => throw _privateConstructorUsedError;
-  dynamic get serviceType => throw _privateConstructorUsedError;
-  dynamic get service => throw _privateConstructorUsedError;
+  String? get serviceType => throw _privateConstructorUsedError;
+  String? get serviceId => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -208,8 +208,8 @@ abstract class $LoginResponseCopyWith<$Res> {
       String? email,
       String? storagePrefix,
       List<String> images,
-      dynamic serviceType,
-      dynamic service});
+      String? serviceType,
+      String? serviceId});
 }
 
 /// @nodoc
@@ -234,7 +234,7 @@ class _$LoginResponseCopyWithImpl<$Res, $Val extends LoginResponse>
     Object? storagePrefix = freezed,
     Object? images = null,
     Object? serviceType = freezed,
-    Object? service = freezed,
+    Object? serviceId = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -272,11 +272,11 @@ class _$LoginResponseCopyWithImpl<$Res, $Val extends LoginResponse>
       serviceType: freezed == serviceType
           ? _value.serviceType
           : serviceType // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      service: freezed == service
-          ? _value.service
-          : service // ignore: cast_nullable_to_non_nullable
-              as dynamic,
+              as String?,
+      serviceId: freezed == serviceId
+          ? _value.serviceId
+          : serviceId // ignore: cast_nullable_to_non_nullable
+              as String?,
     ) as $Val);
   }
 }
@@ -298,8 +298,8 @@ abstract class _$$LoginResponseImplCopyWith<$Res>
       String? email,
       String? storagePrefix,
       List<String> images,
-      dynamic serviceType,
-      dynamic service});
+      String? serviceType,
+      String? serviceId});
 }
 
 /// @nodoc
@@ -322,7 +322,7 @@ class __$$LoginResponseImplCopyWithImpl<$Res>
     Object? storagePrefix = freezed,
     Object? images = null,
     Object? serviceType = freezed,
-    Object? service = freezed,
+    Object? serviceId = freezed,
   }) {
     return _then(_$LoginResponseImpl(
       id: null == id
@@ -360,11 +360,11 @@ class __$$LoginResponseImplCopyWithImpl<$Res>
       serviceType: freezed == serviceType
           ? _value.serviceType
           : serviceType // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      service: freezed == service
-          ? _value.service
-          : service // ignore: cast_nullable_to_non_nullable
-              as dynamic,
+              as String?,
+      serviceId: freezed == serviceId
+          ? _value.serviceId
+          : serviceId // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -383,7 +383,7 @@ class _$LoginResponseImpl implements _LoginResponse {
       required this.storagePrefix,
       required final List<String> images,
       required this.serviceType,
-      required this.service})
+      required this.serviceId})
       : _images = images;
 
   factory _$LoginResponseImpl.fromJson(Map<String, dynamic> json) =>
@@ -412,13 +412,13 @@ class _$LoginResponseImpl implements _LoginResponse {
   }
 
   @override
-  final dynamic serviceType;
+  final String? serviceType;
   @override
-  final dynamic service;
+  final String? serviceId;
 
   @override
   String toString() {
-    return 'LoginResponse(id: $id, token: $token, name: $name, type: $type, phone: $phone, email: $email, storagePrefix: $storagePrefix, images: $images, serviceType: $serviceType, service: $service)';
+    return 'LoginResponse(id: $id, token: $token, name: $name, type: $type, phone: $phone, email: $email, storagePrefix: $storagePrefix, images: $images, serviceType: $serviceType, serviceId: $serviceId)';
   }
 
   @override
@@ -435,9 +435,10 @@ class _$LoginResponseImpl implements _LoginResponse {
             (identical(other.storagePrefix, storagePrefix) ||
                 other.storagePrefix == storagePrefix) &&
             const DeepCollectionEquality().equals(other._images, _images) &&
-            const DeepCollectionEquality()
-                .equals(other.serviceType, serviceType) &&
-            const DeepCollectionEquality().equals(other.service, service));
+            (identical(other.serviceType, serviceType) ||
+                other.serviceType == serviceType) &&
+            (identical(other.serviceId, serviceId) ||
+                other.serviceId == serviceId));
   }
 
   @JsonKey(ignore: true)
@@ -452,8 +453,8 @@ class _$LoginResponseImpl implements _LoginResponse {
       email,
       storagePrefix,
       const DeepCollectionEquality().hash(_images),
-      const DeepCollectionEquality().hash(serviceType),
-      const DeepCollectionEquality().hash(service));
+      serviceType,
+      serviceId);
 
   @JsonKey(ignore: true)
   @override
@@ -479,8 +480,8 @@ abstract class _LoginResponse implements LoginResponse {
       required final String? email,
       required final String? storagePrefix,
       required final List<String> images,
-      required final dynamic serviceType,
-      required final dynamic service}) = _$LoginResponseImpl;
+      required final String? serviceType,
+      required final String? serviceId}) = _$LoginResponseImpl;
 
   factory _LoginResponse.fromJson(Map<String, dynamic> json) =
       _$LoginResponseImpl.fromJson;
@@ -502,9 +503,9 @@ abstract class _LoginResponse implements LoginResponse {
   @override
   List<String> get images;
   @override
-  dynamic get serviceType;
+  String? get serviceType;
   @override
-  dynamic get service;
+  String? get serviceId;
   @override
   @JsonKey(ignore: true)
   _$$LoginResponseImplCopyWith<_$LoginResponseImpl> get copyWith =>

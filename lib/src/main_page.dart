@@ -39,7 +39,9 @@ class MainPage extends HookConsumerWidget {
                 const PostAddPage(),
               );
             },
-            notAuthenticated: () {},
+            notAuthenticated: () {
+              showAuthenticationDialog(context: context);
+            },
           );
         },
         child: const Icon(

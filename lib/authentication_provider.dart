@@ -1,4 +1,5 @@
 import "package:cyarty/common_lib.dart";
+import "package:cyarty/src/authentication/login_page.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:riverpod_annotation/riverpod_annotation.dart";
 
@@ -29,78 +30,92 @@ R ifAuthenticated<R>({
 }) {
   final authentication = ref.watch(authenticationProvider);
   if (authentication == null) {
-    // showDefaultDialog(
-    //   context:context,
-    //   content: SizedBox(
-    //     width: 300,
-    //     height: 98,
-    //     child: Padding(
-    //       padding: const EdgeInsets.symmetric(horizontal: 10),
-    //       child: Column(
-    //         crossAxisAlignment: CrossAxisAlignment.start,
-    //         children: [
-    //           Text(
-    //             l10n.pleaseSignInToContinueUsingThisFeature,
-    //             style: TextStyle(fontSize: 17, color: Colors.grey[700]),
-    //           ),
-    //           const SizedBox(height: 24),
-    //           Row(
-    //             children: [
-    //               InkWell(
-    //                 child: Container(
-    //                   width: 100,
-    //                   height: 32,
-    //                   decoration: BoxDecoration(
-    //                     color: secondaryColor,
-    //                     borderRadius: BorderRadius.circular(20),
-    //                   ),
-    //                   child: Center(
-    //                     child: Text(
-    //                       l10n.login,
-    //                       style: const TextStyle(
-    //                         fontSize: 14,
-    //                         color: Colors.white,
-    //                       ),
-    //                     ),
-    //                   ),
-    //                 ),
-    //                 onTap: () => Navigator.of(context).pushRoute(LoginPage.new),
-    //               ),
-    //               const SizedBox(width: 10),
-    //               InkWell(
-    //                 child: Container(
-    //                   width: 100,
-    //                   height: 32,
-    //                   decoration: BoxDecoration(
-    //                     color: Colors.grey[400],
-    //                     borderRadius: BorderRadius.circular(20),
-    //                   ),
-    //                   child: Center(
-    //                     child: Text(
-    //                       l10n.cancel,
-    //                       style: const TextStyle(fontSize: 14),
-    //                     ),
-    //                   ),
-    //                 ),
-    //                 onTap: () {
-    //                   Navigator.of(context).pop();
-    //                 },
-    //               ),
-    //             ],
-    //           ),
-    //         ],
-    //       ),
-    //     ),
-    //   ),
-    //   title: l10n.warning,
-    //   titleStyle: TextStyle(
-    //     color: colorScheme.onSurface,
-    //     fontSize: 16,
-    //   ),
-    // );
-
     return notAuthenticated();
   } else {
     return authenticated(authentication);
   }
+}
+
+showAuthenticationDialog({
+  required BuildContext context,
+}) {
+  showDefaultDialog(
+    context: context,
+    content: SizedBox(
+      width: 300,
+      height: 100,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10.0),
+        child: ColumnPadded(
+          gap: 24,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              context.l10n.pleaseSignInToContinueUsingThisFeature,
+              style: TextStyle(
+                fontSize: 16,
+                color: Colors.grey[700],
+              ),
+            ),
+            Row(
+              children: [
+                InkWell(
+                  borderRadius: BorderRadius.circular(100),
+                  child: Ink(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 24.0,
+                      vertical: 8.0,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.secondary,
+                      borderRadius: BorderRadius.circular(100),
+                    ),
+                    child: Center(
+                      child: Text(
+                        context.l10n.login,
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: Theme.of(context).colorScheme.onSecondary,
+                        ),
+                      ),
+                    ),
+                  ),
+                  onTap: () {
+                    Navigator.of(context).pushRoute(const LoginPage());
+                  },
+                ),
+                const SizedBox(width: 10),
+                InkWell(
+                  borderRadius: BorderRadius.circular(100),
+                  child: Ink(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 24.0,
+                      vertical: 8.0,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.grey[400],
+                      borderRadius: BorderRadius.circular(100),
+                    ),
+                    child: Center(
+                      child: Text(
+                        context.l10n.cancel,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          color: Colors.black,
+                        ),
+                      ),
+                    ),
+                  ),
+                  onTap: () {
+                    Navigator.of(context).pop();
+                  },
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    ),
+    title: context.l10n.warning,
+  );
 }

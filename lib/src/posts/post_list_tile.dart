@@ -265,7 +265,11 @@ class PostListTile extends HookConsumerWidget {
                                           launchPhoneCall(phone);
                                         }
                                       },
-                                      notAuthenticated: () {},
+                                      notAuthenticated: () {
+                                        showAuthenticationDialog(
+                                          context: context,
+                                        );
+                                      },
                                     );
                                   },
                             child: Icon(
@@ -296,7 +300,11 @@ class PostListTile extends HookConsumerWidget {
                                           ),
                                         );
                                       },
-                                      notAuthenticated: () {},
+                                      notAuthenticated: () {
+                                        showAuthenticationDialog(
+                                          context: context,
+                                        );
+                                      },
                                     );
                                   },
                             child: Icon(

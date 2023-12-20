@@ -30,8 +30,8 @@ class LoginResponse with _$LoginResponse {
     required String? email,
     required String? storagePrefix,
     required List<String> images,
-    required dynamic serviceType,
-    required dynamic service,
+    required String? serviceType,
+    required String? serviceId,
   }) = _LoginResponse;
 
   factory LoginResponse.fromJson(Map<String, dynamic> json) =>

@@ -131,7 +131,9 @@ class CommentsPage extends HookConsumerWidget {
                           },
                         );
                       },
-                      notAuthenticated: () {},
+                      notAuthenticated: () {
+                        showAuthenticationDialog(context: context);
+                      },
                     );
                   },
                 ),

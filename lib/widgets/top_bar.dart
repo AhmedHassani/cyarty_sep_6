@@ -32,7 +32,9 @@ class DefaultAppBar extends HookConsumerWidget implements PreferredSizeWidget {
                 authenticated: (authentication) {
                   Navigator.of(context).pushRoute(const RoomsPage());
                 },
-                notAuthenticated: () {},
+                notAuthenticated: () {
+                  showAuthenticationDialog(context: context);
+                },
               );
             },
             icon: const Icon(Icons.chat),

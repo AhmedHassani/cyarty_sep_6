@@ -40,6 +40,7 @@ class PostDetailsPage extends HookConsumerWidget {
                   width: 38,
                   fit: BoxFit.cover,
                 ),
+                
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -220,7 +221,9 @@ class PostDetailsPage extends HookConsumerWidget {
                       launchPhoneCall(phone);
                     }
                   },
-                  notAuthenticated: () {},
+                  notAuthenticated: () {
+                    showAuthenticationDialog(context: context);
+                  },
                 );
               },
               child: Container(
@@ -248,7 +251,9 @@ class PostDetailsPage extends HookConsumerWidget {
                       ),
                     );
                   },
-                  notAuthenticated: () {},
+                  notAuthenticated: () {
+                    showAuthenticationDialog(context: context);
+                  },
                 );
               },
               child: Container(

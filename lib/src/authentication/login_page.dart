@@ -1,9 +1,11 @@
 import "package:cyarty/common_lib.dart";
-import 'package:cyarty/src/authentication/login_repository.dart';
-import 'package:cyarty/src/authentication/forgot_password_page.dart';
 import 'package:cyarty/faker.dart';
+import 'package:cyarty/src/authentication/forgot_password_page.dart';
+import 'package:cyarty/src/authentication/login_repository.dart';
 import 'package:cyarty/src/authentication/register_page.dart';
-import 'package:cyarty/src/authentication/verify_page.dart';
+import 'package:cyarty/src/main_page.dart';
+import 'package:cyarty/src/profile/profile.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
@@ -143,91 +145,31 @@ class LoginPage extends HookConsumerWidget {
 
                       state.value.whenOrNull(
                         data: (data) async {
-                          //                         Future<void> verify({
-                          //   required String phone,
-                          //   required String password,
-                          // }) async {
-                          //   final result = await loginRepository.login(
-                          //     LoginRequest(
-                          //       phone: PhoneNumber.toCountryIraq(phone),
-                          //       password: password,
-                          //     ),
-                          //   );
-
-                          //   result.fold((l) {
-                          //     l.errors.forEach((key, value) {
-                          //       if (value.first["error"] == "Verify your account") {
-                          //         Navigator.of(context).pushRouteAndRemoveUntil(
-                          //           () => ReverifyPage(
-                          //             phone: phone,
-                          //           ),
-                          //         );
-                          //       }
-                          //       Get.snackbar(
-                          //         "خطآ",
-                          //         value.first["error"],
-                          //         snackPosition: SnackPosition.BOTTOM,
-                          //       );
-                          //     });
-                          //   }, (r) async {
-                          //     tokenBox.delete("register");
-                          //     tokenBox.delete("password");
-
-                          //     Box users = Get.find<Box>(tag: userTag);
-                          //     final userData = User.fromMap(r.data["data"]);
-                          //     user.value = userData;
-                          //     tokenBox.put(tokenTag, user.value.token);
-                          //     tokenBox.put(idTag, user.value.id);
-                          //     tokenBox.put(typeTag, user.value.type);
-                          //     if (userData.type == "vendor") {
-                          //       users.put(
-                          //         "user",
-                          //         UserResult(
-                          //           id: userData.id!,
-                          //           name: userData.name!,
-                          //           type: userData.type!,
-                          //           phone: userData.phone!,
-                          //           token: userData.token!,
-                          //           serviceType:
-                          //               userData.serviceType == null ? "" : userData.serviceType!.name,
-                          //           serviceID: userData.service?["id"],
-                          //         ),
-                          //       );
-                          //     } else {
-                          //       users.put(
-                          //         "user",
-                          //         UserResult(
-                          //           id: userData.id!,
-                          //           name: userData.name!,
-                          //           type: userData.type!,
-                          //           phone: userData.phone!,
-                          //           token: userData.token!,
-                          //           serviceType: "",
-                          //         ),
-                          //       );
-                          //     }
-
-                          //     if (user.value.type == "customer") {
-                          //       final value = await FirebaseMessaging.instance.getToken();
-                          //       await loginRepository.updateToken(value!);
-
-                          //       Navigator.of(context).pushRouteAndRemoveUntil(() => const MainPage());
-                          //     } else if (user.value.service != null) {
-                          //       final value = await FirebaseMessaging.instance.getToken();
-                          //       await loginRepository.updateToken(value!);
-
-                          //       Navigator.of(context).pushRouteAndRemoveUntil(() => const MainPage());
-                          //     } else {
-                          //       final value = await FirebaseMessaging.instance.getToken();
-                          //       await loginRepository.updateToken(value!);
-
-                          //       Navigator.of(context).pushRouteAndRemoveUntil(() => const ProfilePage());
-                          //     }
-                          //   });
-                          // }
                           await ref
                               .read(authenticationProvider.notifier)
                               .update((_) => data);
+
+                          final token =
+                              await FirebaseMessaging.instance.getToken();
+
+                          if (token != null) {
+                            await LoginRepository.instance.updateToken(
+                              token: token,
+                            );
+                          }
+                          if (data.type == UserType.customer) {
+                            Navigator.of(context).pushRouteAndRemoveUntil(
+                              const MainPage(),
+                            );
+                          } else if (data.serviceId != null) {
+                            Navigator.of(context).pushRouteAndRemoveUntil(
+                              const MainPage(),
+                            );
+                          } else {
+                            Navigator.of(context).pushRouteAndRemoveUntil(
+                              const ProfilePage(),
+                            );
+                          }
                         },
                         error: (error, stackTrace) => castDioException(
                           error: error,
@@ -235,13 +177,6 @@ class LoginPage extends HookConsumerWidget {
                           apiError: (response) {
                             errorMessages.value = response.messages;
                             EasyLoading.showError(response.userMessage);
-                            if (response.userMessage == "Verify your account") {
-                              Navigator.of(context).pushRoute(
-                                VerifyPage(
-                                  phone: phone.text,
-                                ),
-                              );
-                            }
                           },
                           orElse: () {
                             EasyLoading.showError(l10n.defaultErrorMessage);
@@ -270,7 +205,7 @@ class LoginPage extends HookConsumerWidget {
                           storagePrefix: "/storage/",
                           images: [],
                           serviceType: null,
-                          service: null,
+                          serviceId: null,
                         );
 
                         await ref
