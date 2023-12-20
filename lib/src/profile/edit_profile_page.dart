@@ -1,5 +1,6 @@
 import "dart:io";
 
+import "package:cross_file/cross_file.dart";
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/src/posts/posts_page.dart";
 import 'package:cyarty/src/profile/profile_repository.dart';
@@ -30,7 +31,7 @@ class EditProfilePage extends HookConsumerWidget {
     final city = useState<GovernorateDetailsCityModel?>(null);
     final serviceType = useState<ServiceTypeModel?>(null);
 
-    final images = useState(<File>[]);
+    final images = useState(<XFile>[]);
 
     update() async {
       await state(
@@ -92,7 +93,7 @@ class EditProfilePage extends HookConsumerWidget {
                 showAdaptiveImagePicker(
                   context: context,
                   onFilePicked: (value) {
-                    images.value = [...images.value..add(value.toFile())];
+                    images.value = [...images.value..add(value)];
                   },
                 );
               }
@@ -119,7 +120,7 @@ class EditProfilePage extends HookConsumerWidget {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(4.0),
                         child: Image.file(
-                          file,
+                          File(file.path),
                           fit: BoxFit.fill,
                         ),
                       ),

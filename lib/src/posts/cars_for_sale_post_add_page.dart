@@ -112,7 +112,7 @@ class CarForSalePostAddPage extends HookWidget {
                       year: year.value.year,
                       color: color.text,
                       distanceValue: int.tryParse(distance.text) ?? 0,
-                      images: images.value.map((e) => e.toFile()).toList(),
+                      images: images.value,
                       phoneNumber: PhoneNumber.toCountryIraq(phone.text),
                       address: address.text,
                     );

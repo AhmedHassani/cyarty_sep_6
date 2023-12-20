@@ -10,7 +10,6 @@ export "authentication_provider.dart";
 export "date_time.dart";
 export "device_id.dart";
 export "gen/assets.gen.dart";
-export "image.dart";
 export "l10n/l10n.dart";
 export "launch.dart";
 export "pagination/pagination.dart";

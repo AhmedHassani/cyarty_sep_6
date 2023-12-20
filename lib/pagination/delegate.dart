@@ -2,6 +2,7 @@ import "package:cyarty/common_lib.dart";
 
 PagedChildBuilderDelegate<ItemType> defaultPagedChildBuilderDelegate<ItemType>(
   BuildContext context, {
+  WidgetBuilder? noItemsFoundIndicatorBuilder,
   required ItemWidgetBuilder<ItemType> itemBuilder,
 }) {
   return PagedChildBuilderDelegate<ItemType>(
@@ -20,13 +21,14 @@ PagedChildBuilderDelegate<ItemType> defaultPagedChildBuilderDelegate<ItemType>(
         ),
       );
     },
-    noItemsFoundIndicatorBuilder: (context) {
-      return Center(
-        child: Text(
-          context.l10n.noItemsFoundIndicatorBuilderMessage,
-        ),
-      );
-    },
+    noItemsFoundIndicatorBuilder: noItemsFoundIndicatorBuilder ??
+        (context) {
+          return Center(
+            child: Text(
+              context.l10n.noItemsFoundIndicatorBuilderMessage,
+            ),
+          );
+        },
     noMoreItemsIndicatorBuilder: null,
     firstPageErrorIndicatorBuilder: (context) {
       return Center(

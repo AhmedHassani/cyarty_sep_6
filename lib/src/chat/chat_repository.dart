@@ -1,9 +1,9 @@
-import "dart:io";
-
-import "package:cyarty/api/network_manager.dart";
+import 'package:cross_file/cross_file.dart';
 import 'package:cyarty/api/models/id.dart';
 import 'package:cyarty/api/models/responses/message_model.dart';
+import 'package:cyarty/api/models/responses/message_request.dart';
 import 'package:cyarty/api/models/responses/room_model.dart';
+import "package:cyarty/api/network_manager.dart";
 import "package:dio/dio.dart";
 
 class ChatRepository {
@@ -14,15 +14,8 @@ class ChatRepository {
   static ChatRepository get _instance => ChatRepository._(ApiClient.dio);
   static ChatRepository get instance => _instance;
 
-  Future<Map<String, dynamic>> sendTextMessage({
-    required ID userId,
-    required String content,
-  }) async {
-    final Map<String, dynamic> data = {
-      "to_user_id": userId,
-      "content_type": "text",
-      "message": content,
-    };
+  Future<Map<String, dynamic>> sendTextMessage(MessageTextRequest body) async {
+    final Map<String, dynamic> data = body.toJson();
 
     final response = await _dio.post(
       "chat/messages",
@@ -56,30 +49,13 @@ class ChatRepository {
     return response.data["data"];
   }
 
-  Future<Map<String, dynamic>> sendImageMessage({
-    required ID userId,
-    required File image,
-  }) async {
-    final data = FormData.fromMap(
-      {
-        "to_user_id": userId,
-        "content_type": "image",
-        "image": await MultipartFile.fromFile(
-          image.path,
-          filename: image.path.split("/").last,
-        ),
-      },
-    );
+  Future<Map<String, dynamic>> sendImageMessage(
+    MessageImageRequest body,
+  ) async {
+    final FormData data = FormData.fromMap(body.toJson());
 
     final response = await _dio.post("chat/messages", data: data);
 
-    return response.data["data"];
-  }
-
-  Future<Map<String, dynamic>> delete({
-    required ID id,
-  }) async {
-    final response = await _dio.delete("chat/rooms/$id");
     return response.data["data"];
   }
 
@@ -89,11 +65,11 @@ class ChatRepository {
     return response.data["data"];
   }
 
-  Future<dynamic> sendFileMessage(
-    ID userId,
-    File image,
-  ) async {
-    var formData = FormData.fromMap(
+  Future<dynamic> sendFileMessage({
+    required ID userId,
+    required XFile image,
+  }) async {
+    final data = FormData.fromMap(
       {
         "to_user_id": userId,
         "content_type": "image",
@@ -104,7 +80,7 @@ class ChatRepository {
       },
     );
 
-    final response = await _dio.post("chat/messages", data: formData);
+    final response = await _dio.post("chat/messages", data: data);
 
     return response.data["data"];
   }

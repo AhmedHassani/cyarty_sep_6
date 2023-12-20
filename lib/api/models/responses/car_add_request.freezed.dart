@@ -44,7 +44,7 @@ mixin _$CarPostAddRequest {
   String get content => throw _privateConstructorUsedError;
   CarPerUnit get per => throw _privateConstructorUsedError;
   @JsonKey(name: "images[]")
-  List<File> get images => throw _privateConstructorUsedError;
+  List<XFile> get images => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function(
@@ -60,7 +60,7 @@ mixin _$CarPostAddRequest {
             int year,
             String color,
             int distanceValue,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         forSale,
     required TResult Function(
             String type,
@@ -73,7 +73,7 @@ mixin _$CarPostAddRequest {
             int price,
             int brandId,
             int modelId,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         forRental,
     required TResult Function(
             String type,
@@ -82,7 +82,7 @@ mixin _$CarPostAddRequest {
             String content,
             CarPerUnit per,
             int price,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         roadAssistant,
     required TResult Function(
             String type,
@@ -96,7 +96,7 @@ mixin _$CarPostAddRequest {
             int fromYear,
             int toYear,
             SparePartsType status,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         spareParts,
     required TResult Function(
             String type,
@@ -104,7 +104,7 @@ mixin _$CarPostAddRequest {
             String? address,
             String content,
             CarPerUnit per,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         workshops,
   }) =>
       throw _privateConstructorUsedError;
@@ -123,7 +123,7 @@ mixin _$CarPostAddRequest {
             int year,
             String color,
             int distanceValue,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forSale,
     TResult? Function(
             String type,
@@ -136,7 +136,7 @@ mixin _$CarPostAddRequest {
             int price,
             int brandId,
             int modelId,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forRental,
     TResult? Function(
             String type,
@@ -145,7 +145,7 @@ mixin _$CarPostAddRequest {
             String content,
             CarPerUnit per,
             int price,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult? Function(
             String type,
@@ -159,7 +159,7 @@ mixin _$CarPostAddRequest {
             int fromYear,
             int toYear,
             SparePartsType status,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         spareParts,
     TResult? Function(
             String type,
@@ -167,7 +167,7 @@ mixin _$CarPostAddRequest {
             String? address,
             String content,
             CarPerUnit per,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         workshops,
   }) =>
       throw _privateConstructorUsedError;
@@ -186,7 +186,7 @@ mixin _$CarPostAddRequest {
             int year,
             String color,
             int distanceValue,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forSale,
     TResult Function(
             String type,
@@ -199,7 +199,7 @@ mixin _$CarPostAddRequest {
             int price,
             int brandId,
             int modelId,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forRental,
     TResult Function(
             String type,
@@ -208,7 +208,7 @@ mixin _$CarPostAddRequest {
             String content,
             CarPerUnit per,
             int price,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult Function(
             String type,
@@ -222,7 +222,7 @@ mixin _$CarPostAddRequest {
             int fromYear,
             int toYear,
             SparePartsType status,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         spareParts,
     TResult Function(
             String type,
@@ -230,7 +230,7 @@ mixin _$CarPostAddRequest {
             String? address,
             String content,
             CarPerUnit per,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         workshops,
     required TResult orElse(),
   }) =>
@@ -282,7 +282,7 @@ abstract class $CarPostAddRequestCopyWith<$Res> {
       String? address,
       String content,
       CarPerUnit per,
-      @JsonKey(name: "images[]") List<File> images});
+      @JsonKey(name: "images[]") List<XFile> images});
 }
 
 /// @nodoc
@@ -329,7 +329,7 @@ class _$CarPostAddRequestCopyWithImpl<$Res, $Val extends CarPostAddRequest>
       images: null == images
           ? _value.images
           : images // ignore: cast_nullable_to_non_nullable
-              as List<File>,
+              as List<XFile>,
     ) as $Val);
   }
 }
@@ -356,7 +356,7 @@ abstract class _$$CarForSalePostAddRequestImplCopyWith<$Res>
       int year,
       String color,
       int distanceValue,
-      @JsonKey(name: "images[]") List<File> images});
+      @JsonKey(name: "images[]") List<XFile> images});
 }
 
 /// @nodoc
@@ -438,7 +438,7 @@ class __$$CarForSalePostAddRequestImplCopyWithImpl<$Res>
       images: null == images
           ? _value._images
           : images // ignore: cast_nullable_to_non_nullable
-              as List<File>,
+              as List<XFile>,
     ));
   }
 }
@@ -462,7 +462,7 @@ class _$CarForSalePostAddRequestImpl
       required this.year,
       required this.color,
       required this.distanceValue,
-      @JsonKey(name: "images[]") required final List<File> images,
+      @JsonKey(name: "images[]") required final List<XFile> images,
       final String? $type})
       : _images = images,
         $type = $type ?? '1';
@@ -495,10 +495,10 @@ class _$CarForSalePostAddRequestImpl
   final String color;
   @override
   final int distanceValue;
-  final List<File> _images;
+  final List<XFile> _images;
   @override
   @JsonKey(name: "images[]")
-  List<File> get images {
+  List<XFile> get images {
     if (_images is EqualUnmodifiableListView) return _images;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_images);
@@ -595,7 +595,7 @@ class _$CarForSalePostAddRequestImpl
             int year,
             String color,
             int distanceValue,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         forSale,
     required TResult Function(
             String type,
@@ -608,7 +608,7 @@ class _$CarForSalePostAddRequestImpl
             int price,
             int brandId,
             int modelId,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         forRental,
     required TResult Function(
             String type,
@@ -617,7 +617,7 @@ class _$CarForSalePostAddRequestImpl
             String content,
             CarPerUnit per,
             int price,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         roadAssistant,
     required TResult Function(
             String type,
@@ -631,7 +631,7 @@ class _$CarForSalePostAddRequestImpl
             int fromYear,
             int toYear,
             SparePartsType status,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         spareParts,
     required TResult Function(
             String type,
@@ -639,7 +639,7 @@ class _$CarForSalePostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         workshops,
   }) {
     return forSale(type, phoneNumber, address, content, per, unit, price,
@@ -662,7 +662,7 @@ class _$CarForSalePostAddRequestImpl
             int year,
             String color,
             int distanceValue,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forSale,
     TResult? Function(
             String type,
@@ -675,7 +675,7 @@ class _$CarForSalePostAddRequestImpl
             int price,
             int brandId,
             int modelId,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forRental,
     TResult? Function(
             String type,
@@ -684,7 +684,7 @@ class _$CarForSalePostAddRequestImpl
             String content,
             CarPerUnit per,
             int price,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult? Function(
             String type,
@@ -698,7 +698,7 @@ class _$CarForSalePostAddRequestImpl
             int fromYear,
             int toYear,
             SparePartsType status,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         spareParts,
     TResult? Function(
             String type,
@@ -706,7 +706,7 @@ class _$CarForSalePostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         workshops,
   }) {
     return forSale?.call(type, phoneNumber, address, content, per, unit, price,
@@ -729,7 +729,7 @@ class _$CarForSalePostAddRequestImpl
             int year,
             String color,
             int distanceValue,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forSale,
     TResult Function(
             String type,
@@ -742,7 +742,7 @@ class _$CarForSalePostAddRequestImpl
             int price,
             int brandId,
             int modelId,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forRental,
     TResult Function(
             String type,
@@ -751,7 +751,7 @@ class _$CarForSalePostAddRequestImpl
             String content,
             CarPerUnit per,
             int price,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult Function(
             String type,
@@ -765,7 +765,7 @@ class _$CarForSalePostAddRequestImpl
             int fromYear,
             int toYear,
             SparePartsType status,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         spareParts,
     TResult Function(
             String type,
@@ -773,7 +773,7 @@ class _$CarForSalePostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         workshops,
     required TResult orElse(),
   }) {
@@ -847,7 +847,7 @@ abstract class CarForSalePostAddRequest implements CarPostAddRequest {
           required final int year,
           required final String color,
           required final int distanceValue,
-          @JsonKey(name: "images[]") required final List<File> images}) =
+          @JsonKey(name: "images[]") required final List<XFile> images}) =
       _$CarForSalePostAddRequestImpl;
 
   factory CarForSalePostAddRequest.fromJson(Map<String, dynamic> json) =
@@ -872,7 +872,7 @@ abstract class CarForSalePostAddRequest implements CarPostAddRequest {
   int get distanceValue;
   @override
   @JsonKey(name: "images[]")
-  List<File> get images;
+  List<XFile> get images;
   @override
   @JsonKey(ignore: true)
   _$$CarForSalePostAddRequestImplCopyWith<_$CarForSalePostAddRequestImpl>
@@ -899,7 +899,7 @@ abstract class _$$CarForRentalPostAddRequestImplCopyWith<$Res>
       int price,
       int brandId,
       int modelId,
-      @JsonKey(name: "images[]") List<File> images});
+      @JsonKey(name: "images[]") List<XFile> images});
 }
 
 /// @nodoc
@@ -971,7 +971,7 @@ class __$$CarForRentalPostAddRequestImplCopyWithImpl<$Res>
       images: null == images
           ? _value._images
           : images // ignore: cast_nullable_to_non_nullable
-              as List<File>,
+              as List<XFile>,
     ));
   }
 }
@@ -993,7 +993,7 @@ class _$CarForRentalPostAddRequestImpl
       required this.price,
       required this.brandId,
       required this.modelId,
-      @JsonKey(name: "images[]") required final List<File> images,
+      @JsonKey(name: "images[]") required final List<XFile> images,
       final String? $type})
       : _images = images,
         $type = $type ?? '2';
@@ -1023,10 +1023,10 @@ class _$CarForRentalPostAddRequestImpl
   final int brandId;
   @override
   final int modelId;
-  final List<File> _images;
+  final List<XFile> _images;
   @override
   @JsonKey(name: "images[]")
-  List<File> get images {
+  List<XFile> get images {
     if (_images is EqualUnmodifiableListView) return _images;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_images);
@@ -1116,7 +1116,7 @@ class _$CarForRentalPostAddRequestImpl
             int year,
             String color,
             int distanceValue,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         forSale,
     required TResult Function(
             String type,
@@ -1129,7 +1129,7 @@ class _$CarForRentalPostAddRequestImpl
             int price,
             int brandId,
             int modelId,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         forRental,
     required TResult Function(
             String type,
@@ -1138,7 +1138,7 @@ class _$CarForRentalPostAddRequestImpl
             String content,
             CarPerUnit per,
             int price,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         roadAssistant,
     required TResult Function(
             String type,
@@ -1152,7 +1152,7 @@ class _$CarForRentalPostAddRequestImpl
             int fromYear,
             int toYear,
             SparePartsType status,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         spareParts,
     required TResult Function(
             String type,
@@ -1160,7 +1160,7 @@ class _$CarForRentalPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         workshops,
   }) {
     return forRental(type, phoneNumber, address, content, per, year, color,
@@ -1183,7 +1183,7 @@ class _$CarForRentalPostAddRequestImpl
             int year,
             String color,
             int distanceValue,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forSale,
     TResult? Function(
             String type,
@@ -1196,7 +1196,7 @@ class _$CarForRentalPostAddRequestImpl
             int price,
             int brandId,
             int modelId,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forRental,
     TResult? Function(
             String type,
@@ -1205,7 +1205,7 @@ class _$CarForRentalPostAddRequestImpl
             String content,
             CarPerUnit per,
             int price,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult? Function(
             String type,
@@ -1219,7 +1219,7 @@ class _$CarForRentalPostAddRequestImpl
             int fromYear,
             int toYear,
             SparePartsType status,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         spareParts,
     TResult? Function(
             String type,
@@ -1227,7 +1227,7 @@ class _$CarForRentalPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         workshops,
   }) {
     return forRental?.call(type, phoneNumber, address, content, per, year,
@@ -1250,7 +1250,7 @@ class _$CarForRentalPostAddRequestImpl
             int year,
             String color,
             int distanceValue,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forSale,
     TResult Function(
             String type,
@@ -1263,7 +1263,7 @@ class _$CarForRentalPostAddRequestImpl
             int price,
             int brandId,
             int modelId,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forRental,
     TResult Function(
             String type,
@@ -1272,7 +1272,7 @@ class _$CarForRentalPostAddRequestImpl
             String content,
             CarPerUnit per,
             int price,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult Function(
             String type,
@@ -1286,7 +1286,7 @@ class _$CarForRentalPostAddRequestImpl
             int fromYear,
             int toYear,
             SparePartsType status,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         spareParts,
     TResult Function(
             String type,
@@ -1294,7 +1294,7 @@ class _$CarForRentalPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         workshops,
     required TResult orElse(),
   }) {
@@ -1366,7 +1366,7 @@ abstract class CarForRentalPostAddRequest implements CarPostAddRequest {
           required final int price,
           required final int brandId,
           required final int modelId,
-          @JsonKey(name: "images[]") required final List<File> images}) =
+          @JsonKey(name: "images[]") required final List<XFile> images}) =
       _$CarForRentalPostAddRequestImpl;
 
   factory CarForRentalPostAddRequest.fromJson(Map<String, dynamic> json) =
@@ -1389,7 +1389,7 @@ abstract class CarForRentalPostAddRequest implements CarPostAddRequest {
   int get modelId;
   @override
   @JsonKey(name: "images[]")
-  List<File> get images;
+  List<XFile> get images;
   @override
   @JsonKey(ignore: true)
   _$$CarForRentalPostAddRequestImplCopyWith<_$CarForRentalPostAddRequestImpl>
@@ -1412,7 +1412,7 @@ abstract class _$$CarRoadAssistantPostAddRequestImplCopyWith<$Res>
       String content,
       CarPerUnit per,
       int price,
-      @JsonKey(name: "images[]") List<File> images});
+      @JsonKey(name: "images[]") List<XFile> images});
 }
 
 /// @nodoc
@@ -1464,7 +1464,7 @@ class __$$CarRoadAssistantPostAddRequestImplCopyWithImpl<$Res>
       images: null == images
           ? _value._images
           : images // ignore: cast_nullable_to_non_nullable
-              as List<File>,
+              as List<XFile>,
     ));
   }
 }
@@ -1482,7 +1482,7 @@ class _$CarRoadAssistantPostAddRequestImpl
       required this.content,
       required this.per,
       required this.price,
-      @JsonKey(name: "images[]") required final List<File> images,
+      @JsonKey(name: "images[]") required final List<XFile> images,
       final String? $type})
       : _images = images,
         $type = $type ?? '3';
@@ -1504,10 +1504,10 @@ class _$CarRoadAssistantPostAddRequestImpl
   final CarPerUnit per;
   @override
   final int price;
-  final List<File> _images;
+  final List<XFile> _images;
   @override
   @JsonKey(name: "images[]")
-  List<File> get images {
+  List<XFile> get images {
     if (_images is EqualUnmodifiableListView) return _images;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_images);
@@ -1579,7 +1579,7 @@ class _$CarRoadAssistantPostAddRequestImpl
             int year,
             String color,
             int distanceValue,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         forSale,
     required TResult Function(
             String type,
@@ -1592,7 +1592,7 @@ class _$CarRoadAssistantPostAddRequestImpl
             int price,
             int brandId,
             int modelId,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         forRental,
     required TResult Function(
             String type,
@@ -1601,7 +1601,7 @@ class _$CarRoadAssistantPostAddRequestImpl
             String content,
             CarPerUnit per,
             int price,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         roadAssistant,
     required TResult Function(
             String type,
@@ -1615,7 +1615,7 @@ class _$CarRoadAssistantPostAddRequestImpl
             int fromYear,
             int toYear,
             SparePartsType status,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         spareParts,
     required TResult Function(
             String type,
@@ -1623,7 +1623,7 @@ class _$CarRoadAssistantPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         workshops,
   }) {
     return roadAssistant(
@@ -1646,7 +1646,7 @@ class _$CarRoadAssistantPostAddRequestImpl
             int year,
             String color,
             int distanceValue,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forSale,
     TResult? Function(
             String type,
@@ -1659,7 +1659,7 @@ class _$CarRoadAssistantPostAddRequestImpl
             int price,
             int brandId,
             int modelId,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forRental,
     TResult? Function(
             String type,
@@ -1668,7 +1668,7 @@ class _$CarRoadAssistantPostAddRequestImpl
             String content,
             CarPerUnit per,
             int price,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult? Function(
             String type,
@@ -1682,7 +1682,7 @@ class _$CarRoadAssistantPostAddRequestImpl
             int fromYear,
             int toYear,
             SparePartsType status,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         spareParts,
     TResult? Function(
             String type,
@@ -1690,7 +1690,7 @@ class _$CarRoadAssistantPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         workshops,
   }) {
     return roadAssistant?.call(
@@ -1713,7 +1713,7 @@ class _$CarRoadAssistantPostAddRequestImpl
             int year,
             String color,
             int distanceValue,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forSale,
     TResult Function(
             String type,
@@ -1726,7 +1726,7 @@ class _$CarRoadAssistantPostAddRequestImpl
             int price,
             int brandId,
             int modelId,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forRental,
     TResult Function(
             String type,
@@ -1735,7 +1735,7 @@ class _$CarRoadAssistantPostAddRequestImpl
             String content,
             CarPerUnit per,
             int price,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult Function(
             String type,
@@ -1749,7 +1749,7 @@ class _$CarRoadAssistantPostAddRequestImpl
             int fromYear,
             int toYear,
             SparePartsType status,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         spareParts,
     TResult Function(
             String type,
@@ -1757,7 +1757,7 @@ class _$CarRoadAssistantPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         workshops,
     required TResult orElse(),
   }) {
@@ -1825,7 +1825,7 @@ abstract class CarRoadAssistantPostAddRequest implements CarPostAddRequest {
           required final String content,
           required final CarPerUnit per,
           required final int price,
-          @JsonKey(name: "images[]") required final List<File> images}) =
+          @JsonKey(name: "images[]") required final List<XFile> images}) =
       _$CarRoadAssistantPostAddRequestImpl;
 
   factory CarRoadAssistantPostAddRequest.fromJson(Map<String, dynamic> json) =
@@ -1844,7 +1844,7 @@ abstract class CarRoadAssistantPostAddRequest implements CarPostAddRequest {
   int get price;
   @override
   @JsonKey(name: "images[]")
-  List<File> get images;
+  List<XFile> get images;
   @override
   @JsonKey(ignore: true)
   _$$CarRoadAssistantPostAddRequestImplCopyWith<
@@ -1873,7 +1873,7 @@ abstract class _$$CarSparePartsPostAddRequestImplCopyWith<$Res>
       int fromYear,
       int toYear,
       SparePartsType status,
-      @JsonKey(name: "images[]") List<File> images});
+      @JsonKey(name: "images[]") List<XFile> images});
 }
 
 /// @nodoc
@@ -1950,7 +1950,7 @@ class __$$CarSparePartsPostAddRequestImplCopyWithImpl<$Res>
       images: null == images
           ? _value._images
           : images // ignore: cast_nullable_to_non_nullable
-              as List<File>,
+              as List<XFile>,
     ));
   }
 }
@@ -1973,7 +1973,7 @@ class _$CarSparePartsPostAddRequestImpl
       required this.fromYear,
       required this.toYear,
       required this.status,
-      @JsonKey(name: "images[]") required final List<File> images,
+      @JsonKey(name: "images[]") required final List<XFile> images,
       final String? $type})
       : _images = images,
         $type = $type ?? '4';
@@ -2005,10 +2005,10 @@ class _$CarSparePartsPostAddRequestImpl
   final int toYear;
   @override
   final SparePartsType status;
-  final List<File> _images;
+  final List<XFile> _images;
   @override
   @JsonKey(name: "images[]")
-  List<File> get images {
+  List<XFile> get images {
     if (_images is EqualUnmodifiableListView) return _images;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_images);
@@ -2102,7 +2102,7 @@ class _$CarSparePartsPostAddRequestImpl
             int year,
             String color,
             int distanceValue,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         forSale,
     required TResult Function(
             String type,
@@ -2115,7 +2115,7 @@ class _$CarSparePartsPostAddRequestImpl
             int price,
             int brandId,
             int modelId,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         forRental,
     required TResult Function(
             String type,
@@ -2124,7 +2124,7 @@ class _$CarSparePartsPostAddRequestImpl
             String content,
             CarPerUnit per,
             int price,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         roadAssistant,
     required TResult Function(
             String type,
@@ -2138,7 +2138,7 @@ class _$CarSparePartsPostAddRequestImpl
             int fromYear,
             int toYear,
             SparePartsType status,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         spareParts,
     required TResult Function(
             String type,
@@ -2146,7 +2146,7 @@ class _$CarSparePartsPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         workshops,
   }) {
     return spareParts(type, phoneNumber, address, content, per, price, brandId,
@@ -2169,7 +2169,7 @@ class _$CarSparePartsPostAddRequestImpl
             int year,
             String color,
             int distanceValue,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forSale,
     TResult? Function(
             String type,
@@ -2182,7 +2182,7 @@ class _$CarSparePartsPostAddRequestImpl
             int price,
             int brandId,
             int modelId,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forRental,
     TResult? Function(
             String type,
@@ -2191,7 +2191,7 @@ class _$CarSparePartsPostAddRequestImpl
             String content,
             CarPerUnit per,
             int price,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult? Function(
             String type,
@@ -2205,7 +2205,7 @@ class _$CarSparePartsPostAddRequestImpl
             int fromYear,
             int toYear,
             SparePartsType status,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         spareParts,
     TResult? Function(
             String type,
@@ -2213,7 +2213,7 @@ class _$CarSparePartsPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         workshops,
   }) {
     return spareParts?.call(type, phoneNumber, address, content, per, price,
@@ -2236,7 +2236,7 @@ class _$CarSparePartsPostAddRequestImpl
             int year,
             String color,
             int distanceValue,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forSale,
     TResult Function(
             String type,
@@ -2249,7 +2249,7 @@ class _$CarSparePartsPostAddRequestImpl
             int price,
             int brandId,
             int modelId,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forRental,
     TResult Function(
             String type,
@@ -2258,7 +2258,7 @@ class _$CarSparePartsPostAddRequestImpl
             String content,
             CarPerUnit per,
             int price,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult Function(
             String type,
@@ -2272,7 +2272,7 @@ class _$CarSparePartsPostAddRequestImpl
             int fromYear,
             int toYear,
             SparePartsType status,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         spareParts,
     TResult Function(
             String type,
@@ -2280,7 +2280,7 @@ class _$CarSparePartsPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         workshops,
     required TResult orElse(),
   }) {
@@ -2353,7 +2353,7 @@ abstract class CarSparePartsPostAddRequest implements CarPostAddRequest {
           required final int fromYear,
           required final int toYear,
           required final SparePartsType status,
-          @JsonKey(name: "images[]") required final List<File> images}) =
+          @JsonKey(name: "images[]") required final List<XFile> images}) =
       _$CarSparePartsPostAddRequestImpl;
 
   factory CarSparePartsPostAddRequest.fromJson(Map<String, dynamic> json) =
@@ -2377,7 +2377,7 @@ abstract class CarSparePartsPostAddRequest implements CarPostAddRequest {
   SparePartsType get status;
   @override
   @JsonKey(name: "images[]")
-  List<File> get images;
+  List<XFile> get images;
   @override
   @JsonKey(ignore: true)
   _$$CarSparePartsPostAddRequestImplCopyWith<_$CarSparePartsPostAddRequestImpl>
@@ -2399,7 +2399,7 @@ abstract class _$$CarWorkshopsPostAddRequestImplCopyWith<$Res>
       String? address,
       String content,
       CarPerUnit per,
-      @JsonKey(name: "images[]") List<File> images});
+      @JsonKey(name: "images[]") List<XFile> images});
 }
 
 /// @nodoc
@@ -2446,7 +2446,7 @@ class __$$CarWorkshopsPostAddRequestImplCopyWithImpl<$Res>
       images: null == images
           ? _value._images
           : images // ignore: cast_nullable_to_non_nullable
-              as List<File>,
+              as List<XFile>,
     ));
   }
 }
@@ -2463,7 +2463,7 @@ class _$CarWorkshopsPostAddRequestImpl
       required this.address,
       required this.content,
       required this.per,
-      @JsonKey(name: "images[]") required final List<File> images,
+      @JsonKey(name: "images[]") required final List<XFile> images,
       final String? $type})
       : _images = images,
         $type = $type ?? '5';
@@ -2483,10 +2483,10 @@ class _$CarWorkshopsPostAddRequestImpl
   final String content;
   @override
   final CarPerUnit per;
-  final List<File> _images;
+  final List<XFile> _images;
   @override
   @JsonKey(name: "images[]")
-  List<File> get images {
+  List<XFile> get images {
     if (_images is EqualUnmodifiableListView) return _images;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_images);
@@ -2555,7 +2555,7 @@ class _$CarWorkshopsPostAddRequestImpl
             int year,
             String color,
             int distanceValue,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         forSale,
     required TResult Function(
             String type,
@@ -2568,7 +2568,7 @@ class _$CarWorkshopsPostAddRequestImpl
             int price,
             int brandId,
             int modelId,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         forRental,
     required TResult Function(
             String type,
@@ -2577,7 +2577,7 @@ class _$CarWorkshopsPostAddRequestImpl
             String content,
             CarPerUnit per,
             int price,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         roadAssistant,
     required TResult Function(
             String type,
@@ -2591,7 +2591,7 @@ class _$CarWorkshopsPostAddRequestImpl
             int fromYear,
             int toYear,
             SparePartsType status,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         spareParts,
     required TResult Function(
             String type,
@@ -2599,7 +2599,7 @@ class _$CarWorkshopsPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            @JsonKey(name: "images[]") List<File> images)
+            @JsonKey(name: "images[]") List<XFile> images)
         workshops,
   }) {
     return workshops(type, phoneNumber, address, content, per, images);
@@ -2621,7 +2621,7 @@ class _$CarWorkshopsPostAddRequestImpl
             int year,
             String color,
             int distanceValue,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forSale,
     TResult? Function(
             String type,
@@ -2634,7 +2634,7 @@ class _$CarWorkshopsPostAddRequestImpl
             int price,
             int brandId,
             int modelId,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forRental,
     TResult? Function(
             String type,
@@ -2643,7 +2643,7 @@ class _$CarWorkshopsPostAddRequestImpl
             String content,
             CarPerUnit per,
             int price,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult? Function(
             String type,
@@ -2657,7 +2657,7 @@ class _$CarWorkshopsPostAddRequestImpl
             int fromYear,
             int toYear,
             SparePartsType status,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         spareParts,
     TResult? Function(
             String type,
@@ -2665,7 +2665,7 @@ class _$CarWorkshopsPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         workshops,
   }) {
     return workshops?.call(type, phoneNumber, address, content, per, images);
@@ -2687,7 +2687,7 @@ class _$CarWorkshopsPostAddRequestImpl
             int year,
             String color,
             int distanceValue,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forSale,
     TResult Function(
             String type,
@@ -2700,7 +2700,7 @@ class _$CarWorkshopsPostAddRequestImpl
             int price,
             int brandId,
             int modelId,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         forRental,
     TResult Function(
             String type,
@@ -2709,7 +2709,7 @@ class _$CarWorkshopsPostAddRequestImpl
             String content,
             CarPerUnit per,
             int price,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult Function(
             String type,
@@ -2723,7 +2723,7 @@ class _$CarWorkshopsPostAddRequestImpl
             int fromYear,
             int toYear,
             SparePartsType status,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         spareParts,
     TResult Function(
             String type,
@@ -2731,7 +2731,7 @@ class _$CarWorkshopsPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            @JsonKey(name: "images[]") List<File> images)?
+            @JsonKey(name: "images[]") List<XFile> images)?
         workshops,
     required TResult orElse(),
   }) {
@@ -2797,7 +2797,7 @@ abstract class CarWorkshopsPostAddRequest implements CarPostAddRequest {
           required final String? address,
           required final String content,
           required final CarPerUnit per,
-          @JsonKey(name: "images[]") required final List<File> images}) =
+          @JsonKey(name: "images[]") required final List<XFile> images}) =
       _$CarWorkshopsPostAddRequestImpl;
 
   factory CarWorkshopsPostAddRequest.fromJson(Map<String, dynamic> json) =
@@ -2815,7 +2815,7 @@ abstract class CarWorkshopsPostAddRequest implements CarPostAddRequest {
   CarPerUnit get per;
   @override
   @JsonKey(name: "images[]")
-  List<File> get images;
+  List<XFile> get images;
   @override
   @JsonKey(ignore: true)
   _$$CarWorkshopsPostAddRequestImplCopyWith<_$CarWorkshopsPostAddRequestImpl>

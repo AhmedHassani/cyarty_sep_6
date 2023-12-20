@@ -48,7 +48,7 @@ class WorkshopPostAddPage extends HookWidget {
                       per: CarPerUnit.otp,
                       address: address.text,
                       phoneNumber: phoneNumber.text,
-                      images: images.value.map((e) => e.toFile()).toList(),
+                      images: images.value,
                     );
 
                     await state(PostsRepository.instance.addCarPost(body));

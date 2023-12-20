@@ -7,8 +7,6 @@ class RoomChatScreen extends HookConsumerWidget {
   final RoomModel room;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final controller = TextEditingController();
-
     return Container();
     // final roomChatController =
     //     Get.put<RoomChatController>(RoomChatController(room));
@@ -424,7 +422,7 @@ class RoomChatScreen extends HookConsumerWidget {
     //                 } else if (roomChatController.image.value.path.isNotEmpty) {
     //                   bool success = await roomChatController.sendFileMessage();
     //                   if (success) {
-    //                     roomChatController.image.value = File('');
+    //                     roomChatController.image.value = XFile('');
     //                   }
     //                 }
     //               },

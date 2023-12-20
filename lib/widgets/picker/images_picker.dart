@@ -1,3 +1,5 @@
+import "dart:io";
+
 import "package:cyarty/common_lib.dart";
 import "package:iconsax/iconsax.dart";
 import "package:image_picker/image_picker.dart";
@@ -67,20 +69,20 @@ class ImagesPicker extends StatelessWidget {
                       childAspectRatio: 1,
                     ),
                     children: [
-                      for (final file in controller.value)
+                      for (final image in controller.value)
                         ClipRRect(
                           borderRadius: borderRadius,
                           child: Stack(
                             children: [
                               Positioned.fill(
                                 child: Image.file(
-                                  file.toFile(),
+                                  File(image.path),
                                   fit: BoxFit.fill,
                                 ),
                               ),
                               IconButton(
                                 onPressed: () {
-                                  update([...value..remove(file)]);
+                                  update([...value..remove(image)]);
                                 },
                                 icon: const Icon(
                                   Icons.delete,

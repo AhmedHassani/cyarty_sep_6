@@ -6,20 +6,15 @@ part of 'message_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$MessageModelImpl _$$MessageModelImplFromJson(Map<String, dynamic> json) =>
+_$MessageTextModelImpl _$$MessageTextModelImplFromJson(
+        Map<String, dynamic> json) =>
     $checkedCreate(
-      r'_$MessageModelImpl',
+      r'_$MessageTextModelImpl',
       json,
       ($checkedConvert) {
-        final val = _$MessageModelImpl(
+        final val = _$MessageTextModelImpl(
           id: $checkedConvert('id', (v) => v as int),
-          userFromId: $checkedConvert('user_from_id', (v) => v as int),
-          userToId: $checkedConvert('user_to_id', (v) => v as int),
           roomId: $checkedConvert('room_id', (v) => v as int),
-          contentType: $checkedConvert(
-              'content_type', (v) => $enumDecode(_$MessageTypeEnumMap, v)),
-          message: $checkedConvert('message', (v) => v as String),
-          mediaPath: $checkedConvert('media_path', (v) => v as String?),
           createdAt:
               $checkedConvert('created_at', (v) => DateTime.parse(v as String)),
           updatedAt:
@@ -28,39 +23,116 @@ _$MessageModelImpl _$$MessageModelImplFromJson(Map<String, dynamic> json) =>
               (v) => MessageUserModel.fromJson(v as Map<String, dynamic>)),
           to: $checkedConvert('to',
               (v) => MessageUserModel.fromJson(v as Map<String, dynamic>)),
+          message: $checkedConvert('message', (v) => v as String),
+          $type: $checkedConvert('content_type', (v) => v as String?),
         );
         return val;
       },
       fieldKeyMap: const {
-        'userFromId': 'user_from_id',
-        'userToId': 'user_to_id',
         'roomId': 'room_id',
-        'contentType': 'content_type',
-        'mediaPath': 'media_path',
         'createdAt': 'created_at',
-        'updatedAt': 'updated_at'
+        'updatedAt': 'updated_at',
+        r'$type': 'content_type'
       },
     );
 
-Map<String, dynamic> _$$MessageModelImplToJson(_$MessageModelImpl instance) =>
+Map<String, dynamic> _$$MessageTextModelImplToJson(
+        _$MessageTextModelImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'user_from_id': instance.userFromId,
-      'user_to_id': instance.userToId,
       'room_id': instance.roomId,
-      'content_type': _$MessageTypeEnumMap[instance.contentType]!,
-      'message': instance.message,
-      'media_path': instance.mediaPath,
       'created_at': instance.createdAt.toIso8601String(),
       'updated_at': instance.updatedAt.toIso8601String(),
       'from': instance.from.toJson(),
       'to': instance.to.toJson(),
+      'message': instance.message,
+      'content_type': instance.$type,
     };
 
-const _$MessageTypeEnumMap = {
-  MessageType.text: 'text',
-  MessageType.image: 'image',
-};
+_$MessageImageModelImpl _$$MessageImageModelImplFromJson(
+        Map<String, dynamic> json) =>
+    $checkedCreate(
+      r'_$MessageImageModelImpl',
+      json,
+      ($checkedConvert) {
+        final val = _$MessageImageModelImpl(
+          id: $checkedConvert('id', (v) => v as int),
+          roomId: $checkedConvert('room_id', (v) => v as int),
+          createdAt:
+              $checkedConvert('created_at', (v) => DateTime.parse(v as String)),
+          updatedAt:
+              $checkedConvert('updated_at', (v) => DateTime.parse(v as String)),
+          from: $checkedConvert('from',
+              (v) => MessageUserModel.fromJson(v as Map<String, dynamic>)),
+          to: $checkedConvert('to',
+              (v) => MessageUserModel.fromJson(v as Map<String, dynamic>)),
+          mediaPath: $checkedConvert('media_path', (v) => v as String),
+          $type: $checkedConvert('content_type', (v) => v as String?),
+        );
+        return val;
+      },
+      fieldKeyMap: const {
+        'roomId': 'room_id',
+        'createdAt': 'created_at',
+        'updatedAt': 'updated_at',
+        'mediaPath': 'media_path',
+        r'$type': 'content_type'
+      },
+    );
+
+Map<String, dynamic> _$$MessageImageModelImplToJson(
+        _$MessageImageModelImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'room_id': instance.roomId,
+      'created_at': instance.createdAt.toIso8601String(),
+      'updated_at': instance.updatedAt.toIso8601String(),
+      'from': instance.from.toJson(),
+      'to': instance.to.toJson(),
+      'media_path': instance.mediaPath,
+      'content_type': instance.$type,
+    };
+
+_$MessageFallbackModelImpl _$$MessageFallbackModelImplFromJson(
+        Map<String, dynamic> json) =>
+    $checkedCreate(
+      r'_$MessageFallbackModelImpl',
+      json,
+      ($checkedConvert) {
+        final val = _$MessageFallbackModelImpl(
+          id: $checkedConvert('id', (v) => v as int),
+          roomId: $checkedConvert('room_id', (v) => v as int),
+          createdAt:
+              $checkedConvert('created_at', (v) => DateTime.parse(v as String)),
+          updatedAt:
+              $checkedConvert('updated_at', (v) => DateTime.parse(v as String)),
+          from: $checkedConvert('from',
+              (v) => MessageUserModel.fromJson(v as Map<String, dynamic>)),
+          to: $checkedConvert('to',
+              (v) => MessageUserModel.fromJson(v as Map<String, dynamic>)),
+          $type: $checkedConvert('content_type', (v) => v as String?),
+        );
+        return val;
+      },
+      fieldKeyMap: const {
+        'roomId': 'room_id',
+        'createdAt': 'created_at',
+        'updatedAt': 'updated_at',
+        r'$type': 'content_type'
+      },
+    );
+
+Map<String, dynamic> _$$MessageFallbackModelImplToJson(
+        _$MessageFallbackModelImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'room_id': instance.roomId,
+      'created_at': instance.createdAt.toIso8601String(),
+      'updated_at': instance.updatedAt.toIso8601String(),
+      'from': instance.from.toJson(),
+      'to': instance.to.toJson(),
+      'content_type': instance.$type,
+    };
 
 _$MessageUserModelImpl _$$MessageUserModelImplFromJson(
         Map<String, dynamic> json) =>

@@ -83,7 +83,7 @@ class SparePartsPostAddPage extends HookConsumerWidget {
                 modelId: model.value!.id,
                 toYear: toYear.value.year,
                 fromYear: yearFrom.value.year,
-                images: images.value.map((e) => e.toFile()).toList(),
+                images: images.value,
                 address: address.text,
                 status: sparePartsType.value,
                 phoneNumber: PhoneNumber.toCountryIraq(phoneNumber.text),

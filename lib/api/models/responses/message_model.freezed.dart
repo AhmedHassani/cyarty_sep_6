@@ -15,23 +15,111 @@ final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
 
 MessageModel _$MessageModelFromJson(Map<String, dynamic> json) {
-  return _MessageModel.fromJson(json);
+  switch (json['content_type']) {
+    case 'text':
+      return MessageTextModel.fromJson(json);
+    case 'image':
+      return MessageImageModel.fromJson(json);
+
+    default:
+      return MessageFallbackModel.fromJson(json);
+  }
 }
 
 /// @nodoc
 mixin _$MessageModel {
   int get id => throw _privateConstructorUsedError;
-  int get userFromId => throw _privateConstructorUsedError;
-  int get userToId => throw _privateConstructorUsedError;
   int get roomId => throw _privateConstructorUsedError;
-  MessageType get contentType => throw _privateConstructorUsedError;
-  String get message => throw _privateConstructorUsedError;
-  String? get mediaPath => throw _privateConstructorUsedError;
   DateTime get createdAt => throw _privateConstructorUsedError;
   DateTime get updatedAt => throw _privateConstructorUsedError;
   MessageUserModel get from => throw _privateConstructorUsedError;
   MessageUserModel get to => throw _privateConstructorUsedError;
-
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(
+            int id,
+            int roomId,
+            DateTime createdAt,
+            DateTime updatedAt,
+            MessageUserModel from,
+            MessageUserModel to,
+            String message)
+        text,
+    required TResult Function(
+            int id,
+            int roomId,
+            DateTime createdAt,
+            DateTime updatedAt,
+            MessageUserModel from,
+            MessageUserModel to,
+            String mediaPath)
+        image,
+    required TResult Function(int id, int roomId, DateTime createdAt,
+            DateTime updatedAt, MessageUserModel from, MessageUserModel to)
+        fallback,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(
+            int id,
+            int roomId,
+            DateTime createdAt,
+            DateTime updatedAt,
+            MessageUserModel from,
+            MessageUserModel to,
+            String message)?
+        text,
+    TResult? Function(
+            int id,
+            int roomId,
+            DateTime createdAt,
+            DateTime updatedAt,
+            MessageUserModel from,
+            MessageUserModel to,
+            String mediaPath)?
+        image,
+    TResult? Function(int id, int roomId, DateTime createdAt,
+            DateTime updatedAt, MessageUserModel from, MessageUserModel to)?
+        fallback,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(int id, int roomId, DateTime createdAt, DateTime updatedAt,
+            MessageUserModel from, MessageUserModel to, String message)?
+        text,
+    TResult Function(int id, int roomId, DateTime createdAt, DateTime updatedAt,
+            MessageUserModel from, MessageUserModel to, String mediaPath)?
+        image,
+    TResult Function(int id, int roomId, DateTime createdAt, DateTime updatedAt,
+            MessageUserModel from, MessageUserModel to)?
+        fallback,
+    required TResult orElse(),
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(MessageTextModel value) text,
+    required TResult Function(MessageImageModel value) image,
+    required TResult Function(MessageFallbackModel value) fallback,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(MessageTextModel value)? text,
+    TResult? Function(MessageImageModel value)? image,
+    TResult? Function(MessageFallbackModel value)? fallback,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(MessageTextModel value)? text,
+    TResult Function(MessageImageModel value)? image,
+    TResult Function(MessageFallbackModel value)? fallback,
+    required TResult orElse(),
+  }) =>
+      throw _privateConstructorUsedError;
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
   $MessageModelCopyWith<MessageModel> get copyWith =>
@@ -46,12 +134,7 @@ abstract class $MessageModelCopyWith<$Res> {
   @useResult
   $Res call(
       {int id,
-      int userFromId,
-      int userToId,
       int roomId,
-      MessageType contentType,
-      String message,
-      String? mediaPath,
       DateTime createdAt,
       DateTime updatedAt,
       MessageUserModel from,
@@ -75,12 +158,7 @@ class _$MessageModelCopyWithImpl<$Res, $Val extends MessageModel>
   @override
   $Res call({
     Object? id = null,
-    Object? userFromId = null,
-    Object? userToId = null,
     Object? roomId = null,
-    Object? contentType = null,
-    Object? message = null,
-    Object? mediaPath = freezed,
     Object? createdAt = null,
     Object? updatedAt = null,
     Object? from = null,
@@ -91,30 +169,10 @@ class _$MessageModelCopyWithImpl<$Res, $Val extends MessageModel>
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
               as int,
-      userFromId: null == userFromId
-          ? _value.userFromId
-          : userFromId // ignore: cast_nullable_to_non_nullable
-              as int,
-      userToId: null == userToId
-          ? _value.userToId
-          : userToId // ignore: cast_nullable_to_non_nullable
-              as int,
       roomId: null == roomId
           ? _value.roomId
           : roomId // ignore: cast_nullable_to_non_nullable
               as int,
-      contentType: null == contentType
-          ? _value.contentType
-          : contentType // ignore: cast_nullable_to_non_nullable
-              as MessageType,
-      message: null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-      mediaPath: freezed == mediaPath
-          ? _value.mediaPath
-          : mediaPath // ignore: cast_nullable_to_non_nullable
-              as String?,
       createdAt: null == createdAt
           ? _value.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
@@ -152,21 +210,639 @@ class _$MessageModelCopyWithImpl<$Res, $Val extends MessageModel>
 }
 
 /// @nodoc
-abstract class _$$MessageModelImplCopyWith<$Res>
+abstract class _$$MessageTextModelImplCopyWith<$Res>
     implements $MessageModelCopyWith<$Res> {
-  factory _$$MessageModelImplCopyWith(
-          _$MessageModelImpl value, $Res Function(_$MessageModelImpl) then) =
-      __$$MessageModelImplCopyWithImpl<$Res>;
+  factory _$$MessageTextModelImplCopyWith(_$MessageTextModelImpl value,
+          $Res Function(_$MessageTextModelImpl) then) =
+      __$$MessageTextModelImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call(
       {int id,
-      int userFromId,
-      int userToId,
       int roomId,
-      MessageType contentType,
-      String message,
-      String? mediaPath,
+      DateTime createdAt,
+      DateTime updatedAt,
+      MessageUserModel from,
+      MessageUserModel to,
+      String message});
+
+  @override
+  $MessageUserModelCopyWith<$Res> get from;
+  @override
+  $MessageUserModelCopyWith<$Res> get to;
+}
+
+/// @nodoc
+class __$$MessageTextModelImplCopyWithImpl<$Res>
+    extends _$MessageModelCopyWithImpl<$Res, _$MessageTextModelImpl>
+    implements _$$MessageTextModelImplCopyWith<$Res> {
+  __$$MessageTextModelImplCopyWithImpl(_$MessageTextModelImpl _value,
+      $Res Function(_$MessageTextModelImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? roomId = null,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+    Object? from = null,
+    Object? to = null,
+    Object? message = null,
+  }) {
+    return _then(_$MessageTextModelImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      roomId: null == roomId
+          ? _value.roomId
+          : roomId // ignore: cast_nullable_to_non_nullable
+              as int,
+      createdAt: null == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      updatedAt: null == updatedAt
+          ? _value.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      from: null == from
+          ? _value.from
+          : from // ignore: cast_nullable_to_non_nullable
+              as MessageUserModel,
+      to: null == to
+          ? _value.to
+          : to // ignore: cast_nullable_to_non_nullable
+              as MessageUserModel,
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+@jsonSerializable
+class _$MessageTextModelImpl extends MessageTextModel
+    with DiagnosticableTreeMixin {
+  const _$MessageTextModelImpl(
+      {required this.id,
+      required this.roomId,
+      required this.createdAt,
+      required this.updatedAt,
+      required this.from,
+      required this.to,
+      required this.message,
+      final String? $type})
+      : $type = $type ?? 'text',
+        super._();
+
+  factory _$MessageTextModelImpl.fromJson(Map<String, dynamic> json) =>
+      _$$MessageTextModelImplFromJson(json);
+
+  @override
+  final int id;
+  @override
+  final int roomId;
+  @override
+  final DateTime createdAt;
+  @override
+  final DateTime updatedAt;
+  @override
+  final MessageUserModel from;
+  @override
+  final MessageUserModel to;
+  @override
+  final String message;
+
+  @JsonKey(name: 'content_type')
+  final String $type;
+
+  @override
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
+    return 'MessageModel.text(id: $id, roomId: $roomId, createdAt: $createdAt, updatedAt: $updatedAt, from: $from, to: $to, message: $message)';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+      ..add(DiagnosticsProperty('type', 'MessageModel.text'))
+      ..add(DiagnosticsProperty('id', id))
+      ..add(DiagnosticsProperty('roomId', roomId))
+      ..add(DiagnosticsProperty('createdAt', createdAt))
+      ..add(DiagnosticsProperty('updatedAt', updatedAt))
+      ..add(DiagnosticsProperty('from', from))
+      ..add(DiagnosticsProperty('to', to))
+      ..add(DiagnosticsProperty('message', message));
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$MessageTextModelImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.roomId, roomId) || other.roomId == roomId) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt) &&
+            (identical(other.from, from) || other.from == from) &&
+            (identical(other.to, to) || other.to == to) &&
+            (identical(other.message, message) || other.message == message));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(
+      runtimeType, id, roomId, createdAt, updatedAt, from, to, message);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$MessageTextModelImplCopyWith<_$MessageTextModelImpl> get copyWith =>
+      __$$MessageTextModelImplCopyWithImpl<_$MessageTextModelImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(
+            int id,
+            int roomId,
+            DateTime createdAt,
+            DateTime updatedAt,
+            MessageUserModel from,
+            MessageUserModel to,
+            String message)
+        text,
+    required TResult Function(
+            int id,
+            int roomId,
+            DateTime createdAt,
+            DateTime updatedAt,
+            MessageUserModel from,
+            MessageUserModel to,
+            String mediaPath)
+        image,
+    required TResult Function(int id, int roomId, DateTime createdAt,
+            DateTime updatedAt, MessageUserModel from, MessageUserModel to)
+        fallback,
+  }) {
+    return text(id, roomId, createdAt, updatedAt, from, to, message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(
+            int id,
+            int roomId,
+            DateTime createdAt,
+            DateTime updatedAt,
+            MessageUserModel from,
+            MessageUserModel to,
+            String message)?
+        text,
+    TResult? Function(
+            int id,
+            int roomId,
+            DateTime createdAt,
+            DateTime updatedAt,
+            MessageUserModel from,
+            MessageUserModel to,
+            String mediaPath)?
+        image,
+    TResult? Function(int id, int roomId, DateTime createdAt,
+            DateTime updatedAt, MessageUserModel from, MessageUserModel to)?
+        fallback,
+  }) {
+    return text?.call(id, roomId, createdAt, updatedAt, from, to, message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(int id, int roomId, DateTime createdAt, DateTime updatedAt,
+            MessageUserModel from, MessageUserModel to, String message)?
+        text,
+    TResult Function(int id, int roomId, DateTime createdAt, DateTime updatedAt,
+            MessageUserModel from, MessageUserModel to, String mediaPath)?
+        image,
+    TResult Function(int id, int roomId, DateTime createdAt, DateTime updatedAt,
+            MessageUserModel from, MessageUserModel to)?
+        fallback,
+    required TResult orElse(),
+  }) {
+    if (text != null) {
+      return text(id, roomId, createdAt, updatedAt, from, to, message);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(MessageTextModel value) text,
+    required TResult Function(MessageImageModel value) image,
+    required TResult Function(MessageFallbackModel value) fallback,
+  }) {
+    return text(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(MessageTextModel value)? text,
+    TResult? Function(MessageImageModel value)? image,
+    TResult? Function(MessageFallbackModel value)? fallback,
+  }) {
+    return text?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(MessageTextModel value)? text,
+    TResult Function(MessageImageModel value)? image,
+    TResult Function(MessageFallbackModel value)? fallback,
+    required TResult orElse(),
+  }) {
+    if (text != null) {
+      return text(this);
+    }
+    return orElse();
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$MessageTextModelImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class MessageTextModel extends MessageModel {
+  const factory MessageTextModel(
+      {required final int id,
+      required final int roomId,
+      required final DateTime createdAt,
+      required final DateTime updatedAt,
+      required final MessageUserModel from,
+      required final MessageUserModel to,
+      required final String message}) = _$MessageTextModelImpl;
+  const MessageTextModel._() : super._();
+
+  factory MessageTextModel.fromJson(Map<String, dynamic> json) =
+      _$MessageTextModelImpl.fromJson;
+
+  @override
+  int get id;
+  @override
+  int get roomId;
+  @override
+  DateTime get createdAt;
+  @override
+  DateTime get updatedAt;
+  @override
+  MessageUserModel get from;
+  @override
+  MessageUserModel get to;
+  String get message;
+  @override
+  @JsonKey(ignore: true)
+  _$$MessageTextModelImplCopyWith<_$MessageTextModelImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$MessageImageModelImplCopyWith<$Res>
+    implements $MessageModelCopyWith<$Res> {
+  factory _$$MessageImageModelImplCopyWith(_$MessageImageModelImpl value,
+          $Res Function(_$MessageImageModelImpl) then) =
+      __$$MessageImageModelImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {int id,
+      int roomId,
+      DateTime createdAt,
+      DateTime updatedAt,
+      MessageUserModel from,
+      MessageUserModel to,
+      String mediaPath});
+
+  @override
+  $MessageUserModelCopyWith<$Res> get from;
+  @override
+  $MessageUserModelCopyWith<$Res> get to;
+}
+
+/// @nodoc
+class __$$MessageImageModelImplCopyWithImpl<$Res>
+    extends _$MessageModelCopyWithImpl<$Res, _$MessageImageModelImpl>
+    implements _$$MessageImageModelImplCopyWith<$Res> {
+  __$$MessageImageModelImplCopyWithImpl(_$MessageImageModelImpl _value,
+      $Res Function(_$MessageImageModelImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? roomId = null,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+    Object? from = null,
+    Object? to = null,
+    Object? mediaPath = null,
+  }) {
+    return _then(_$MessageImageModelImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      roomId: null == roomId
+          ? _value.roomId
+          : roomId // ignore: cast_nullable_to_non_nullable
+              as int,
+      createdAt: null == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      updatedAt: null == updatedAt
+          ? _value.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      from: null == from
+          ? _value.from
+          : from // ignore: cast_nullable_to_non_nullable
+              as MessageUserModel,
+      to: null == to
+          ? _value.to
+          : to // ignore: cast_nullable_to_non_nullable
+              as MessageUserModel,
+      mediaPath: null == mediaPath
+          ? _value.mediaPath
+          : mediaPath // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+@jsonSerializable
+class _$MessageImageModelImpl extends MessageImageModel
+    with DiagnosticableTreeMixin {
+  const _$MessageImageModelImpl(
+      {required this.id,
+      required this.roomId,
+      required this.createdAt,
+      required this.updatedAt,
+      required this.from,
+      required this.to,
+      required this.mediaPath,
+      final String? $type})
+      : $type = $type ?? 'image',
+        super._();
+
+  factory _$MessageImageModelImpl.fromJson(Map<String, dynamic> json) =>
+      _$$MessageImageModelImplFromJson(json);
+
+  @override
+  final int id;
+  @override
+  final int roomId;
+  @override
+  final DateTime createdAt;
+  @override
+  final DateTime updatedAt;
+  @override
+  final MessageUserModel from;
+  @override
+  final MessageUserModel to;
+  @override
+  final String mediaPath;
+
+  @JsonKey(name: 'content_type')
+  final String $type;
+
+  @override
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
+    return 'MessageModel.image(id: $id, roomId: $roomId, createdAt: $createdAt, updatedAt: $updatedAt, from: $from, to: $to, mediaPath: $mediaPath)';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+      ..add(DiagnosticsProperty('type', 'MessageModel.image'))
+      ..add(DiagnosticsProperty('id', id))
+      ..add(DiagnosticsProperty('roomId', roomId))
+      ..add(DiagnosticsProperty('createdAt', createdAt))
+      ..add(DiagnosticsProperty('updatedAt', updatedAt))
+      ..add(DiagnosticsProperty('from', from))
+      ..add(DiagnosticsProperty('to', to))
+      ..add(DiagnosticsProperty('mediaPath', mediaPath));
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$MessageImageModelImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.roomId, roomId) || other.roomId == roomId) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt) &&
+            (identical(other.from, from) || other.from == from) &&
+            (identical(other.to, to) || other.to == to) &&
+            (identical(other.mediaPath, mediaPath) ||
+                other.mediaPath == mediaPath));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(
+      runtimeType, id, roomId, createdAt, updatedAt, from, to, mediaPath);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$MessageImageModelImplCopyWith<_$MessageImageModelImpl> get copyWith =>
+      __$$MessageImageModelImplCopyWithImpl<_$MessageImageModelImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(
+            int id,
+            int roomId,
+            DateTime createdAt,
+            DateTime updatedAt,
+            MessageUserModel from,
+            MessageUserModel to,
+            String message)
+        text,
+    required TResult Function(
+            int id,
+            int roomId,
+            DateTime createdAt,
+            DateTime updatedAt,
+            MessageUserModel from,
+            MessageUserModel to,
+            String mediaPath)
+        image,
+    required TResult Function(int id, int roomId, DateTime createdAt,
+            DateTime updatedAt, MessageUserModel from, MessageUserModel to)
+        fallback,
+  }) {
+    return image(id, roomId, createdAt, updatedAt, from, to, mediaPath);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(
+            int id,
+            int roomId,
+            DateTime createdAt,
+            DateTime updatedAt,
+            MessageUserModel from,
+            MessageUserModel to,
+            String message)?
+        text,
+    TResult? Function(
+            int id,
+            int roomId,
+            DateTime createdAt,
+            DateTime updatedAt,
+            MessageUserModel from,
+            MessageUserModel to,
+            String mediaPath)?
+        image,
+    TResult? Function(int id, int roomId, DateTime createdAt,
+            DateTime updatedAt, MessageUserModel from, MessageUserModel to)?
+        fallback,
+  }) {
+    return image?.call(id, roomId, createdAt, updatedAt, from, to, mediaPath);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(int id, int roomId, DateTime createdAt, DateTime updatedAt,
+            MessageUserModel from, MessageUserModel to, String message)?
+        text,
+    TResult Function(int id, int roomId, DateTime createdAt, DateTime updatedAt,
+            MessageUserModel from, MessageUserModel to, String mediaPath)?
+        image,
+    TResult Function(int id, int roomId, DateTime createdAt, DateTime updatedAt,
+            MessageUserModel from, MessageUserModel to)?
+        fallback,
+    required TResult orElse(),
+  }) {
+    if (image != null) {
+      return image(id, roomId, createdAt, updatedAt, from, to, mediaPath);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(MessageTextModel value) text,
+    required TResult Function(MessageImageModel value) image,
+    required TResult Function(MessageFallbackModel value) fallback,
+  }) {
+    return image(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(MessageTextModel value)? text,
+    TResult? Function(MessageImageModel value)? image,
+    TResult? Function(MessageFallbackModel value)? fallback,
+  }) {
+    return image?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(MessageTextModel value)? text,
+    TResult Function(MessageImageModel value)? image,
+    TResult Function(MessageFallbackModel value)? fallback,
+    required TResult orElse(),
+  }) {
+    if (image != null) {
+      return image(this);
+    }
+    return orElse();
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$MessageImageModelImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class MessageImageModel extends MessageModel {
+  const factory MessageImageModel(
+      {required final int id,
+      required final int roomId,
+      required final DateTime createdAt,
+      required final DateTime updatedAt,
+      required final MessageUserModel from,
+      required final MessageUserModel to,
+      required final String mediaPath}) = _$MessageImageModelImpl;
+  const MessageImageModel._() : super._();
+
+  factory MessageImageModel.fromJson(Map<String, dynamic> json) =
+      _$MessageImageModelImpl.fromJson;
+
+  @override
+  int get id;
+  @override
+  int get roomId;
+  @override
+  DateTime get createdAt;
+  @override
+  DateTime get updatedAt;
+  @override
+  MessageUserModel get from;
+  @override
+  MessageUserModel get to;
+  String get mediaPath;
+  @override
+  @JsonKey(ignore: true)
+  _$$MessageImageModelImplCopyWith<_$MessageImageModelImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$MessageFallbackModelImplCopyWith<$Res>
+    implements $MessageModelCopyWith<$Res> {
+  factory _$$MessageFallbackModelImplCopyWith(_$MessageFallbackModelImpl value,
+          $Res Function(_$MessageFallbackModelImpl) then) =
+      __$$MessageFallbackModelImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {int id,
+      int roomId,
       DateTime createdAt,
       DateTime updatedAt,
       MessageUserModel from,
@@ -179,57 +855,32 @@ abstract class _$$MessageModelImplCopyWith<$Res>
 }
 
 /// @nodoc
-class __$$MessageModelImplCopyWithImpl<$Res>
-    extends _$MessageModelCopyWithImpl<$Res, _$MessageModelImpl>
-    implements _$$MessageModelImplCopyWith<$Res> {
-  __$$MessageModelImplCopyWithImpl(
-      _$MessageModelImpl _value, $Res Function(_$MessageModelImpl) _then)
+class __$$MessageFallbackModelImplCopyWithImpl<$Res>
+    extends _$MessageModelCopyWithImpl<$Res, _$MessageFallbackModelImpl>
+    implements _$$MessageFallbackModelImplCopyWith<$Res> {
+  __$$MessageFallbackModelImplCopyWithImpl(_$MessageFallbackModelImpl _value,
+      $Res Function(_$MessageFallbackModelImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? id = null,
-    Object? userFromId = null,
-    Object? userToId = null,
     Object? roomId = null,
-    Object? contentType = null,
-    Object? message = null,
-    Object? mediaPath = freezed,
     Object? createdAt = null,
     Object? updatedAt = null,
     Object? from = null,
     Object? to = null,
   }) {
-    return _then(_$MessageModelImpl(
+    return _then(_$MessageFallbackModelImpl(
       id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      userFromId: null == userFromId
-          ? _value.userFromId
-          : userFromId // ignore: cast_nullable_to_non_nullable
-              as int,
-      userToId: null == userToId
-          ? _value.userToId
-          : userToId // ignore: cast_nullable_to_non_nullable
               as int,
       roomId: null == roomId
           ? _value.roomId
           : roomId // ignore: cast_nullable_to_non_nullable
               as int,
-      contentType: null == contentType
-          ? _value.contentType
-          : contentType // ignore: cast_nullable_to_non_nullable
-              as MessageType,
-      message: null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-      mediaPath: freezed == mediaPath
-          ? _value.mediaPath
-          : mediaPath // ignore: cast_nullable_to_non_nullable
-              as String?,
       createdAt: null == createdAt
           ? _value.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
@@ -253,38 +904,26 @@ class __$$MessageModelImplCopyWithImpl<$Res>
 /// @nodoc
 
 @jsonSerializable
-class _$MessageModelImpl extends _MessageModel {
-  const _$MessageModelImpl(
+class _$MessageFallbackModelImpl extends MessageFallbackModel
+    with DiagnosticableTreeMixin {
+  const _$MessageFallbackModelImpl(
       {required this.id,
-      required this.userFromId,
-      required this.userToId,
       required this.roomId,
-      required this.contentType,
-      required this.message,
-      required this.mediaPath,
       required this.createdAt,
       required this.updatedAt,
       required this.from,
-      required this.to})
-      : super._();
+      required this.to,
+      final String? $type})
+      : $type = $type ?? 'fallback',
+        super._();
 
-  factory _$MessageModelImpl.fromJson(Map<String, dynamic> json) =>
-      _$$MessageModelImplFromJson(json);
+  factory _$MessageFallbackModelImpl.fromJson(Map<String, dynamic> json) =>
+      _$$MessageFallbackModelImplFromJson(json);
 
   @override
   final int id;
   @override
-  final int userFromId;
-  @override
-  final int userToId;
-  @override
   final int roomId;
-  @override
-  final MessageType contentType;
-  @override
-  final String message;
-  @override
-  final String? mediaPath;
   @override
   final DateTime createdAt;
   @override
@@ -294,27 +933,34 @@ class _$MessageModelImpl extends _MessageModel {
   @override
   final MessageUserModel to;
 
+  @JsonKey(name: 'content_type')
+  final String $type;
+
   @override
-  String toString() {
-    return 'MessageModel(id: $id, userFromId: $userFromId, userToId: $userToId, roomId: $roomId, contentType: $contentType, message: $message, mediaPath: $mediaPath, createdAt: $createdAt, updatedAt: $updatedAt, from: $from, to: $to)';
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
+    return 'MessageModel.fallback(id: $id, roomId: $roomId, createdAt: $createdAt, updatedAt: $updatedAt, from: $from, to: $to)';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+      ..add(DiagnosticsProperty('type', 'MessageModel.fallback'))
+      ..add(DiagnosticsProperty('id', id))
+      ..add(DiagnosticsProperty('roomId', roomId))
+      ..add(DiagnosticsProperty('createdAt', createdAt))
+      ..add(DiagnosticsProperty('updatedAt', updatedAt))
+      ..add(DiagnosticsProperty('from', from))
+      ..add(DiagnosticsProperty('to', to));
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$MessageModelImpl &&
+            other is _$MessageFallbackModelImpl &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.userFromId, userFromId) ||
-                other.userFromId == userFromId) &&
-            (identical(other.userToId, userToId) ||
-                other.userToId == userToId) &&
             (identical(other.roomId, roomId) || other.roomId == roomId) &&
-            (identical(other.contentType, contentType) ||
-                other.contentType == contentType) &&
-            (identical(other.message, message) || other.message == message) &&
-            (identical(other.mediaPath, mediaPath) ||
-                other.mediaPath == mediaPath) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
@@ -325,55 +971,152 @@ class _$MessageModelImpl extends _MessageModel {
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, id, userFromId, userToId, roomId,
-      contentType, message, mediaPath, createdAt, updatedAt, from, to);
+  int get hashCode =>
+      Object.hash(runtimeType, id, roomId, createdAt, updatedAt, from, to);
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$MessageModelImplCopyWith<_$MessageModelImpl> get copyWith =>
-      __$$MessageModelImplCopyWithImpl<_$MessageModelImpl>(this, _$identity);
+  _$$MessageFallbackModelImplCopyWith<_$MessageFallbackModelImpl>
+      get copyWith =>
+          __$$MessageFallbackModelImplCopyWithImpl<_$MessageFallbackModelImpl>(
+              this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(
+            int id,
+            int roomId,
+            DateTime createdAt,
+            DateTime updatedAt,
+            MessageUserModel from,
+            MessageUserModel to,
+            String message)
+        text,
+    required TResult Function(
+            int id,
+            int roomId,
+            DateTime createdAt,
+            DateTime updatedAt,
+            MessageUserModel from,
+            MessageUserModel to,
+            String mediaPath)
+        image,
+    required TResult Function(int id, int roomId, DateTime createdAt,
+            DateTime updatedAt, MessageUserModel from, MessageUserModel to)
+        fallback,
+  }) {
+    return fallback(id, roomId, createdAt, updatedAt, from, to);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(
+            int id,
+            int roomId,
+            DateTime createdAt,
+            DateTime updatedAt,
+            MessageUserModel from,
+            MessageUserModel to,
+            String message)?
+        text,
+    TResult? Function(
+            int id,
+            int roomId,
+            DateTime createdAt,
+            DateTime updatedAt,
+            MessageUserModel from,
+            MessageUserModel to,
+            String mediaPath)?
+        image,
+    TResult? Function(int id, int roomId, DateTime createdAt,
+            DateTime updatedAt, MessageUserModel from, MessageUserModel to)?
+        fallback,
+  }) {
+    return fallback?.call(id, roomId, createdAt, updatedAt, from, to);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(int id, int roomId, DateTime createdAt, DateTime updatedAt,
+            MessageUserModel from, MessageUserModel to, String message)?
+        text,
+    TResult Function(int id, int roomId, DateTime createdAt, DateTime updatedAt,
+            MessageUserModel from, MessageUserModel to, String mediaPath)?
+        image,
+    TResult Function(int id, int roomId, DateTime createdAt, DateTime updatedAt,
+            MessageUserModel from, MessageUserModel to)?
+        fallback,
+    required TResult orElse(),
+  }) {
+    if (fallback != null) {
+      return fallback(id, roomId, createdAt, updatedAt, from, to);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(MessageTextModel value) text,
+    required TResult Function(MessageImageModel value) image,
+    required TResult Function(MessageFallbackModel value) fallback,
+  }) {
+    return fallback(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(MessageTextModel value)? text,
+    TResult? Function(MessageImageModel value)? image,
+    TResult? Function(MessageFallbackModel value)? fallback,
+  }) {
+    return fallback?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(MessageTextModel value)? text,
+    TResult Function(MessageImageModel value)? image,
+    TResult Function(MessageFallbackModel value)? fallback,
+    required TResult orElse(),
+  }) {
+    if (fallback != null) {
+      return fallback(this);
+    }
+    return orElse();
+  }
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$MessageModelImplToJson(
+    return _$$MessageFallbackModelImplToJson(
       this,
     );
   }
 }
 
-abstract class _MessageModel extends MessageModel {
-  const factory _MessageModel(
+abstract class MessageFallbackModel extends MessageModel {
+  const factory MessageFallbackModel(
       {required final int id,
-      required final int userFromId,
-      required final int userToId,
       required final int roomId,
-      required final MessageType contentType,
-      required final String message,
-      required final String? mediaPath,
       required final DateTime createdAt,
       required final DateTime updatedAt,
       required final MessageUserModel from,
-      required final MessageUserModel to}) = _$MessageModelImpl;
-  const _MessageModel._() : super._();
+      required final MessageUserModel to}) = _$MessageFallbackModelImpl;
+  const MessageFallbackModel._() : super._();
 
-  factory _MessageModel.fromJson(Map<String, dynamic> json) =
-      _$MessageModelImpl.fromJson;
+  factory MessageFallbackModel.fromJson(Map<String, dynamic> json) =
+      _$MessageFallbackModelImpl.fromJson;
 
   @override
   int get id;
   @override
-  int get userFromId;
-  @override
-  int get userToId;
-  @override
   int get roomId;
-  @override
-  MessageType get contentType;
-  @override
-  String get message;
-  @override
-  String? get mediaPath;
   @override
   DateTime get createdAt;
   @override
@@ -384,8 +1127,8 @@ abstract class _MessageModel extends MessageModel {
   MessageUserModel get to;
   @override
   @JsonKey(ignore: true)
-  _$$MessageModelImplCopyWith<_$MessageModelImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  _$$MessageFallbackModelImplCopyWith<_$MessageFallbackModelImpl>
+      get copyWith => throw _privateConstructorUsedError;
 }
 
 MessageUserModel _$MessageUserModelFromJson(Map<String, dynamic> json) {
@@ -481,7 +1224,9 @@ class __$$MessageUserModelImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$MessageUserModelImpl implements _MessageUserModel {
+class _$MessageUserModelImpl
+    with DiagnosticableTreeMixin
+    implements _MessageUserModel {
   _$MessageUserModelImpl({required this.id, required this.name});
 
   factory _$MessageUserModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -493,8 +1238,17 @@ class _$MessageUserModelImpl implements _MessageUserModel {
   final String name;
 
   @override
-  String toString() {
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
     return 'MessageUserModel(id: $id, name: $name)';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+      ..add(DiagnosticsProperty('type', 'MessageUserModel'))
+      ..add(DiagnosticsProperty('id', id))
+      ..add(DiagnosticsProperty('name', name));
   }
 
   @override

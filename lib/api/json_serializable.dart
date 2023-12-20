@@ -1,7 +1,6 @@
-import "dart:io";
-
 import "package:dio/dio.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
+import "package:image_picker/image_picker.dart";
 
 const JsonSerializable jsonSerializable = JsonSerializable(
   fieldRename: FieldRename.snake,
@@ -14,14 +13,14 @@ const JsonSerializable jsonSerializable = JsonSerializable(
   ],
 );
 
-class FileMultipartFileConvertor extends JsonConverter<File, MultipartFile> {
+class FileMultipartFileConvertor extends JsonConverter<XFile, MultipartFile> {
   const FileMultipartFileConvertor();
 
   @override
-  File fromJson(MultipartFile json) => throw UnimplementedError();
+  XFile fromJson(MultipartFile json) => throw UnimplementedError();
 
   @override
-  MultipartFile toJson(File object) {
+  MultipartFile toJson(XFile object) {
     return MultipartFile.fromFileSync(
       object.path,
       filename: object.path.split("/").last,

@@ -1,41 +1,62 @@
-import 'package:cyarty/api/models/id.dart';
-import 'package:cyarty/api/json_serializable.dart';
-import "package:faker/faker.dart";
+import 'package:cyarty/common_lib.dart';
 import "package:freezed_annotation/freezed_annotation.dart";
 
 part "message_model.freezed.dart";
 part "message_model.g.dart";
 
-enum MessageType { text, image }
+mixin MessageModelMixin {
+  ID get id;
+  ID get roomId;
+  DateTime get createdAt;
+  DateTime get updatedAt;
+  MessageUserModel get from;
+  MessageUserModel get to;
+}
 
-@freezed
-class MessageModel with _$MessageModel {
+@Freezed(
+  unionKey: "content_type",
+  fallbackUnion: "fallback",
+)
+class MessageModel with _$MessageModel, MessageModelMixin {
   const MessageModel._();
   @jsonSerializable
-  const factory MessageModel({
+  const factory MessageModel.text({
     required ID id,
-    required ID userFromId,
-    required ID userToId,
     required ID roomId,
-    required MessageType contentType,
-    required String message,
-    required String? mediaPath,
     required DateTime createdAt,
     required DateTime updatedAt,
     required MessageUserModel from,
     required MessageUserModel to,
-  }) = _MessageModel;
+    required String message,
+  }) = MessageTextModel;
 
-  String get image {
-    return faker.image.image(
-      keywords: ["nature", "water", "mountain", "forest", "sky"],
-      random: true,
-    );
-    // return ApiClient.getFullImageURL(mediaPath!);
-  }
+  @jsonSerializable
+  const factory MessageModel.image({
+    required ID id,
+    required ID roomId,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    required MessageUserModel from,
+    required MessageUserModel to,
+    required String mediaPath,
+  }) = MessageImageModel;
+
+  @jsonSerializable
+  const factory MessageModel.fallback({
+    required ID id,
+    required ID roomId,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    required MessageUserModel from,
+    required MessageUserModel to,
+  }) = MessageFallbackModel;
 
   factory MessageModel.fromJson(Map<String, dynamic> json) =>
       _$MessageModelFromJson(json);
+}
+
+extension MessageImageModelX on MessageImageModel {
+  String get image => ApiClient.baseURL + mediaPath;
 }
 
 @freezed

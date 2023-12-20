@@ -29,7 +29,7 @@ mixin _$ProfileUpdateRequest {
   String get serviceDescription => throw _privateConstructorUsedError;
   String get servicePhone => throw _privateConstructorUsedError;
   @JsonKey(name: "serviceImages[]")
-  List<File> get serviceImages => throw _privateConstructorUsedError;
+  List<XFile> get serviceImages => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -52,7 +52,7 @@ abstract class $ProfileUpdateRequestCopyWith<$Res> {
       String serviceAddress,
       String serviceDescription,
       String servicePhone,
-      @JsonKey(name: "serviceImages[]") List<File> serviceImages});
+      @JsonKey(name: "serviceImages[]") List<XFile> serviceImages});
 }
 
 /// @nodoc
@@ -115,7 +115,7 @@ class _$ProfileUpdateRequestCopyWithImpl<$Res,
       serviceImages: null == serviceImages
           ? _value.serviceImages
           : serviceImages // ignore: cast_nullable_to_non_nullable
-              as List<File>,
+              as List<XFile>,
     ) as $Val);
   }
 }
@@ -137,7 +137,7 @@ abstract class _$$ProfileUpdateRequestImplCopyWith<$Res>
       String serviceAddress,
       String serviceDescription,
       String servicePhone,
-      @JsonKey(name: "serviceImages[]") List<File> serviceImages});
+      @JsonKey(name: "serviceImages[]") List<XFile> serviceImages});
 }
 
 /// @nodoc
@@ -197,7 +197,7 @@ class __$$ProfileUpdateRequestImplCopyWithImpl<$Res>
       serviceImages: null == serviceImages
           ? _value._serviceImages
           : serviceImages // ignore: cast_nullable_to_non_nullable
-              as List<File>,
+              as List<XFile>,
     ));
   }
 }
@@ -216,7 +216,7 @@ class _$ProfileUpdateRequestImpl implements _ProfileUpdateRequest {
       required this.serviceDescription,
       required this.servicePhone,
       @JsonKey(name: "serviceImages[]")
-      required final List<File> serviceImages})
+      required final List<XFile> serviceImages})
       : _serviceImages = serviceImages;
 
   factory _$ProfileUpdateRequestImpl.fromJson(Map<String, dynamic> json) =>
@@ -238,10 +238,10 @@ class _$ProfileUpdateRequestImpl implements _ProfileUpdateRequest {
   final String serviceDescription;
   @override
   final String servicePhone;
-  final List<File> _serviceImages;
+  final List<XFile> _serviceImages;
   @override
   @JsonKey(name: "serviceImages[]")
-  List<File> get serviceImages {
+  List<XFile> get serviceImages {
     if (_serviceImages is EqualUnmodifiableListView) return _serviceImages;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_serviceImages);
@@ -317,7 +317,7 @@ abstract class _ProfileUpdateRequest implements ProfileUpdateRequest {
       required final String serviceDescription,
       required final String servicePhone,
       @JsonKey(name: "serviceImages[]")
-      required final List<File> serviceImages}) = _$ProfileUpdateRequestImpl;
+      required final List<XFile> serviceImages}) = _$ProfileUpdateRequestImpl;
 
   factory _ProfileUpdateRequest.fromJson(Map<String, dynamic> json) =
       _$ProfileUpdateRequestImpl.fromJson;
@@ -340,7 +340,7 @@ abstract class _ProfileUpdateRequest implements ProfileUpdateRequest {
   String get servicePhone;
   @override
   @JsonKey(name: "serviceImages[]")
-  List<File> get serviceImages;
+  List<XFile> get serviceImages;
   @override
   @JsonKey(ignore: true)
   _$$ProfileUpdateRequestImplCopyWith<_$ProfileUpdateRequestImpl>

@@ -1,8 +1,7 @@
-import "dart:io";
-
+import "package:cross_file/cross_file.dart";
+import 'package:cyarty/api/json_serializable.dart';
 import 'package:cyarty/api/models/id.dart';
 import "package:dio/dio.dart";
-import 'package:cyarty/api/json_serializable.dart';
 import "package:freezed_annotation/freezed_annotation.dart";
 
 part "profile_update_request.freezed.dart";
@@ -20,7 +19,7 @@ class ProfileUpdateRequest with _$ProfileUpdateRequest {
     required String serviceAddress,
     required String serviceDescription,
     required String servicePhone,
-    @JsonKey(name: "serviceImages[]") required List<File> serviceImages,
+    @JsonKey(name: "serviceImages[]") required List<XFile> serviceImages,
   }) = _ProfileUpdateRequest;
 
   factory ProfileUpdateRequest.fromJson(Map<String, dynamic> json) =>

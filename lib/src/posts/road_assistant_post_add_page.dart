@@ -51,7 +51,7 @@ class RoadAssistantPostAddPage extends HookWidget {
                       price: int.parse(price.text),
                       address: address.text,
                       phoneNumber: phoneNumber.text,
-                      images: images.value.map((e) => e.toFile()).toList(),
+                      images: images.value,
                     );
 
                     await state(PostsRepository.instance.addCarPost(body));

@@ -1,9 +1,14 @@
+import "dart:io";
+
+import "package:cyarty/api/models/responses/message_request.dart";
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/chat/chat_repository.dart';
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:image_picker/image_picker.dart";
 import "package:intl/intl.dart";
+import "package:quickalert/models/quickalert_type.dart";
+import "package:quickalert/widgets/quickalert_dialog.dart";
 
 final DateFormat dateFormatDateTime = DateFormat("yyyy-MM-dd hh:mm a");
 
@@ -20,6 +25,7 @@ class ChatPage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = useTextEditingController();
+    final messageState = useAsyncState();
     final image = useState<XFile?>(null);
 
     final l10n = context.l10n;
@@ -61,11 +67,15 @@ class ChatPage extends HookConsumerWidget {
         },
         child: PagedListView<int, MessageModel>.separated(
           pagingController: pagingController,
+          reverse: true,
           separatorBuilder: (context, index) {
             return const SizedBox(height: 12);
           },
           builderDelegate: defaultPagedChildBuilderDelegate(
             context,
+            noItemsFoundIndicatorBuilder: (context) {
+              return Text(l10n.noMessagesFound);
+            },
             itemBuilder: (context, item, index) {
               return MessageListTile(
                 data: item,
@@ -84,13 +94,14 @@ class ChatPage extends HookConsumerWidget {
         child: ColumnPadded(
           mainAxisSize: MainAxisSize.min,
           children: [
+            if (messageState.value.isLoading) const LinearProgressIndicator(),
             if (image.value != null)
               RowPadded(
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(16.0),
                     child: Image.file(
-                      image.value!.toFile(),
+                      File(image.value!.path),
                       width: 100,
                       height: 100,
                       fit: BoxFit.cover,
@@ -147,14 +158,56 @@ class ChatPage extends HookConsumerWidget {
                     ifAuthenticated(
                       ref: ref,
                       authenticated: (authentication) async {
-                        // final text = controller.text;
-                        // if (text.isNotEmpty) {
-                        //   final result = await chatController.sendMessage(text);
-                        //   if (result) controller.clear();
-                        // } else if (chatController.image.value.path.isNotEmpty) {
-                        //   final result = await chatController.sendFileMessage();
-                        //   if (result) chatController.image.value = File("");
-                        // }
+                        final text = controller.text;
+                        if (text.isNotEmpty) {
+                          await messageState(
+                            ChatRepository.instance.sendTextMessage(
+                              MessageTextRequest(
+                                toUserId: recipientId,
+                                message: text,
+                              ),
+                            ),
+                          );
+                        } else if (image.value != null) {
+                          await messageState(
+                            ChatRepository.instance.sendImageMessage(
+                              MessageImageRequest(
+                                toUserId: recipientId,
+                                image: image.value!,
+                              ),
+                            ),
+                          );
+                        }
+
+                        messageState.value.whenOrNull(
+                          data: (data) {
+                            pagingController.refresh();
+                            image.value = null;
+                            controller.clear();
+                          },
+                          error: (error, stackTrace) {
+                            castDioException(
+                              error: error,
+                              stackTrace: stackTrace,
+                              apiError: (response) {
+                                QuickAlert.show(
+                                  context: context,
+                                  type: QuickAlertType.error,
+                                  title: "",
+                                  text: response.userMessage,
+                                );
+                              },
+                              orElse: () {
+                                QuickAlert.show(
+                                  context: context,
+                                  type: QuickAlertType.error,
+                                  title: "",
+                                  text: context.l10n.defaultErrorMessage,
+                                );
+                              },
+                            );
+                          },
+                        );
                       },
                       notAuthenticated: () {
                         showAuthenticationDialog(context: context);
@@ -212,13 +265,13 @@ class MessageListTile extends StatelessWidget {
       ),
     );
 
-    switch (data.contentType) {
-      case MessageType.text:
-        return Align(
-          alignment: alignment,
-          child: FractionallySizedBox(
-            widthFactor: 0.75,
-            child: Column(
+    return Align(
+      alignment: alignment,
+      child: FractionallySizedBox(
+        widthFactor: 0.75,
+        child: data.map(
+          text: (value) {
+            return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Container(
@@ -240,7 +293,7 @@ class MessageListTile extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        data.message,
+                        value.message,
                         style: TextStyle(
                           fontSize: 15,
                           color: bodyColor,
@@ -251,15 +304,10 @@ class MessageListTile extends StatelessWidget {
                 ),
                 createdAtWidget,
               ],
-            ),
-          ),
-        );
-      default:
-        return Align(
-          alignment: alignment,
-          child: FractionallySizedBox(
-            widthFactor: 0.75,
-            child: Column(
+            );
+          },
+          image: (value) {
+            return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Container(
@@ -274,7 +322,7 @@ class MessageListTile extends StatelessWidget {
                     child: AspectRatio(
                       aspectRatio: 1,
                       child: Image.network(
-                        data.mediaPath!,
+                        value.image,
                         fit: BoxFit.cover,
                       ),
                     ),
@@ -282,9 +330,27 @@ class MessageListTile extends StatelessWidget {
                 ),
                 createdAtWidget,
               ],
-            ),
-          ),
-        );
-    }
+            );
+          },
+          fallback: (value) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  margin: const EdgeInsets.all(8.0),
+                  padding: const EdgeInsets.all(8.0),
+                  decoration: BoxDecoration(
+                    color: backgroundColor,
+                    borderRadius: BorderRadius.circular(8.0),
+                  ),
+                  child: Text(context.l10n.unsupportedMessage),
+                ),
+                createdAtWidget,
+              ],
+            );
+          },
+        ),
+      ),
+    );
   }
 }

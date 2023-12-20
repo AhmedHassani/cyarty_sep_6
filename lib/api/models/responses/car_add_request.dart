@@ -1,5 +1,4 @@
-import "dart:io";
-
+import "package:cross_file/cross_file.dart";
 import "package:cyarty/common_lib.dart";
 import "package:dio/dio.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
@@ -33,7 +32,7 @@ class CarPostAddRequest with _$CarPostAddRequest, _CarPostMixin {
     required int year,
     required String color,
     required int distanceValue,
-    @JsonKey(name: "images[]") required List<File> images,
+    @JsonKey(name: "images[]") required List<XFile> images,
   }) = CarForSalePostAddRequest;
 
   @FreezedUnionValue("2")
@@ -49,7 +48,7 @@ class CarPostAddRequest with _$CarPostAddRequest, _CarPostMixin {
     required int price,
     required ID brandId,
     required ID modelId,
-    @JsonKey(name: "images[]") required List<File> images,
+    @JsonKey(name: "images[]") required List<XFile> images,
   }) = CarForRentalPostAddRequest;
 
   @FreezedUnionValue("3")
@@ -61,7 +60,7 @@ class CarPostAddRequest with _$CarPostAddRequest, _CarPostMixin {
     required String content,
     required CarPerUnit per,
     required int price,
-    @JsonKey(name: "images[]") required List<File> images,
+    @JsonKey(name: "images[]") required List<XFile> images,
   }) = CarRoadAssistantPostAddRequest;
 
   @FreezedUnionValue("4")
@@ -78,7 +77,7 @@ class CarPostAddRequest with _$CarPostAddRequest, _CarPostMixin {
     required int fromYear,
     required int toYear,
     required SparePartsType status,
-    @JsonKey(name: "images[]") required List<File> images,
+    @JsonKey(name: "images[]") required List<XFile> images,
   }) = CarSparePartsPostAddRequest;
 
   @FreezedUnionValue("5")
@@ -89,7 +88,7 @@ class CarPostAddRequest with _$CarPostAddRequest, _CarPostMixin {
     required String? address,
     required String content,
     required CarPerUnit per,
-    @JsonKey(name: "images[]") required List<File> images,
+    @JsonKey(name: "images[]") required List<XFile> images,
   }) = CarWorkshopsPostAddRequest;
 
   factory CarPostAddRequest.fromJson(Map<String, dynamic> json) =>

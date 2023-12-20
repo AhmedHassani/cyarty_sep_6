@@ -93,7 +93,7 @@ class CarsOfRentalPostAddPage extends HookWidget {
                       modelId: model.value!.id,
                       year: year.value.year,
                       color: color.text,
-                      images: images.value.map((e) => e.toFile()).toList(),
+                      images: images.value,
                       phoneNumber: PhoneNumber.toCountryIraq(phone.text),
                       address: address.text,
                     );

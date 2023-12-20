@@ -1,14 +1,6 @@
-import "dart:io";
-
-import "package:cyarty/common_lib.dart";
 import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
+import "package:cyarty/common_lib.dart";
 import "package:image_picker/image_picker.dart";
-
-extension XFileToFile on XFile {
-  File toFile() {
-    return File(path);
-  }
-}
 
 Future<void> showAdaptiveImagePicker({
   required BuildContext context,
