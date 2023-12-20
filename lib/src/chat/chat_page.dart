@@ -74,7 +74,9 @@ class ChatPage extends HookConsumerWidget {
           builderDelegate: defaultPagedChildBuilderDelegate(
             context,
             noItemsFoundIndicatorBuilder: (context) {
-              return Text(l10n.noMessagesFound);
+              return Center(
+                child: Text(l10n.noMessagesFound),
+              );
             },
             itemBuilder: (context, item, index) {
               return MessageListTile(
