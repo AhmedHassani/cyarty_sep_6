@@ -29,8 +29,10 @@ class MainPage extends HookConsumerWidget {
 
     return Scaffold(
       body: pages[index.value].widget,
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: FloatingActionButton(
         backgroundColor: Theme.of(context).colorScheme.secondary,
+        foregroundColor: Theme.of(context).colorScheme.onSecondary,
         onPressed: () {
           ifAuthenticated(
             ref: ref,
@@ -48,14 +50,13 @@ class MainPage extends HookConsumerWidget {
           Icons.add,
         ),
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: index.value,
         type: BottomNavigationBarType.fixed,
         showSelectedLabels: false,
         showUnselectedLabels: false,
-        selectedItemColor: Theme.of(context).colorScheme.onSurface,
+        currentIndex: index.value,
         onTap: index.update,
+        selectedItemColor: Theme.of(context).colorScheme.onSurface,
         unselectedItemColor: Theme.of(context).colorScheme.onSurfaceVariant,
         items: [
           for (final page in pages)
