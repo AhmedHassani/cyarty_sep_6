@@ -24,8 +24,6 @@ class LoginPage extends HookConsumerWidget {
     final l10n = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
 
-    final size = MediaQuery.sizeOf(context);
-
     const padding = EdgeInsets.symmetric(horizontal: 14);
 
     return Scaffold(
