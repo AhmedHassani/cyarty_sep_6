@@ -28,10 +28,7 @@ class PostsPage extends HookConsumerWidget {
       ),
     );
 
-    const padding = EdgeInsets.symmetric(
-      vertical: 4.0,
-      horizontal: 8.0,
-    );
+    const padding = EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0);
 
     return Scaffold(
       appBar: const DefaultAppBar(),

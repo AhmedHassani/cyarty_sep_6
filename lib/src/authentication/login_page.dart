@@ -63,11 +63,11 @@ class LoginPage extends HookConsumerWidget {
           Align(
             alignment: AlignmentDirectional.topEnd,
             child: l10n.localeName == "ar"
-                ? Assets.images.editnewRtl.image(
-                    height: size.height * 0.22,
+                ? Assets.images.editnewLtr.image(
+                    height: 200,
                   )
-                : Assets.images.editnewLtr.image(
-                    height: size.height * 0.22,
+                : Assets.images.editnewRtl.image(
+                    height: 200,
                   ),
           ),
           Padding(

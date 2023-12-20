@@ -99,7 +99,7 @@ class CarPostPicker extends StatelessWidget {
                 },
               );
             },
-          )
+          ),
         ],
       ),
     );
