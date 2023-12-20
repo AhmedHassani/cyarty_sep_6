@@ -25,14 +25,19 @@ class MainTheme {
   }) {
     _buildEasyLoadingTheme();
 
-    return ThemeData(
+    final theme = ThemeData(
       useMaterial3: false,
       scaffoldBackgroundColor: scaffoldBackgroundColor,
-      fontFamily: FontFamily.montserrat,
       brightness: colorScheme.brightness,
       filledButtonTheme: _buildFilledButtonTheme(),
       inputDecorationTheme: _buildInputDecorationTheme(colorScheme),
       colorScheme: colorScheme,
+    );
+
+    return theme.copyWith(
+      textTheme: theme.textTheme.apply(
+        fontFamily: FontFamily.montserrat,
+      ),
     );
   }
 

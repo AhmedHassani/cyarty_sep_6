@@ -64,170 +64,178 @@ class ChatPage extends HookConsumerWidget {
           ],
         ),
       ),
-      body: RefreshIndicator(
-        onRefresh: () async {
-          pagingController.refresh();
-        },
-        child: PagedListView<int, MessageModel>.separated(
-          pagingController: pagingController,
-          reverse: true,
-          separatorBuilder: (context, index) {
-            return const SizedBox(height: 12);
-          },
-          builderDelegate: defaultPagedChildBuilderDelegate(
-            context,
-            noItemsFoundIndicatorBuilder: (context) {
-              return Center(
-                child: Text(l10n.noMessagesFound),
-              );
-            },
-            itemBuilder: (context, item, index) {
-              return MessageListTile(
-                data: item,
-                isCurrentUser: item.from.id == authentication?.id,
-              );
-            },
-          ),
-        ),
-      ),
-      bottomNavigationBar: Container(
-        color: colorScheme.surfaceVariant,
-        padding: const EdgeInsets.symmetric(
-          horizontal: 12.0,
-          vertical: 16.0,
-        ),
-        child: ColumnPadded(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (messageState.value.isLoading) const LinearProgressIndicator(),
-            if (image.value != null)
-              RowPadded(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(16.0),
-                    child: Image.file(
-                      File(image.value!.path),
-                      width: 100,
-                      height: 100,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                  Expanded(
-                    child: Text(
-                      image.value!.path,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                  IconButton(
-                    onPressed: () {
-                      image.value = null;
-                    },
-                    icon: Icon(
-                      Icons.close,
-                      color: colorScheme.error,
-                    ),
-                  ),
-                ],
-              ),
-            RowPadded(
-              gap: 12,
-              children: [
-                IconButton(
-                  onPressed: () {
-                    ifAuthenticated(
-                      ref: ref,
-                      authenticated: (authentication) {
-                        showAdaptiveImagePicker(
-                          context: context,
-                          onFilePicked: image.update,
-                        );
-                      },
-                      notAuthenticated: () {
-                        showAuthenticationDialog(context: context);
-                      },
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: RefreshIndicator(
+              onRefresh: () async {
+                pagingController.refresh();
+              },
+              child: PagedListView<int, MessageModel>.separated(
+                pagingController: pagingController,
+                reverse: true,
+                separatorBuilder: (context, index) {
+                  return const SizedBox(height: 12);
+                },
+                builderDelegate: defaultPagedChildBuilderDelegate(
+                  context,
+                  noItemsFoundIndicatorBuilder: (context) {
+                    return Center(
+                      child: Text(l10n.noMessagesFound),
                     );
                   },
-                  icon: const Icon(FontAwesomeIcons.newspaper),
+                  itemBuilder: (context, item, index) {
+                    return MessageListTile(
+                      data: item,
+                      isCurrentUser: item.from.id == authentication?.id,
+                    );
+                  },
                 ),
-                Expanded(
-                  child: TextField(
-                    controller: controller,
-                    decoration: InputDecoration(
-                      hintText: l10n.sendAMessage,
-                    ),
+              ),
+            ),
+          ),
+          Container(
+            color: colorScheme.surfaceVariant,
+            padding: const EdgeInsets.symmetric(
+              horizontal: 12.0,
+              vertical: 16.0,
+            ),
+            child: ColumnPadded(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (messageState.value.isLoading)
+                  const LinearProgressIndicator(),
+                if (image.value != null)
+                  RowPadded(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(16.0),
+                        child: Image.file(
+                          File(image.value!.path),
+                          width: 100,
+                          height: 100,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      Expanded(
+                        child: Text(
+                          image.value!.path,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () {
+                          image.value = null;
+                        },
+                        icon: Icon(
+                          Icons.close,
+                          color: colorScheme.error,
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                IconButton(
-                  onPressed: () {
-                    ifAuthenticated(
-                      ref: ref,
-                      authenticated: (authentication) async {
-                        final text = controller.text;
-                        if (text.isNotEmpty) {
-                          await messageState(
-                            ChatRepository.instance.sendTextMessage(
-                              MessageTextRequest(
-                                toUserId: recipientId,
-                                message: text,
-                              ),
-                            ),
-                          );
-                        } else if (image.value != null) {
-                          await messageState(
-                            ChatRepository.instance.sendImageMessage(
-                              MessageImageRequest(
-                                toUserId: recipientId,
-                                image: image.value!,
-                              ),
-                            ),
-                          );
-                        }
-
-                        messageState.value.whenOrNull(
-                          data: (data) {
-                            pagingController.refresh();
-                            image.value = null;
-                            controller.clear();
+                RowPadded(
+                  gap: 12,
+                  children: [
+                    IconButton(
+                      onPressed: () {
+                        ifAuthenticated(
+                          ref: ref,
+                          authenticated: (authentication) {
+                            showAdaptiveImagePicker(
+                              context: context,
+                              onFilePicked: image.update,
+                            );
                           },
-                          error: (error, stackTrace) {
-                            castDioException(
-                              error: error,
-                              stackTrace: stackTrace,
-                              apiError: (response) {
-                                QuickAlert.show(
-                                  context: context,
-                                  type: QuickAlertType.error,
-                                  title: "",
-                                  text: response.userMessage,
-                                );
+                          notAuthenticated: () {
+                            showAuthenticationDialog(context: context);
+                          },
+                        );
+                      },
+                      icon: const Icon(FontAwesomeIcons.newspaper),
+                    ),
+                    Expanded(
+                      child: TextField(
+                        controller: controller,
+                        decoration: InputDecoration(
+                          hintText: l10n.sendAMessage,
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () {
+                        ifAuthenticated(
+                          ref: ref,
+                          authenticated: (authentication) async {
+                            final text = controller.text;
+                            if (text.isNotEmpty) {
+                              await messageState(
+                                ChatRepository.instance.sendTextMessage(
+                                  MessageTextRequest(
+                                    toUserId: recipientId,
+                                    message: text,
+                                  ),
+                                ),
+                              );
+                            } else if (image.value != null) {
+                              await messageState(
+                                ChatRepository.instance.sendImageMessage(
+                                  MessageImageRequest(
+                                    toUserId: recipientId,
+                                    image: image.value!,
+                                  ),
+                                ),
+                              );
+                            }
+
+                            messageState.value.whenOrNull(
+                              data: (data) {
+                                pagingController.refresh();
+                                image.value = null;
+                                controller.clear();
                               },
-                              orElse: () {
-                                QuickAlert.show(
-                                  context: context,
-                                  type: QuickAlertType.error,
-                                  title: "",
-                                  text: context.l10n.defaultErrorMessage,
+                              error: (error, stackTrace) {
+                                castDioException(
+                                  error: error,
+                                  stackTrace: stackTrace,
+                                  apiError: (response) {
+                                    QuickAlert.show(
+                                      context: context,
+                                      type: QuickAlertType.error,
+                                      title: "",
+                                      text: response.userMessage,
+                                    );
+                                  },
+                                  orElse: () {
+                                    QuickAlert.show(
+                                      context: context,
+                                      type: QuickAlertType.error,
+                                      title: "",
+                                      text: context.l10n.defaultErrorMessage,
+                                    );
+                                  },
                                 );
                               },
                             );
                           },
+                          notAuthenticated: () {
+                            showAuthenticationDialog(context: context);
+                          },
                         );
                       },
-                      notAuthenticated: () {
-                        showAuthenticationDialog(context: context);
-                      },
-                    );
-                  },
-                  icon: Icon(
-                    Icons.send,
-                    color: Theme.of(context).colorScheme.secondary,
-                  ),
+                      icon: Icon(
+                        Icons.send,
+                        color: Theme.of(context).colorScheme.secondary,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

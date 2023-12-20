@@ -32,7 +32,7 @@ class LoginPage extends HookConsumerWidget {
         backgroundColor: Colors.transparent,
         foregroundColor: colorScheme.onSurface,
       ),
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).colorScheme.background,
       body: FormBody(
         padding: const EdgeInsets.symmetric(vertical: 12.0),
         formKey: formKey,
@@ -54,7 +54,7 @@ class LoginPage extends HookConsumerWidget {
                 l10n.signIn,
                 style: TextStyle(
                   fontSize: 44,
-                  color: colorScheme.onSurface,
+                  color: colorScheme.onBackground,
                 ),
               ),
             ),
@@ -81,18 +81,21 @@ class LoginPage extends HookConsumerWidget {
             padding: padding,
             child: PasswordFormField(controller: password),
           ),
-          Padding(
-            padding: padding,
-            child: InkWell(
-              onTap: () {
-                Navigator.of(context).pushRoute(const RegisterPage());
-              },
+          InkWell(
+            onTap: () {
+              Navigator.of(context).pushRoute(const RegisterPage());
+            },
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 8,
+              ),
               child: Text.rich(
                 TextSpan(
-                  text: "${l10n.donTHaveAnAccount} ",
+                  text: "${l10n.donTHaveAnAccount}  ",
                   style: TextStyle(
                     fontSize: 14,
-                    color: colorScheme.primary,
+                    color: colorScheme.onBackground,
                   ),
                   children: <InlineSpan>[
                     TextSpan(
@@ -107,20 +110,21 @@ class LoginPage extends HookConsumerWidget {
               ),
             ),
           ),
-          const SizedBox.square(),
-          Padding(
-            padding: padding,
-            child: InkWell(
-              onTap: () {
-                Navigator.of(context).pushRoute(const ForgotPasswordPage());
-              },
+          InkWell(
+            onTap: () {
+              Navigator.of(context).pushRoute(const ForgotPasswordPage());
+            },
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 8,
+              ),
               child: Text(
                 l10n.forgetPassword,
                 style: TextStyle(color: colorScheme.secondary),
               ),
             ),
           ),
-          const SizedBox.square(),
           Padding(
             padding: padding,
             child: FilledButton(
@@ -188,7 +192,7 @@ class LoginPage extends HookConsumerWidget {
           if (kDebugMode)
             Padding(
               padding: padding,
-              child: TextButton(
+              child: FilledButton(
                 onPressed: state.value.isLoading
                     ? null
                     : () async {
