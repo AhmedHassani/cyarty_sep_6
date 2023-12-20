@@ -60,7 +60,10 @@ class _PagingControllerHookState<ItemType extends Object> extends HookState<
 
 extension PagingControllerX<ItemType extends Object>
     on PagingController<int, ItemType> {
-  void listen({required PageChanged<ItemType> callback, required int perPage}) {
+  void listen({
+    required PageChanged<ItemType> callback,
+    required int perPage,
+  }) {
     addPageRequestListener((int pageKey) async {
       try {
         final page = await callback(pageKey);

@@ -17,7 +17,7 @@ class CommentsPage extends HookConsumerWidget {
     final focusNode = useFocusNode();
 
     final pagingController = usePagingController<CommentModel>(
-      listen: (page) async => PaginationModel(
+      listen: (page) async => PaginationModel.list(
         data: await CommentsRepository.instance.getAll(postID: id),
       ),
     );

@@ -1,6 +1,7 @@
 import "package:cyarty/api/network_manager.dart";
 import 'package:cyarty/api/models/responses/car_add_request.dart';
 import 'package:cyarty/api/models/responses/post_model.dart';
+import 'package:cyarty/pagination/pagination_model.dart';
 import "package:dio/dio.dart";
 
 abstract final class PostsFilters {
@@ -16,7 +17,7 @@ class PostsRepository {
   static PostsRepository get _instance => PostsRepository(ApiClient.dio);
   static PostsRepository get instance => _instance;
 
-  Future<List<PostModel>> getAll({
+  Future<PaginationModel<PostModel>> getAll({
     required int offset,
     required int limit,
     required String? filterBy,
@@ -34,9 +35,14 @@ class PostsRepository {
       queryParameters: queries,
     );
 
-    return (response.data["data"] as List)
-        .map((item) => PostModel.fromJson(item))
-        .toList();
+    final value = response.data["data"];
+
+    return PaginationModel<PostModel>(
+      total: value["total"] as int,
+      data: (value["data"] as List)
+          .map((item) => PostModel.fromJson(item))
+          .toList(),
+    );
   }
 
   Future<List<PostModel>> getCurrentUserPosts({

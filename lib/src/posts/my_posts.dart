@@ -12,7 +12,7 @@ class MyPosts extends HookConsumerWidget {
     final authentication = ref.watch(authenticationProvider);
 
     final pagingController = usePagingController<PostModel>(
-      listen: (page) async => PaginationModel(
+      listen: (page) async => PaginationModel.list(
         data: await PostsRepository.instance.getCurrentUserPosts(
           offset: page,
           limit: ApiClient.limit,

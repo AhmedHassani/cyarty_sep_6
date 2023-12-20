@@ -15,7 +15,7 @@ class ServicesPage extends HookConsumerWidget {
     final category = useState<CarPostType?>(null);
 
     final pagingController = usePagingController<ServiceDetailsModel>(
-      listen: (page) async => PaginationModel(
+      listen: (page) async => PaginationModel.list(
         data: await ServicesRepository.instance.getAll(),
       ),
     );

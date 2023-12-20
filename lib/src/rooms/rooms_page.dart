@@ -16,7 +16,7 @@ class RoomsPage extends HookConsumerWidget {
     final controller = useTextEditingController();
 
     final pagingController = usePagingController<RoomModel>(
-      listen: (page) async => PaginationModel(
+      listen: (page) async => PaginationModel.list(
         data: await ChatRepository.instance.getAllRooms(),
       ),
     );

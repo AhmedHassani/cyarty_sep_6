@@ -9,13 +9,22 @@ class PaginationModel<T extends Object> with _$PaginationModel<T> {
     fieldRename: FieldRename.snake,
     createToJson: true,
     createFactory: true,
-    checked: true,
     explicitToJson: true,
     genericArgumentFactories: true,
   )
   const factory PaginationModel({
+    required int total,
     required List<T> data,
   }) = _PaginationModel<T>;
+
+  factory PaginationModel.list({
+    required List<T> data,
+  }) {
+    return PaginationModel<T>(
+      total: data.length,
+      data: data,
+    );
+  }
 
   factory PaginationModel.fromJson(
     Map<String, dynamic> json,

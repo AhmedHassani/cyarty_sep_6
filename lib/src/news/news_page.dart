@@ -9,7 +9,7 @@ class NewsPage extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final pagingController = usePagingController<NewsModel>(
-      listen: (page) async => PaginationModel(
+      listen: (page) async => PaginationModel.list(
         data: await NewsRepository.instance.getAll(
           offset: page,
           limit: ApiClient.limit,

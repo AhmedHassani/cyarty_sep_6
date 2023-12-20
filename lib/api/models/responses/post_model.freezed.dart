@@ -495,7 +495,7 @@ class __$$PostCarForSaleModelImplCopyWithImpl<$Res>
 /// @nodoc
 
 @jsonSerializable
-class _$PostCarForSaleModelImpl implements PostCarForSaleModel {
+class _$PostCarForSaleModelImpl extends PostCarForSaleModel {
   const _$PostCarForSaleModelImpl(
       {required this.id,
       required this.phoneNumber,
@@ -511,7 +511,8 @@ class _$PostCarForSaleModelImpl implements PostCarForSaleModel {
       required this.serviceType,
       final String? $type})
       : _images = images,
-        $type = $type ?? 'postCarForSale';
+        $type = $type ?? 'postCarForSale',
+        super._();
 
   factory _$PostCarForSaleModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$PostCarForSaleModelImplFromJson(json);
@@ -842,7 +843,7 @@ class _$PostCarForSaleModelImpl implements PostCarForSaleModel {
   }
 }
 
-abstract class PostCarForSaleModel implements PostModel {
+abstract class PostCarForSaleModel extends PostModel {
   const factory PostCarForSaleModel(
           {required final int id,
           required final String? phoneNumber,
@@ -857,6 +858,7 @@ abstract class PostCarForSaleModel implements PostModel {
           required final PostServiceModel? service,
           required final PostServiceTypeModel serviceType}) =
       _$PostCarForSaleModelImpl;
+  const PostCarForSaleModel._() : super._();
 
   factory PostCarForSaleModel.fromJson(Map<String, dynamic> json) =
       _$PostCarForSaleModelImpl.fromJson;
@@ -1016,7 +1018,7 @@ class __$$PostCarForRentalModelImplCopyWithImpl<$Res>
 /// @nodoc
 
 @jsonSerializable
-class _$PostCarForRentalModelImpl implements PostCarForRentalModel {
+class _$PostCarForRentalModelImpl extends PostCarForRentalModel {
   const _$PostCarForRentalModelImpl(
       {required this.id,
       required this.phoneNumber,
@@ -1032,7 +1034,8 @@ class _$PostCarForRentalModelImpl implements PostCarForRentalModel {
       required this.serviceType,
       final String? $type})
       : _images = images,
-        $type = $type ?? 'postCarForRental';
+        $type = $type ?? 'postCarForRental',
+        super._();
 
   factory _$PostCarForRentalModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$PostCarForRentalModelImplFromJson(json);
@@ -1363,7 +1366,7 @@ class _$PostCarForRentalModelImpl implements PostCarForRentalModel {
   }
 }
 
-abstract class PostCarForRentalModel implements PostModel {
+abstract class PostCarForRentalModel extends PostModel {
   const factory PostCarForRentalModel(
           {required final int id,
           required final String? phoneNumber,
@@ -1378,6 +1381,7 @@ abstract class PostCarForRentalModel implements PostModel {
           required final PostServiceModel? service,
           required final PostServiceTypeModel serviceType}) =
       _$PostCarForRentalModelImpl;
+  const PostCarForRentalModel._() : super._();
 
   factory PostCarForRentalModel.fromJson(Map<String, dynamic> json) =
       _$PostCarForRentalModelImpl.fromJson;
@@ -1531,7 +1535,7 @@ class __$$PostSparePartModelImplCopyWithImpl<$Res>
 /// @nodoc
 
 @jsonSerializable
-class _$PostSparePartModelImpl implements PostSparePartModel {
+class _$PostSparePartModelImpl extends PostSparePartModel {
   const _$PostSparePartModelImpl(
       {required this.id,
       required this.phoneNumber,
@@ -1547,7 +1551,8 @@ class _$PostSparePartModelImpl implements PostSparePartModel {
       required this.serviceType,
       final String? $type})
       : _images = images,
-        $type = $type ?? 'postSparePart';
+        $type = $type ?? 'postSparePart',
+        super._();
 
   factory _$PostSparePartModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$PostSparePartModelImplFromJson(json);
@@ -1878,7 +1883,7 @@ class _$PostSparePartModelImpl implements PostSparePartModel {
   }
 }
 
-abstract class PostSparePartModel implements PostModel {
+abstract class PostSparePartModel extends PostModel {
   const factory PostSparePartModel(
           {required final int id,
           required final String? phoneNumber,
@@ -1893,6 +1898,7 @@ abstract class PostSparePartModel implements PostModel {
           required final PostServiceModel? service,
           required final PostServiceTypeModel serviceType}) =
       _$PostSparePartModelImpl;
+  const PostSparePartModel._() : super._();
 
   factory PostSparePartModel.fromJson(Map<String, dynamic> json) =
       _$PostSparePartModelImpl.fromJson;
@@ -2031,7 +2037,7 @@ class __$$PostOtherModelImplCopyWithImpl<$Res>
 /// @nodoc
 
 @jsonSerializable
-class _$PostOtherModelImpl implements PostOtherModel {
+class _$PostOtherModelImpl extends PostOtherModel {
   const _$PostOtherModelImpl(
       {required this.id,
       required this.phoneNumber,
@@ -2046,7 +2052,8 @@ class _$PostOtherModelImpl implements PostOtherModel {
       required this.serviceType,
       final String? $type})
       : _images = images,
-        $type = $type ?? 'other';
+        $type = $type ?? 'other',
+        super._();
 
   factory _$PostOtherModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$PostOtherModelImplFromJson(json);
@@ -2372,7 +2379,7 @@ class _$PostOtherModelImpl implements PostOtherModel {
   }
 }
 
-abstract class PostOtherModel implements PostModel {
+abstract class PostOtherModel extends PostModel {
   const factory PostOtherModel(
       {required final int id,
       required final String? phoneNumber,
@@ -2385,6 +2392,7 @@ abstract class PostOtherModel implements PostModel {
       required final CarPerUnit per,
       required final PostServiceModel? service,
       required final PostServiceTypeModel serviceType}) = _$PostOtherModelImpl;
+  const PostOtherModel._() : super._();
 
   factory PostOtherModel.fromJson(Map<String, dynamic> json) =
       _$PostOtherModelImpl.fromJson;

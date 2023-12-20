@@ -23,6 +23,7 @@ mixin PostModelMixin {
   fallbackUnion: "other",
 )
 class PostModel with _$PostModel {
+  const PostModel._();
   @FreezedUnionValue("postCarForSale")
   @jsonSerializable
   const factory PostModel.forSale({

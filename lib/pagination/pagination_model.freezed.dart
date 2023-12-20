@@ -21,6 +21,7 @@ PaginationModel<T> _$PaginationModelFromJson<T extends Object>(
 
 /// @nodoc
 mixin _$PaginationModel<T extends Object> {
+  int get total => throw _privateConstructorUsedError;
   List<T> get data => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson(Object? Function(T) toJsonT) =>
@@ -36,7 +37,7 @@ abstract class $PaginationModelCopyWith<T extends Object, $Res> {
           PaginationModel<T> value, $Res Function(PaginationModel<T>) then) =
       _$PaginationModelCopyWithImpl<T, $Res, PaginationModel<T>>;
   @useResult
-  $Res call({List<T> data});
+  $Res call({int total, List<T> data});
 }
 
 /// @nodoc
@@ -53,9 +54,14 @@ class _$PaginationModelCopyWithImpl<T extends Object, $Res,
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? total = null,
     Object? data = null,
   }) {
     return _then(_value.copyWith(
+      total: null == total
+          ? _value.total
+          : total // ignore: cast_nullable_to_non_nullable
+              as int,
       data: null == data
           ? _value.data
           : data // ignore: cast_nullable_to_non_nullable
@@ -72,7 +78,7 @@ abstract class _$$PaginationModelImplCopyWith<T extends Object, $Res>
       __$$PaginationModelImplCopyWithImpl<T, $Res>;
   @override
   @useResult
-  $Res call({List<T> data});
+  $Res call({int total, List<T> data});
 }
 
 /// @nodoc
@@ -86,9 +92,14 @@ class __$$PaginationModelImplCopyWithImpl<T extends Object, $Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? total = null,
     Object? data = null,
   }) {
     return _then(_$PaginationModelImpl<T>(
+      total: null == total
+          ? _value.total
+          : total // ignore: cast_nullable_to_non_nullable
+              as int,
       data: null == data
           ? _value._data
           : data // ignore: cast_nullable_to_non_nullable
@@ -103,16 +114,19 @@ class __$$PaginationModelImplCopyWithImpl<T extends Object, $Res>
     fieldRename: FieldRename.snake,
     createToJson: true,
     createFactory: true,
-    checked: true,
     explicitToJson: true,
     genericArgumentFactories: true)
 class _$PaginationModelImpl<T extends Object> implements _PaginationModel<T> {
-  const _$PaginationModelImpl({required final List<T> data}) : _data = data;
+  const _$PaginationModelImpl(
+      {required this.total, required final List<T> data})
+      : _data = data;
 
   factory _$PaginationModelImpl.fromJson(
           Map<String, dynamic> json, T Function(Object?) fromJsonT) =>
       _$$PaginationModelImplFromJson(json, fromJsonT);
 
+  @override
+  final int total;
   final List<T> _data;
   @override
   List<T> get data {
@@ -123,7 +137,7 @@ class _$PaginationModelImpl<T extends Object> implements _PaginationModel<T> {
 
   @override
   String toString() {
-    return 'PaginationModel<$T>(data: $data)';
+    return 'PaginationModel<$T>(total: $total, data: $data)';
   }
 
   @override
@@ -131,13 +145,14 @@ class _$PaginationModelImpl<T extends Object> implements _PaginationModel<T> {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$PaginationModelImpl<T> &&
+            (identical(other.total, total) || other.total == total) &&
             const DeepCollectionEquality().equals(other._data, _data));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_data));
+  int get hashCode => Object.hash(
+      runtimeType, total, const DeepCollectionEquality().hash(_data));
 
   @JsonKey(ignore: true)
   @override
@@ -154,13 +169,16 @@ class _$PaginationModelImpl<T extends Object> implements _PaginationModel<T> {
 
 abstract class _PaginationModel<T extends Object>
     implements PaginationModel<T> {
-  const factory _PaginationModel({required final List<T> data}) =
-      _$PaginationModelImpl<T>;
+  const factory _PaginationModel(
+      {required final int total,
+      required final List<T> data}) = _$PaginationModelImpl<T>;
 
   factory _PaginationModel.fromJson(
           Map<String, dynamic> json, T Function(Object?) fromJsonT) =
       _$PaginationModelImpl<T>.fromJson;
 
+  @override
+  int get total;
   @override
   List<T> get data;
   @override

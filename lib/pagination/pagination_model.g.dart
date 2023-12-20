@@ -10,16 +10,9 @@ _$PaginationModelImpl<T> _$$PaginationModelImplFromJson<T extends Object>(
   Map<String, dynamic> json,
   T Function(Object? json) fromJsonT,
 ) =>
-    $checkedCreate(
-      r'_$PaginationModelImpl',
-      json,
-      ($checkedConvert) {
-        final val = _$PaginationModelImpl<T>(
-          data: $checkedConvert(
-              'data', (v) => (v as List<dynamic>).map(fromJsonT).toList()),
-        );
-        return val;
-      },
+    _$PaginationModelImpl<T>(
+      total: json['total'] as int,
+      data: (json['data'] as List<dynamic>).map(fromJsonT).toList(),
     );
 
 Map<String, dynamic> _$$PaginationModelImplToJson<T extends Object>(
@@ -27,5 +20,6 @@ Map<String, dynamic> _$$PaginationModelImplToJson<T extends Object>(
   Object? Function(T value) toJsonT,
 ) =>
     <String, dynamic>{
+      'total': instance.total,
       'data': instance.data.map(toJsonT).toList(),
     };

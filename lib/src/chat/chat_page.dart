@@ -32,7 +32,7 @@ class ChatPage extends HookConsumerWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     final pagingController = usePagingController<MessageModel>(
-      listen: (page) async => PaginationModel(
+      listen: (page) async => PaginationModel.list(
         data: await ChatRepository.instance.getChatMessages(
           recipientId: recipientId,
         ),

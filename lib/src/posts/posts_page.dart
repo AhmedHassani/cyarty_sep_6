@@ -18,13 +18,11 @@ class PostsPage extends HookConsumerWidget {
     final filterValue = useState<String?>(null);
 
     final pagingController = usePagingController<PostModel>(
-      listen: (page) async => PaginationModel(
-        data: await PostsRepository.instance.getAll(
-          offset: page,
-          limit: ApiClient.limit,
-          filterBy: filterBy.value,
-          filterValue: filterValue.value,
-        ),
+      listen: (page) => PostsRepository.instance.getAll(
+        offset: page,
+        limit: ApiClient.limit,
+        filterBy: filterBy.value,
+        filterValue: filterValue.value,
       ),
     );
 
