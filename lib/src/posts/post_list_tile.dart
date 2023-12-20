@@ -222,10 +222,7 @@ class PostListTile extends HookConsumerWidget {
                   right: 0,
                   child: Container(
                     margin: const EdgeInsets.all(16.0),
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 4.0,
-                      horizontal: 48.0,
-                    ),
+                    padding: const EdgeInsets.symmetric(vertical: 4.0),
                     decoration: BoxDecoration(
                       color: colorScheme.surface,
                       border: Border.all(
@@ -237,38 +234,17 @@ class PostListTile extends HookConsumerWidget {
                       ),
                     ),
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.max,
                       children: [
-                        InkResponse(
-                          onTap: () {
-                            Navigator.of(context).pushRouteAndRemoveUntil(
-                              CommentsPage(id: post.id),
-                            );
-                          },
-                          child: const Icon(FontAwesomeIcons.solidMessage),
-                        ),
-                        Container(
-                          height: 24,
-                          width: 2,
-                          color: colorScheme.outline,
-                        ),
-                        InkResponse(
-                          onTap: () {
-                            ifAuthenticated(
-                              ref: ref,
-                              authenticated: (authentication) {
-                                final phone = post.user.phone;
-                                if (phone != null) {
-                                  launchPhoneCall(phone);
-                                }
-                              },
-                              notAuthenticated: () {},
-                            );
-                          },
-                          child: const Icon(
-                            FontAwesomeIcons.phone,
+                        Expanded(
+                          child: InkWell(
+                            onTap: () {
+                              Navigator.of(context).pushRoute(
+                                CommentsPage(id: post.id),
+                              );
+                            },
+                            child: const Icon(
+                              FontAwesomeIcons.solidMessage,
+                            ),
                           ),
                         ),
                         Container(
@@ -276,22 +252,60 @@ class PostListTile extends HookConsumerWidget {
                           width: 2,
                           color: colorScheme.outline,
                         ),
-                        InkResponse(
-                          onTap: () {
-                            ifAuthenticated(
-                              ref: ref,
-                              authenticated: (authentication) {
-                                return Navigator.of(context).pushRoute(
-                                  ChatPage(
-                                    recipientId: post.user.id,
-                                    name: post.user.name,
-                                  ),
-                                );
-                              },
-                              notAuthenticated: () {},
-                            );
-                          },
-                          child: const Icon(FontAwesomeIcons.solidCommentDots),
+                        Expanded(
+                          child: InkWell(
+                            onTap: currentUserPost
+                                ? null
+                                : () {
+                                    ifAuthenticated(
+                                      ref: ref,
+                                      authenticated: (authentication) {
+                                        final phone = post.user.phone;
+                                        if (phone != null) {
+                                          launchPhoneCall(phone);
+                                        }
+                                      },
+                                      notAuthenticated: () {},
+                                    );
+                                  },
+                            child: Icon(
+                              FontAwesomeIcons.phone,
+                              color: currentUserPost
+                                  ? colorScheme.onSurfaceVariant
+                                  : colorScheme.onSurface,
+                            ),
+                          ),
+                        ),
+                        Container(
+                          height: 24,
+                          width: 2,
+                          color: colorScheme.outline,
+                        ),
+                        Expanded(
+                          child: InkWell(
+                            onTap: currentUserPost
+                                ? null
+                                : () {
+                                    ifAuthenticated(
+                                      ref: ref,
+                                      authenticated: (authentication) {
+                                        return Navigator.of(context).pushRoute(
+                                          ChatPage(
+                                            recipientId: post.user.id,
+                                            name: post.user.name,
+                                          ),
+                                        );
+                                      },
+                                      notAuthenticated: () {},
+                                    );
+                                  },
+                            child: Icon(
+                              FontAwesomeIcons.solidCommentDots,
+                              color: currentUserPost
+                                  ? colorScheme.onSurfaceVariant
+                                  : colorScheme.onSurface,
+                            ),
+                          ),
                         ),
                       ],
                     ),
