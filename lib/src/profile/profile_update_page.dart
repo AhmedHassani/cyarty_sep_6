@@ -21,7 +21,7 @@ class ProfileUpdatePage extends HookConsumerWidget {
     final formKey = useFormKey();
     final fullName = useTextEditingController();
     final phone = useTextEditingController();
-    final service = useTextEditingController();
+    final serviceName = useTextEditingController();
     final description = useTextEditingController();
     final address = useTextEditingController();
     final governorate = useState<GovernorateDetailsModel?>(null);
@@ -79,14 +79,15 @@ class ProfileUpdatePage extends HookConsumerWidget {
               onChanged: serviceType.update,
             ),
             TextFormField(
-              controller: service,
+              controller: serviceName,
               decoration: InputDecoration(
                 hintText: l10n.serviceName,
                 prefixIcon: const Icon(Iconsax.category_2),
               ),
-              validator: context.validator(optional: true).email().build(),
+              validator: context.validator(optional: true).build(),
             ),
             GovernoratePicker(
+              optional: false,
               value: governorate.value,
               onChanged: governorate.update,
             ),
@@ -119,7 +120,7 @@ class ProfileUpdatePage extends HookConsumerWidget {
                   : () async {
                       final body = ProfileUpdateRequest(
                         name: fullName.text,
-                        serviceName: service.text,
+                        serviceName: serviceName.text,
                         serviceGovernorateId: governorate.value!.id,
                         serviceCityId: city.value!.id,
                         serviceTypeId: serviceType.value!.id,

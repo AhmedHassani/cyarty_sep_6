@@ -146,27 +146,21 @@ class LoginPage extends HookConsumerWidget {
 
                       state.value.whenOrNull(
                         data: (data) async {
-                          await ref
-                              .read(authenticationProvider.notifier)
-                              .update((_) => data);
-
-                          final token =
-                              await FirebaseMessaging.instance.getToken();
-
-                          if (token != null) {
-                            await ref.read(loginRepositoryProvider).updateToken(
-                                  token: token,
+                          switch (data.type) {
+                            case UserType.customer:
+                              await login(ref: ref, data: data);
+                              Navigator.of(context).pushMainRoute();
+                            case UserType.vendor:
+                              if (data.serviceId == null) {
+                                Navigator.of(context).pushRoute(
+                                  VendorCompleteProfilePage(
+                                    authentication: data,
+                                  ),
                                 );
-                          }
-                          if (data.type == UserType.customer) {
-                            Navigator.of(context).pushMainRoute();
-                          } else if (data.serviceId != null) {
-                            Navigator.of(context).pushMainRoute();
-                          } else if (data.type == UserType.vendor &&
-                              data.serviceId == null) {
-                            Navigator.of(context).pushRoute(
-                              const VendorCompleteProfilePage(),
-                            );
+                              } else {
+                                await login(ref: ref, data: data);
+                                Navigator.of(context).pushMainRoute();
+                              }
                           }
                         },
                         error: (error, stackTrace) => castDioException(
@@ -219,4 +213,20 @@ class LoginPage extends HookConsumerWidget {
       ),
     );
   }
+}
+
+Future<void> login({
+  required WidgetRef ref,
+  required LoginResponse data,
+}) async {
+  try {
+    await ref.read(authenticationProvider.notifier).update((_) => data);
+    final firebaseToken = await FirebaseMessaging.instance.getToken();
+
+    if (firebaseToken != null) {
+      await ref
+          .read(loginRepositoryProvider)
+          .updateToken(firebaseToken: firebaseToken, token: data.token);
+    }
+  } finally {}
 }

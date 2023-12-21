@@ -1,6 +1,5 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/src/error_page.dart";
-import "package:cyarty/src/posts/posts_page.dart";
+import "package:cyarty/src/authentication/login_page.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
 import "package:image_picker/image_picker.dart";
@@ -8,27 +7,29 @@ import "package:image_picker/image_picker.dart";
 import "profile.dart";
 
 class VendorCompleteProfilePage extends HookConsumerWidget {
-  const VendorCompleteProfilePage({super.key});
+  const VendorCompleteProfilePage({
+    super.key,
+    required this.authentication,
+  });
+
+  final LoginResponse authentication;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = useAsyncState();
-
-    final authentication = ref.watch(authenticationProvider);
-    if (authentication == null) return const ErrorPage();
 
     final formKey = useFormKey();
     final fullName = useTextEditingController(
       text: authentication.name,
     );
     final phone = useTextEditingController(
-      text: authentication.phone,
+      text: PhoneNumber.fromLocaleIraq(authentication.phone),
     );
     final description = useTextEditingController();
     final address = useTextEditingController();
     final governorate = useState<GovernorateDetailsModel?>(null);
     final city = useState<GovernorateDetailsCityModel?>(null);
-    final service = useTextEditingController();
+    final serviceName = useTextEditingController();
     final serviceType = useState<ServiceTypeModel?>(null);
     final images = useState(<XFile>[]);
 
@@ -37,7 +38,11 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
     final colorScheme = theme.colorScheme;
 
     return Scaffold(
-      appBar: const DefaultAppBar(),
+      appBar: AppBar(
+        elevation: 0,
+        backgroundColor: Colors.transparent,
+        foregroundColor: colorScheme.onSurface,
+      ),
       drawer: const AppDrawer(active: DrawerDestinations.profile),
       body: FormBody(
         formKey: formKey,
@@ -68,7 +73,7 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
           ),
           TextFormField(
             controller: fullName,
-            validator: context.validator(optional: false).maxLength(3).build(),
+            validator: context.validator(optional: false).minLength(2).build(),
             decoration: InputDecoration(
               hintText: l10n.fullName,
               prefixIcon: const Icon(Iconsax.user),
@@ -81,14 +86,15 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
             onChanged: serviceType.update,
           ),
           TextFormField(
-            controller: service,
+            controller: serviceName,
             decoration: InputDecoration(
               hintText: l10n.serviceName,
               prefixIcon: const Icon(Iconsax.category_2),
             ),
-            validator: context.validator(optional: true).email().build(),
+            validator: context.validator(optional: false).build(),
           ),
           GovernoratePicker(
+            optional: false,
             value: governorate.value,
             onChanged: governorate.update,
           ),
@@ -119,9 +125,12 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
             onPressed: state.value.isLoading
                 ? null
                 : () async {
+                    if (!formKey.currentState!.validate()) {
+                      return;
+                    }
                     final body = ProfileUpdateRequest(
                       name: fullName.text,
-                      serviceName: service.text,
+                      serviceName: serviceName.text,
                       serviceGovernorateId: governorate.value!.id,
                       serviceCityId: city.value!.id,
                       serviceTypeId: serviceType.value!.id,
@@ -133,16 +142,17 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
                     await state(
                       ref
                           .read(profileRepositoryProvider)
-                          .updateProfile(id: authentication.id, body: body),
+                          .updateCompleteVenderProfile(
+                            id: authentication.id,
+                            body: body,
+                            token: authentication.token,
+                          ),
                     );
 
                     state.value.whenOrNull(
                       data: (data) {
-                        Navigator.of(context).pop();
-
-                        Navigator.of(context).pushRouteAndRemoveUntil(
-                          const PostsPage(),
-                        );
+                        login(ref: ref, data: data);
+                        Navigator.of(context).pushMainRoute();
                       },
                       error: (error, stackTrace) {
                         Navigator.of(context).pop();

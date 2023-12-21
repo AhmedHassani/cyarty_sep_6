@@ -38,4 +38,23 @@ class ProfileRepository {
     final response = await _dio.post("users/$id", data: data);
     return response.data["data"];
   }
+
+  Future<Map<String, dynamic>> updateCompleteVenderProfile({
+    required String token,
+    required ID id,
+    required ProfileUpdateRequest body,
+  }) async {
+    final FormData data = FormData.fromMap(body.toJson());
+
+    final response = await _dio.post(
+      "users/$id",
+      data: data,
+      options: Options(
+        headers: {
+          "Authorization": "Bearer $token",
+        },
+      ),
+    );
+    return response.data["data"];
+  }
 }

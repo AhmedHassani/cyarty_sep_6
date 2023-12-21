@@ -30,6 +30,7 @@ class ServiceTypePicker extends ConsumerWidget {
     return state.when(
       data: (data) {
         return AppDropdown(
+          optional: optional,
           items: data,
           hintText: context.l10n.selectServiceType,
           onChanged: onChanged,

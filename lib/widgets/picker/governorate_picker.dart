@@ -17,8 +17,10 @@ class GovernoratePicker extends ConsumerWidget {
     super.key,
     required this.value,
     required this.onChanged,
+    required this.optional,
   });
 
+  final bool optional;
   final GovernorateDetailsModel? value;
   final ValueChanged<GovernorateDetailsModel?> onChanged;
 
@@ -33,6 +35,8 @@ class GovernoratePicker extends ConsumerWidget {
           hintText: context.l10n.governorate,
           itemAsString: (item) => item.name,
           onChanged: onChanged,
+          value: value,
+          optional: optional,
         );
       },
       error: (error, stackTrace) {

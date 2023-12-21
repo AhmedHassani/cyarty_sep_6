@@ -38,10 +38,19 @@ class LoginRepository {
   }
 
   Future<dynamic> updateToken({
+    required String firebaseToken,
     required String token,
   }) async {
-    final data = {"fcm_token": token};
-    final response = await _dio.put("users/fcm/update", data: data);
+    final data = {"fcm_token": firebaseToken};
+    final response = await _dio.put(
+      "users/fcm/update",
+      data: data,
+      options: Options(
+        headers: {
+          "Authorization": "Bearer $token",
+        },
+      ),
+    );
 
     return response.data["data"];
   }
