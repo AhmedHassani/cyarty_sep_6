@@ -17,8 +17,8 @@ extension NavigatorStateX on NavigatorState {
   Future<void> pushAuthenticationRoute() {
     return push(MaterialPageRoute(builder: (_) => const LoginPage()));
   }
-  
-  Future<void> pushNotAuthenticationRoute() {
+
+  Future<void> pushMainRoute() {
     return push(MaterialPageRoute(builder: (_) => const MainPage()));
   }
 }

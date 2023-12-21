@@ -92,6 +92,11 @@ class PostsPage extends HookConsumerWidget {
                 builderDelegate: defaultPagedChildBuilderDelegate(
                   context,
                   itemBuilder: (context, item, index) {
+                    print(
+                      "${authentication?.id}"
+                      "${item.user.id}"
+                      "${authentication?.id == item.user.id}",
+                    );
                     return PostListTile(
                       post: item,
                       currentUserPost: authentication?.id == item.user.id,

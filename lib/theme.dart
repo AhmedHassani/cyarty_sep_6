@@ -108,7 +108,7 @@ class MainTheme {
         onSecondary: Colors.white,
         error: Colors.red,
         onError: Colors.white,
-        background: Color(0xffE8ECF0),
+        background: Colors.white,
         onBackground: Color(0xff252B32),
         surface: Colors.white,
         onSurface: Color(0xff252B32),

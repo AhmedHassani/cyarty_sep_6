@@ -20,8 +20,9 @@ Future<void> main() async {
     sound: true,
   );
 
-  final sharedPreferences = await SharedPreferences.getInstance();
-  final deviceId = await initUniqueIdentifierState();
+  final SharedPreferences sharedPreferences =
+      await SharedPreferences.getInstance();
+  final String? deviceId = await initUniqueIdentifierState();
 
   runApp(
     ProviderScope(
@@ -33,4 +34,3 @@ Future<void> main() async {
     ),
   );
 }
-

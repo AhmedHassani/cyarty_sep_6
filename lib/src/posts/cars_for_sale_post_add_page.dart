@@ -127,7 +127,7 @@ class CarForSalePostAddPage extends HookConsumerWidget {
                           context: context,
                           message: context.l10n.postAddedSuccessfully,
                         );
-                        Navigator.of(context).pushNotAuthenticationRoute();
+                        Navigator.of(context).pushMainRoute();
                       },
                       error: (error, stackTrace) => castDioException(
                         error: error,

@@ -159,10 +159,11 @@ class LoginPage extends HookConsumerWidget {
                                 );
                           }
                           if (data.type == UserType.customer) {
-                            Navigator.of(context).pushNotAuthenticationRoute();
+                            Navigator.of(context).pushMainRoute();
                           } else if (data.serviceId != null) {
-                            Navigator.of(context).pushNotAuthenticationRoute();
+                            Navigator.of(context).pushMainRoute();
                           } else {
+                            // vendor
                             Navigator.of(context).pushRoute(
                               const ProfilePage(),
                             );

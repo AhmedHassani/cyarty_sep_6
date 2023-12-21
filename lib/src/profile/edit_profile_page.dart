@@ -15,7 +15,6 @@ class EditProfilePage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = useAsyncState();
-    final colorScheme = Theme.of(context).colorScheme;
 
     final authentication = ref.watch(authenticationProvider);
     if (authentication == null) return Container();
@@ -32,6 +31,8 @@ class EditProfilePage extends HookConsumerWidget {
     final serviceType = useState<ServiceTypeModel?>(null);
 
     final images = useState(<XFile>[]);
+
+    final colorScheme = Theme.of(context).colorScheme;
 
     update() async {
       final body = ProfileUpdateRequest(

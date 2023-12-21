@@ -39,6 +39,7 @@ class MyPosts extends HookConsumerWidget {
                 builderDelegate: defaultPagedChildBuilderDelegate(
                   context,
                   itemBuilder: (context, item, index) {
+                    
                     return PostListTile(
                       post: item,
                       currentUserPost: authentication?.id == item.user.id,

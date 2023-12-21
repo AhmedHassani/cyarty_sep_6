@@ -107,7 +107,7 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.home,
                 isSelected: active != DrawerDestinations.home,
                 onTap: () {
-                  Navigator.of(context).pushNotAuthenticationRoute();
+                  Navigator.of(context).pushMainRoute();
                 },
               ),
               const SizedBox.square(dimension: 10),

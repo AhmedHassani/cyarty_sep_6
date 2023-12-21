@@ -1,6 +1,7 @@
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/src/error_page.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
+import "package:iconsax/iconsax.dart";
 import "package:image_picker/image_picker.dart";
 
 class ProfilePage extends HookConsumerWidget {
@@ -8,16 +9,24 @@ class ProfilePage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final textTheme = theme.textTheme;
     final images = useState(<XFile>[]);
 
     final authentication = ref.watch(authenticationProvider);
     if (authentication == null) return const ErrorPage();
 
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final textTheme = theme.textTheme;
+
+    final fullName = useTextEditingController();
+
     return Scaffold(
+      appBar: AppBar(
+        elevation: 0,
+        backgroundColor: Colors.transparent,
+        foregroundColor: colorScheme.onSurface,
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(8.0),
         child: Column(
@@ -30,7 +39,6 @@ class ProfilePage extends HookConsumerWidget {
                 color: colorScheme.secondary,
               ),
             ),
-
             Text(
               authentication.name,
               style: TextStyle(
@@ -38,26 +46,32 @@ class ProfilePage extends HookConsumerWidget {
                 color: colorScheme.surfaceVariant,
               ),
             ),
-            const Divider(
-              thickness: 1,
-              color: Color(0xff707070),
+
+            const Divider(thickness: 1),
+
+            TextFormField(
+              controller: fullName,
+              validator:
+                  context.validator(optional: false).maxLength(3).build(),
+              decoration: InputDecoration(
+                hintText: l10n.fullName,
+                prefixIcon: const Icon(Iconsax.user),
+              ),
             ),
 
-            // TextFormField(
-            //   iconData: Iconsax.user,
-            //   hint: "FULLNAME".tr,
-            //   myFunction: (String? z) {
-            //     if (z!.length < 4) {
-            //       return "full name should not be empty".tr;
-            //     }
-            //     return null;
-            //   },
-            //   node: nameNode,
-            //   textEditingController:
-            //       profileController.fullNameProfileController.value,
-            // ),
+            // iconData: Iconsax.user,
+            // hint: "FULLNAME".tr,
+            // myFunction: (String? z) {
+            //   if (z!.length < 4) {
+            //     return "full name should not be empty".tr;
+            //   }
+            //   return null;
+            // },
+            // node: nameNode,
+            // textEditingController:
+            //     profileController.fullNameProfileController.value,
 
-            // TextFormField(
+            TextFormField(),
             //   iconData: Iconsax.mobile,
             //   hint: "PHONE NUMBER".tr,
             //   myFunction: (String? z) {
@@ -77,7 +91,7 @@ class ProfilePage extends HookConsumerWidget {
               onChanged: (value) {},
             ),
 
-            // TextFormField(
+            TextFormField(),
             //   iconData: Iconsax.category_2,
             //   hint: context.l10n.serviceName,
             //   myFunction: (String? z) {
@@ -95,13 +109,12 @@ class ProfilePage extends HookConsumerWidget {
               value: null,
               onChanged: (value) {},
             ),
-
             CityPicker(
               value: null,
               onChanged: (value) {},
             ),
 
-            // TextFormField(
+            TextFormField(),
             //   iconData: Iconsax.location,
             //   hint: "Address".tr,
             //   myFunction: (String? z) {
@@ -115,7 +128,7 @@ class ProfilePage extends HookConsumerWidget {
             //       profileController.addressController.value,
             // ),
 
-            // TextFormField(
+            TextFormField(),
             //   iconData: Iconsax.user_octagon,
             //   hint: "Description".tr,
             //   myFunction: (String? z) {
