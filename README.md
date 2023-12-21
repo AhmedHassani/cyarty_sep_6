@@ -11,3 +11,4 @@ flutter run
 
 ### TODO
 - [ ] image compression
+- [ ] fix placeholders in l10n

@@ -67,8 +67,24 @@ class SparePartsPostAddPage extends HookConsumerWidget {
           CarPostAddressFormField(address),
           RowPadded(
             children: [
-              Expanded(child: CarPostYearPicker(yearFrom)),
-              Expanded(child: CarPostYearPicker(toYear)),
+              Expanded(
+                child: CarPostYearPicker(
+                  yearFrom,
+                  labelText: context.l10n.yearFrom,
+                ),
+              ),
+              Expanded(
+                child: ValueListenableBuilder(
+                  valueListenable: yearFrom,
+                  builder: (context, value, child) {
+                    return CarPostYearPicker(
+                      toYear,
+                      min: value.year,
+                      labelText: context.l10n.yearTo,
+                    );
+                  },
+                ),
+              ),
             ],
           ),
           ImagesPicker(
@@ -76,7 +92,6 @@ class SparePartsPostAddPage extends HookConsumerWidget {
             min: PostValidation.minImages,
             max: PostValidation.maxImages,
           ),
-          PhoneNumberFormField(controller: phone),
           FilledButton(
             onPressed: () async {
               if (!formKey.currentState!.validate()) {

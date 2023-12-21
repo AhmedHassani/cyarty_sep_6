@@ -143,6 +143,12 @@
   "carPerUnit": "Pre",
   "uploadOneImageValidation": "Upload at least one image",
   "postAddedSuccessfully": "Post added successfully",
+  "yearMustBeGreaterThan": "Year must be greater than $n",
+  "@yearMustBeGreaterThan": {
+    "placeholders": {
+      "n": {}
+    }
+  },
   "maxFilesValidation": "You can upload only $n images",
   "@maxFilesValidation": {
     "placeholders": {

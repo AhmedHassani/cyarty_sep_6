@@ -40,9 +40,11 @@ class CarPostYearPicker extends StatelessWidget {
     this.controller, {
     super.key,
     this.labelText,
+    this.min,
   });
 
   final ValueNotifier<DateTime> controller;
+  final int? min;
   final String? labelText;
 
   @override
@@ -65,6 +67,13 @@ class CarPostYearPicker extends StatelessWidget {
                 lastDate: DateTime(2100),
                 selectedDate: controller.value,
                 onChanged: (value) {
+                  if (min != null && value.year < min!) {
+                    showErrorMessage(
+                      context: context,
+                      message: context.l10n.yearMustBeGreaterThan(min!),
+                    );
+                    return;
+                  }
                   controller.value = value;
                   Navigator.pop(context);
                 },
