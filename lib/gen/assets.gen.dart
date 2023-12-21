@@ -16,16 +16,12 @@ class $AssetsImagesGen {
   AssetGenImage get carParts =>
       const AssetGenImage('assets/images/car-parts.png');
 
-  /// File path: assets/images/editnew_ltr.jpg
-  AssetGenImage get editnewLtr =>
-      const AssetGenImage('assets/images/editnew_ltr.jpg');
-
-  /// File path: assets/images/editnew_rtl.png
-  AssetGenImage get editnewRtl =>
-      const AssetGenImage('assets/images/editnew_rtl.png');
-
   /// File path: assets/images/iraq.png
   AssetGenImage get iraq => const AssetGenImage('assets/images/iraq.png');
+
+  /// File path: assets/images/login-shape.png
+  AssetGenImage get loginShape =>
+      const AssetGenImage('assets/images/login-shape.png');
 
   /// File path: assets/images/logo-dark.svg
   SvgGenImage get logoDark => const SvgGenImage('assets/images/logo-dark.svg');

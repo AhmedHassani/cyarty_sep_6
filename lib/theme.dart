@@ -79,7 +79,7 @@ class MainTheme {
       scaffoldBackgroundColor: const Color(0xFF0F1113),
       colorScheme: const ColorScheme(
         brightness: Brightness.dark,
-        primary: Color(0xff252B32),
+        primary: Color(0xFF2D3742),
         onPrimary: Colors.white,
         secondary: Color(0xff004ABC),
         onSecondary: Colors.white,

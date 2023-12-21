@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/faker.dart';
 import 'package:cyarty/src/authentication/forgot_password_page.dart';
@@ -62,13 +64,17 @@ class LoginPage extends HookConsumerWidget {
           const SizedBox.square(dimension: 70),
           Align(
             alignment: AlignmentDirectional.topEnd,
-            child: l10n.localeName == "ar"
-                ? Assets.images.editnewLtr.image(
-                    height: 200,
-                  )
-                : Assets.images.editnewRtl.image(
-                    height: 200,
-                  ),
+            child: Transform(
+              alignment: Alignment.center,
+              transform: Directionality.of(context) == TextDirection.ltr
+                  ? Matrix4.rotationY(0)
+                  : Matrix4.rotationY(pi),
+              child: Assets.images.loginShape.image(
+                width: 180,
+                height: 180,
+                fit: BoxFit.cover,
+              ),
+            ),
           ),
           Padding(
             padding: padding,
