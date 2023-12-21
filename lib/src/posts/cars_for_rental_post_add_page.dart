@@ -35,6 +35,13 @@ class CarsOfRentalPostAddPage extends HookConsumerWidget {
         gap: 12,
         padding: const EdgeInsets.all(12),
         children: [
+          Text(
+            context.l10n.carsRental,
+            style: TextStyle(
+              fontSize: 25,
+              color: Theme.of(context).colorScheme.secondary,
+            ),
+          ),
           CarPostDescriptionFormField(description),
           RowPadded(
             children: [
@@ -50,6 +57,8 @@ class CarsOfRentalPostAddPage extends HookConsumerWidget {
               ),
             ],
           ),
+          PhoneNumberFormField(controller: phone),
+          CarPostAddressFormField(address),
           Text(
             context.l10n.details,
             style: TextStyle(
@@ -68,14 +77,14 @@ class CarsOfRentalPostAddPage extends HookConsumerWidget {
           ),
           CarPostYearPicker(year),
           CarPostColorPicker(color),
+          CarPrePicker(
+            value: pre.value,
+            onChanged: pre.updateNullable,
+          ),
           ImagesPicker(
             controller: images,
             min: PostValidation.minImages,
             max: PostValidation.maxImages,
-          ),
-          CarPrePicker(
-            value: pre.value,
-            onChanged: pre.updateNullable,
           ),
           FilledButton(
             onPressed: state.value.isLoading

@@ -38,33 +38,41 @@ class _PostAddPageState extends State<PostAddPage> {
             PostServiceTile(
               labelText: l10n.carsForSale,
               onTap: () {
-                Navigator.of(context).pushRoute(const CarForSalePostAddPage());
-              },
-            ),
-            PostServiceTile(
-              labelText: l10n.spareParts,
-              onTap: () {
-                Navigator.of(context).pushRoute(const SparePartsPostAddPage());
-              },
-            ),
-            PostServiceTile(
-              labelText: l10n.workshops,
-              onTap: () {
-                Navigator.of(context).pushRoute(const WorkshopPostAddPage());
-              },
-            ),
-            PostServiceTile(
-              labelText: l10n.roadAssistance,
-              onTap: () {
-                Navigator.of(context)
-                    .pushRoute(const RoadAssistantPostAddPage());
+                Navigator.of(context).pushRoute(
+                  const CarForSalePostAddPage(),
+                );
               },
             ),
             PostServiceTile(
               labelText: l10n.carsRental,
               onTap: () {
-                Navigator.of(context)
-                    .pushRouteAndRemoveUntil(const CarsOfRentalPostAddPage());
+                Navigator.of(context).pushRouteAndRemoveUntil(
+                  const CarsOfRentalPostAddPage(),
+                );
+              },
+            ),
+            PostServiceTile(
+              labelText: l10n.spareParts,
+              onTap: () {
+                Navigator.of(context).pushRoute(
+                  const SparePartsPostAddPage(),
+                );
+              },
+            ),
+            PostServiceTile(
+              labelText: l10n.workshops,
+              onTap: () {
+                Navigator.of(context).pushRoute(
+                  const WorkshopPostAddPage(),
+                );
+              },
+            ),
+            PostServiceTile(
+              labelText: l10n.roadAssistance,
+              onTap: () {
+                Navigator.of(context).pushRoute(
+                  const RoadAssistantPostAddPage(),
+                );
               },
             ),
           ],
@@ -86,7 +94,9 @@ class PostServiceTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final borderRadius = BorderRadius.circular(16);
+    final borderRadius = BorderRadius.circular(
+      16,
+    );
     return InkWell(
       onTap: onTap,
       borderRadius: borderRadius,
