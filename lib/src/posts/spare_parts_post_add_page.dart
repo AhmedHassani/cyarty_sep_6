@@ -16,7 +16,7 @@ class SparePartsPostAddPage extends HookConsumerWidget {
 
     final description = useTextEditingController();
     final address = useTextEditingController();
-    final phoneNumber = useTextEditingController();
+    final phone = useTextEditingController();
     final price = useTextEditingController();
     final sparePartsType = useState(SparePartsType.newPart);
     final brand = useState<BrandModel?>(null);
@@ -33,8 +33,17 @@ class SparePartsPostAddPage extends HookConsumerWidget {
         padding: const EdgeInsets.all(16.0),
         gap: 16,
         children: [
+          Text(
+            context.l10n.spareParts,
+            style: TextStyle(
+              fontSize: 25,
+              color: Theme.of(context).colorScheme.secondary,
+            ),
+          ),
           CarPostDescriptionFormField(description),
           CarPostPriceFormField(price),
+          PhoneNumberFormField(controller: phone),
+          CarPostAddressFormField(address),
           Text(
             context.l10n.spareItemDetails,
             style: TextStyle(
@@ -67,7 +76,7 @@ class SparePartsPostAddPage extends HookConsumerWidget {
             min: PostValidation.minImages,
             max: PostValidation.maxImages,
           ),
-          PhoneNumberFormField(controller: phoneNumber),
+          PhoneNumberFormField(controller: phone),
           FilledButton(
             onPressed: () async {
               if (!formKey.currentState!.validate()) {
@@ -85,7 +94,7 @@ class SparePartsPostAddPage extends HookConsumerWidget {
                 images: images.value,
                 address: address.text,
                 status: sparePartsType.value,
-                phoneNumber: PhoneNumber.toCountryIraq(phoneNumber.text),
+                phoneNumber: PhoneNumber.toCountryIraq(phone.text),
               );
 
               await state(ref.read(postsRepositoryProvider).addCarPost(body));

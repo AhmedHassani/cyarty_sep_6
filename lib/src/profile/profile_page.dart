@@ -17,7 +17,6 @@ class ProfilePage extends HookConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final textTheme = theme.textTheme;
 
     final fullName = useTextEditingController();
 

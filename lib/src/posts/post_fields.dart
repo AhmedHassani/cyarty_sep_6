@@ -128,7 +128,7 @@ class CarPrePicker extends StatelessWidget {
     required this.onChanged,
   });
 
-  final CarPerUnit value;
+  final CarPerUnit? value;
   final ValueChanged<CarPerUnit?> onChanged;
 
   @override
@@ -136,7 +136,7 @@ class CarPrePicker extends StatelessWidget {
     return AppDropdown<CarPerUnit>(
       items: CarPerUnit.values,
       itemAsString: (item) => item.name,
-      hintText: context.l10n.brand,
+      hintText: context.l10n.carPerUnit,
       onChanged: onChanged,
     );
   }

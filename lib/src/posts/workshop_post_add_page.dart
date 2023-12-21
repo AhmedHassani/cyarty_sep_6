@@ -17,6 +17,7 @@ class WorkshopPostAddPage extends HookConsumerWidget {
     final description = useTextEditingController();
     final phoneNumber = useTextEditingController();
     final address = useTextEditingController();
+    final pre = useState<CarPerUnit?>(null);
     final images = useState(<XFile>[]);
 
     return Scaffold(
@@ -27,9 +28,20 @@ class WorkshopPostAddPage extends HookConsumerWidget {
         gap: 12,
         padding: const EdgeInsets.all(12),
         children: [
+          Text(
+            context.l10n.workshops,
+            style: TextStyle(
+              fontSize: 25,
+              color: Theme.of(context).colorScheme.secondary,
+            ),
+          ),
           CarPostDescriptionFormField(description),
           PhoneNumberFormField(controller: phoneNumber),
           CarPostAddressFormField(address),
+          CarPrePicker(
+            value: pre.value,
+            onChanged: pre.update,
+          ),
           ImagesPicker(
             controller: images,
             min: PostValidation.minImages,
@@ -47,7 +59,7 @@ class WorkshopPostAddPage extends HookConsumerWidget {
                       content: description.text,
                       per: CarPerUnit.otp,
                       address: address.text,
-                      phoneNumber: phoneNumber.text,
+                      phoneNumber: PhoneNumber.toCountryIraq(phoneNumber.text),
                       images: images.value,
                     );
 

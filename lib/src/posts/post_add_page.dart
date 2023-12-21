@@ -46,7 +46,7 @@ class _PostAddPageState extends State<PostAddPage> {
             PostServiceTile(
               labelText: l10n.carsRental,
               onTap: () {
-                Navigator.of(context).pushRouteAndRemoveUntil(
+                Navigator.of(context).pushRoute(
                   const CarsOfRentalPostAddPage(),
                 );
               },

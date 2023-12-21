@@ -8,3 +8,6 @@ flutter pub get
 ```bash
 flutter run
 ```
+
+### TODO
+- [ ] image compression
