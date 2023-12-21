@@ -30,7 +30,6 @@ class LoginResponse with _$LoginResponse {
     required String? email,
     required String? storagePrefix,
     required List<String> images,
-    required String? serviceId,
     required LoginResponseServiceType? serviceType,
     required LoginResponseService? service,
   }) = _LoginResponse;
@@ -72,7 +71,6 @@ class LoginResponseService with _$LoginResponseService {
     required String phone,
     required ID governorateId,
     required ID cityId,
-    required ID userId,
     required ID serviceTypeId,
     required String? description,
     required List<String> images,

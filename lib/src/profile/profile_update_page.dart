@@ -18,15 +18,29 @@ class ProfileUpdatePage extends HookConsumerWidget {
     final authentication = ref.watch(authenticationProvider);
     if (authentication == null) return const ErrorPage();
 
+    print(authentication.type);
+
     final formKey = useFormKey();
-    final fullName = useTextEditingController();
-    final phone = useTextEditingController();
-    final serviceName = useTextEditingController();
-    final description = useTextEditingController();
-    final address = useTextEditingController();
-    final governorate = useState<GovernorateDetailsModel?>(null);
-    final city = useState<GovernorateDetailsCityModel?>(null);
-    final serviceType = useState<ServiceTypeModel?>(null);
+    final service = authentication.service;
+    final fullName = useTextEditingController(
+      text: authentication.name,
+    );
+    final phone = useTextEditingController(
+      text: authentication.phone,
+    );
+    final serviceName = useTextEditingController(
+      text: authentication.service?.name,
+    );
+    final description = useTextEditingController(
+      text: authentication.service?.description,
+    );
+    final address = useTextEditingController(
+      text: authentication.service?.address,
+    );
+    final cities = useState(<GovernorateDetailsCityModel>[]);
+    final governorateId = useState<ID?>(service?.governorateId);
+    final cityId = useState<ID?>(service?.cityId);
+    final serviceTypeId = useState<ID?>(service?.serviceTypeId);
     final images = useState(<XFile>[]);
 
     final l10n = context.l10n;
@@ -72,11 +86,11 @@ class ProfileUpdatePage extends HookConsumerWidget {
             ),
           ),
           PhoneNumberFormField(controller: phone),
-          if (authentication.type != UserType.vendor) ...[
+          if (authentication.type == UserType.vendor) ...[
             ServiceTypePicker(
               optional: false,
-              value: serviceType.value,
-              onChanged: serviceType.update,
+              value: serviceTypeId.value,
+              onChanged: serviceTypeId.update,
             ),
             TextFormField(
               controller: serviceName,
@@ -88,13 +102,16 @@ class ProfileUpdatePage extends HookConsumerWidget {
             ),
             GovernoratePicker(
               optional: false,
-              value: governorate.value,
-              onChanged: governorate.update,
+              value: governorateId.value,
+              onChanged: (value) {
+                governorateId.update(value?.id);
+                cities.value = value?.cities ?? [];
+              },
             ),
             CityPicker(
-              data: governorate.value?.cities ?? [],
-              value: city.value,
-              onChanged: city.update,
+              data: cities.value,
+              value: cityId.value,
+              onChanged: cityId.update,
             ),
             TextFormField(
               controller: address,
@@ -124,9 +141,9 @@ class ProfileUpdatePage extends HookConsumerWidget {
                       final body = ProfileUpdateRequest(
                         name: fullName.text,
                         serviceName: serviceName.text,
-                        serviceGovernorateId: governorate.value!.id,
-                        serviceCityId: city.value!.id,
-                        serviceTypeId: serviceType.value!.id,
+                        serviceGovernorateId: governorateId.value!,
+                        serviceCityId: cityId.value!,
+                        serviceTypeId: serviceTypeId.value!,
                         serviceAddress: address.text,
                         serviceDescription: description.text,
                         servicePhone: phone.text,

@@ -184,7 +184,6 @@ mixin _$LoginResponse {
   String? get email => throw _privateConstructorUsedError;
   String? get storagePrefix => throw _privateConstructorUsedError;
   List<String> get images => throw _privateConstructorUsedError;
-  String? get serviceId => throw _privateConstructorUsedError;
   LoginResponseServiceType? get serviceType =>
       throw _privateConstructorUsedError;
   LoginResponseService? get service => throw _privateConstructorUsedError;
@@ -210,7 +209,6 @@ abstract class $LoginResponseCopyWith<$Res> {
       String? email,
       String? storagePrefix,
       List<String> images,
-      String? serviceId,
       LoginResponseServiceType? serviceType,
       LoginResponseService? service});
 
@@ -239,7 +237,6 @@ class _$LoginResponseCopyWithImpl<$Res, $Val extends LoginResponse>
     Object? email = freezed,
     Object? storagePrefix = freezed,
     Object? images = null,
-    Object? serviceId = freezed,
     Object? serviceType = freezed,
     Object? service = freezed,
   }) {
@@ -276,10 +273,6 @@ class _$LoginResponseCopyWithImpl<$Res, $Val extends LoginResponse>
           ? _value.images
           : images // ignore: cast_nullable_to_non_nullable
               as List<String>,
-      serviceId: freezed == serviceId
-          ? _value.serviceId
-          : serviceId // ignore: cast_nullable_to_non_nullable
-              as String?,
       serviceType: freezed == serviceType
           ? _value.serviceType
           : serviceType // ignore: cast_nullable_to_non_nullable
@@ -334,7 +327,6 @@ abstract class _$$LoginResponseImplCopyWith<$Res>
       String? email,
       String? storagePrefix,
       List<String> images,
-      String? serviceId,
       LoginResponseServiceType? serviceType,
       LoginResponseService? service});
 
@@ -363,7 +355,6 @@ class __$$LoginResponseImplCopyWithImpl<$Res>
     Object? email = freezed,
     Object? storagePrefix = freezed,
     Object? images = null,
-    Object? serviceId = freezed,
     Object? serviceType = freezed,
     Object? service = freezed,
   }) {
@@ -400,10 +391,6 @@ class __$$LoginResponseImplCopyWithImpl<$Res>
           ? _value._images
           : images // ignore: cast_nullable_to_non_nullable
               as List<String>,
-      serviceId: freezed == serviceId
-          ? _value.serviceId
-          : serviceId // ignore: cast_nullable_to_non_nullable
-              as String?,
       serviceType: freezed == serviceType
           ? _value.serviceType
           : serviceType // ignore: cast_nullable_to_non_nullable
@@ -429,7 +416,6 @@ class _$LoginResponseImpl implements _LoginResponse {
       required this.email,
       required this.storagePrefix,
       required final List<String> images,
-      required this.serviceId,
       required this.serviceType,
       required this.service})
       : _images = images;
@@ -460,15 +446,13 @@ class _$LoginResponseImpl implements _LoginResponse {
   }
 
   @override
-  final String? serviceId;
-  @override
   final LoginResponseServiceType? serviceType;
   @override
   final LoginResponseService? service;
 
   @override
   String toString() {
-    return 'LoginResponse(id: $id, token: $token, name: $name, type: $type, phone: $phone, email: $email, storagePrefix: $storagePrefix, images: $images, serviceId: $serviceId, serviceType: $serviceType, service: $service)';
+    return 'LoginResponse(id: $id, token: $token, name: $name, type: $type, phone: $phone, email: $email, storagePrefix: $storagePrefix, images: $images, serviceType: $serviceType, service: $service)';
   }
 
   @override
@@ -485,8 +469,6 @@ class _$LoginResponseImpl implements _LoginResponse {
             (identical(other.storagePrefix, storagePrefix) ||
                 other.storagePrefix == storagePrefix) &&
             const DeepCollectionEquality().equals(other._images, _images) &&
-            (identical(other.serviceId, serviceId) ||
-                other.serviceId == serviceId) &&
             (identical(other.serviceType, serviceType) ||
                 other.serviceType == serviceType) &&
             (identical(other.service, service) || other.service == service));
@@ -504,7 +486,6 @@ class _$LoginResponseImpl implements _LoginResponse {
       email,
       storagePrefix,
       const DeepCollectionEquality().hash(_images),
-      serviceId,
       serviceType,
       service);
 
@@ -532,7 +513,6 @@ abstract class _LoginResponse implements LoginResponse {
       required final String? email,
       required final String? storagePrefix,
       required final List<String> images,
-      required final String? serviceId,
       required final LoginResponseServiceType? serviceType,
       required final LoginResponseService? service}) = _$LoginResponseImpl;
 
@@ -555,8 +535,6 @@ abstract class _LoginResponse implements LoginResponse {
   String? get storagePrefix;
   @override
   List<String> get images;
-  @override
-  String? get serviceId;
   @override
   LoginResponseServiceType? get serviceType;
   @override
@@ -814,7 +792,6 @@ mixin _$LoginResponseService {
   String get phone => throw _privateConstructorUsedError;
   int get governorateId => throw _privateConstructorUsedError;
   int get cityId => throw _privateConstructorUsedError;
-  int get userId => throw _privateConstructorUsedError;
   int get serviceTypeId => throw _privateConstructorUsedError;
   String? get description => throw _privateConstructorUsedError;
   List<String> get images => throw _privateConstructorUsedError;
@@ -838,7 +815,6 @@ abstract class $LoginResponseServiceCopyWith<$Res> {
       String phone,
       int governorateId,
       int cityId,
-      int userId,
       int serviceTypeId,
       String? description,
       List<String> images});
@@ -864,7 +840,6 @@ class _$LoginResponseServiceCopyWithImpl<$Res,
     Object? phone = null,
     Object? governorateId = null,
     Object? cityId = null,
-    Object? userId = null,
     Object? serviceTypeId = null,
     Object? description = freezed,
     Object? images = null,
@@ -893,10 +868,6 @@ class _$LoginResponseServiceCopyWithImpl<$Res,
       cityId: null == cityId
           ? _value.cityId
           : cityId // ignore: cast_nullable_to_non_nullable
-              as int,
-      userId: null == userId
-          ? _value.userId
-          : userId // ignore: cast_nullable_to_non_nullable
               as int,
       serviceTypeId: null == serviceTypeId
           ? _value.serviceTypeId
@@ -929,7 +900,6 @@ abstract class _$$LoginResponseServiceImplCopyWith<$Res>
       String phone,
       int governorateId,
       int cityId,
-      int userId,
       int serviceTypeId,
       String? description,
       List<String> images});
@@ -952,7 +922,6 @@ class __$$LoginResponseServiceImplCopyWithImpl<$Res>
     Object? phone = null,
     Object? governorateId = null,
     Object? cityId = null,
-    Object? userId = null,
     Object? serviceTypeId = null,
     Object? description = freezed,
     Object? images = null,
@@ -982,10 +951,6 @@ class __$$LoginResponseServiceImplCopyWithImpl<$Res>
           ? _value.cityId
           : cityId // ignore: cast_nullable_to_non_nullable
               as int,
-      userId: null == userId
-          ? _value.userId
-          : userId // ignore: cast_nullable_to_non_nullable
-              as int,
       serviceTypeId: null == serviceTypeId
           ? _value.serviceTypeId
           : serviceTypeId // ignore: cast_nullable_to_non_nullable
@@ -1013,7 +978,6 @@ class _$LoginResponseServiceImpl implements _LoginResponseService {
       required this.phone,
       required this.governorateId,
       required this.cityId,
-      required this.userId,
       required this.serviceTypeId,
       required this.description,
       required final List<String> images})
@@ -1035,8 +999,6 @@ class _$LoginResponseServiceImpl implements _LoginResponseService {
   @override
   final int cityId;
   @override
-  final int userId;
-  @override
   final int serviceTypeId;
   @override
   final String? description;
@@ -1050,7 +1012,7 @@ class _$LoginResponseServiceImpl implements _LoginResponseService {
 
   @override
   String toString() {
-    return 'LoginResponseService(id: $id, name: $name, address: $address, phone: $phone, governorateId: $governorateId, cityId: $cityId, userId: $userId, serviceTypeId: $serviceTypeId, description: $description, images: $images)';
+    return 'LoginResponseService(id: $id, name: $name, address: $address, phone: $phone, governorateId: $governorateId, cityId: $cityId, serviceTypeId: $serviceTypeId, description: $description, images: $images)';
   }
 
   @override
@@ -1065,7 +1027,6 @@ class _$LoginResponseServiceImpl implements _LoginResponseService {
             (identical(other.governorateId, governorateId) ||
                 other.governorateId == governorateId) &&
             (identical(other.cityId, cityId) || other.cityId == cityId) &&
-            (identical(other.userId, userId) || other.userId == userId) &&
             (identical(other.serviceTypeId, serviceTypeId) ||
                 other.serviceTypeId == serviceTypeId) &&
             (identical(other.description, description) ||
@@ -1083,7 +1044,6 @@ class _$LoginResponseServiceImpl implements _LoginResponseService {
       phone,
       governorateId,
       cityId,
-      userId,
       serviceTypeId,
       description,
       const DeepCollectionEquality().hash(_images));
@@ -1112,7 +1072,6 @@ abstract class _LoginResponseService implements LoginResponseService {
       required final String phone,
       required final int governorateId,
       required final int cityId,
-      required final int userId,
       required final int serviceTypeId,
       required final String? description,
       required final List<String> images}) = _$LoginResponseServiceImpl;
@@ -1132,8 +1091,6 @@ abstract class _LoginResponseService implements LoginResponseService {
   int get governorateId;
   @override
   int get cityId;
-  @override
-  int get userId;
   @override
   int get serviceTypeId;
   @override

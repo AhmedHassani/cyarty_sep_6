@@ -151,7 +151,7 @@ class LoginPage extends HookConsumerWidget {
                               await login(ref: ref, data: data);
                               Navigator.of(context).pushMainRoute();
                             case UserType.vendor:
-                              if (data.serviceId == null) {
+                              if (data.service == null) {
                                 Navigator.of(context).pushRoute(
                                   VendorCompleteProfilePage(
                                     authentication: data,
@@ -197,7 +197,6 @@ class LoginPage extends HookConsumerWidget {
                           storagePrefix: "/storage/",
                           images: [],
                           serviceType: null,
-                          serviceId: null,
                           service: null,
                         );
 

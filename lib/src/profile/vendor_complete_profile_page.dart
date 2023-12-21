@@ -27,10 +27,12 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
     );
     final description = useTextEditingController();
     final address = useTextEditingController();
-    final governorate = useState<GovernorateDetailsModel?>(null);
-    final city = useState<GovernorateDetailsCityModel?>(null);
+    final cities = useState(<GovernorateDetailsCityModel>[]);
+
+    final governorateId = useState<ID?>(null);
+    final cityId = useState<ID?>(null);
     final serviceName = useTextEditingController();
-    final serviceType = useState<ServiceTypeModel?>(null);
+    final serviceType = useState<ID?>(null);
     final images = useState(<XFile>[]);
 
     final l10n = context.l10n;
@@ -98,13 +100,16 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
           ),
           GovernoratePicker(
             optional: false,
-            value: governorate.value,
-            onChanged: governorate.update,
+            value: governorateId.value,
+            onChanged: (value) {
+              governorateId.update(value?.id);
+              cities.value = value?.cities ?? [];
+            },
           ),
           CityPicker(
-            data: governorate.value?.cities ?? [],
-            value: city.value,
-            onChanged: city.update,
+            data: cities.value,
+            value: cityId.value,
+            onChanged: cityId.update,
           ),
           TextFormField(
             controller: address,
@@ -134,9 +139,9 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
                     final body = ProfileUpdateRequest(
                       name: fullName.text,
                       serviceName: serviceName.text,
-                      serviceGovernorateId: governorate.value!.id,
-                      serviceCityId: city.value!.id,
-                      serviceTypeId: serviceType.value!.id,
+                      serviceGovernorateId: governorateId.value!,
+                      serviceCityId: cityId.value!,
+                      serviceTypeId: serviceType.value!,
                       serviceAddress: address.text,
                       serviceDescription: description.text,
                       servicePhone: phone.text,

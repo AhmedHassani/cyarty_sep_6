@@ -24,7 +24,6 @@ class GovernorateDetailsCityModel with _$GovernorateDetailsCityModel {
   const factory GovernorateDetailsCityModel({
     required ID id,
     required String name,
-    required ID governorateId,
   }) = _GovernorateDetailsCityModel;
 
   factory GovernorateDetailsCityModel.fromJson(Map<String, dynamic> json) =>

@@ -213,7 +213,6 @@ GovernorateDetailsCityModel _$GovernorateDetailsCityModelFromJson(
 mixin _$GovernorateDetailsCityModel {
   int get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
-  int get governorateId => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -229,7 +228,7 @@ abstract class $GovernorateDetailsCityModelCopyWith<$Res> {
       _$GovernorateDetailsCityModelCopyWithImpl<$Res,
           GovernorateDetailsCityModel>;
   @useResult
-  $Res call({int id, String name, int governorateId});
+  $Res call({int id, String name});
 }
 
 /// @nodoc
@@ -248,7 +247,6 @@ class _$GovernorateDetailsCityModelCopyWithImpl<$Res,
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? governorateId = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -259,10 +257,6 @@ class _$GovernorateDetailsCityModelCopyWithImpl<$Res,
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      governorateId: null == governorateId
-          ? _value.governorateId
-          : governorateId // ignore: cast_nullable_to_non_nullable
-              as int,
     ) as $Val);
   }
 }
@@ -276,7 +270,7 @@ abstract class _$$GovernorateDetailsCityModelImplCopyWith<$Res>
       __$$GovernorateDetailsCityModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int id, String name, int governorateId});
+  $Res call({int id, String name});
 }
 
 /// @nodoc
@@ -294,7 +288,6 @@ class __$$GovernorateDetailsCityModelImplCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? governorateId = null,
   }) {
     return _then(_$GovernorateDetailsCityModelImpl(
       id: null == id
@@ -305,10 +298,6 @@ class __$$GovernorateDetailsCityModelImplCopyWithImpl<$Res>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      governorateId: null == governorateId
-          ? _value.governorateId
-          : governorateId // ignore: cast_nullable_to_non_nullable
-              as int,
     ));
   }
 }
@@ -319,7 +308,7 @@ class __$$GovernorateDetailsCityModelImplCopyWithImpl<$Res>
 class _$GovernorateDetailsCityModelImpl
     implements _GovernorateDetailsCityModel {
   const _$GovernorateDetailsCityModelImpl(
-      {required this.id, required this.name, required this.governorateId});
+      {required this.id, required this.name});
 
   factory _$GovernorateDetailsCityModelImpl.fromJson(
           Map<String, dynamic> json) =>
@@ -329,12 +318,10 @@ class _$GovernorateDetailsCityModelImpl
   final int id;
   @override
   final String name;
-  @override
-  final int governorateId;
 
   @override
   String toString() {
-    return 'GovernorateDetailsCityModel(id: $id, name: $name, governorateId: $governorateId)';
+    return 'GovernorateDetailsCityModel(id: $id, name: $name)';
   }
 
   @override
@@ -343,14 +330,12 @@ class _$GovernorateDetailsCityModelImpl
         (other.runtimeType == runtimeType &&
             other is _$GovernorateDetailsCityModelImpl &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.governorateId, governorateId) ||
-                other.governorateId == governorateId));
+            (identical(other.name, name) || other.name == name));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, id, name, governorateId);
+  int get hashCode => Object.hash(runtimeType, id, name);
 
   @JsonKey(ignore: true)
   @override
@@ -371,8 +356,7 @@ abstract class _GovernorateDetailsCityModel
     implements GovernorateDetailsCityModel {
   const factory _GovernorateDetailsCityModel(
       {required final int id,
-      required final String name,
-      required final int governorateId}) = _$GovernorateDetailsCityModelImpl;
+      required final String name}) = _$GovernorateDetailsCityModelImpl;
 
   factory _GovernorateDetailsCityModel.fromJson(Map<String, dynamic> json) =
       _$GovernorateDetailsCityModelImpl.fromJson;
@@ -381,8 +365,6 @@ abstract class _GovernorateDetailsCityModel
   int get id;
   @override
   String get name;
-  @override
-  int get governorateId;
   @override
   @JsonKey(ignore: true)
   _$$GovernorateDetailsCityModelImplCopyWith<_$GovernorateDetailsCityModelImpl>

@@ -1,4 +1,5 @@
 import "package:cyarty/common_lib.dart";
+import 'package:cyarty/src/error_page.dart';
 import 'package:cyarty/src/posts/my_posts.dart';
 import 'package:cyarty/src/profile/profile_update_page.dart';
 import 'package:cyarty/src/settings/settings_page.dart';
@@ -18,6 +19,7 @@ class AppDrawer extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final size = MediaQuery.sizeOf(context);
 
+    final logoutState = useAsyncState();
     final l10n = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
 
@@ -170,7 +172,17 @@ class AppDrawer extends HookConsumerWidget {
               const Spacer(),
               if (authentication != null)
                 InkWell(
-                  onTap: () => logout(ref: ref),
+                  onTap: () async {
+                    await logoutState(logout(ref: ref));
+                    logoutState.value.whenOrNull(
+                      data: (data) {
+                        Navigator.of(context).pushMainRoute();
+                      },
+                      error: (error, stackTrace) {
+                        Navigator.of(context).pushRoute(const ErrorPage());
+                      },
+                    );
+                  },
                   child: Container(
                     width: 200,
                     height: 40,

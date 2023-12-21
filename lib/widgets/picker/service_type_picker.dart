@@ -1,5 +1,6 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/service/service_type_repository.dart';
+import "package:cyarty/widgets/picker/list.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:riverpod_annotation/riverpod_annotation.dart";
 
@@ -19,8 +20,8 @@ class ServiceTypePicker extends ConsumerWidget {
   });
 
   final bool optional;
-  final ServiceTypeModel? value;
-  final ValueChanged<ServiceTypeModel?> onChanged;
+  final ID? value;
+  final ValueChanged<ID?> onChanged;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -29,11 +30,16 @@ class ServiceTypePicker extends ConsumerWidget {
 
     return state.when(
       data: (data) {
-        return AppDropdown(
+        return AppDropdown<ServiceTypeModel>(
           optional: optional,
           items: data,
+          value: value == null
+              ? null
+              : data.firstWhereOrNull((element) => element.id == value),
           hintText: context.l10n.selectServiceType,
-          onChanged: onChanged,
+          onChanged: (value) {
+            onChanged(value?.id);
+          },
           itemAsString: (item) => item.name,
         );
       },

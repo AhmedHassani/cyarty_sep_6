@@ -1,5 +1,6 @@
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/repository/governorate_repository.dart";
+import "package:cyarty/widgets/picker/list.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:riverpod_annotation/riverpod_annotation.dart";
 
@@ -21,7 +22,7 @@ class GovernoratePicker extends ConsumerWidget {
   });
 
   final bool optional;
-  final GovernorateDetailsModel? value;
+  final ID? value;
   final ValueChanged<GovernorateDetailsModel?> onChanged;
 
   @override
@@ -34,8 +35,12 @@ class GovernoratePicker extends ConsumerWidget {
           items: data,
           hintText: context.l10n.governorate,
           itemAsString: (item) => item.name,
-          onChanged: onChanged,
-          value: value,
+          onChanged: (value) {
+            onChanged(value);
+          },
+          value: value == null
+              ? null
+              : data.firstWhereOrNull((element) => element.id == value),
           optional: optional,
         );
       },

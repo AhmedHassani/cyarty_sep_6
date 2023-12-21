@@ -41,7 +41,6 @@ _$LoginResponseImpl _$$LoginResponseImplFromJson(Map<String, dynamic> json) =>
           storagePrefix: $checkedConvert('storage_prefix', (v) => v as String?),
           images: $checkedConvert('images',
               (v) => (v as List<dynamic>).map((e) => e as String).toList()),
-          serviceId: $checkedConvert('service_id', (v) => v as String?),
           serviceType: $checkedConvert(
               'service_type',
               (v) => v == null
@@ -58,7 +57,6 @@ _$LoginResponseImpl _$$LoginResponseImplFromJson(Map<String, dynamic> json) =>
       },
       fieldKeyMap: const {
         'storagePrefix': 'storage_prefix',
-        'serviceId': 'service_id',
         'serviceType': 'service_type'
       },
     );
@@ -73,7 +71,6 @@ Map<String, dynamic> _$$LoginResponseImplToJson(_$LoginResponseImpl instance) =>
       'email': instance.email,
       'storage_prefix': instance.storagePrefix,
       'images': instance.images,
-      'service_id': instance.serviceId,
       'service_type': instance.serviceType?.toJson(),
       'service': instance.service?.toJson(),
     };
@@ -128,7 +125,6 @@ _$LoginResponseServiceImpl _$$LoginResponseServiceImplFromJson(
           phone: $checkedConvert('phone', (v) => v as String),
           governorateId: $checkedConvert('governorate_id', (v) => v as int),
           cityId: $checkedConvert('city_id', (v) => v as int),
-          userId: $checkedConvert('user_id', (v) => v as int),
           serviceTypeId: $checkedConvert('service_type_id', (v) => v as int),
           description: $checkedConvert('description', (v) => v as String?),
           images: $checkedConvert('images',
@@ -139,7 +135,6 @@ _$LoginResponseServiceImpl _$$LoginResponseServiceImplFromJson(
       fieldKeyMap: const {
         'governorateId': 'governorate_id',
         'cityId': 'city_id',
-        'userId': 'user_id',
         'serviceTypeId': 'service_type_id'
       },
     );
@@ -153,7 +148,6 @@ Map<String, dynamic> _$$LoginResponseServiceImplToJson(
       'phone': instance.phone,
       'governorate_id': instance.governorateId,
       'city_id': instance.cityId,
-      'user_id': instance.userId,
       'service_type_id': instance.serviceTypeId,
       'description': instance.description,
       'images': instance.images,

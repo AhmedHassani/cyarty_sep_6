@@ -43,11 +43,9 @@ _$GovernorateDetailsCityModelImpl _$$GovernorateDetailsCityModelImplFromJson(
         final val = _$GovernorateDetailsCityModelImpl(
           id: $checkedConvert('id', (v) => v as int),
           name: $checkedConvert('name', (v) => v as String),
-          governorateId: $checkedConvert('governorate_id', (v) => v as int),
         );
         return val;
       },
-      fieldKeyMap: const {'governorateId': 'governorate_id'},
     );
 
 Map<String, dynamic> _$$GovernorateDetailsCityModelImplToJson(
@@ -55,5 +53,4 @@ Map<String, dynamic> _$$GovernorateDetailsCityModelImplToJson(
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
-      'governorate_id': instance.governorateId,
     };
