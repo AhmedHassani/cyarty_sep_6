@@ -37,9 +37,7 @@ class MainPage extends HookConsumerWidget {
           ifAuthenticated(
             ref: ref,
             authenticated: (authentication) {
-              Navigator.of(context).pushRouteAndRemoveUntil(
-                const PostAddPage(),
-              );
+              Navigator.of(context).pushRoute(const PostAddPage());
             },
             notAuthenticated: () {
               showAuthenticationDialog(context: context);
