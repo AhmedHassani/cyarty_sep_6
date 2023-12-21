@@ -14,7 +14,7 @@ R castDioException<R>({
     if (data == null) {
       return orElse();
     } else if (data != null) {
-      if (data["message"] != null) {
+      if (data["success"] == null) {
         final message = data["message"];
         return apiError(
           ApiErrorResponse(

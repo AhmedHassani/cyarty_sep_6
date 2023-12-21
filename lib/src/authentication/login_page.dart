@@ -135,13 +135,12 @@ class LoginPage extends HookConsumerWidget {
                       if (!formKey.currentState!.validate()) return;
 
                       EasyLoading.show();
+                      final body = LoginRequest(
+                        phone: PhoneNumber.toCountryIraq(phone.text),
+                        password: password.value.text,
+                      );
                       await state(
-                        ref.read(loginRepositoryProvider).login(
-                              LoginRequest(
-                                phone: PhoneNumber.toCountryIraq(phone.text),
-                                password: password.value.text,
-                              ),
-                            ),
+                        ref.read(loginRepositoryProvider).login(body),
                       );
 
                       EasyLoading.dismiss();

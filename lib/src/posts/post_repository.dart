@@ -28,12 +28,14 @@ class PostsRepository {
     required int limit,
     required String? filterBy,
     required String? filterValue,
+    required String? keyword,
   }) async {
     final queries = {
       "offset": offset,
       "limit": limit,
       if (filterBy != null) "filter_by": filterBy,
       if (filterValue != null) "filter_value": filterValue,
+      if (keyword != null) "keyword": keyword,
     };
 
     final response = await _dio.get(
@@ -51,7 +53,7 @@ class PostsRepository {
     );
   }
 
-  Future<List<PostModel>> getCurrentUserPosts({
+  Future<PaginationModel<PostModel>> getCurrentUserPosts({
     required int offset,
     required int limit,
     required String? filterBy,
@@ -69,9 +71,14 @@ class PostsRepository {
       queryParameters: queries,
     );
 
-    return (response.data["data"] as List)
-        .map((item) => PostModel.fromJson(item))
-        .toList();
+    final value = response.data["data"];
+
+    return PaginationModel<PostModel>(
+      total: value["total"] as int,
+      data: (value["data"] as List)
+          .map((item) => PostModel.fromJson(item))
+          .toList(),
+    );
   }
 
   Future<Map<String, dynamic>> addCarPost(CarPostAddRequest body) async {

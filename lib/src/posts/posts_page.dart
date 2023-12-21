@@ -14,6 +14,7 @@ class PostsPage extends HookConsumerWidget {
     final controller = useTextEditingController();
     final type = useState<CarPostType?>(null);
 
+    final keyword = useState<String?>(null);
     final filterBy = useState<String?>(null);
     final filterValue = useState<String?>(null);
 
@@ -23,6 +24,7 @@ class PostsPage extends HookConsumerWidget {
             limit: ApiClient.limit,
             filterBy: filterBy.value,
             filterValue: filterValue.value,
+            keyword: keyword.value,
           ),
     );
 
@@ -41,14 +43,13 @@ class PostsPage extends HookConsumerWidget {
                 child: SearchField(
                   controller: controller,
                   onSearchPressed: () {
-                    filterBy.value = PostsFilters.content;
-                    filterValue.value = controller.text;
+                    keyword.value = controller.text;
                     pagingController.refresh();
                   },
                   onClearPressed: () {
-                    filterBy.value = null;
-                    filterValue.value = null;
-                    controller.text = "";
+                    keyword.value = null;
+                    controller.clear();
+                    pagingController.refresh();
                   },
                 ),
               ),

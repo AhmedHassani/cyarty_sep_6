@@ -132,8 +132,16 @@ class AppDrawer extends HookConsumerWidget {
                   titleText: l10n.profile,
                   isSelected: active != DrawerDestinations.profile,
                   onTap: () {
-                    Navigator.of(context).pushRouteAndRemoveUntil(
-                      const EditProfilePage(),
+                    ifAuthenticated(
+                      ref: ref,
+                      authenticated: (value) {
+                        Navigator.of(context).pushRouteAndRemoveUntil(
+                          const EditProfilePage(),
+                        );
+                      },
+                      notAuthenticated: () {
+                        showAuthenticationDialog(context: context);
+                      },
                     );
                   },
                 ),
@@ -142,8 +150,16 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.myPosts,
                 isSelected: active != DrawerDestinations.myPosts,
                 onTap: () {
-                  Navigator.of(context).pushRouteAndRemoveUntil(
-                    const MyPosts(),
+                  ifAuthenticated(
+                    ref: ref,
+                    authenticated: (value) {
+                      Navigator.of(context).pushRouteAndRemoveUntil(
+                        const MyPosts(),
+                      );
+                    },
+                    notAuthenticated: () {
+                      showAuthenticationDialog(context: context);
+                    },
                   );
                 },
               ),

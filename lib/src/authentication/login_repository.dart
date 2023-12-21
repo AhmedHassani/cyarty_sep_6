@@ -23,7 +23,7 @@ class LoginRepository {
       "auth/login",
       data: data,
     );
-    return LoginResponse.fromJson(response.data);
+    return LoginResponse.fromJson(response.data["data"]);
   }
 
   Future<ForgotPasswordResponse> forgetPassword(

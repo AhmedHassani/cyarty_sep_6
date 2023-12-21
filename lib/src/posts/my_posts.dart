@@ -12,14 +12,12 @@ class MyPosts extends HookConsumerWidget {
     final authentication = ref.watch(authenticationProvider);
 
     final pagingController = usePagingController<PostModel>(
-      listen: (page) async => PaginationModel.list(
-        data: await ref.read(postsRepositoryProvider).getCurrentUserPosts(
-              offset: page,
-              limit: ApiClient.limit,
-              filterBy: null,
-              filterValue: null,
-            ),
-      ),
+      listen: (page) => ref.read(postsRepositoryProvider).getCurrentUserPosts(
+            offset: page,
+            limit: ApiClient.limit,
+            filterBy: null,
+            filterValue: null,
+          ),
     );
     return Scaffold(
       drawer: const AppDrawer(active: DrawerDestinations.myPosts),
