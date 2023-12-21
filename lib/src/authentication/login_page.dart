@@ -2,7 +2,6 @@ import "package:cyarty/common_lib.dart";
 import 'package:cyarty/faker.dart';
 import 'package:cyarty/src/authentication/forgot_password_page.dart';
 import 'package:cyarty/src/authentication/register_page.dart';
-import 'package:cyarty/src/main_page.dart';
 import 'package:cyarty/src/profile/profile.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import "package:flutter_easyloading/flutter_easyloading.dart";
@@ -160,15 +159,11 @@ class LoginPage extends HookConsumerWidget {
                                 );
                           }
                           if (data.type == UserType.customer) {
-                            Navigator.of(context).pushRouteAndRemoveUntil(
-                              const MainPage(),
-                            );
+                            Navigator.of(context).pushNotAuthenticationRoute();
                           } else if (data.serviceId != null) {
-                            Navigator.of(context).pushRouteAndRemoveUntil(
-                              const MainPage(),
-                            );
+                            Navigator.of(context).pushNotAuthenticationRoute();
                           } else {
-                            Navigator.of(context).pushRouteAndRemoveUntil(
+                            Navigator.of(context).pushRoute(
                               const ProfilePage(),
                             );
                           }

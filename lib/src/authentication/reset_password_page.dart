@@ -1,6 +1,5 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/faker.dart';
-import 'package:cyarty/src/authentication/login_page.dart';
 import "package:flutter_easyloading/flutter_easyloading.dart";
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import "package:iconsax/iconsax.dart";
@@ -107,9 +106,7 @@ class ResetPasswordPage extends HookConsumerWidget {
               state.value.whenOrNull(
                 data: (data) {
                   EasyLoading.showSuccess(l10n.passwordResetSuccessfully);
-                  Navigator.of(context).pushRouteAndRemoveUntil(
-                    const LoginPage(),
-                  );
+                  Navigator.of(context).pushAuthenticationRoute();
                 },
                 error: (error, stackTrace) {
                   castDioException(

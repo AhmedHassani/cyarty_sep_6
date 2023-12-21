@@ -1,4 +1,5 @@
 import "package:cyarty/common_lib.dart";
+import "package:cyarty/src/error_page.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:image_picker/image_picker.dart";
 
@@ -7,7 +8,14 @@ class ProfilePage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final textTheme = theme.textTheme;
     final images = useState(<XFile>[]);
+
+    final authentication = ref.watch(authenticationProvider);
+    if (authentication == null) return const ErrorPage();
 
     return Scaffold(
       body: SingleChildScrollView(
@@ -15,22 +23,21 @@ class ProfilePage extends HookConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Image.asset("assets/images/cyarty_logo.png"),
             Text(
               context.l10n.welcomeTo,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 25,
-                color: Color(0xff004ABC),
+                color: colorScheme.secondary,
               ),
             ),
 
-            // Text(
-            //   userResult.name,
-            //   style: const TextStyle(
-            //     fontSize: 16,
-            //     color: Color(0xff999999),
-            //   ),
-            // ),
+            Text(
+              authentication.name,
+              style: TextStyle(
+                fontSize: 16,
+                color: colorScheme.surfaceVariant,
+              ),
+            ),
             const Divider(
               thickness: 1,
               color: Color(0xff707070),

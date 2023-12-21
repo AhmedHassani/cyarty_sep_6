@@ -1,11 +1,7 @@
 import "package:cyarty/common_lib.dart";
-
-import 'package:cyarty/src/authentication/login_page.dart';
 import 'package:cyarty/src/posts/my_posts.dart';
 import 'package:cyarty/src/profile/edit_profile_page.dart';
 import 'package:cyarty/src/settings/settings_page.dart';
-import 'package:cyarty/src/main_page.dart';
-
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 import '../src/service/services_page.dart';
@@ -111,9 +107,7 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.home,
                 isSelected: active != DrawerDestinations.home,
                 onTap: () {
-                  Navigator.of(context).pushRouteAndRemoveUntil(
-                    const MainPage(),
-                  );
+                  Navigator.of(context).pushNotAuthenticationRoute();
                 },
               ),
               const SizedBox.square(dimension: 10),
@@ -197,9 +191,7 @@ class AppDrawer extends HookConsumerWidget {
                 )
               else
                 InkWell(
-                  onTap: () => Navigator.of(context).pushRoute(
-                    const LoginPage(),
-                  ),
+                  onTap: () => Navigator.of(context).pushAuthenticationRoute(),
                   child: Container(
                     width: 200,
                     height: 40,
@@ -225,10 +217,10 @@ class AppDrawer extends HookConsumerWidget {
       ),
     );
   }
+}
 
-  Future<void> logout({required WidgetRef ref}) async {
-    await ref.read(authenticationProvider.notifier).clear();
-  }
+Future<void> logout({required WidgetRef ref}) async {
+  await ref.read(authenticationProvider.notifier).clear();
 }
 
 class DrawerListTile extends StatelessWidget {

@@ -21,6 +21,7 @@
   "services": "الخدمات",
   "profile": "الملف الشخصي",
   "maxFilesValidation": "لا يمكنك اختيار اكثر من $n صور",
+  "logoutSuccessfully": "تم تسجيل الخروج بنجاح",
   "uploadOneImageValidation": "ارفق صورة واحدة على الاقل",
   "postAddedSuccessfully": "تم اضافة المنشور بنجاح",
   "pleaseEnterYourFullName": "يرجى ادخال الاسم بصورة كاملة",

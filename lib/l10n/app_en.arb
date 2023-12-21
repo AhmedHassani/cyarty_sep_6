@@ -137,6 +137,7 @@
   "networkError": "Something went wrong",
   "error": "Error",
   "info": "Info",
+  "logoutSuccessfully": "Logout successfully",
   "carPerUnit": "Pre",
   "uploadOneImageValidation": "Upload at least one image",
   "postAddedSuccessfully": "Post added successfully",

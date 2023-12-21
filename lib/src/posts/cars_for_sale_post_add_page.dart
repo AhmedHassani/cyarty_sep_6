@@ -1,7 +1,6 @@
 import "dart:math";
 
 import "package:cyarty/common_lib.dart";
-import 'package:cyarty/src/main_page.dart';
 import 'package:cyarty/src/posts/post_repository.dart';
 import "package:faker/faker.dart";
 import "package:flutter/services.dart";
@@ -128,9 +127,7 @@ class CarForSalePostAddPage extends HookConsumerWidget {
                           context: context,
                           message: context.l10n.postAddedSuccessfully,
                         );
-                        Navigator.of(context).pushRouteAndRemoveUntil(
-                          const MainPage(),
-                        );
+                        Navigator.of(context).pushNotAuthenticationRoute();
                       },
                       error: (error, stackTrace) => castDioException(
                         error: error,
