@@ -1,5 +1,6 @@
 import 'package:cross_file/cross_file.dart';
 import 'package:cyarty/api/api.dart';
+import 'package:cyarty/pagination/pagination_model.dart';
 import "package:dio/dio.dart";
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -29,14 +30,26 @@ class ChatRepository {
     return response.data["data"];
   }
 
-  Future<List<MessageModel>> getChatMessages({
+  Future<PaginationModel<MessageModel>> getChatMessages({
     required ID recipientId,
+    required int offset,
+    required int limit,
   }) async {
-    final response = await _dio.get("chat/user/$recipientId/messages");
+    final response = await _dio.get(
+      "chat/user/$recipientId/messages",
+      queryParameters: {
+        "offset": offset,
+        "limit": limit,
+      },
+    );
 
-    return response.data["data"]
-        .map<MessageModel>((e) => MessageModel.fromJson(e))
-        .toList();
+    final value = response.data["data"];
+    return PaginationModel<MessageModel>(
+      total: value["total"] as int,
+      data: (value["data"] as List)
+          .map((item) => MessageModel.fromJson(item))
+          .toList(),
+    );
   }
 
   Future<List<RoomModel>> getAllRooms() async {

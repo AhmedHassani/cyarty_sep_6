@@ -35,11 +35,11 @@ class ChatPage extends HookConsumerWidget {
     final colorScheme = theme.colorScheme;
 
     final pagingController = usePagingController<MessageModel>(
-      listen: (page) async => PaginationModel.list(
-        data: await ref.read(chatRepositoryProvider).getChatMessages(
-              recipientId: recipientId,
-            ),
-      ),
+      listen: (page) => ref.read(chatRepositoryProvider).getChatMessages(
+            recipientId: recipientId,
+            offset: page,
+            limit: ApiClient.limit,
+          ),
     );
 
     final authentication = ref.watch(authenticationProvider);
@@ -205,9 +205,13 @@ class ChatPage extends HookConsumerWidget {
 
                             messageState.value.whenOrNull(
                               data: (data) {
+                                if (controller.text.isNotEmpty) {
+                                  controller.clear();
+                                }
+                                if (image.value != null) {
+                                  image.value = null;
+                                }
                                 pagingController.refresh();
-                                image.value = null;
-                                controller.clear();
                               },
                               error: (error, stackTrace) {
                                 castDioException(
