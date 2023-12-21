@@ -12,7 +12,10 @@ class MainPage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final index = useState(0);
+
     final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
 
     final pages = [
       (
@@ -31,8 +34,8 @@ class MainPage extends HookConsumerWidget {
       body: pages[index.value].widget,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: FloatingActionButton(
-        backgroundColor: Theme.of(context).colorScheme.secondary,
-        foregroundColor: Theme.of(context).colorScheme.onSecondary,
+        backgroundColor: colorScheme.secondary,
+        foregroundColor: colorScheme.onSecondary,
         onPressed: () {
           ifAuthenticated(
             ref: ref,
@@ -54,8 +57,8 @@ class MainPage extends HookConsumerWidget {
         showUnselectedLabels: false,
         currentIndex: index.value,
         onTap: index.update,
-        selectedItemColor: Theme.of(context).colorScheme.onSurface,
-        unselectedItemColor: Theme.of(context).colorScheme.onSurfaceVariant,
+        selectedItemColor: colorScheme.onSurface,
+        unselectedItemColor: colorScheme.onSurfaceVariant,
         items: [
           for (final page in pages)
             BottomNavigationBarItem(
