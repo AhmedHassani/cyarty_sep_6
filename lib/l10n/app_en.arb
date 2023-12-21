@@ -139,6 +139,7 @@
   "info": "Info",
   "logoutSuccessfully": "Logout successfully",
   "carsForRental": "Cars for rental",
+  "carPerUnitOtp": "One Time Payment",
   "carPerUnit": "Pre",
   "uploadOneImageValidation": "Upload at least one image",
   "postAddedSuccessfully": "Post added successfully",

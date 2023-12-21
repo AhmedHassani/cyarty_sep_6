@@ -108,7 +108,7 @@ enum CarPerUnit {
   year;
 
   localize(AppLocalizations l10n) => switch (this) {
-        otp => l10n.otp,
+        otp => l10n.carPerUnitOtp,
         hour => l10n.hour,
         day => l10n.day,
         week => l10n.week,

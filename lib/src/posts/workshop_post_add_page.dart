@@ -17,7 +17,7 @@ class WorkshopPostAddPage extends HookConsumerWidget {
     final description = useTextEditingController();
     final phoneNumber = useTextEditingController();
     final address = useTextEditingController();
-    final pre = useState<CarPerUnit?>(null);
+    // final pre = useState<CarPerUnit?>(null);
     final images = useState(<XFile>[]);
 
     return Scaffold(
@@ -38,10 +38,10 @@ class WorkshopPostAddPage extends HookConsumerWidget {
           CarPostDescriptionFormField(description),
           PhoneNumberFormField(controller: phoneNumber),
           CarPostAddressFormField(address),
-          CarPrePicker(
-            value: pre.value,
-            onChanged: pre.update,
-          ),
+          // CarPrePicker(
+          //   value: pre.value,
+          //   onChanged: pre.update,
+          // ),
           ImagesPicker(
             controller: images,
             min: PostValidation.minImages,

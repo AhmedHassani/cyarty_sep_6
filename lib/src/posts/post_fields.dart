@@ -126,16 +126,18 @@ class CarPrePicker extends StatelessWidget {
     super.key,
     required this.value,
     required this.onChanged,
+    required this.items,
   });
 
+  final List<CarPerUnit> items;
   final CarPerUnit? value;
   final ValueChanged<CarPerUnit?> onChanged;
 
   @override
   Widget build(BuildContext context) {
     return AppDropdown<CarPerUnit>(
-      items: CarPerUnit.values,
-      itemAsString: (item) => item.name,
+      items: items,
+      itemAsString: (item) => item.localize(context.l10n),
       hintText: context.l10n.carPerUnit,
       onChanged: onChanged,
     );

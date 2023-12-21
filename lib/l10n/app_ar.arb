@@ -23,6 +23,7 @@
   "maxFilesValidation": "لا يمكنك اختيار اكثر من $n صور",
   "logoutSuccessfully": "تم تسجيل الخروج بنجاح",
   "carsForRental": "سيارات للايجار",
+  "carPerUnitOtp": "دفع مرة واحدة",
   "uploadOneImageValidation": "ارفق صورة واحدة على الاقل",
   "postAddedSuccessfully": "تم اضافة المنشور بنجاح",
   "pleaseEnterYourFullName": "يرجى ادخال الاسم بصورة كاملة",

@@ -53,6 +53,7 @@ class CarsOfRentalPostAddPage extends HookConsumerWidget {
                 child: CarPrePicker(
                   value: pre.value,
                   onChanged: pre.updateNullable,
+                  items: CarPerUnit.values,
                 ),
               ),
             ],
@@ -77,10 +78,6 @@ class CarsOfRentalPostAddPage extends HookConsumerWidget {
           ),
           CarPostYearPicker(year),
           CarPostColorPicker(color),
-          CarPrePicker(
-            value: pre.value,
-            onChanged: pre.updateNullable,
-          ),
           ImagesPicker(
             controller: images,
             min: PostValidation.minImages,

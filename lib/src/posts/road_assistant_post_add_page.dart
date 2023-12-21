@@ -15,7 +15,7 @@ class RoadAssistantPostAddPage extends HookConsumerWidget {
     final formKey = useFormKey();
 
     final description = useTextEditingController();
-    final phoneNumber = useTextEditingController();
+    final phone = useTextEditingController();
     final address = useTextEditingController();
     final price = useTextEditingController();
     final images = useState(<XFile>[]);
@@ -28,9 +28,16 @@ class RoadAssistantPostAddPage extends HookConsumerWidget {
         gap: 12,
         padding: const EdgeInsets.all(12),
         children: [
+          Text(
+            context.l10n.roadAssistance,
+            style: TextStyle(
+              fontSize: 25,
+              color: Theme.of(context).colorScheme.secondary,
+            ),
+          ),
           CarPostDescriptionFormField(description),
           CarPostPriceFormField(price),
-          PhoneNumberFormField(controller: phoneNumber),
+          PhoneNumberFormField(controller: phone),
           CarPostAddressFormField(address),
           ImagesPicker(
             controller: images,
@@ -50,7 +57,7 @@ class RoadAssistantPostAddPage extends HookConsumerWidget {
                       per: CarPerUnit.otp,
                       price: int.parse(price.text),
                       address: address.text,
-                      phoneNumber: phoneNumber.text,
+                      phoneNumber: phone.text,
                       images: images.value,
                     );
 
