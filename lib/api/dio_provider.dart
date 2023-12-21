@@ -26,16 +26,12 @@ Dio dio(DioRef ref) {
         "Accept": "application/json",
         "Cache-Control": "no-cache",
         "Content-Type": "application/json",
-        "Accept-Language": "en",
         "CY-API-KEY": _cyApiKey,
-        "Device-UID": ref.read(getDeviceIdProvider),
-        "Authorization":
-            "Bearer 1|MECs21jNwZXV6Nt0seg2z9wx1cum3ft8RPPpTH9uaa5dae57",
       },
     ),
   );
 
-  dio.interceptors.add(Authenticator(ref));
+  dio.interceptors.add(_GenericInterceptor(ref));
   dio.interceptors.add(
     AwesomeDioInterceptor(
       logRequestTimeout: true,
@@ -48,10 +44,10 @@ Dio dio(DioRef ref) {
   return dio;
 }
 
-class Authenticator extends Interceptor {
+class _GenericInterceptor extends Interceptor {
   final Ref _ref;
 
-  Authenticator(this._ref);
+  _GenericInterceptor(this._ref);
   @override
   Future<void> onRequest(
     RequestOptions options,
@@ -65,11 +61,18 @@ class Authenticator extends Interceptor {
     }
 
     final AppSettings settings = _ref.read(settingsPreferenceProvider);
-    final String language = settings.locale.languageCode;
 
+    final String language = settings.locale.languageCode;
     options.headers.addAll({
       "Accept-Language": language,
     });
+
+    final String? deviceId = _ref.read(getDeviceIdProvider);
+    if (deviceId != null) {
+      options.headers.addAll({
+        "Device-UID": deviceId,
+      });
+    }
 
     return handler.next(options);
   }
