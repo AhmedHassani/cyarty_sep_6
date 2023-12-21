@@ -1,7 +1,6 @@
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/src/chat/chat_page.dart";
 import 'package:cyarty/src/chat/chat_repository.dart';
-import "package:cyarty/src/posts/post_list_tile.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:quickalert/quickalert.dart";
@@ -12,8 +11,6 @@ class RoomsPage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = useAsyncState();
-
-    final controller = useTextEditingController();
 
     final pagingController = usePagingController<RoomModel>(
       listen: (page) async => PaginationModel.list(
@@ -32,11 +29,6 @@ class RoomsPage extends HookConsumerWidget {
           },
           child: ColumnPadded(
             children: [
-              SearchField(
-                controller: controller,
-                onClearPressed: () {},
-                onSearchPressed: () {},
-              ),
               Expanded(
                 child: PagedListView<int, RoomModel>.separated(
                   pagingController: pagingController,
@@ -135,7 +127,7 @@ class RoomListTile extends StatelessWidget {
                   room.userName,
                   style: TextStyle(
                     fontSize: 16,
-                    color: Theme.of(context).colorScheme.secondary,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
               ),
