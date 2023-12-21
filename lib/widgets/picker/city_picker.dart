@@ -18,7 +18,7 @@ class CityPicker extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return AppDropdown<GovernorateDetailsCityModel>(
       items: data,
-      hintText: context.l10n.city,
+      labelText: context.l10n.city,
       value: value == null
           ? null
           : data.firstWhereOrNull((element) => element.id == value),

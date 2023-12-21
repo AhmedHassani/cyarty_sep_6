@@ -157,7 +157,7 @@ class CarSparePartsTypePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppDropdown<SparePartsType>(
       items: SparePartsType.values,
-      hintText: context.l10n.itemStatus,
+      labelText: context.l10n.itemStatus,
       itemAsString: (item) => item.localize(context.l10n),
       onChanged: onChanged,
     );

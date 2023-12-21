@@ -33,7 +33,7 @@ class GovernoratePicker extends ConsumerWidget {
       data: (data) {
         return AppDropdown<GovernorateDetailsModel>(
           items: data,
-          hintText: context.l10n.governorate,
+          labelText: context.l10n.governorate,
           itemAsString: (item) => item.name,
           onChanged: (value) {
             onChanged(value);

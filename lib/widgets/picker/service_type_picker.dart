@@ -36,7 +36,7 @@ class ServiceTypePicker extends ConsumerWidget {
           value: value == null
               ? null
               : data.firstWhereOrNull((element) => element.id == value),
-          hintText: context.l10n.selectServiceType,
+          labelText: context.l10n.selectServiceType,
           onChanged: (value) {
             onChanged(value?.id);
           },

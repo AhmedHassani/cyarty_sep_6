@@ -1,11 +1,10 @@
 import "package:cyarty/common_lib.dart";
-import "package:dropdown_search/dropdown_search.dart";
 
 class AppDropdown<T extends Object> extends StatelessWidget {
   const AppDropdown({
     super.key,
     required this.items,
-    required this.hintText,
+    required this.labelText,
     required this.onChanged,
     required this.itemAsString,
     this.optional = false,
@@ -14,7 +13,7 @@ class AppDropdown<T extends Object> extends StatelessWidget {
 
   final List<T> items;
   final ValueChanged<T?> onChanged;
-  final String hintText;
+  final String labelText;
   final T? value;
   final String Function(T item) itemAsString;
   final bool optional;
@@ -23,86 +22,60 @@ class AppDropdown<T extends Object> extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final inputDecorationTheme = theme.inputDecorationTheme;
 
-    // return DropdownButtonFormField<T>(
-    //   decoration: InputDecoration(
-    //     label: Text(hintText),
-    //   ),
-    //   validator: (value) {
-    //     if (!optional && value == null) {
-    //       return context.l10n.requiredValidation;
-    //     }
-    //     return null;
-    //   },
-    //   value: value,
-    //   items: [
-    //     if (optional)
-    //       DropdownMenuItem(
-    //         value: null,
-    //         child: Text(hintText),
-    //       ),
-    //     for (final item in items)
-    //       DropdownMenuItem(
-    //         value: item,
-    //         child: Text(itemAsString(item)),
-    //       ),
-    //   ],
-    //   onChanged: onChanged,
-    // );
+    final controller = TextEditingController(
+      text: value == null ? null : itemAsString(value!),
+    );
 
-    return DropdownSearch<T>(
-      items: items,
-      dropdownBuilder: (context, selectedItem) {
-        return Text(
-          selectedItem == null ? hintText : itemAsString(selectedItem),
-          style: TextStyle(
-            color: colorScheme.onSurface,
-          ),
-        );
-      },
-      itemAsString: (item) => itemAsString(item),
+    return TextFormField(
+      controller: controller,
+      decoration: InputDecoration(
+        enabled: items.isNotEmpty,
+        label: Text(labelText),
+        suffixIcon: const Icon(Icons.arrow_drop_down),
+      ),
       validator: (value) {
-        if (value == null) {
+        if (!optional && value == null) {
           return context.l10n.requiredValidation;
         }
         return null;
       },
-      dropdownDecoratorProps: DropDownDecoratorProps(
-        baseStyle: TextStyle(
-          color: colorScheme.onSurfaceVariant,
-        ),
-        dropdownSearchDecoration: InputDecoration(
-          hintText: hintText,
-          alignLabelWithHint: inputDecorationTheme.alignLabelWithHint,
-          suffixStyle: inputDecorationTheme.suffixStyle,
-          prefixStyle: inputDecorationTheme.prefixStyle,
-          counterStyle: inputDecorationTheme.counterStyle,
-          helperStyle: inputDecorationTheme.helperStyle,
-          hintStyle: inputDecorationTheme.hintStyle,
-          errorStyle: inputDecorationTheme.errorStyle,
-          errorMaxLines: inputDecorationTheme.errorMaxLines,
-          floatingLabelBehavior: inputDecorationTheme.floatingLabelBehavior,
-          isCollapsed: inputDecorationTheme.isCollapsed,
-          isDense: inputDecorationTheme.isDense,
-          contentPadding: inputDecorationTheme.contentPadding,
-          filled: inputDecorationTheme.filled,
-          fillColor: inputDecorationTheme.fillColor,
-          border: inputDecorationTheme.border,
-          enabledBorder: inputDecorationTheme.enabledBorder,
-          errorBorder: inputDecorationTheme.errorBorder,
-          focusedBorder: inputDecorationTheme.focusedBorder,
-          disabledBorder: inputDecorationTheme.disabledBorder,
-        ),
-      ),
-      popupProps: PopupProps.bottomSheet(
-        showSearchBox: true,
-        bottomSheetProps: BottomSheetProps(
-          elevation: 16,
+      readOnly: true,
+      onTap: () {
+        showModalBottomSheet(
+          context: context,
+          showDragHandle: true,
           backgroundColor: colorScheme.surface,
-        ),
-      ),
-      onChanged: onChanged,
+          builder: (context) {
+            return Column(
+              children: [
+                Expanded(
+                  child: ListView(
+                    shrinkWrap: true,
+                    children: [
+                      ListTile(
+                        title: Text(labelText),
+                        onTap: () {
+                          controller.text = "";
+                          Navigator.of(context).pop(null);
+                        },
+                      ),
+                      for (final item in items)
+                        ListTile(
+                          title: Text(itemAsString(item)),
+                          onTap: () {
+                            controller.text = itemAsString(item);
+                            Navigator.of(context).pop(item);
+                          },
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 }
