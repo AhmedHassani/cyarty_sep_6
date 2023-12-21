@@ -88,10 +88,7 @@ class RoadAssistantPostAddPage extends HookConsumerWidget {
                     );
                   },
             child: state.value.isLoading
-                ? const SizedBox.square(
-                    dimension: 18,
-                    child: CircularProgressIndicator(),
-                  )
+                ? const ButtonLoading()
                 : Text(context.l10n.post),
           ),
         ],

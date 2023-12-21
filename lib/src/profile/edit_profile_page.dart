@@ -1,7 +1,6 @@
-import "dart:io";
-
 import "package:cross_file/cross_file.dart";
 import "package:cyarty/common_lib.dart";
+import "package:cyarty/src/error_page.dart";
 import "package:cyarty/src/posts/posts_page.dart";
 import 'package:cyarty/src/profile/profile_repository.dart';
 import "package:hooks_riverpod/hooks_riverpod.dart";
@@ -17,9 +16,8 @@ class EditProfilePage extends HookConsumerWidget {
     final state = useAsyncState();
 
     final authentication = ref.watch(authenticationProvider);
-    if (authentication == null) return Container();
+    if (authentication == null) return const ErrorPage();
 
-    final userType = authentication.type;
     final formKey = useFormKey();
     final fullName = useTextEditingController();
     final phone = useTextEditingController();
@@ -29,129 +27,11 @@ class EditProfilePage extends HookConsumerWidget {
     final governorate = useState<GovernorateDetailsModel?>(null);
     final city = useState<GovernorateDetailsCityModel?>(null);
     final serviceType = useState<ServiceTypeModel?>(null);
-
     final images = useState(<XFile>[]);
 
-    final colorScheme = Theme.of(context).colorScheme;
-
-    update() async {
-      final body = ProfileUpdateRequest(
-        name: fullName.text,
-        serviceName: service.text,
-        serviceGovernorateId: governorate.value!.id,
-        serviceCityId: city.value!.id,
-        serviceTypeId: serviceType.value!.id,
-        serviceAddress: address.text,
-        serviceDescription: description.text,
-        servicePhone: phone.text,
-        serviceImages: images.value,
-      );
-      await state(
-        ref
-            .read(profileRepositoryProvider)
-            .updateProfile(id: authentication.id, body: body),
-      );
-
-      state.value.whenOrNull(
-        data: (data) {
-          Navigator.of(context).pop();
-
-          Navigator.of(context).pushRouteAndRemoveUntil(const PostsPage());
-        },
-        error: (error, stackTrace) {
-          Navigator.of(context).pop();
-          castDioException(
-            error: error,
-            stackTrace: stackTrace,
-            apiError: (response) {
-              showErrorMessage(
-                context: context,
-                message: response.messages["error"]!.first,
-              );
-            },
-            orElse: () {
-              showErrorMessage(
-                context: context,
-                message: context.l10n.defaultErrorMessage,
-              );
-            },
-          );
-        },
-      );
-    }
-
     final l10n = context.l10n;
-    images.value.isEmpty
-        ? FilledButton.icon(
-            onPressed: () {
-              const int max = 4;
-              if (images.value.length >= max) {
-                showErrorMessage(
-                  context: context,
-                  message: l10n.maxFilesValidation(max),
-                );
-              } else {
-                showAdaptiveImagePicker(
-                  context: context,
-                  onFilePicked: (value) {
-                    images.value = [...images.value..add(value)];
-                  },
-                );
-              }
-            },
-            icon: const Icon(Iconsax.gallery),
-            label: Text(l10n.uploadImages),
-          )
-        : ColumnPadded(
-            gap: 12,
-            children: [
-              GridView(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                ),
-                children: [
-                  for (final file in images.value)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 4,
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(4.0),
-                        child: Image.file(
-                          File(file.path),
-                          fit: BoxFit.fill,
-                        ),
-                      ),
-                    ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 4,
-                    ),
-                    child: InkWell(
-                      onTap: () {},
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                        child: const Center(
-                          child: Icon(Iconsax.add, size: 46),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              FilledButton(
-                onPressed: update,
-                child: Text(l10n.updateProfile),
-              ),
-            ],
-          );
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
 
     return Scaffold(
       appBar: const DefaultAppBar(),
@@ -192,7 +72,7 @@ class EditProfilePage extends HookConsumerWidget {
             ),
           ),
           PhoneNumberFormField(controller: phone),
-          if (userType != UserType.vendor) ...[
+          if (authentication.type != UserType.vendor) ...[
             ServiceTypePicker(
               optional: false,
               value: serviceType.value,
@@ -233,19 +113,55 @@ class EditProfilePage extends HookConsumerWidget {
                 hintText: l10n.description,
               ),
             ),
-            // if (images.value.isNotEmpty)
-            //   ProfileImagePicker(
-            //     images: images,
-            //     onRemovePressed: () {
-            //       Navigator.of(context).pop();
-            //       showSuccess(
-            //         context: context,
-            //         message: l10n.imageDeletedSuccessfully,
-            //       );
-            //     },
-            //   ),
             FilledButton(
-              onPressed: update,
+              onPressed: state.value.isLoading
+                  ? null
+                  : () async {
+                      final body = ProfileUpdateRequest(
+                        name: fullName.text,
+                        serviceName: service.text,
+                        serviceGovernorateId: governorate.value!.id,
+                        serviceCityId: city.value!.id,
+                        serviceTypeId: serviceType.value!.id,
+                        serviceAddress: address.text,
+                        serviceDescription: description.text,
+                        servicePhone: phone.text,
+                        serviceImages: images.value,
+                      );
+                      await state(
+                        ref
+                            .read(profileRepositoryProvider)
+                            .updateProfile(id: authentication.id, body: body),
+                      );
+
+                      state.value.whenOrNull(
+                        data: (data) {
+                          Navigator.of(context).pop();
+
+                          Navigator.of(context)
+                              .pushRouteAndRemoveUntil(const PostsPage());
+                        },
+                        error: (error, stackTrace) {
+                          Navigator.of(context).pop();
+                          castDioException(
+                            error: error,
+                            stackTrace: stackTrace,
+                            apiError: (response) {
+                              showErrorMessage(
+                                context: context,
+                                message: response.messages["error"]!.first,
+                              );
+                            },
+                            orElse: () {
+                              showErrorMessage(
+                                context: context,
+                                message: context.l10n.defaultErrorMessage,
+                              );
+                            },
+                          );
+                        },
+                      );
+                    },
               child: Text(l10n.updateProfile),
             ),
           ],
@@ -314,8 +230,4 @@ class ProfileImagePicker extends StatelessWidget {
       ),
     );
   }
-}
-
-bool isValidEmail(String value) {
-  return RegExp(r"^[a-zA-Z0-9.]+@[a-zA-Z0-9]+\.[a-zA-Z]+").hasMatch(value);
 }

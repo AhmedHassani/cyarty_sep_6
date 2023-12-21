@@ -33,17 +33,9 @@ class ProfileRepository {
     required ID id,
     required ProfileUpdateRequest body,
   }) async {
-    final data = FormData.fromMap(body.toJson());
+    final FormData data = FormData.fromMap(body.toJson());
 
-    final response = await _dio.post(
-      "users/$id",
-      data: data,
-      options: Options(
-        contentType: "multipart/form-data",
-        followRedirects: false,
-        validateStatus: (status) => status! < 500,
-      ),
-    );
+    final response = await _dio.post("users/$id", data: data);
     return response.data["data"];
   }
 }
