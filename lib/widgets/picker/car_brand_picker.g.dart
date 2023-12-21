@@ -6,7 +6,7 @@ part of 'car_brand_picker.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$getAllBrandsHash() => r'c179e182f1722d27e63e42260898cbc5f570120c';
+String _$getAllBrandsHash() => r'c9a10471f61438dc5681d224dbd6be16b1a9da3d';
 
 /// See also [getAllBrands].
 @ProviderFor(getAllBrands)

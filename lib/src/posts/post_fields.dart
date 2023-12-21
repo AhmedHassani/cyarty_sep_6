@@ -63,7 +63,6 @@ class CarPostYearPicker extends StatelessWidget {
               child: YearPicker(
                 firstDate: DateTime(DateTime.now().year - 13, 1),
                 lastDate: DateTime(2100),
-                initialDate: DateTime.now(),
                 selectedDate: controller.value,
                 onChanged: (value) {
                   controller.value = value;

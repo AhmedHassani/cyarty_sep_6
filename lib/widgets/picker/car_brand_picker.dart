@@ -7,7 +7,7 @@ part "car_brand_picker.g.dart";
 
 @riverpod
 Future<List<BrandModel>> getAllBrands(GetAllBrandsRef ref) {
-  return BrandRepository.instance.getAll();
+  return ref.read(brandRepositoryProvider).getAll();
 }
 
 class CarBrandPicker extends HookConsumerWidget {

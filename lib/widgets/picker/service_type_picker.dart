@@ -7,7 +7,7 @@ part "service_type_picker.g.dart";
 
 @riverpod
 Future<List<ServiceTypeModel>> getAllServiceType(GetAllServiceTypeRef ref) {
-  return ServiceTypeRepository.instance.getAll();
+  return ref.read(serviceTypeRepositoryProvider).getAll();
 }
 
 class ServiceTypePicker extends ConsumerWidget {

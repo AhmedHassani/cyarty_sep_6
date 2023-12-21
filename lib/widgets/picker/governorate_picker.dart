@@ -9,7 +9,7 @@ part "governorate_picker.g.dart";
 Future<List<GovernorateDetailsModel>> getAllGovernorate(
   GetAllGovernorateRef ref,
 ) {
-  return GovernorateRepository.instance.getAll();
+  return ref.read(governorateRepositoryProvider).getAll();
 }
 
 class GovernoratePicker extends ConsumerWidget {

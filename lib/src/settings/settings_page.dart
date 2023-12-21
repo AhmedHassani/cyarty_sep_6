@@ -61,10 +61,10 @@ Future<void> showLanguageDialog({
               locale: const Locale("ar"),
               name: "العربية",
             ),
-            (
-              locale: null,
-              name: l10n.systemLanguage,
-            ),
+            // (
+            //   locale: null,
+            //   name: l10n.systemLanguage,
+            // ),
           ];
 
           return AlertDialog(
@@ -73,11 +73,11 @@ Future<void> showLanguageDialog({
               mainAxisSize: MainAxisSize.min,
               children: [
                 for (final language in languages)
-                  RadioListTile<Locale?>(
+                  RadioListTile<Locale>(
                     value: language.locale,
                     groupValue: locale,
                     onChanged: (value) {
-                      ref.read(provider.notifier).setLocale(value);
+                      ref.read(provider.notifier).setLocale(value!);
                       Navigator.of(context).pop();
                     },
                     title: Text(language.name),

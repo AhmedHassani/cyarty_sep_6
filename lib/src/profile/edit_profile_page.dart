@@ -34,21 +34,21 @@ class EditProfilePage extends HookConsumerWidget {
     final images = useState(<XFile>[]);
 
     update() async {
+      final body = ProfileUpdateRequest(
+        name: fullName.text,
+        serviceName: service.text,
+        serviceGovernorateId: governorate.value!.id,
+        serviceCityId: city.value!.id,
+        serviceTypeId: serviceType.value!.id,
+        serviceAddress: address.text,
+        serviceDescription: description.text,
+        servicePhone: phone.text,
+        serviceImages: images.value,
+      );
       await state(
-        ProfileRepository.instance.updateProfile(
-          id: authentication.id,
-          body: ProfileUpdateRequest(
-            name: fullName.text,
-            serviceName: service.text,
-            serviceGovernorateId: governorate.value!.id,
-            serviceCityId: city.value!.id,
-            serviceTypeId: serviceType.value!.id,
-            serviceAddress: address.text,
-            serviceDescription: description.text,
-            servicePhone: phone.text,
-            serviceImages: images.value,
-          ),
-        ),
+        ref
+            .read(profileRepositoryProvider)
+            .updateProfile(id: authentication.id, body: body),
       );
 
       state.value.whenOrNull(

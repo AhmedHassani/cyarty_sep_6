@@ -6,7 +6,7 @@ part of 'governorate_picker.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$getAllGovernorateHash() => r'8ebbbf65e540eb349d129c90a939acfac26b8eb7';
+String _$getAllGovernorateHash() => r'07ca762f331bfd5b49e080578ca00ad6fcb55706';
 
 /// See also [getAllGovernorate].
 @ProviderFor(getAllGovernorate)

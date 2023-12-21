@@ -1,11 +1,10 @@
 import "package:cached_network_image/cached_network_image.dart";
 import "package:cyarty/common_lib.dart";
-import 'package:cyarty/src/service/services_repository.dart';
 import 'package:cyarty/src/comments/post_details_page.dart';
-
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 import 'service_details_page.dart';
+import 'services_repository.dart';
 
 class ServicesPage extends HookConsumerWidget {
   const ServicesPage({super.key});
@@ -16,7 +15,7 @@ class ServicesPage extends HookConsumerWidget {
 
     final pagingController = usePagingController<ServiceDetailsModel>(
       listen: (page) async => PaginationModel.list(
-        data: await ServicesRepository.instance.getAll(),
+        data: await ref.read(servicesRepositoryProvider).getAll(),
       ),
     );
 
