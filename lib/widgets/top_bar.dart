@@ -23,7 +23,7 @@ class DefaultAppBar extends HookConsumerWidget implements PreferredSizeWidget {
         ),
       ),
       child: AppBar(
-        title: FittedBox(child: Assets.images.cyartyLogo.image()),
+        title: Assets.images.cyartyLogo.image(),
         actions: [
           IconButton(
             onPressed: () {

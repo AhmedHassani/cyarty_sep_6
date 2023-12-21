@@ -9,7 +9,16 @@ Future<void> main() async {
 
   await Firebase.initializeApp();
 
-  _initFirebaseMessaging();
+  FirebaseMessaging.instance.subscribeToTopic("all");
+  FirebaseMessaging.instance.requestPermission(
+    alert: true,
+    announcement: false,
+    badge: true,
+    carPlay: false,
+    criticalAlert: false,
+    provisional: false,
+    sound: true,
+  );
 
   final sharedPreferences = await SharedPreferences.getInstance();
   final deviceId = await initUniqueIdentifierState();
@@ -25,15 +34,3 @@ Future<void> main() async {
   );
 }
 
-void _initFirebaseMessaging() {
-  FirebaseMessaging.instance.subscribeToTopic("all");
-  FirebaseMessaging.instance.requestPermission(
-    alert: true,
-    announcement: false,
-    badge: true,
-    carPlay: false,
-    criticalAlert: false,
-    provisional: false,
-    sound: true,
-  );
-}
