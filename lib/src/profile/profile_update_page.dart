@@ -8,8 +8,8 @@ import "package:iconsax/iconsax.dart";
 import "package:quickalert/models/quickalert_type.dart";
 import "package:quickalert/widgets/quickalert_dialog.dart";
 
-class EditProfilePage extends HookConsumerWidget {
-  const EditProfilePage({super.key});
+class ProfileUpdatePage extends HookConsumerWidget {
+  const ProfileUpdatePage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

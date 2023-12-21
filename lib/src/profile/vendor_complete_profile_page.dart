@@ -75,111 +75,98 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
             ),
           ),
           PhoneNumberFormField(controller: phone),
-          if (authentication.type != UserType.vendor) ...[
-            ServiceTypePicker(
-              optional: false,
-              value: serviceType.value,
-              onChanged: serviceType.update,
+          ServiceTypePicker(
+            optional: false,
+            value: serviceType.value,
+            onChanged: serviceType.update,
+          ),
+          TextFormField(
+            controller: service,
+            decoration: InputDecoration(
+              hintText: l10n.serviceName,
+              prefixIcon: const Icon(Iconsax.category_2),
             ),
-            TextFormField(
-              controller: service,
-              decoration: InputDecoration(
-                hintText: l10n.serviceName,
-                prefixIcon: const Icon(Iconsax.category_2),
-              ),
-              validator: context.validator(optional: true).email().build(),
+            validator: context.validator(optional: true).email().build(),
+          ),
+          GovernoratePicker(
+            value: governorate.value,
+            onChanged: governorate.update,
+          ),
+          CityPicker(
+            data: governorate.value?.cities ?? [],
+            value: city.value,
+            onChanged: city.update,
+          ),
+          TextFormField(
+            controller: address,
+            validator:
+                context.validator(optional: true).maxLength(1000).build(),
+            decoration: InputDecoration(
+              prefixIcon: const Icon(Iconsax.location),
+              hintText: l10n.address,
             ),
-            GovernoratePicker(
-              value: governorate.value,
-              onChanged: governorate.update,
+          ),
+          TextFormField(
+            controller: description,
+            validator:
+                context.validator(optional: true).maxLength(1000).build(),
+            decoration: InputDecoration(
+              prefixIcon: const Icon(Iconsax.user_octagon),
+              hintText: l10n.description,
             ),
-            CityPicker(
-              data: governorate.value?.cities ?? [],
-              value: city.value,
-              onChanged: city.update,
-            ),
-            TextFormField(
-              controller: address,
-              validator:
-                  context.validator(optional: true).maxLength(1000).build(),
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Iconsax.location),
-                hintText: l10n.address,
-              ),
-            ),
-            TextFormField(
-              controller: description,
-              validator:
-                  context.validator(optional: true).maxLength(1000).build(),
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Iconsax.user_octagon),
-                hintText: l10n.description,
-              ),
-            ),
-            // if (images.value.isNotEmpty)
-            //   ProfileImagePicker(
-            //     images: images,
-            //     onRemovePressed: () {
-            //       Navigator.of(context).pop();
-            //       showSuccess(
-            //         context: context,
-            //         message: l10n.imageDeletedSuccessfully,
-            //       );
-            //     },
-            //   ),
-            FilledButton(
-              onPressed: state.value.isLoading
-                  ? null
-                  : () async {
-                      final body = ProfileUpdateRequest(
-                        name: fullName.text,
-                        serviceName: service.text,
-                        serviceGovernorateId: governorate.value!.id,
-                        serviceCityId: city.value!.id,
-                        serviceTypeId: serviceType.value!.id,
-                        serviceAddress: address.text,
-                        serviceDescription: description.text,
-                        servicePhone: phone.text,
-                        serviceImages: images.value,
-                      );
-                      await state(
-                        ref
-                            .read(profileRepositoryProvider)
-                            .updateProfile(id: authentication.id, body: body),
-                      );
+          ),
+          FilledButton(
+            onPressed: state.value.isLoading
+                ? null
+                : () async {
+                    final body = ProfileUpdateRequest(
+                      name: fullName.text,
+                      serviceName: service.text,
+                      serviceGovernorateId: governorate.value!.id,
+                      serviceCityId: city.value!.id,
+                      serviceTypeId: serviceType.value!.id,
+                      serviceAddress: address.text,
+                      serviceDescription: description.text,
+                      servicePhone: phone.text,
+                      serviceImages: images.value,
+                    );
+                    await state(
+                      ref
+                          .read(profileRepositoryProvider)
+                          .updateProfile(id: authentication.id, body: body),
+                    );
 
-                      state.value.whenOrNull(
-                        data: (data) {
-                          Navigator.of(context).pop();
+                    state.value.whenOrNull(
+                      data: (data) {
+                        Navigator.of(context).pop();
 
-                          Navigator.of(context).pushRouteAndRemoveUntil(
-                            const PostsPage(),
-                          );
-                        },
-                        error: (error, stackTrace) {
-                          Navigator.of(context).pop();
-                          castDioException(
-                            error: error,
-                            stackTrace: stackTrace,
-                            apiError: (response) {
-                              showErrorMessage(
-                                context: context,
-                                message: response.messages["error"]!.first,
-                              );
-                            },
-                            orElse: () {
-                              showErrorMessage(
-                                context: context,
-                                message: context.l10n.defaultErrorMessage,
-                              );
-                            },
-                          );
-                        },
-                      );
-                    },
-              child: Text(l10n.updateProfile),
-            ),
-          ],
+                        Navigator.of(context).pushRouteAndRemoveUntil(
+                          const PostsPage(),
+                        );
+                      },
+                      error: (error, stackTrace) {
+                        Navigator.of(context).pop();
+                        castDioException(
+                          error: error,
+                          stackTrace: stackTrace,
+                          apiError: (response) {
+                            showErrorMessage(
+                              context: context,
+                              message: response.messages["error"]!.first,
+                            );
+                          },
+                          orElse: () {
+                            showErrorMessage(
+                              context: context,
+                              message: context.l10n.defaultErrorMessage,
+                            );
+                          },
+                        );
+                      },
+                    );
+                  },
+            child: Text(l10n.updateProfile),
+          ),
         ],
       ),
     );

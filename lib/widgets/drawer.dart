@@ -1,6 +1,6 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/posts/my_posts.dart';
-import 'package:cyarty/src/profile/edit_profile_page.dart';
+import 'package:cyarty/src/profile/profile_update_page.dart';
 import 'package:cyarty/src/settings/settings_page.dart';
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
@@ -130,7 +130,7 @@ class AppDrawer extends HookConsumerWidget {
                       ref: ref,
                       authenticated: (value) {
                         Navigator.of(context).pushRouteAndRemoveUntil(
-                          const EditProfilePage(),
+                          const ProfileUpdatePage(),
                         );
                       },
                       notAuthenticated: () {
