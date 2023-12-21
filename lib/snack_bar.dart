@@ -12,7 +12,7 @@ void showErrorMessage({
           color: Theme.of(context).colorScheme.onError,
         ),
       ),
-      backgroundColor: Theme.of(context).colorScheme.background,
+      backgroundColor: Theme.of(context).colorScheme.error,
     ),
   );
 }
