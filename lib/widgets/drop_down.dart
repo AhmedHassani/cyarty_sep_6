@@ -27,7 +27,7 @@ class AppDropdown<T extends Object> extends StatelessWidget {
         return Text(
           selectedItem == null ? hintText : itemAsString(selectedItem),
           style: TextStyle(
-            color: colorScheme.onSurfaceVariant,
+            color: colorScheme.onSurface,
           ),
         );
       },
