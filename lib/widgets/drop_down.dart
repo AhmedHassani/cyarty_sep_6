@@ -57,6 +57,7 @@ class AppDropdown<T extends Object> extends StatelessWidget {
                         title: Text(labelText),
                         onTap: () {
                           controller.text = "";
+                          onChanged(null);
                           Navigator.of(context).pop(null);
                         },
                       ),
@@ -65,6 +66,7 @@ class AppDropdown<T extends Object> extends StatelessWidget {
                           title: Text(itemAsString(item)),
                           onTap: () {
                             controller.text = itemAsString(item);
+                            onChanged(item);
                             Navigator.of(context).pop(item);
                           },
                         ),

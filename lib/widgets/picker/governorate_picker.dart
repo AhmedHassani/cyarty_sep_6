@@ -35,9 +35,7 @@ class GovernoratePicker extends ConsumerWidget {
           items: data,
           labelText: context.l10n.governorate,
           itemAsString: (item) => item.name,
-          onChanged: (value) {
-            onChanged(value);
-          },
+          onChanged: onChanged,
           value: value == null
               ? null
               : data.firstWhereOrNull((element) => element.id == value),

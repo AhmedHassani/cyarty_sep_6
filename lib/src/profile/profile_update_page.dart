@@ -26,7 +26,7 @@ class ProfileUpdatePage extends HookConsumerWidget {
       text: authentication.name,
     );
     final phone = useTextEditingController(
-      text: authentication.phone,
+      text: PhoneNumber.fromLocaleIraq(authentication.phone),
     );
     final serviceName = useTextEditingController(
       text: authentication.service?.name,
@@ -106,6 +106,7 @@ class ProfileUpdatePage extends HookConsumerWidget {
               value: governorateId.value,
               onChanged: (value) {
                 governorateId.update(value?.id);
+                print(value);
                 cities.value = value?.cities ?? [];
               },
             ),
