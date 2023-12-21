@@ -16,7 +16,7 @@ class DefaultAppBar extends HookConsumerWidget implements PreferredSizeWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    
+
     return Theme(
       data: theme.copyWith(
         appBarTheme: AppBarTheme(
@@ -27,8 +27,8 @@ class DefaultAppBar extends HookConsumerWidget implements PreferredSizeWidget {
       ),
       child: AppBar(
         title: Theme.of(context).brightness == Brightness.dark
-            ? Assets.images.logoDark.svg()
-            : Assets.images.logoLight.svg(),
+            ? Assets.images.logoDark.svg(height: 48)
+            : Assets.images.logoLight.svg(height: 48),
         actions: [
           IconButton(
             onPressed: () {
