@@ -198,6 +198,7 @@ class LoginPage extends HookConsumerWidget {
                           images: [],
                           serviceType: null,
                           serviceId: null,
+                          service: null,
                         );
 
                         await ref

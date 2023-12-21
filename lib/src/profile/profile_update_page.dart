@@ -118,6 +118,9 @@ class ProfileUpdatePage extends HookConsumerWidget {
               onPressed: state.value.isLoading
                   ? null
                   : () async {
+                      if (!formKey.currentState!.validate()) {
+                        return;
+                      }
                       final body = ProfileUpdateRequest(
                         name: fullName.text,
                         serviceName: serviceName.text,

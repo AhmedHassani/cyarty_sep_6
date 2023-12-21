@@ -79,7 +79,10 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
               prefixIcon: const Icon(Iconsax.user),
             ),
           ),
-          PhoneNumberFormField(controller: phone),
+          PhoneNumberFormField(
+            controller: phone,
+            readOnly: true,
+          ),
           ServiceTypePicker(
             optional: false,
             value: serviceType.value,
@@ -150,27 +153,22 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
                     );
 
                     state.value.whenOrNull(
-                      data: (data) {
-                        login(ref: ref, data: data);
+                      data: (data) async {
+                        await login(ref: ref, data: authentication);
                         Navigator.of(context).pushMainRoute();
                       },
                       error: (error, stackTrace) {
-                        Navigator.of(context).pop();
                         castDioException(
                           error: error,
                           stackTrace: stackTrace,
-                          apiError: (response) {
-                            showErrorMessage(
-                              context: context,
-                              message: response.messages["error"]!.first,
-                            );
-                          },
-                          orElse: () {
-                            showErrorMessage(
-                              context: context,
-                              message: context.l10n.defaultErrorMessage,
-                            );
-                          },
+                          apiError: (response) => showErrorMessage(
+                            context: context,
+                            message: response.userMessage,
+                          ),
+                          orElse: () => showErrorMessage(
+                            context: context,
+                            message: context.l10n.defaultErrorMessage,
+                          ),
                         );
                       },
                     );

@@ -65,15 +65,18 @@ class PhoneNumberFormField extends StatelessWidget {
     super.key,
     required this.controller,
     this.errorText,
+    this.readOnly = false,
   });
 
   final TextEditingController controller;
   final String? errorText;
+  final bool readOnly;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       controller: controller,
+      readOnly: readOnly,
       validator: (value) {
         if (value == null || value.length < 10) {
           return context.l10n.phoneNumberShouldBeAtLeast_10Number;
