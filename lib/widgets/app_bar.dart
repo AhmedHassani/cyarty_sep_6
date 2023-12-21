@@ -27,8 +27,8 @@ class DefaultAppBar extends HookConsumerWidget implements PreferredSizeWidget {
       ),
       child: AppBar(
         title: Theme.of(context).brightness == Brightness.dark
-            ? Assets.images.logoDark.svg(height: 48)
-            : Assets.images.logoLight.svg(height: 48),
+            ? Assets.images.logoDark.svg(height: 36)
+            : Assets.images.logoLight.svg(height: 36),
         actions: [
           IconButton(
             onPressed: () {
