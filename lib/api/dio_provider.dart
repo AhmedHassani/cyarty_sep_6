@@ -1,10 +1,7 @@
 import "package:awesome_dio_interceptor/awesome_dio_interceptor.dart";
-import "package:cyarty/api/api.dart";
-import "package:cyarty/authentication_provider.dart";
-import "package:cyarty/device_id.dart";
+import "package:cyarty/common_lib.dart";
 import "package:cyarty/src/settings/settings_provider.dart";
 import "package:dio/dio.dart";
-import "package:flutter/material.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:riverpod_annotation/riverpod_annotation.dart";
 
@@ -14,7 +11,8 @@ const String _cyApiKey = "zO7bIz1PJeqqq74W6XPSDzuADQZtLU3X";
 
 @riverpod
 Dio dio(DioRef ref) {
-  const Duration duration = Duration(seconds: 10);
+  const Duration duration =
+      kDebugMode ? Duration(seconds: 10) : Duration(minutes: 2);
 
   final dio = Dio(
     BaseOptions(
