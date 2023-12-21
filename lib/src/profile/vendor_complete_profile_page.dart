@@ -29,6 +29,8 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
     final address = useTextEditingController();
     final cities = useState(<GovernorateDetailsCityModel>[]);
 
+
+    
     final governorateId = useState<ID?>(null);
     final cityId = useState<ID?>(null);
     final serviceName = useTextEditingController();

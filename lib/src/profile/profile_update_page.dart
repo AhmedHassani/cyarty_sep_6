@@ -38,6 +38,7 @@ class ProfileUpdatePage extends HookConsumerWidget {
       text: authentication.service?.address,
     );
     final cities = useState(<GovernorateDetailsCityModel>[]);
+
     final governorateId = useState<ID?>(service?.governorateId);
     final cityId = useState<ID?>(service?.cityId);
     final serviceTypeId = useState<ID?>(service?.serviceTypeId);
@@ -159,8 +160,9 @@ class ProfileUpdatePage extends HookConsumerWidget {
                         data: (data) {
                           Navigator.of(context).pop();
 
-                          Navigator.of(context)
-                              .pushRouteAndRemoveUntil(const PostsPage());
+                          Navigator.of(context).pushRouteAndRemoveUntil(
+                            const PostsPage(),
+                          );
                         },
                         error: (error, stackTrace) {
                           Navigator.of(context).pop();
