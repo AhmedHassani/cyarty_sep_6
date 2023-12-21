@@ -180,7 +180,7 @@ class RegisterPage extends HookConsumerWidget {
                   apiError: (response) {
                     errorMessages.value = response.messages;
                     EasyLoading.showError(response.userMessage);
-                    print(response.toJson());
+
                     final errorMessage =
                         response.messages["error"]?.firstOrNull;
 
@@ -189,7 +189,6 @@ class RegisterPage extends HookConsumerWidget {
                         Navigator.of(context).pushRoute(
                           VerifyPage(phone: phone.text),
                         );
-                        break;
                     }
                   },
                   orElse: () {

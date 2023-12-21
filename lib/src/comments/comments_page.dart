@@ -112,24 +112,18 @@ class CommentsPage extends HookConsumerWidget {
                             pagingController.refresh();
                             focusNode.unfocus();
                           },
-                          error: (error, stackTrace) {
-                            castDioException(
-                              error: error,
-                              stackTrace: stackTrace,
-                              apiError: (response) {
-                                showErrorMessage(
-                                  context: context,
-                                  message: response.userMessage,
-                                );
-                              },
-                              orElse: () {
-                                showErrorMessage(
-                                  context: context,
-                                  message: context.l10n.defaultErrorMessage,
-                                );
-                              },
-                            );
-                          },
+                          error: (error, stackTrace) => castDioException(
+                            error: error,
+                            stackTrace: stackTrace,
+                            apiError: (response) => showErrorMessage(
+                              context: context,
+                              message: response.userMessage,
+                            ),
+                            orElse: () => showErrorMessage(
+                              context: context,
+                              message: context.l10n.defaultErrorMessage,
+                            ),
+                          ),
                         );
                       },
                       notAuthenticated: () {

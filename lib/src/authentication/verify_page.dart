@@ -73,13 +73,13 @@ class VerifyPage extends HookConsumerWidget {
                   return;
                 }
 
+                final body = VerifyRequest(
+                  phone: PhoneNumber.toCountryIraq(phone),
+                  otp: otpController.text,
+                );
+
                 await checkOtpState(
-                  ref.read(registerRepositoryProvider).verify(
-                        VerifyRequest(
-                          phone: PhoneNumber.toCountryIraq(phone),
-                          otp: otpController.text,
-                        ),
-                      ),
+                  ref.read(registerRepositoryProvider).verify(body),
                 );
 
                 if (!context.mounted) return;
@@ -89,18 +89,14 @@ class VerifyPage extends HookConsumerWidget {
                   error: (error, stackTrace) => castDioException(
                     error: error,
                     stackTrace: stackTrace,
-                    apiError: (response) {
-                      showErrorMessage(
-                        context: context,
-                        message: response.userMessage,
-                      );
-                    },
-                    orElse: () {
-                      showErrorMessage(
-                        context: context,
-                        message: context.l10n.otpIsNotValid,
-                      );
-                    },
+                    apiError: (response) => showErrorMessage(
+                      context: context,
+                      message: response.userMessage,
+                    ),
+                    orElse: () => showErrorMessage(
+                      context: context,
+                      message: context.l10n.otpIsNotValid,
+                    ),
                   ),
                 );
               },

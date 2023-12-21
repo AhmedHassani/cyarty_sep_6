@@ -208,22 +208,18 @@ class ChatPage extends HookConsumerWidget {
                                 castDioException(
                                   error: error,
                                   stackTrace: stackTrace,
-                                  apiError: (response) {
-                                    QuickAlert.show(
-                                      context: context,
-                                      type: QuickAlertType.error,
-                                      title: "",
-                                      text: response.userMessage,
-                                    );
-                                  },
-                                  orElse: () {
-                                    QuickAlert.show(
-                                      context: context,
-                                      type: QuickAlertType.error,
-                                      title: "",
-                                      text: context.l10n.defaultErrorMessage,
-                                    );
-                                  },
+                                  apiError: (response) => QuickAlert.show(
+                                    context: context,
+                                    type: QuickAlertType.error,
+                                    title: "",
+                                    text: response.userMessage,
+                                  ),
+                                  orElse: () => QuickAlert.show(
+                                    context: context,
+                                    type: QuickAlertType.error,
+                                    title: "",
+                                    text: context.l10n.defaultErrorMessage,
+                                  ),
                                 );
                               },
                             );
