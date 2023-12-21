@@ -24,15 +24,15 @@ class PostsRepository {
   Dio get _dio => _ref.read(dioProvider);
 
   Future<PaginationModel<PostModel>> getAll({
-    required int offset,
-    required int limit,
+    required int page,
+    required int perPage,
     required String? filterBy,
     required String? filterValue,
     required String? keyword,
   }) async {
     final queries = {
-      "offset": offset,
-      "limit": limit,
+      "page": page,
+      "per_page": perPage,
       if (filterBy != null) "filter_by": filterBy,
       if (filterValue != null) "filter_value": filterValue,
       if (keyword != null) "keyword": keyword,
@@ -54,21 +54,21 @@ class PostsRepository {
   }
 
   Future<PaginationModel<PostModel>> getCurrentUserPosts({
-    required int offset,
-    required int limit,
+    required int page,
+    required int perPage,
     required String? filterBy,
     required String? filterValue,
   }) async {
-    final queries = {
-      "offset": offset,
-      "limit": limit,
+    final queryParameters = {
+      "page": page,
+      "per_page": perPage,
       if (filterBy != null) "filter_by": filterBy,
       if (filterValue != null) "filter_value": filterValue,
     };
 
     final response = await _dio.get(
       "users/posts/myPosts",
-      queryParameters: queries,
+      queryParameters: queryParameters,
     );
 
     final value = response.data["data"];

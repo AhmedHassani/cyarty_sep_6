@@ -37,8 +37,8 @@ class ChatPage extends HookConsumerWidget {
     final pagingController = usePagingController<MessageModel>(
       listen: (page) => ref.read(chatRepositoryProvider).getChatMessages(
             recipientId: recipientId,
-            offset: page,
-            limit: ApiClient.limit,
+            page: page,
+            perPage: ApiClient.perPage,
           ),
     );
 

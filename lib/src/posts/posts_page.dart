@@ -20,8 +20,8 @@ class PostsPage extends HookConsumerWidget {
 
     final pagingController = usePagingController<PostModel>(
       listen: (page) => ref.read(postsRepositoryProvider).getAll(
-            offset: page,
-            limit: ApiClient.limit,
+            page: page,
+            perPage: ApiClient.perPage,
             filterBy: filterBy.value,
             filterValue: filterValue.value,
             keyword: keyword.value,

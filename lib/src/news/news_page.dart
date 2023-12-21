@@ -12,8 +12,8 @@ class NewsPage extends HookConsumerWidget {
     final pagingController = usePagingController<NewsModel>(
       listen: (page) async => PaginationModel.list(
         data: await ref.read(newsRepositoryProvider).getAll(
-              offset: page,
-              limit: ApiClient.limit,
+              page: page,
+              perPage: ApiClient.perPage,
             ),
       ),
     );

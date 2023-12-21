@@ -1,7 +1,7 @@
 class ApiClient {
   const ApiClient._();
-  static const int offset = 0;
-  static const int limit = 25;
+  static const int page = 1;
+  static const int perPage = 25;
 
   static const String baseURL = "https://cyarty.com";
 

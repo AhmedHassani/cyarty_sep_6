@@ -32,14 +32,14 @@ class ChatRepository {
 
   Future<PaginationModel<MessageModel>> getChatMessages({
     required ID recipientId,
-    required int offset,
-    required int limit,
+    required int page,
+    required int perPage,
   }) async {
     final response = await _dio.get(
       "chat/user/$recipientId/messages",
       queryParameters: {
-        "offset": offset,
-        "limit": limit,
+        "page": page,
+        "per_page": perPage,
       },
     );
 

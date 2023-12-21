@@ -19,15 +19,17 @@ class NewsRepository {
   Dio get _dio => _ref.read(dioProvider);
 
   Future<List<NewsModel>> getAll({
-    required int offset,
-    required int limit,
+    required int page,
+    required int perPage,
   }) async {
+    final queryParameters = {
+      "page": page,
+      "per_page": perPage,
+    };
+
     final response = await _dio.get(
       "news",
-      queryParameters: {
-        "offset": offset,
-        "limit": limit,
-      },
+      queryParameters: queryParameters,
     );
 
     return (response.data["data"] as List)

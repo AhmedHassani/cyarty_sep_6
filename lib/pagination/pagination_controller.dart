@@ -12,8 +12,8 @@ class _PagingControllerHookCreator {
   const _PagingControllerHookCreator();
 
   PagingController<int, ItemType> call<ItemType extends Object>({
-    int page = ApiClient.offset,
-    int perPage = ApiClient.limit,
+    int page = ApiClient.page,
+    int perPage = ApiClient.perPage,
     required PageChanged<ItemType> listen,
     List<Object?>? keys,
   }) {
