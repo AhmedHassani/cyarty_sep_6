@@ -1,14 +1,21 @@
-import "package:cyarty/api/network_manager.dart";
-import 'package:cyarty/api/models/responses/brand_model.dart';
+import 'package:cyarty/api/api.dart';
 import "package:dio/dio.dart";
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'brand_repository.g.dart';
+
+@riverpod
+BrandRepository brandRepository(BrandRepositoryRef ref) {
+  return BrandRepository._(ref);
+}
 
 class BrandRepository {
-  final Dio _dio;
+  final Ref _ref;
 
-  BrandRepository._(this._dio);
+  const BrandRepository._(this._ref);
 
-  static BrandRepository get _instance => BrandRepository._(ApiClient.dio);
-  static BrandRepository get instance => _instance;
+  Dio get _dio => _ref.read(dioProvider);
 
   Future<List<BrandModel>> getAll() async {
     final response = await _dio.get("brands");

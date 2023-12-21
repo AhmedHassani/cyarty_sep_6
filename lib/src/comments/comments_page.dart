@@ -1,6 +1,7 @@
 import "package:cyarty/common_lib.dart";
-import 'package:cyarty/src/comments/comments_repository.dart';
 import "package:hooks_riverpod/hooks_riverpod.dart";
+
+import "comments_repository.dart";
 
 class CommentsPage extends HookConsumerWidget {
   const CommentsPage({
@@ -18,7 +19,7 @@ class CommentsPage extends HookConsumerWidget {
 
     final pagingController = usePagingController<CommentModel>(
       listen: (page) async => PaginationModel.list(
-        data: await CommentsRepository.instance.getAll(postID: id),
+        data: await ref.read(commentsRepositoryProvider).getAll(postID: id),
       ),
     );
 
@@ -97,12 +98,12 @@ class CommentsPage extends HookConsumerWidget {
                       ref: ref,
                       authenticated: (authentication) async {
                         await state(
-                          CommentsRepository.instance.add(
-                            postID: id,
-                            body: CommentAddRequest(
-                              content: controller.text,
-                            ),
-                          ),
+                          ref.read(commentsRepositoryProvider).add(
+                                postID: id,
+                                body: CommentAddRequest(
+                                  content: controller.text,
+                                ),
+                              ),
                         );
 
                         state.value.whenOrNull(

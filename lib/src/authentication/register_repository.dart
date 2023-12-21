@@ -1,14 +1,21 @@
 import "package:cyarty/common_lib.dart";
 import "package:dio/dio.dart";
+import "package:hooks_riverpod/hooks_riverpod.dart";
+import "package:riverpod_annotation/riverpod_annotation.dart";
+
+part 'register_repository.g.dart';
+
+@riverpod
+RegisterRepository registerRepository(RegisterRepositoryRef ref) {
+  return RegisterRepository._(ref);
+}
 
 class RegisterRepository {
-  final Dio _dio;
+  final Ref _ref;
 
-  RegisterRepository._(this._dio);
+  const RegisterRepository._(this._ref);
 
-  static RegisterRepository get _instance =>
-      RegisterRepository._(ApiClient.dio);
-  static RegisterRepository get instance => _instance;
+  Dio get _dio => _ref.read(dioProvider);
 
   Future<RegisterResponse> register(RegisterRequest body) async {
     final Map<String, dynamic> data = body.toJson();

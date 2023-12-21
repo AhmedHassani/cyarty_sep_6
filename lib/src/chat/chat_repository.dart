@@ -1,18 +1,22 @@
 import 'package:cross_file/cross_file.dart';
-import 'package:cyarty/api/models/id.dart';
-import 'package:cyarty/api/models/responses/message_model.dart';
-import 'package:cyarty/api/models/responses/message_request.dart';
-import 'package:cyarty/api/models/responses/room_model.dart';
-import "package:cyarty/api/network_manager.dart";
+import 'package:cyarty/api/api.dart';
 import "package:dio/dio.dart";
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'chat_repository.g.dart';
+
+@riverpod
+ChatRepository chatRepository(ChatRepositoryRef ref) {
+  return ChatRepository._(ref);
+}
 
 class ChatRepository {
-  final Dio _dio;
+  final Ref _ref;
 
-  ChatRepository._(this._dio);
+  const ChatRepository._(this._ref);
 
-  static ChatRepository get _instance => ChatRepository._(ApiClient.dio);
-  static ChatRepository get instance => _instance;
+  Dio get _dio => _ref.read(dioProvider);
 
   Future<Map<String, dynamic>> sendTextMessage(MessageTextRequest body) async {
     final Map<String, dynamic> data = body.toJson();

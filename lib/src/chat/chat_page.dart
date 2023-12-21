@@ -1,14 +1,14 @@
 import "dart:io";
 
-import "package:cyarty/api/models/responses/message_request.dart";
 import "package:cyarty/common_lib.dart";
-import 'package:cyarty/src/chat/chat_repository.dart';
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:image_picker/image_picker.dart";
 import "package:intl/intl.dart";
 import "package:quickalert/models/quickalert_type.dart";
 import "package:quickalert/widgets/quickalert_dialog.dart";
+
+import "chat_repository.dart";
 
 final DateFormat dateFormatDateTime = DateFormat("yyyy-MM-dd hh:mm a");
 
@@ -33,9 +33,9 @@ class ChatPage extends HookConsumerWidget {
 
     final pagingController = usePagingController<MessageModel>(
       listen: (page) async => PaginationModel.list(
-        data: await ChatRepository.instance.getChatMessages(
-          recipientId: recipientId,
-        ),
+        data: await ref.read(chatRepositoryProvider).getChatMessages(
+              recipientId: recipientId,
+            ),
       ),
     );
 
@@ -176,21 +176,25 @@ class ChatPage extends HookConsumerWidget {
                             final text = controller.text;
                             if (text.isNotEmpty) {
                               await messageState(
-                                ChatRepository.instance.sendTextMessage(
-                                  MessageTextRequest(
-                                    toUserId: recipientId,
-                                    message: text,
-                                  ),
-                                ),
+                                ref
+                                    .read(chatRepositoryProvider)
+                                    .sendTextMessage(
+                                      MessageTextRequest(
+                                        toUserId: recipientId,
+                                        message: text,
+                                      ),
+                                    ),
                               );
                             } else if (image.value != null) {
                               await messageState(
-                                ChatRepository.instance.sendImageMessage(
-                                  MessageImageRequest(
-                                    toUserId: recipientId,
-                                    image: image.value!,
-                                  ),
-                                ),
+                                ref
+                                    .read(chatRepositoryProvider)
+                                    .sendImageMessage(
+                                      MessageImageRequest(
+                                        toUserId: recipientId,
+                                        image: image.value!,
+                                      ),
+                                    ),
                               );
                             }
 

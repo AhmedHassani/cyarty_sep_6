@@ -18,12 +18,12 @@ class PostsPage extends HookConsumerWidget {
     final filterValue = useState<String?>(null);
 
     final pagingController = usePagingController<PostModel>(
-      listen: (page) => PostsRepository.instance.getAll(
-        offset: page,
-        limit: ApiClient.limit,
-        filterBy: filterBy.value,
-        filterValue: filterValue.value,
-      ),
+      listen: (page) => ref.read(postsRepositoryProvider).getAll(
+            offset: page,
+            limit: ApiClient.limit,
+            filterBy: filterBy.value,
+            filterValue: filterValue.value,
+          ),
     );
 
     const padding = EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0);

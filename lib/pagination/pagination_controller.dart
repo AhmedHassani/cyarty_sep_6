@@ -1,4 +1,4 @@
-import "package:cyarty/api/network_manager.dart";
+import 'package:cyarty/api/client.dart';
 import "package:cyarty/pagination/pagination_model.dart";
 import "package:flutter/material.dart";
 import "package:flutter_hooks/flutter_hooks.dart";

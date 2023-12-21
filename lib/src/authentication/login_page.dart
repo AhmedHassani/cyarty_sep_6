@@ -1,13 +1,14 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/faker.dart';
 import 'package:cyarty/src/authentication/forgot_password_page.dart';
-import 'package:cyarty/src/authentication/login_repository.dart';
 import 'package:cyarty/src/authentication/register_page.dart';
 import 'package:cyarty/src/main_page.dart';
 import 'package:cyarty/src/profile/profile.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
+
+import 'login_repository.dart';
 
 class LoginPage extends HookConsumerWidget {
   const LoginPage({super.key});
@@ -135,12 +136,12 @@ class LoginPage extends HookConsumerWidget {
 
                       EasyLoading.show();
                       await state(
-                        LoginRepository.instance.login(
-                          LoginRequest(
-                            phone: PhoneNumber.toCountryIraq(phone.text),
-                            password: password.value.text,
-                          ),
-                        ),
+                        ref.read(loginRepositoryProvider).login(
+                              LoginRequest(
+                                phone: PhoneNumber.toCountryIraq(phone.text),
+                                password: password.value.text,
+                              ),
+                            ),
                       );
 
                       EasyLoading.dismiss();
@@ -155,9 +156,9 @@ class LoginPage extends HookConsumerWidget {
                               await FirebaseMessaging.instance.getToken();
 
                           if (token != null) {
-                            await LoginRepository.instance.updateToken(
-                              token: token,
-                            );
+                            await ref.read(loginRepositoryProvider).updateToken(
+                                  token: token,
+                                );
                           }
                           if (data.type == UserType.customer) {
                             Navigator.of(context).pushRouteAndRemoveUntil(

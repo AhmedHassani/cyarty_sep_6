@@ -1,18 +1,21 @@
-import "package:cyarty/api/api_response.dart";
-import "package:cyarty/api/network_manager.dart";
-import 'package:cyarty/api/models/id.dart';
-import 'package:cyarty/api/models/requests/comment_add.dart';
-import 'package:cyarty/api/models/responses/comment_model.dart';
+import 'package:cyarty/api/api.dart';
 import "package:dio/dio.dart";
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'comments_repository.g.dart';
+
+@riverpod
+CommentsRepository commentsRepository(CommentsRepositoryRef ref) {
+  return CommentsRepository._(ref);
+}
 
 class CommentsRepository {
-  final Dio _dio;
+  final Ref _ref;
 
-  const CommentsRepository._(this._dio);
+  const CommentsRepository._(this._ref);
 
-  static CommentsRepository get _instance =>
-      CommentsRepository._(ApiClient.dio);
-  static CommentsRepository get instance => _instance;
+  Dio get _dio => _ref.read(dioProvider);
 
   Future<List<CommentModel>> getAll({
     required ID postID,

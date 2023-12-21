@@ -1,4 +1,4 @@
-import "package:cyarty/api/network_manager.dart";
+import 'package:cyarty/api/client.dart';
 import 'package:cyarty/api/json_serializable.dart';
 import "package:freezed_annotation/freezed_annotation.dart";
 

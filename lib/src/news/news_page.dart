@@ -2,18 +2,19 @@ import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/news/news_repository.dart';
 import "package:cyarty/src/chat/chat_page.dart";
 import 'package:cyarty/src/comments/comments_page.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-class NewsPage extends HookWidget {
+class NewsPage extends HookConsumerWidget {
   const NewsPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final pagingController = usePagingController<NewsModel>(
       listen: (page) async => PaginationModel.list(
-        data: await NewsRepository.instance.getAll(
-          offset: page,
-          limit: ApiClient.limit,
-        ),
+        data: await ref.read(newsRepositoryProvider).getAll(
+              offset: page,
+              limit: ApiClient.limit,
+            ),
       ),
     );
 

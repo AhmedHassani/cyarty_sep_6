@@ -1,15 +1,21 @@
-import "package:cyarty/api/network_manager.dart";
-import 'package:cyarty/api/models/id.dart';
-import 'package:cyarty/api/models/requests/profile_update_request.dart';
+import 'package:cyarty/api/api.dart';
 import "package:dio/dio.dart";
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'profile_repository.g.dart';
+
+@riverpod
+ProfileRepository profileRepository(ProfileRepositoryRef ref) {
+  return ProfileRepository._(ref);
+}
 
 class ProfileRepository {
-  final Dio _dio;
+  final Ref _ref;
 
-  ProfileRepository._(this._dio);
+  const ProfileRepository._(this._ref);
 
-  static ProfileRepository get _instance => ProfileRepository._(ApiClient.dio);
-  static ProfileRepository get instance => _instance;
+  Dio get _dio => _ref.read(dioProvider);
 
   Future<Map<String, dynamic>> deleteServiceImage({
     required ID id,

@@ -1,15 +1,21 @@
-import "package:cyarty/api/network_manager.dart";
-import 'package:cyarty/api/models/responses/governorate_details_model.dart';
+import 'package:cyarty/api/api.dart';
 import "package:dio/dio.dart";
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'governorate_repository.g.dart';
+
+@riverpod
+GovernorateRepository governorateRepository(GovernorateRepositoryRef ref) {
+  return GovernorateRepository._(ref);
+}
 
 class GovernorateRepository {
-  final Dio _dio;
+  final Ref _ref;
 
-  GovernorateRepository._(this._dio);
+  const GovernorateRepository._(this._ref);
 
-  static GovernorateRepository get _instance =>
-      GovernorateRepository._(ApiClient.dio);
-  static GovernorateRepository get instance => _instance;
+  Dio get _dio => _ref.read(dioProvider);
 
   Future<List<GovernorateDetailsModel>> getAll() async {
     final response = await _dio.get("cities");

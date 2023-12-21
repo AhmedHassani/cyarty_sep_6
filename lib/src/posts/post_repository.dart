@@ -1,8 +1,15 @@
-import "package:cyarty/api/network_manager.dart";
-import 'package:cyarty/api/models/responses/car_add_request.dart';
-import 'package:cyarty/api/models/responses/post_model.dart';
+import 'package:cyarty/api/api.dart';
 import 'package:cyarty/pagination/pagination_model.dart';
 import "package:dio/dio.dart";
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'post_repository.g.dart';
+
+@riverpod
+PostsRepository postsRepository(PostsRepositoryRef ref) {
+  return PostsRepository._(ref);
+}
 
 abstract final class PostsFilters {
   static const String serviceTypeId = "service_type_id";
@@ -10,12 +17,11 @@ abstract final class PostsFilters {
 }
 
 class PostsRepository {
-  final Dio _dio;
+  final Ref _ref;
 
-  PostsRepository(this._dio);
+  const PostsRepository._(this._ref);
 
-  static PostsRepository get _instance => PostsRepository(ApiClient.dio);
-  static PostsRepository get instance => _instance;
+  Dio get _dio => _ref.read(dioProvider);
 
   Future<PaginationModel<PostModel>> getAll({
     required int offset,

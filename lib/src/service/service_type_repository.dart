@@ -1,15 +1,21 @@
-import "package:cyarty/api/network_manager.dart";
-import 'package:cyarty/api/models/responses/service_type_model.dart';
+import 'package:cyarty/api/api.dart';
 import "package:dio/dio.dart";
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'service_type_repository.g.dart';
+
+@riverpod
+ServiceTypeRepository serviceTypeRepository(ServiceTypeRepositoryRef ref) {
+  return ServiceTypeRepository._(ref);
+}
 
 class ServiceTypeRepository {
-  final Dio _dio;
+  final Ref _ref;
 
-  ServiceTypeRepository._(this._dio);
+  const ServiceTypeRepository._(this._ref);
 
-  static ServiceTypeRepository get _instance =>
-      ServiceTypeRepository._(ApiClient.dio);
-  static ServiceTypeRepository get instance => _instance;
+  Dio get _dio => _ref.read(dioProvider);
 
   Future<List<ServiceTypeModel>> getAll() async {
     final response = await _dio.get("service-types");

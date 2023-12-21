@@ -51,7 +51,7 @@ class AppSettings with _$AppSettings {
     ],
   )
   factory AppSettings({
-    @Default(defaultLocale) Locale? locale,
+    @Default(defaultLocale) Locale locale,
     @Default(defaultThemeMode) ThemeMode themeMode,
     @Default(defaultSeedColor) Color seedColor,
   }) = _AppSettings;
@@ -86,7 +86,7 @@ class SettingsPreference extends _$SettingsPreference
     return updateValue(state.copyWith(themeMode: themeMode));
   }
 
-  Future<AppSettings> setLocale(Locale? locale) {
+  Future<AppSettings> setLocale(Locale locale) {
     return updateValue(state.copyWith(locale: locale));
   }
 

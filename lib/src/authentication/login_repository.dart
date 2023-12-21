@@ -1,16 +1,21 @@
-import "package:cyarty/api/network_manager.dart";
-import 'package:cyarty/api/models/requests/forgot_password.dart';
-import 'package:cyarty/api/models/requests/login_request.dart';
-import 'package:cyarty/api/models/requests/new_password_request.dart';
+import 'package:cyarty/api/api.dart';
 import "package:dio/dio.dart";
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'login_repository.g.dart';
+
+@riverpod
+LoginRepository loginRepository(LoginRepositoryRef ref) {
+  return LoginRepository._(ref);
+}
 
 class LoginRepository {
-  final Dio _dio;
+  final Ref _ref;
 
-  LoginRepository._(this._dio);
+  const LoginRepository._(this._ref);
 
-  static LoginRepository get _instance => LoginRepository._(ApiClient.dio);
-  static LoginRepository get instance => _instance;
+  Dio get _dio => _ref.read(dioProvider);
 
   Future<LoginResponse> login(LoginRequest body) async {
     final Map<String, dynamic> data = body.toJson();

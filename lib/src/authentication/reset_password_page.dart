@@ -1,12 +1,13 @@
 import "package:cyarty/common_lib.dart";
-import 'package:cyarty/src/authentication/login_repository.dart';
 import 'package:cyarty/faker.dart';
 import 'package:cyarty/src/authentication/login_page.dart';
 import "package:flutter_easyloading/flutter_easyloading.dart";
-
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import "package:iconsax/iconsax.dart";
 
-class ResetPasswordPage extends HookWidget {
+import 'login_repository.dart';
+
+class ResetPasswordPage extends HookConsumerWidget {
   const ResetPasswordPage({
     super.key,
     required this.phone,
@@ -17,7 +18,7 @@ class ResetPasswordPage extends HookWidget {
   final String otp;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final state = useAsyncState();
     final formKey = useFormKey();
     final errorMessages = useState<Map<String, List<String>>>({});
@@ -97,7 +98,9 @@ class ResetPasswordPage extends HookWidget {
                 phone: PhoneNumber.toCountryIraq(phone),
                 otp: otpResetController.value.text,
               );
-              await state(LoginRepository.instance.resetPassword(body));
+              await state(
+                ref.read(loginRepositoryProvider).resetPassword(body),
+              );
 
               Navigator.of(context).pop();
 

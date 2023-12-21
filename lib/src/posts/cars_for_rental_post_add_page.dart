@@ -1,16 +1,17 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/main_page.dart';
 import 'package:cyarty/src/posts/post_repository.dart';
+import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:image_picker/image_picker.dart";
 
 import "post_fields.dart";
 import "post_validation.dart";
 
-class CarsOfRentalPostAddPage extends HookWidget {
+class CarsOfRentalPostAddPage extends HookConsumerWidget {
   const CarsOfRentalPostAddPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final state = useAsyncState();
 
     final formKey = useFormKey();
@@ -99,7 +100,7 @@ class CarsOfRentalPostAddPage extends HookWidget {
                     );
 
                     await state(
-                      PostsRepository.instance.addCarPost(body),
+                      ref.read(postsRepositoryProvider).addCarPost(body),
                     );
 
                     state.value.whenOrNull(

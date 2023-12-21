@@ -1,9 +1,9 @@
 import "package:cyarty/common_lib.dart";
-import 'package:cyarty/src/authentication/register_repository.dart';
 import 'package:cyarty/count_down/otp.dart';
 import "package:flutter/services.dart";
-
 import "package:hooks_riverpod/hooks_riverpod.dart";
+
+import "register_repository.dart";
 
 const int _optLength = 6;
 const Duration _otpResendDuration = Duration(minutes: 2);
@@ -74,12 +74,12 @@ class VerifyPage extends HookConsumerWidget {
                 }
 
                 await checkOtpState(
-                  RegisterRepository.instance.verify(
-                    VerifyRequest(
-                      phone: PhoneNumber.toCountryIraq(phone),
-                      otp: otpController.text,
-                    ),
-                  ),
+                  ref.read(registerRepositoryProvider).verify(
+                        VerifyRequest(
+                          phone: PhoneNumber.toCountryIraq(phone),
+                          otp: otpController.text,
+                        ),
+                      ),
                 );
 
                 if (!context.mounted) return;
@@ -113,9 +113,9 @@ class VerifyPage extends HookConsumerWidget {
                     ? null
                     : () async {
                         await resendOtpState(
-                          RegisterRepository.instance.resendOtp(
-                            phone: PhoneNumber.toCountryIraq(phone),
-                          ),
+                          ref.read(registerRepositoryProvider).resendOtp(
+                                phone: PhoneNumber.toCountryIraq(phone),
+                              ),
                         );
                         if (!context.mounted) return;
 
