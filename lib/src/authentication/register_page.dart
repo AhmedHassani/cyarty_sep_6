@@ -23,11 +23,13 @@ class RegisterPage extends HookConsumerWidget {
     final confirmPassword = useTextEditingController();
 
     final l10n = context.l10n;
-    final colorScheme = Theme.of(context).colorScheme;
+
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        backgroundColor: theme.scaffoldBackgroundColor,
         elevation: 0,
         leading: IconButton(
           icon: Icon(

@@ -32,7 +32,7 @@ class LoginPage extends HookConsumerWidget {
         backgroundColor: Colors.transparent,
         foregroundColor: colorScheme.onSurface,
       ),
-      backgroundColor: Theme.of(context).colorScheme.background,
+      backgroundColor: colorScheme.background,
       body: FormBody(
         padding: const EdgeInsets.symmetric(vertical: 12.0),
         formKey: formKey,

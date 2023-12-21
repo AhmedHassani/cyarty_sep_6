@@ -20,6 +20,7 @@ class PasswordFormField extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final obscure = useState(false);
+
     return ValueListenableBuilder(
       valueListenable: mainPasswordController ?? controller,
       builder: (context, value, child) {
@@ -101,4 +102,3 @@ class PhoneNumberFormField extends StatelessWidget {
     );
   }
 }
-

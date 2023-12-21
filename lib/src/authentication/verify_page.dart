@@ -27,12 +27,13 @@ class VerifyPage extends HookConsumerWidget {
       duration: kDebugMode ? const Duration(seconds: 5) : _otpResendDuration,
     );
 
-    final textTheme = Theme.of(context).textTheme;
-    final colorScheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final textTheme = theme.textTheme;
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        backgroundColor: theme.scaffoldBackgroundColor,
         elevation: 0,
         leading: IconButton(
           icon: Icon(
@@ -55,7 +56,7 @@ class VerifyPage extends HookConsumerWidget {
               context.l10n.signUp,
               style: TextStyle(
                 fontSize: 32,
-                color: Theme.of(context).colorScheme.secondary,
+                color: colorScheme.secondary,
               ),
             ),
             Text(

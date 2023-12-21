@@ -14,12 +14,15 @@ class DefaultAppBar extends HookConsumerWidget implements PreferredSizeWidget {
   Size get preferredSize => AppBar().preferredSize;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    
     return Theme(
-      data: Theme.of(context).copyWith(
+      data: theme.copyWith(
         appBarTheme: AppBarTheme(
           elevation: 0,
           backgroundColor: Colors.transparent,
-          foregroundColor: Theme.of(context).colorScheme.onBackground,
+          foregroundColor: colorScheme.onBackground,
         ),
       ),
       child: AppBar(

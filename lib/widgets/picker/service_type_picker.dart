@@ -39,7 +39,7 @@ class ServiceTypePicker extends ConsumerWidget {
       error: (error, stackTrace) {
         return ColumnPadded(
           children: [
-            Text(error.toString()),
+            Text(context.l10n.defaultErrorMessage),
             TextButton.icon(
               onPressed: () => ref.refresh(provider),
               icon: const Icon(Icons.refresh),

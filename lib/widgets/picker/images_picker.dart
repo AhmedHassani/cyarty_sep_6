@@ -18,6 +18,9 @@ class ImagesPicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
     return ValueListenableBuilder(
       valueListenable: controller,
       builder: (context, value, child) {
@@ -105,7 +108,7 @@ class ImagesPicker extends StatelessWidget {
                           },
                           child: Ink(
                             decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.surface,
+                              color: colorScheme.surface,
                               borderRadius: borderRadius,
                             ),
                             child: const Icon(Iconsax.add),
@@ -117,7 +120,7 @@ class ImagesPicker extends StatelessWidget {
                   Text(
                     field.errorText ?? "",
                     style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
+                      color: colorScheme.error,
                     ),
                   ),
               ],

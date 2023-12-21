@@ -36,6 +36,10 @@ class CarPostPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 8),
       scrollDirection: Axis.horizontal,
@@ -43,9 +47,8 @@ class CarPostPicker extends StatelessWidget {
         gap: 8,
         children: [
           ActionChip(
-            backgroundColor: value == null
-                ? Theme.of(context).colorScheme.secondary
-                : Theme.of(context).colorScheme.surface,
+            backgroundColor:
+                value == null ? colorScheme.secondary : colorScheme.surface,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
               side: const BorderSide(color: Colors.transparent),
@@ -55,7 +58,9 @@ class CarPostPicker extends StatelessWidget {
               style: TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.normal,
-                color: value == null ? Colors.white : Colors.black,
+                color: value == null
+                    ? colorScheme.onSecondary
+                    : colorScheme.onSurface,
               ),
             ),
             onPressed: () {
@@ -66,13 +71,13 @@ class CarPostPicker extends StatelessWidget {
             CarPostType.values.length,
             (index) {
               final category = CarPostType.values[index];
-              final foreground = value == category
-                  ? Theme.of(context).colorScheme.onSecondary
-                  : Theme.of(context).colorScheme.onSurface;
-
               final background = value == category
-                  ? Theme.of(context).colorScheme.secondary
-                  : Theme.of(context).colorScheme.surface;
+                  ? colorScheme.secondary
+                  : colorScheme.surface;
+
+              final foreground = value == category
+                  ? colorScheme.onSecondary
+                  : colorScheme.onSurface;
 
               return ActionChip(
                 backgroundColor: background,

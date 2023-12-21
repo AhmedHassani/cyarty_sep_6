@@ -30,6 +30,9 @@ class CarForSalePostAddPage extends HookConsumerWidget {
     final brand = useState<BrandModel?>(null);
     final model = useState<CarModelsModel?>(null);
 
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
     return Scaffold(
       drawer: const AppDrawer(active: DrawerDestinations.home),
       appBar: DefaultAppBar(
@@ -59,7 +62,7 @@ class CarForSalePostAddPage extends HookConsumerWidget {
             context.l10n.carsForSale,
             style: TextStyle(
               fontSize: 25,
-              color: Theme.of(context).colorScheme.secondary,
+              color: colorScheme.secondary,
             ),
           ),
           CarPostDescriptionFormField(description),
@@ -70,7 +73,7 @@ class CarForSalePostAddPage extends HookConsumerWidget {
             context.l10n.carDetails,
             style: TextStyle(
               fontSize: 14,
-              color: Theme.of(context).colorScheme.secondary,
+              color: colorScheme.secondary,
             ),
           ),
           CarBrandPicker(

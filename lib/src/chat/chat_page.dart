@@ -29,7 +29,9 @@ class ChatPage extends HookConsumerWidget {
     final image = useState<XFile?>(null);
 
     final l10n = context.l10n;
-    final colorScheme = Theme.of(context).colorScheme;
+
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
 
     final pagingController = usePagingController<MessageModel>(
       listen: (page) async => PaginationModel.list(
@@ -231,7 +233,7 @@ class ChatPage extends HookConsumerWidget {
                       },
                       icon: Icon(
                         Icons.send,
-                        color: Theme.of(context).colorScheme.secondary,
+                        color: colorScheme.secondary,
                       ),
                     ),
                   ],
