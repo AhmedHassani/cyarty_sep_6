@@ -112,3 +112,8 @@ flutter:
         - asset: assets/font/ARBFONTS-MONTSERRAT-ARABIC-MEDIUM.TTF
         - asset: assets/font/ARBFONTS-MONTSERRAT-ARABIC-SEMIBOLD.TTF
         - asset: assets/font/ARBFONTS-MONTSERRAT-ARABIC-THIN.TTF
+
+
+flutter_gen:
+  integrations:
+    flutter_svg: true

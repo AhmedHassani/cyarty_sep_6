@@ -26,7 +26,9 @@ class DefaultAppBar extends HookConsumerWidget implements PreferredSizeWidget {
         ),
       ),
       child: AppBar(
-        title: Assets.images.cyartyLogo.image(),
+        title: Theme.of(context).brightness == Brightness.dark
+            ? Assets.images.logoDark.svg()
+            : Assets.images.logoLight.svg(),
         actions: [
           IconButton(
             onPressed: () {
