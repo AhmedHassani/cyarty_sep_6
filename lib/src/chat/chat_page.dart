@@ -1,4 +1,5 @@
 import "dart:io";
+import 'package:path/path.dart';
 
 import "package:cyarty/common_lib.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
@@ -111,7 +112,9 @@ class ChatPage extends HookConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (messageState.value.isLoading)
-                  const LinearProgressIndicator(),
+                  LinearProgressIndicator(
+                    color: colorScheme.onSurface,
+                  ),
                 if (image.value != null)
                   RowPadded(
                     children: [
@@ -126,7 +129,7 @@ class ChatPage extends HookConsumerWidget {
                       ),
                       Expanded(
                         child: Text(
-                          image.value!.path,
+                          basename(image.value!.path),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),

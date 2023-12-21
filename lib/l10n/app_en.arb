@@ -1,5 +1,5 @@
 {
-  "noMessagesFound": "There are no messages yet send a message",
+  "noMessagesFound": "There are no messages yet, send a message",
   "roomDeletedSuccessfully": "Room deleted successfully",
   "unsupportedMessage": "Your browser is not supported please update the application to the latest version",
   "otpMessageBody": "We have sent a 6 digit otp to your phone",

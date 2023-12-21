@@ -48,6 +48,7 @@ dependencies:
   infinite_scroll_pagination: ^4.0.0
 
   # utils
+  path: ^1.8.3
   url_launcher: ^6.1.11
   unique_identifier: ^0.3.0
   flutter_phone_direct_caller: ^2.1.1
