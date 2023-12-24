@@ -86,19 +86,10 @@ class RegisterPage extends HookConsumerWidget {
           TextFormField(
             controller: fullName,
             keyboardType: TextInputType.text,
-            validator: (value) {
-              if (value != null && value.isEmpty) {
-                return l10n.fullNameShouldNotBeEmpty;
-              }
-              return null;
-            },
-            style: TextStyle(
-              fontSize: 16,
-              color: colorScheme.onSurface,
-            ),
+            validator: context.validator(optional: false).build(),
             decoration: InputDecoration(
               errorText: errorMessages.value["name"]?.firstOrNull,
-              hintText: l10n.fullName,
+              labelText: l10n.fullName,
               prefixIcon: const Icon(Iconsax.user),
             ),
           ),

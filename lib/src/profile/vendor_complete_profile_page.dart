@@ -29,8 +29,6 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
     final address = useTextEditingController();
     final cities = useState(<GovernorateDetailsCityModel>[]);
 
-
-    
     final governorateId = useState<ID?>(null);
     final cityId = useState<ID?>(null);
     final serviceName = useTextEditingController();
@@ -79,7 +77,7 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
             controller: fullName,
             validator: context.validator(optional: false).minLength(2).build(),
             decoration: InputDecoration(
-              hintText: l10n.fullName,
+              labelText: l10n.fullName,
               prefixIcon: const Icon(Iconsax.user),
             ),
           ),
@@ -94,11 +92,11 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
           ),
           TextFormField(
             controller: serviceName,
+            validator: context.validator(optional: false).build(),
             decoration: InputDecoration(
-              hintText: l10n.serviceName,
+              labelText: l10n.serviceName,
               prefixIcon: const Icon(Iconsax.category_2),
             ),
-            validator: context.validator(optional: false).build(),
           ),
           GovernoratePicker(
             optional: false,
@@ -119,7 +117,7 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
                 context.validator(optional: true).maxLength(1000).build(),
             decoration: InputDecoration(
               prefixIcon: const Icon(Iconsax.location),
-              hintText: l10n.address,
+              labelText: l10n.address,
             ),
           ),
           TextFormField(
@@ -128,7 +126,7 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
                 context.validator(optional: true).maxLength(1000).build(),
             decoration: InputDecoration(
               prefixIcon: const Icon(Iconsax.user_octagon),
-              hintText: l10n.description,
+              labelText: l10n.description,
             ),
           ),
           FilledButton(

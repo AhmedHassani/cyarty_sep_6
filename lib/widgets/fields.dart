@@ -37,13 +37,9 @@ class PasswordFormField extends HookWidget {
             }
             return null;
           },
-          style: TextStyle(
-            fontSize: 16,
-            color: Theme.of(context).colorScheme.onSurface,
-          ),
           decoration: InputDecoration(
             errorText: errorText,
-            hintText: labelText ?? context.l10n.password,
+            labelText: labelText ?? context.l10n.password,
             prefixIcon: const Icon(Iconsax.password_check),
             suffixIcon: IconButton(
               onPressed: () {
@@ -83,13 +79,9 @@ class PhoneNumberFormField extends StatelessWidget {
         }
         return null;
       },
-      style: TextStyle(
-        fontSize: 16,
-        color: Theme.of(context).colorScheme.onSurface,
-      ),
       decoration: InputDecoration(
         errorText: errorText,
-        hintText: context.l10n.phoneNumber,
+        labelText: context.l10n.phoneNumber,
         prefixIcon: Padding(
           padding: const EdgeInsets.only(left: 10, right: 10),
           child: Row(

@@ -104,9 +104,13 @@ class ChatPage extends HookConsumerWidget {
           ),
           Container(
             color: colorScheme.surfaceVariant,
-            padding: const EdgeInsets.symmetric(
-              horizontal: 12.0,
-              vertical: 16.0,
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.viewInsetsOf(context).bottom,
+            ).add(
+              const EdgeInsets.symmetric(
+                horizontal: 12.0,
+                vertical: 16.0,
+              ),
             ),
             child: ColumnPadded(
               mainAxisSize: MainAxisSize.min,
@@ -169,7 +173,7 @@ class ChatPage extends HookConsumerWidget {
                       child: TextField(
                         controller: controller,
                         decoration: InputDecoration(
-                          hintText: l10n.sendAMessage,
+                          labelText: l10n.sendAMessage,
                         ),
                       ),
                     ),

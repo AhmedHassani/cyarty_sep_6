@@ -358,27 +358,12 @@ class SearchField extends StatelessWidget {
               valueListenable: controller,
               builder: (context, value, child) {
                 return TextFormField(
-                  textAlignVertical: TextAlignVertical.center,
                   controller: controller,
-                  style: TextStyle(fontSize: 12, color: colorScheme.onSurface),
                   decoration: InputDecoration(
-                    hintText: context.l10n.search,
-                    alignLabelWithHint: true,
-                    hintStyle: TextStyle(
-                      fontSize: 12,
-                      color: colorScheme.onSurface,
-                    ),
-                    filled: true,
-                    fillColor: colorScheme.surface,
-                    border: border,
-                    enabledBorder: border,
-                    errorBorder: border,
-                    focusedBorder: border,
-                    disabledBorder: border,
-                    prefixIcon: Icon(
+                    labelText: context.l10n.search,
+                    prefixIcon: const Icon(
                       size: 12,
                       FontAwesomeIcons.magnifyingGlass,
-                      color: colorScheme.onSurface,
                     ),
                     suffixIcon: value.text.isEmpty
                         ? null

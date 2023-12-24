@@ -44,6 +44,9 @@ class CommentsPage extends HookConsumerWidget {
                 pagingController: pagingController,
                 builderDelegate: defaultPagedChildBuilderDelegate(
                   context,
+                  noItemsFoundIndicatorBuilder: (context) {
+                    return Center(child: Text(context.l10n.noComments));
+                  },
                   itemBuilder: (context, item, index) {
                     return CommentListTile(comment: item);
                   },
@@ -70,13 +73,8 @@ class CommentsPage extends HookConsumerWidget {
                     focusNode: focusNode,
                     maxLines: 4,
                     minLines: 1,
-                    style: const TextStyle(fontSize: 12),
                     decoration: InputDecoration(
-                      hintText: context.l10n.leaveAComment,
-                      hintStyle: TextStyle(
-                        fontSize: 12,
-                        color: colorScheme.onSurfaceVariant,
-                      ),
+                      labelText: context.l10n.leaveAComment,
                     ),
                   ),
                 ),

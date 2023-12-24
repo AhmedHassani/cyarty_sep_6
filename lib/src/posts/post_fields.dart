@@ -54,6 +54,10 @@ class CarPostYearPicker extends StatelessWidget {
         text: controller.value.year.toString(),
       ),
       readOnly: true,
+      decoration: InputDecoration(
+        labelText: labelText ?? context.l10n.year,
+        prefixIcon: const Icon(Iconsax.calendar),
+      ),
       onTap: () {
         showDialog(
           context: context,
@@ -82,10 +86,6 @@ class CarPostYearPicker extends StatelessWidget {
           ),
         );
       },
-      decoration: InputDecoration(
-        labelText: labelText ?? context.l10n.year,
-        prefixIcon: const Icon(Iconsax.calendar),
-      ),
     );
   }
 }

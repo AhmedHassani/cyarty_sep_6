@@ -25,28 +25,31 @@ class MainTheme {
   }) {
     _buildEasyLoadingTheme();
 
-    final theme = ThemeData(
+    ThemeData theme = ThemeData(
       useMaterial3: false,
       scaffoldBackgroundColor: scaffoldBackgroundColor,
       brightness: colorScheme.brightness,
-      filledButtonTheme: _buildFilledButtonTheme(),
-      inputDecorationTheme: _buildInputDecorationTheme(colorScheme),
       colorScheme: colorScheme,
     );
 
     final textTheme = theme.textTheme.apply(
       fontFamily: FontFamily.montserrat,
     );
-    return theme.copyWith(
+    theme = theme.copyWith(
       textTheme: textTheme.copyWith(
         titleMedium: textTheme.titleMedium?.copyWith(
           fontWeight: FontWeight.normal,
         ),
       ),
     );
+
+    return theme.copyWith(
+      filledButtonTheme: _buildFilledButtonTheme(theme),
+      inputDecorationTheme: _buildInputDecorationTheme(theme),
+    );
   }
 
-  FilledButtonThemeData _buildFilledButtonTheme() {
+  FilledButtonThemeData _buildFilledButtonTheme(ThemeData theme) {
     return FilledButtonThemeData(
       style: FilledButton.styleFrom(
         padding: const EdgeInsets.all(16),
@@ -57,15 +60,18 @@ class MainTheme {
     );
   }
 
-  InputDecorationTheme _buildInputDecorationTheme(ColorScheme colorScheme) {
+  InputDecorationTheme _buildInputDecorationTheme(ThemeData theme) {
     return InputDecorationTheme(
-      labelStyle: TextStyle(color: colorScheme.onSurfaceVariant, fontSize: 16),
-      prefixIconColor: colorScheme.onSurface,
-      iconColor: colorScheme.onSurface,
-      suffixIconColor: colorScheme.onSurface,
+      labelStyle: TextStyle(
+        color: theme.colorScheme.onSurfaceVariant,
+        fontSize: 11,
+      ),
+      prefixIconColor: theme.colorScheme.onSurface,
+      iconColor: theme.colorScheme.onSurface,
+      suffixIconColor: theme.colorScheme.onSurface,
       filled: true,
-      fillColor: colorScheme.surface,
-      hintStyle: TextStyle(color: colorScheme.onSurfaceVariant),
+      fillColor: theme.colorScheme.surface,
+      hintStyle: TextStyle(color: theme.colorScheme.onSurfaceVariant),
       border: outline,
       enabledBorder: outline,
       errorBorder: outline,

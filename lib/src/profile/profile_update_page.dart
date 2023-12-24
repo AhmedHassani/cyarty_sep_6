@@ -82,7 +82,7 @@ class ProfileUpdatePage extends HookConsumerWidget {
             controller: fullName,
             validator: context.validator(optional: false).maxLength(3).build(),
             decoration: InputDecoration(
-              hintText: l10n.fullName,
+              labelText: l10n.fullName,
               prefixIcon: const Icon(Iconsax.user),
             ),
           ),
@@ -95,11 +95,11 @@ class ProfileUpdatePage extends HookConsumerWidget {
             ),
             TextFormField(
               controller: serviceName,
+              validator: context.validator(optional: true).build(),
               decoration: InputDecoration(
-                hintText: l10n.serviceName,
+                labelText: l10n.serviceName,
                 prefixIcon: const Icon(Iconsax.category_2),
               ),
-              validator: context.validator(optional: true).build(),
             ),
             GovernoratePicker(
               optional: false,
@@ -121,7 +121,7 @@ class ProfileUpdatePage extends HookConsumerWidget {
                   context.validator(optional: true).maxLength(1000).build(),
               decoration: InputDecoration(
                 prefixIcon: const Icon(Iconsax.location),
-                hintText: l10n.address,
+                labelText: l10n.address,
               ),
             ),
             TextFormField(
@@ -130,7 +130,7 @@ class ProfileUpdatePage extends HookConsumerWidget {
                   context.validator(optional: true).maxLength(1000).build(),
               decoration: InputDecoration(
                 prefixIcon: const Icon(Iconsax.user_octagon),
-                hintText: l10n.description,
+                labelText: l10n.description,
               ),
             ),
             FilledButton(

@@ -40,7 +40,6 @@ class PostDetailsPage extends HookConsumerWidget {
                   width: 38,
                   fit: BoxFit.cover,
                 ),
-                
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -203,7 +202,7 @@ class PostDetailsPage extends HookConsumerWidget {
                 onTap: () =>
                     Navigator.of(context).pushRoute(CommentsPage(id: post.id)),
                 decoration: InputDecoration(
-                  hintText: l10n.leaveAComment,
+                  labelText: l10n.leaveAComment,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 16.0,
                     vertical: 24.0,

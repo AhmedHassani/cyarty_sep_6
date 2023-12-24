@@ -4,6 +4,7 @@
   "roomDeletedSuccessfully": "Room deleted successfully",
   "unsupportedMessage": "Your browser is not supported please update the application to the latest version",
   "otpMessageBody": "Please enter the code of {n} digits to your mobile number {account}",
+  "noComments": "No comments yet",
   "@otpMessageBody": {
     "placeholders": {
       "n": {},

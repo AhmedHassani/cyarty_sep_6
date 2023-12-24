@@ -77,13 +77,9 @@ class ResetPasswordPage extends HookConsumerWidget {
               }
               return null;
             },
-            style: TextStyle(
-              fontSize: 16,
-              color: colorScheme.onSurface,
-            ),
             decoration: InputDecoration(
               errorText: errorMessages.value["otp"]?.firstOrNull,
-              hintText: l10n.otp,
+              labelText: l10n.otp,
               prefixIcon: const Icon(Iconsax.mobile),
             ),
           ),
