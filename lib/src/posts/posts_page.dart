@@ -65,6 +65,7 @@ class PostsPage extends HookConsumerWidget {
             ),
             SliverToBoxAdapter(
               child: CarPostPicker(
+                optional: true,
                 value: type.value,
                 onChanged: (value) {
                   type.value = value;

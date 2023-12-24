@@ -28,8 +28,10 @@ class CarPostPicker extends StatelessWidget {
     super.key,
     required this.value,
     required this.onChanged,
+    required this.optional,
   });
 
+  final bool optional;
   final CarPostType? value;
   final ValueChanged<CarPostType?> onChanged;
 
@@ -46,27 +48,28 @@ class CarPostPicker extends StatelessWidget {
       child: RowPadded(
         gap: 8,
         children: [
-          ActionChip(
-            backgroundColor:
-                value == null ? colorScheme.secondary : colorScheme.surface,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
-              side: const BorderSide(color: Colors.transparent),
-            ),
-            label: Text(
-              l10n.all,
-              style: TextStyle(
-                fontSize: 10,
-                fontWeight: FontWeight.normal,
-                color: value == null
-                    ? colorScheme.onSecondary
-                    : colorScheme.onSurface,
+          if (optional)
+            ActionChip(
+              backgroundColor:
+                  value == null ? colorScheme.secondary : colorScheme.surface,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+                side: const BorderSide(color: Colors.transparent),
               ),
+              label: Text(
+                l10n.all,
+                style: TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.normal,
+                  color: value == null
+                      ? colorScheme.onSecondary
+                      : colorScheme.onSurface,
+                ),
+              ),
+              onPressed: () {
+                onChanged(null);
+              },
             ),
-            onPressed: () {
-              onChanged(null);
-            },
-          ),
           ...List.generate(
             CarPostType.values.length,
             (index) {

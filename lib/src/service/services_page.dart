@@ -11,49 +11,49 @@ class ServicesPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final category = useState<CarPostType?>(null);
+    final category = useState<CarPostType>(CarPostType.forSale);
 
     final pagingController = usePagingController<ServiceDetailsModel>(
       listen: (page) => ref.read(servicesRepositoryProvider).getAll(
             page: page,
             perPage: ApiClient.perPage,
             filterBy: "service_type_id",
-            filterValue: category.value,
+            filterValue: category.value.toJson(),
           ),
     );
 
     return Scaffold(
       appBar: const DefaultAppBar(),
       drawer: const AppDrawer(active: DrawerDestinations.services),
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            CarPostPicker(
-              value: category.value,
-              onChanged: (value) {
-                category.updateNullable(value);
-                pagingController.refresh();
-              },
-            ),
-            SizedBox(
-              height: 275,
-              child: PagedListView<int, ServiceDetailsModel>.separated(
-                pagingController: pagingController,
-                scrollDirection: Axis.horizontal,
-                separatorBuilder: (context, index) {
-                  return const SizedBox(width: 10);
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CarPostPicker(
+            optional: false,
+            value: category.value,
+            onChanged: (value) {
+              category.updateNullable(value);
+              pagingController.refresh();
+            },
+          ),
+          Expanded(
+            child: PagedGridView<int, ServiceDetailsModel>(
+              pagingController: pagingController,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                childAspectRatio: 1 / 1,
+                crossAxisSpacing: 8,
+                mainAxisSpacing: 8,
+              ),
+              builderDelegate: defaultPagedChildBuilderDelegate(
+                context,
+                itemBuilder: (context, item, index) {
+                  return ServiceTile(service: item);
                 },
-                builderDelegate: defaultPagedChildBuilderDelegate(
-                  context,
-                  itemBuilder: (context, item, index) {
-                    return ServiceTile(service: item);
-                  },
-                ),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -178,8 +178,11 @@ class ServiceTile extends StatelessWidget {
               child: FractionallySizedBox(
                 widthFactor: 75 / 100,
                 child: Container(
-                  color: colorScheme.primary,
                   padding: const EdgeInsets.all(18.0),
+                  decoration: BoxDecoration(
+                    color: colorScheme.primary,
+                    borderRadius: BorderRadius.circular(16.0),
+                  ),
                   alignment: Alignment.center,
                   child: Text(
                     service.name,
