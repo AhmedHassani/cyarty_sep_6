@@ -8,7 +8,7 @@ class AppDropdown<T extends Object> extends StatelessWidget {
     required this.onChanged,
     required this.itemAsString,
     this.optional = false,
-    this.value,
+    required this.value,
   });
 
   final List<T> items;
@@ -56,7 +56,7 @@ class AppDropdown<T extends Object> extends StatelessWidget {
                       ListTile(
                         title: Text(labelText),
                         onTap: () {
-                          controller.text = "";
+                          controller.clear();
                           onChanged(null);
                           Navigator.of(context).pop(null);
                         },

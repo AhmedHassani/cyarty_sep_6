@@ -16,6 +16,7 @@ class CarModelsPicker extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppDropdown<CarModelsModel>(
       items: data,
+      value: value,
       itemAsString: (item) => item.name,
       labelText: context.l10n.model,
       onChanged: onChanged,

@@ -29,6 +29,7 @@ class CarBrandPicker extends HookConsumerWidget {
       data: (data) {
         return AppDropdown<BrandModel>(
           items: data,
+          value: value,
           itemAsString: (item) => item.name,
           labelText: context.l10n.brand,
           onChanged: onChanged,

@@ -39,6 +39,7 @@ class MainTheme {
       textTheme: textTheme.copyWith(
         titleMedium: textTheme.titleMedium?.copyWith(
           fontWeight: FontWeight.normal,
+          fontSize: 14.0,
         ),
       ),
     );
@@ -64,7 +65,7 @@ class MainTheme {
     return InputDecorationTheme(
       labelStyle: TextStyle(
         color: theme.colorScheme.onSurfaceVariant,
-        fontSize: 11,
+        // fontSize: 14,
       ),
       prefixIconColor: theme.colorScheme.onSurface,
       iconColor: theme.colorScheme.onSurface,

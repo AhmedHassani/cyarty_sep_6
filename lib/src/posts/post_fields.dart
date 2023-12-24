@@ -146,6 +146,7 @@ class CarPrePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppDropdown<CarPerUnit>(
       items: items,
+      value: value,
       itemAsString: (item) => item.localize(context.l10n),
       labelText: context.l10n.carPerUnit,
       onChanged: onChanged,
