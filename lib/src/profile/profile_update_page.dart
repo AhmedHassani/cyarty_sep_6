@@ -161,7 +161,7 @@ class ProfileUpdatePage extends HookConsumerWidget {
                         data: (data) {
                           Navigator.of(context).pop();
 
-                          Navigator.of(context).pushRouteAndRemoveUntil(
+                          Navigator.of(context).replaceRoute(
                             const PostsPage(),
                           );
                         },

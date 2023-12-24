@@ -125,7 +125,7 @@ class ServiceTile extends StatelessWidget {
                       foregroundColor: colorScheme.onSecondary,
                     ),
                     onPressed: () {
-                      Navigator.of(context).pushRouteAndRemoveUntil(
+                      Navigator.of(context).replaceRoute(
                         ServiceDetailsPage(service: service),
                       );
                     },

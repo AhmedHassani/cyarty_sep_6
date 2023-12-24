@@ -34,9 +34,14 @@ class MainTheme {
       colorScheme: colorScheme,
     );
 
+    final textTheme = theme.textTheme.apply(
+      fontFamily: FontFamily.montserrat,
+    );
     return theme.copyWith(
-      textTheme: theme.textTheme.apply(
-        fontFamily: FontFamily.montserrat,
+      textTheme: textTheme.copyWith(
+        titleMedium: textTheme.titleMedium?.copyWith(
+          fontWeight: FontWeight.normal,
+        ),
       ),
     );
   }

@@ -1,5 +1,6 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/count_down/otp.dart';
+import "package:cyarty/src/main_page.dart";
 import "package:flutter/services.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
@@ -53,14 +54,17 @@ class VerifyPage extends HookConsumerWidget {
           gap: 16,
           children: [
             Text(
-              context.l10n.signUp,
+              context.l10n.verify,
               style: TextStyle(
                 fontSize: 32,
                 color: colorScheme.secondary,
               ),
             ),
             Text(
-              context.l10n.otpMessageBody(_optLength, phone),
+              context.l10n.otpMessageBody(
+                _optLength,
+                phone,
+              ),
               style: textTheme.bodyLarge!.copyWith(
                 color: colorScheme.onBackground,
               ),
@@ -86,7 +90,9 @@ class VerifyPage extends HookConsumerWidget {
                 if (!context.mounted) return;
 
                 checkOtpState.value.whenOrNull(
-                  data: (data) async {},
+                  data: (data) async {
+                    Navigator.of(context).replaceRoute(const MainPage());
+                  },
                   error: (error, stackTrace) => castDioException(
                     error: error,
                     stackTrace: stackTrace,

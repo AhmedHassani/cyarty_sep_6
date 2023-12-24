@@ -54,7 +54,7 @@ showAuthenticationDialog({
               context.l10n.pleaseSignInToContinueUsingThisFeature,
               style: TextStyle(
                 fontSize: 16,
-                color: Colors.grey[700],
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
             Row(

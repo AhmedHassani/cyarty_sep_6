@@ -1,12 +1,19 @@
 {
+  "@@locale": "en",
   "noMessagesFound": "There are no messages yet, send a message",
   "roomDeletedSuccessfully": "Room deleted successfully",
   "unsupportedMessage": "Your browser is not supported please update the application to the latest version",
-  "otpMessageBody": "We have sent a 6 digit otp to your phone",
+  "otpMessageBody": "Please enter the code of {n} digits to your mobile number {account}",
+  "@otpMessageBody": {
+    "placeholders": {
+      "n": {},
+      "account": {}
+    }
+  },
   "otpIsNotValid": "Otp is not valid",
   "otpPageDidNotGetCode": "Didn't get the code",
   "otpPageResendCode": "Resend",
-  "otpPageCountDown": "Resend in $n seconds",
+  "otpPageCountDown": "Resend in {n} seconds",
   "@otpPageCountDown": {
     "placeholders": {
       "n": {}
@@ -143,19 +150,19 @@
   "carPerUnit": "Pre",
   "uploadOneImageValidation": "Upload at least one image",
   "postAddedSuccessfully": "Post added successfully",
-  "yearMustBeGreaterThan": "Year must be greater than $n",
+  "yearMustBeGreaterThan": "Year must be greater than {n}",
   "@yearMustBeGreaterThan": {
     "placeholders": {
       "n": {}
     }
   },
-  "maxFilesValidation": "You can upload only $n images",
+  "maxFilesValidation": "You can upload only {n} images",
   "@maxFilesValidation": {
     "placeholders": {
       "n": {}
     }
   },
-  "validationMaxLength": "Max length is $n",
+  "validationMaxLength": "Max length is {n}",
   "@validationMaxLength": {
     "placeholders": {
       "n": {
@@ -163,7 +170,7 @@
       }
     }
   },
-  "validationMinLength": "Min length is $n",
+  "validationMinLength": "Min length is {n}",
   "@validationMinLength": {
     "placeholders": {
       "n": {

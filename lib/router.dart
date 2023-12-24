@@ -7,7 +7,7 @@ extension NavigatorStateX on NavigatorState {
     return push(MaterialPageRoute(builder: (_) => page));
   }
 
-  Future<void> pushRouteAndRemoveUntil(Widget page) {
+  Future<void> replaceRoute(Widget page) {
     return pushAndRemoveUntil(
       MaterialPageRoute(builder: (_) => page),
       (_) => false,
@@ -15,10 +15,10 @@ extension NavigatorStateX on NavigatorState {
   }
 
   Future<void> pushAuthenticationRoute() {
-    return push(MaterialPageRoute(builder: (_) => const LoginPage()));
+    return pushRoute(const LoginPage());
   }
 
   Future<void> pushMainRoute() {
-    return push(MaterialPageRoute(builder: (_) => const MainPage()));
+    return pushRoute(const MainPage());
   }
 }

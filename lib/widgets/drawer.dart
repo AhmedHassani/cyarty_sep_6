@@ -117,7 +117,7 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.services,
                 isSelected: active != DrawerDestinations.services,
                 onTap: () {
-                  Navigator.of(context).pushRouteAndRemoveUntil(
+                  Navigator.of(context).replaceRoute(
                     const ServicesPage(),
                   );
                 },
@@ -131,7 +131,7 @@ class AppDrawer extends HookConsumerWidget {
                     ifAuthenticated(
                       ref: ref,
                       authenticated: (value) {
-                        Navigator.of(context).pushRouteAndRemoveUntil(
+                        Navigator.of(context).replaceRoute(
                           const ProfileUpdatePage(),
                         );
                       },
@@ -149,7 +149,7 @@ class AppDrawer extends HookConsumerWidget {
                   ifAuthenticated(
                     ref: ref,
                     authenticated: (value) {
-                      Navigator.of(context).pushRouteAndRemoveUntil(
+                      Navigator.of(context).replaceRoute(
                         const MyPosts(),
                       );
                     },
@@ -164,7 +164,7 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.settings,
                 isSelected: active != DrawerDestinations.settings,
                 onTap: () {
-                  Navigator.of(context).pushRouteAndRemoveUntil(
+                  Navigator.of(context).replaceRoute(
                     const SettingsPage(),
                   );
                 },
