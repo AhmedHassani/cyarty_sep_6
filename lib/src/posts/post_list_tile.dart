@@ -343,10 +343,6 @@ class SearchField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final border = OutlineInputBorder(
-      borderSide: const BorderSide(width: 0, color: Colors.transparent),
-      borderRadius: BorderRadius.circular(16),
-    );
 
     return RowPadded(
       gap: 12,

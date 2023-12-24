@@ -14,9 +14,12 @@ class ServicesPage extends HookConsumerWidget {
     final category = useState<CarPostType?>(null);
 
     final pagingController = usePagingController<ServiceDetailsModel>(
-      listen: (page) async => PaginationModel.list(
-        data: await ref.read(servicesRepositoryProvider).getAll(),
-      ),
+      listen: (page) => ref.read(servicesRepositoryProvider).getAll(
+            page: page,
+            perPage: ApiClient.perPage,
+            filterBy: "service_type_id",
+            filterValue: category.value,
+          ),
     );
 
     return Scaffold(
@@ -28,7 +31,10 @@ class ServicesPage extends HookConsumerWidget {
           children: [
             CarPostPicker(
               value: category.value,
-              onChanged: category.updateNullable,
+              onChanged: (value) {
+                category.updateNullable(value);
+                pagingController.refresh();
+              },
             ),
             SizedBox(
               height: 275,

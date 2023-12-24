@@ -43,12 +43,9 @@ class ChatRepository {
       },
     );
 
-    final value = response.data["data"];
-    return PaginationModel<MessageModel>(
-      total: value["total"] as int,
-      data: (value["data"] as List)
-          .map((item) => MessageModel.fromJson(item))
-          .toList(),
+    return PaginationModel.fromJson(
+      response.data["data"],
+      (value) => MessageModel.fromJson(value as Map<String, dynamic>),
     );
   }
 

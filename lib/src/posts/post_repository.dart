@@ -43,13 +43,9 @@ class PostsRepository {
       queryParameters: queries,
     );
 
-    final value = response.data["data"];
-
-    return PaginationModel<PostModel>(
-      total: value["total"] as int,
-      data: (value["data"] as List)
-          .map((item) => PostModel.fromJson(item))
-          .toList(),
+    return PaginationModel.fromJson(
+      response.data["data"],
+      (value) => PostModel.fromJson(value as Map<String, dynamic>),
     );
   }
 
@@ -71,13 +67,9 @@ class PostsRepository {
       queryParameters: queryParameters,
     );
 
-    final value = response.data["data"];
-
-    return PaginationModel<PostModel>(
-      total: value["total"] as int,
-      data: (value["data"] as List)
-          .map((item) => PostModel.fromJson(item))
-          .toList(),
+    return PaginationModel.fromJson(
+      response.data["data"],
+      (value) => PostModel.fromJson(value as Map<String, dynamic>),
     );
   }
 

@@ -1,4 +1,5 @@
 import 'package:cyarty/api/api.dart';
+import 'package:cyarty/pagination/pagination_model.dart';
 import "package:dio/dio.dart";
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -17,11 +18,25 @@ class ServicesRepository {
 
   Dio get _dio => _ref.read(dioProvider);
 
-  Future<List<ServiceDetailsModel>> getAll() async {
-    final response = await _dio.get("services");
+  Future<PaginationModel<ServiceDetailsModel>> getAll({
+    required int page,
+    required int perPage,
+    required String filterBy,
+    required dynamic filterValue,
+  }) async {
+    final response = await _dio.get(
+      "services",
+      queryParameters: {
+        "page": page,
+        "per_page": perPage,
+        "filter_by": filterBy,
+        "filter_value": filterValue,
+      },
+    );
 
-    return (response.data["data"] as List)
-        .map((e) => ServiceDetailsModel.fromJson(e))
-        .toList();
+    return PaginationModel.fromJson(
+      response.data["data"],
+      (value) => ServiceDetailsModel.fromJson(value as Map<String, dynamic>),
+    );
   }
 }
