@@ -344,36 +344,48 @@ class SearchField extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
+    final border = OutlineInputBorder(
+      borderSide: const BorderSide(width: 0, color: Colors.transparent),
+      borderRadius: BorderRadius.circular(16),
+    );
+
     return RowPadded(
       gap: 12,
       children: [
         Expanded(
-          child: SizedBox(
-            height: 48,
-            child: ValueListenableBuilder(
-              valueListenable: controller,
-              builder: (context, value, child) {
-                return TextFormField(
-                  controller: controller,
-                  decoration: InputDecoration(
-                    labelText: context.l10n.search,
-                    prefixIcon: const Icon(
-                      size: 12,
-                      FontAwesomeIcons.magnifyingGlass,
-                    ),
-                    suffixIcon: value.text.isEmpty
-                        ? null
-                        : IconButton(
-                            onPressed: onClearPressed,
-                            icon: const Icon(
-                              size: 12,
-                              FontAwesomeIcons.xmark,
-                            ),
-                          ),
+          child: ValueListenableBuilder(
+            valueListenable: controller,
+            builder: (context, value, child) {
+              return TextFormField(
+                controller: controller,
+                decoration: InputDecoration(
+                  contentPadding: const EdgeInsets.symmetric(
+                    vertical: 8.0,
+                    horizontal: 12.0,
                   ),
-                );
-              },
-            ),
+                  labelText: context.l10n.search,
+                  prefixIcon: const Icon(
+                    size: 12,
+                    FontAwesomeIcons.magnifyingGlass,
+                  ),
+                  border: border,
+                  enabledBorder: border,
+                  focusedBorder: border,
+                  errorBorder: border,
+                  disabledBorder: border,
+                  focusedErrorBorder: border,
+                  suffixIcon: value.text.isEmpty
+                      ? null
+                      : IconButton(
+                          onPressed: onClearPressed,
+                          icon: const Icon(
+                            size: 12,
+                            FontAwesomeIcons.xmark,
+                          ),
+                        ),
+                ),
+              );
+            },
           ),
         ),
         InkWell(
