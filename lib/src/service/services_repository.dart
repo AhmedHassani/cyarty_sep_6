@@ -22,15 +22,17 @@ class ServicesRepository {
     required int page,
     required int perPage,
     required String filterBy,
-    required dynamic filterValue,
+    required Object? filterValue,
   }) async {
     final response = await _dio.get(
       "services",
       queryParameters: {
         "page": page,
         "per_page": perPage,
-        "filter_by": filterBy,
-        "filter_value": filterValue,
+        if (filterValue != null) ...{
+          "filter_by": filterBy,
+          "filter_value": filterValue,
+        },
       },
     );
 

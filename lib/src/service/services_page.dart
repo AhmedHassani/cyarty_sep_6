@@ -11,49 +11,54 @@ class ServicesPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final category = useState<CarPostType>(CarPostType.forSale);
+    final category = useState<CarPostType?>(null);
 
     final pagingController = usePagingController<ServiceDetailsModel>(
       listen: (page) => ref.read(servicesRepositoryProvider).getAll(
             page: page,
             perPage: ApiClient.perPage,
             filterBy: "service_type_id",
-            filterValue: category.value.toJson(),
+            filterValue: category.value?.toJson(),
           ),
     );
 
     return Scaffold(
       appBar: const DefaultAppBar(),
       drawer: const AppDrawer(active: DrawerDestinations.services),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          CarPostPicker(
-            optional: false,
-            value: category.value,
-            onChanged: (value) {
-              category.updateNullable(value);
-              pagingController.refresh();
-            },
-          ),
-          Expanded(
-            child: PagedGridView<int, ServiceDetailsModel>(
-              pagingController: pagingController,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                childAspectRatio: 1 / 1,
-                crossAxisSpacing: 8,
-                mainAxisSpacing: 8,
-              ),
-              builderDelegate: defaultPagedChildBuilderDelegate(
-                context,
-                itemBuilder: (context, item, index) {
-                  return ServiceTile(service: item);
-                },
+      body: RefreshIndicator(
+        onRefresh: () async {
+          return pagingController.refresh();
+        },
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CarPostPicker(
+              optional: true,
+              value: category.value,
+              onChanged: (value) {
+                category.updateNullable(value);
+                pagingController.refresh();
+              },
+            ),
+            Expanded(
+              child: PagedGridView<int, ServiceDetailsModel>(
+                pagingController: pagingController,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  childAspectRatio: 1 / 1,
+                  crossAxisSpacing: 8,
+                  mainAxisSpacing: 8,
+                ),
+                builderDelegate: defaultPagedChildBuilderDelegate(
+                  context,
+                  itemBuilder: (context, item, index) {
+                    return ServiceTile(service: item);
+                  },
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

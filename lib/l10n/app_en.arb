@@ -3,7 +3,7 @@
   "noMessagesFound": "There are no messages yet, send a message",
   "roomDeletedSuccessfully": "Room deleted successfully",
   "unsupportedMessage": "Your browser is not supported please update the application to the latest version",
-  "otpMessageBody": "Please enter the code of {n} digits to your mobile number {account}",
+  "otpMessageBody": "Please enter the code of {n} digits that has been sent to your phone number {account}",
   "noComments": "No comments yet",
   "@otpMessageBody": {
     "placeholders": {
