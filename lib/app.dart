@@ -5,6 +5,8 @@ import "package:hooks_riverpod/hooks_riverpod.dart";
 import "src/settings/settings_provider.dart";
 import 'src/main_page.dart';
 
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
 class MainApp extends HookConsumerWidget {
   const MainApp({super.key});
 
@@ -17,6 +19,7 @@ class MainApp extends HookConsumerWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       locale: settings.locale,
+      navigatorKey: navigatorKey,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       themeMode: settings.themeMode,

@@ -1,4 +1,5 @@
 import "package:awesome_dio_interceptor/awesome_dio_interceptor.dart";
+import "package:cyarty/alice.dart";
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/src/settings/settings_provider.dart";
 import "package:dio/dio.dart";
@@ -29,15 +30,16 @@ Dio dio(DioRef ref) {
     ),
   );
 
-  dio.interceptors.add(_GenericInterceptor(ref));
-  dio.interceptors.add(
+  dio.interceptors.addAll([
+    ref.read(aliceProvider).getDioInterceptor(),
+    _GenericInterceptor(ref),
     AwesomeDioInterceptor(
       logRequestTimeout: true,
       logRequestHeaders: true,
       logResponseHeaders: true,
       logger: debugPrint,
     ),
-  );
+  ]);
 
   return dio;
 }
