@@ -120,7 +120,6 @@ class VerifyPage extends HookConsumerWidget {
                                 phone: PhoneNumber.toCountryIraq(phone),
                               ),
                         );
-                        if (!context.mounted) return;
 
                         otpController.clear();
                       },

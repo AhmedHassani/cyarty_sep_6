@@ -1,4 +1,5 @@
 import "package:cyarty/common_lib.dart";
+import "package:cyarty/src/authentication/login_page.dart";
 import 'package:cyarty/src/authentication/register_repository.dart';
 import 'package:cyarty/faker.dart';
 import 'package:cyarty/src/authentication/verify_page.dart';
