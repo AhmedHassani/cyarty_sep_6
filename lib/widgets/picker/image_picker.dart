@@ -23,7 +23,7 @@ Future<void> showAdaptiveImagePicker({
           );
           if (image != null) {
             onFilePicked(image);
-            Navigator.of(context).pop();
+            context.router.pop();
           }
         },
       ),
@@ -38,7 +38,7 @@ Future<void> showAdaptiveImagePicker({
           );
           if (image != null) {
             onFilePicked(image);
-            Navigator.of(context).pop();
+            context.router.pop();
           }
         },
       ),

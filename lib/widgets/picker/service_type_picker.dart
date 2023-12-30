@@ -1,6 +1,6 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/service/service_type_repository.dart';
-import "package:cyarty/widgets/picker/list.dart";
+import 'package:cyarty/list.dart';
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:riverpod_annotation/riverpod_annotation.dart";
 

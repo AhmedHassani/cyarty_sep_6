@@ -21,7 +21,7 @@ class ErrorPage extends HookConsumerWidget {
 
                 state.value.whenOrNull(
                   data: (data) {
-                    Navigator.of(context).pushMainRoute();
+                    context.router.pushMainRoute();
                     showSuccessMessage(
                       context: context,
                       message: l10n.logoutSuccessfully,

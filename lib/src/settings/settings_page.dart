@@ -78,7 +78,7 @@ Future<void> showLanguageDialog({
                     groupValue: locale,
                     onChanged: (value) {
                       ref.read(provider.notifier).setLocale(value!);
-                      Navigator.of(context).pop();
+                      context.router.pop();
                     },
                     title: Text(language.name),
                   ),
@@ -130,7 +130,7 @@ Future<void> showThemeDialog({
                     groupValue: themeMode,
                     onChanged: (value) {
                       ref.read(provider.notifier).setThemeMode(value!);
-                      Navigator.of(context).pop();
+                      context.router.pop();
                     },
                     title: Text(theme.name),
                   ),

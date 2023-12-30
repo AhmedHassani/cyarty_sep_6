@@ -30,7 +30,7 @@ class ForgotPasswordPage extends HookConsumerWidget {
             Icons.adaptive.arrow_back,
             color: colorScheme.onBackground,
           ),
-          onPressed: Navigator.of(context).pop,
+          onPressed: context.router.pop,
         ),
       ),
       body: FormBody(
@@ -82,8 +82,8 @@ class ForgotPasswordPage extends HookConsumerWidget {
 
               state.value.whenOrNull(
                 data: (data) {
-                  Navigator.of(context).pop();
-                  Navigator.of(context).pushRoute(
+                  context.router.pop();
+                  context.router.pushRoute(
                     ResetPasswordPage(
                       phone: phone.text,
                       otp: data.otp,
@@ -91,7 +91,7 @@ class ForgotPasswordPage extends HookConsumerWidget {
                   );
                 },
                 error: (error, stackTrace) {
-                  Navigator.of(context).pop();
+                  context.router.pop();
                   return castDioException(
                     error: error,
                     stackTrace: stackTrace,

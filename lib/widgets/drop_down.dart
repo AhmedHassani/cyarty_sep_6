@@ -58,7 +58,7 @@ class AppDropdown<T extends Object> extends StatelessWidget {
                         onTap: () {
                           controller.clear();
                           onChanged(null);
-                          Navigator.of(context).pop(null);
+                          context.router.pop(null);
                         },
                       ),
                       for (final item in items)
@@ -67,7 +67,7 @@ class AppDropdown<T extends Object> extends StatelessWidget {
                           onTap: () {
                             controller.text = itemAsString(item);
                             onChanged(item);
-                            Navigator.of(context).pop(item);
+                            context.router.pop(item);
                           },
                         ),
                     ],

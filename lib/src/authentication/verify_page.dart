@@ -42,7 +42,7 @@ class VerifyPage extends HookConsumerWidget {
             Icons.adaptive.arrow_back,
             color: colorScheme.onBackground,
           ),
-          onPressed: Navigator.of(context).pop,
+          onPressed: context.router.pop,
         ),
       ),
       body: SafeArea(
@@ -93,7 +93,7 @@ class VerifyPage extends HookConsumerWidget {
                 checkOtpState.value.whenOrNull(
                   data: (data) async {
                     await login(ref: ref, data: data);
-                    Navigator.of(context).replaceRoute(const MainPage());
+                    context.router.replaceRoute(const MainPage());
                   },
                   error: (error, stackTrace) => castDioException(
                     error: error,

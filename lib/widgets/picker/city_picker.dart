@@ -1,5 +1,5 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/widgets/picker/list.dart";
+import 'package:cyarty/list.dart';
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 class CityPicker extends ConsumerWidget {

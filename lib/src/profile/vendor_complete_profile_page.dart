@@ -160,7 +160,7 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
                     state.value.whenOrNull(
                       data: (data) async {
                         await login(ref: ref, data: authentication);
-                        Navigator.of(context).pushMainRoute();
+                        context.router.pushMainRoute();
                       },
                       error: (error, stackTrace) {
                         castDioException(

@@ -89,7 +89,7 @@ class LoginPage extends HookConsumerWidget {
           ),
           InkWell(
             onTap: () {
-              Navigator.of(context).pushRoute(const RegisterPage());
+              context.router.pushRoute(const RegisterPage());
             },
             child: Padding(
               padding: const EdgeInsets.symmetric(
@@ -118,7 +118,7 @@ class LoginPage extends HookConsumerWidget {
           ),
           InkWell(
             onTap: () {
-              Navigator.of(context).pushRoute(const ForgotPasswordPage());
+              context.router.pushRoute(const ForgotPasswordPage());
             },
             child: Padding(
               padding: const EdgeInsets.symmetric(
@@ -155,17 +155,17 @@ class LoginPage extends HookConsumerWidget {
                           switch (data.type) {
                             case UserType.customer:
                               await login(ref: ref, data: data);
-                              Navigator.of(context).pushMainRoute();
+                              context.router.pushMainRoute();
                             case UserType.vendor:
                               if (data.service == null) {
-                                Navigator.of(context).pushRoute(
+                                context.router.pushRoute(
                                   VendorCompleteProfilePage(
                                     authentication: data,
                                   ),
                                 );
                               } else {
                                 await login(ref: ref, data: data);
-                                Navigator.of(context).pushMainRoute();
+                                context.router.pushMainRoute();
                               }
                           }
                         },
@@ -210,7 +210,7 @@ class LoginPage extends HookConsumerWidget {
                             .read(authenticationProvider.notifier)
                             .update((state) => data);
 
-                        Navigator.of(context).pop();
+                        context.router.pop();
                       },
                 child: const Text("Fake Login"),
               ),

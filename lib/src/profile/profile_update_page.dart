@@ -159,14 +159,14 @@ class ProfileUpdatePage extends HookConsumerWidget {
 
                       state.value.whenOrNull(
                         data: (data) {
-                          Navigator.of(context).pop();
+                          context.router.pop();
 
-                          Navigator.of(context).replaceRoute(
+                          context.router.replaceRoute(
                             const PostsPage(),
                           );
                         },
                         error: (error, stackTrace) {
-                          Navigator.of(context).pop();
+                          context.router.pop();
                           castDioException(
                             error: error,
                             stackTrace: stackTrace,

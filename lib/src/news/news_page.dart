@@ -65,9 +65,9 @@ class NewsListTile extends StatelessWidget {
         onTap: () {
           switch (news.type) {
             case NewsType.comment:
-              Navigator.of(context).pushRoute(CommentsPage(id: news.postId));
+              context.router.pushRoute(CommentsPage(id: news.postId));
             default:
-              Navigator.of(context).pushRoute(
+              context.router.pushRoute(
                 ChatPage(
                   recipientId: news.sender.id,
                   name: news.sender.name,

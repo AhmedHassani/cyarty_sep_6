@@ -81,7 +81,7 @@ showAuthenticationDialog({
                     ),
                   ),
                   onTap: () {
-                    Navigator.of(context).pushRoute(const LoginPage());
+                    context.router.pushRoute(const LoginPage());
                   },
                 ),
                 const SizedBox(width: 10),
@@ -107,7 +107,7 @@ showAuthenticationDialog({
                     ),
                   ),
                   onTap: () {
-                    Navigator.of(context).pop();
+                    context.router.pop();
                   },
                 ),
               ],

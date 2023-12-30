@@ -200,7 +200,7 @@ class PostDetailsPage extends HookConsumerWidget {
                 ),
                 readOnly: true,
                 onTap: () =>
-                    Navigator.of(context).pushRoute(CommentsPage(id: post.id)),
+                    context.router.pushRoute(CommentsPage(id: post.id)),
                 decoration: InputDecoration(
                   labelText: l10n.leaveAComment,
                   contentPadding: const EdgeInsets.symmetric(
@@ -243,7 +243,7 @@ class PostDetailsPage extends HookConsumerWidget {
                 ifAuthenticated(
                   ref: ref,
                   authenticated: (authentication) {
-                    Navigator.of(context).pushRoute(
+                    context.router.pushRoute(
                       ChatPage(
                         recipientId: post.user.id,
                         name: post.user.name,

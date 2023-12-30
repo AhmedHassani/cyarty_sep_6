@@ -120,7 +120,7 @@ class SparePartsPostAddPage extends HookConsumerWidget {
                     context: context,
                     message: context.l10n.postAddedSuccessfully,
                   );
-                  Navigator.of(context).pushMainRoute();
+                  context.router.pushMainRoute();
                 },
                 error: (error, stackTrace) => castDioException(
                   error: error,

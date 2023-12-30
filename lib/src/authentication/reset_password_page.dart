@@ -39,7 +39,7 @@ class ResetPasswordPage extends HookConsumerWidget {
             Icons.adaptive.arrow_back,
             color: colorScheme.onBackground,
           ),
-          onPressed: Navigator.of(context).pop,
+          onPressed: context.router.pop,
         ),
       ),
       body: FormBody(
@@ -99,12 +99,12 @@ class ResetPasswordPage extends HookConsumerWidget {
                 ref.read(loginRepositoryProvider).resetPassword(body),
               );
 
-              Navigator.of(context).pop();
+              context.router.pop();
 
               state.value.whenOrNull(
                 data: (data) {
                   EasyLoading.showSuccess(l10n.passwordResetSuccessfully);
-                  Navigator.of(context).pushAuthenticationRoute();
+                  context.router.pushAuthenticationRoute();
                 },
                 error: (error, stackTrace) {
                   castDioException(

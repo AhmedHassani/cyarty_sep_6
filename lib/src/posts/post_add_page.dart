@@ -38,7 +38,7 @@ class _PostAddPageState extends State<PostAddPage> {
             PostServiceTile(
               labelText: l10n.carsForSale,
               onTap: () {
-                Navigator.of(context).pushRoute(
+                context.router.pushRoute(
                   const CarForSalePostAddPage(),
                 );
               },
@@ -46,7 +46,7 @@ class _PostAddPageState extends State<PostAddPage> {
             PostServiceTile(
               labelText: l10n.carsRental,
               onTap: () {
-                Navigator.of(context).pushRoute(
+                context.router.pushRoute(
                   const CarsOfRentalPostAddPage(),
                 );
               },
@@ -54,7 +54,7 @@ class _PostAddPageState extends State<PostAddPage> {
             PostServiceTile(
               labelText: l10n.spareParts,
               onTap: () {
-                Navigator.of(context).pushRoute(
+                context.router.pushRoute(
                   const SparePartsPostAddPage(),
                 );
               },
@@ -62,7 +62,7 @@ class _PostAddPageState extends State<PostAddPage> {
             PostServiceTile(
               labelText: l10n.workshops,
               onTap: () {
-                Navigator.of(context).pushRoute(
+                context.router.pushRoute(
                   const WorkshopPostAddPage(),
                 );
               },
@@ -70,7 +70,7 @@ class _PostAddPageState extends State<PostAddPage> {
             PostServiceTile(
               labelText: l10n.roadAssistance,
               onTap: () {
-                Navigator.of(context).pushRoute(
+                context.router.pushRoute(
                   const RoadAssistantPostAddPage(),
                 );
               },

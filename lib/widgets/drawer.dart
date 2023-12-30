@@ -109,7 +109,7 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.home,
                 isSelected: active != DrawerDestinations.home,
                 onTap: () {
-                  Navigator.of(context).pushMainRoute();
+                  context.router.pushMainRoute();
                 },
               ),
               const SizedBox.square(dimension: 10),
@@ -117,7 +117,7 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.services,
                 isSelected: active != DrawerDestinations.services,
                 onTap: () {
-                  Navigator.of(context).replaceRoute(
+                  context.router.replaceRoute(
                     const ServicesPage(),
                   );
                 },
@@ -131,7 +131,7 @@ class AppDrawer extends HookConsumerWidget {
                     ifAuthenticated(
                       ref: ref,
                       authenticated: (value) {
-                        Navigator.of(context).replaceRoute(
+                        context.router.replaceRoute(
                           const ProfileUpdatePage(),
                         );
                       },
@@ -149,7 +149,7 @@ class AppDrawer extends HookConsumerWidget {
                   ifAuthenticated(
                     ref: ref,
                     authenticated: (value) {
-                      Navigator.of(context).replaceRoute(
+                      context.router.replaceRoute(
                         const MyPosts(),
                       );
                     },
@@ -164,7 +164,7 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.settings,
                 isSelected: active != DrawerDestinations.settings,
                 onTap: () {
-                  Navigator.of(context).replaceRoute(
+                  context.router.replaceRoute(
                     const SettingsPage(),
                   );
                 },
@@ -176,10 +176,10 @@ class AppDrawer extends HookConsumerWidget {
                     await logoutState(logout(ref: ref));
                     logoutState.value.whenOrNull(
                       data: (data) {
-                        Navigator.of(context).pushMainRoute();
+                        context.router.pushMainRoute();
                       },
                       error: (error, stackTrace) {
-                        Navigator.of(context).pushRoute(const ErrorPage());
+                        context.router.pushRoute(const ErrorPage());
                       },
                     );
                   },
@@ -203,7 +203,7 @@ class AppDrawer extends HookConsumerWidget {
                 )
               else
                 InkWell(
-                  onTap: () => Navigator.of(context).pushAuthenticationRoute(),
+                  onTap: () => context.router.pushAuthenticationRoute(),
                   child: Container(
                     width: 200,
                     height: 40,

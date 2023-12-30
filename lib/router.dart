@@ -2,6 +2,10 @@ import "package:cyarty/common_lib.dart";
 import "package:cyarty/src/authentication/login_page.dart";
 import "package:cyarty/src/main_page.dart";
 
+extension BuildContextX on BuildContext {
+  NavigatorState get router => Navigator.of(this);
+}
+
 extension NavigatorStateX on NavigatorState {
   Future<void> pushRoute(Widget page) {
     return push(MaterialPageRoute(builder: (_) => page));

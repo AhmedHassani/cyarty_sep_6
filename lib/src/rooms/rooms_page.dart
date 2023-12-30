@@ -44,7 +44,7 @@ class RoomsPage extends HookConsumerWidget {
                                 ),
                           );
 
-                          Navigator.of(context).pop();
+                          context.router.pop();
 
                           state.value.whenOrNull(
                             data: (data) {
@@ -110,7 +110,7 @@ class RoomListTile extends StatelessWidget {
       child: InkWell(
         borderRadius: borderRadius,
         onTap: () {
-          Navigator.of(context).pushRoute(
+          context.router.pushRoute(
             ChatPage(
               recipientId: room.userId,
               name: room.userName,

@@ -32,7 +32,7 @@ class PostListTile extends HookConsumerWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: InkWell(
         onTap: () {
-          Navigator.of(context).pushRoute(PostDetailsPage(post: post));
+          context.router.pushRoute(PostDetailsPage(post: post));
         },
         child: ColumnPadded(
           gap: 12,
@@ -238,7 +238,7 @@ class PostListTile extends HookConsumerWidget {
                         Expanded(
                           child: InkWell(
                             onTap: () {
-                              Navigator.of(context).pushRoute(
+                              context.router.pushRoute(
                                 CommentsPage(id: post.id),
                               );
                             },
@@ -293,7 +293,7 @@ class PostListTile extends HookConsumerWidget {
                                     ifAuthenticated(
                                       ref: ref,
                                       authenticated: (authentication) {
-                                        return Navigator.of(context).pushRoute(
+                                        return context.router.pushRoute(
                                           ChatPage(
                                             recipientId: post.user.id,
                                             name: post.user.name,

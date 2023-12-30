@@ -1,12 +1,11 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/src/authentication/login_page.dart";
-import 'package:cyarty/src/authentication/register_repository.dart';
 import 'package:cyarty/faker.dart';
-import 'package:cyarty/src/authentication/verify_page.dart';
 import "package:flutter_easyloading/flutter_easyloading.dart";
-
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
+
+import 'register_repository.dart';
+import 'verify_page.dart';
 
 class RegisterPage extends HookConsumerWidget {
   const RegisterPage({super.key});
@@ -37,7 +36,7 @@ class RegisterPage extends HookConsumerWidget {
             Icons.adaptive.arrow_back,
             color: colorScheme.onBackground,
           ),
-          onPressed: Navigator.of(context).pop,
+          onPressed: context.router.pop,
         ),
         actions: [
           if (kDebugMode)
@@ -164,7 +163,7 @@ class RegisterPage extends HookConsumerWidget {
                   errorMessages.value = {};
                   EasyLoading.showSuccess(l10n.registeredSuccessfully);
 
-                  Navigator.of(context).pushRoute(
+                  context.router.pushRoute(
                     VerifyPage(phone: phone.text),
                   );
                 },
@@ -180,7 +179,7 @@ class RegisterPage extends HookConsumerWidget {
 
                     switch (errorMessage) {
                       case RegisterExceptions.isNotVerifiedError:
-                        Navigator.of(context).pushRoute(
+                        context.router.pushRoute(
                           VerifyPage(phone: phone.text),
                         );
                     }
