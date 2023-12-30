@@ -29,7 +29,7 @@ class RegisterRepository {
     final data = body.toJson();
 
     var response = await _dio.post("auth/verify", data: data);
-    return response.data["data"];
+    return LoginResponse.fromJson(response.data["data"]);
   }
 
   Future<ResendOtpResponse> resendOtp({required String phone}) async {

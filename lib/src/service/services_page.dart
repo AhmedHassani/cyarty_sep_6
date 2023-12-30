@@ -36,7 +36,7 @@ class ServicesPage extends HookConsumerWidget {
               optional: true,
               value: category.value,
               onChanged: (value) {
-                category.updateNullable(value);
+                category.update(value);
                 pagingController.refresh();
               },
             ),

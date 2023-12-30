@@ -40,6 +40,7 @@
   "pleaseSelectAGovernorate": "Please select a governorate",
   "pleaseSelectACity": "Please select a city",
   "profile": "Profile",
+  "otpSentSuccessfully": "Otp sent successfully",
   "myPosts": "My posts",
   "logout": "Logout",
   "verify": "Verify",

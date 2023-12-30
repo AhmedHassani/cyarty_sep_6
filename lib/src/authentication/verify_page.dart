@@ -22,6 +22,7 @@ class VerifyPage extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final resendOtpState = useAsyncState<ResendOtpResponse>();
     final checkOtpState = useAsyncState<LoginResponse>();
+
     final formKey = useFormKey();
 
     final otpController = useTextEditingController();
@@ -54,11 +55,18 @@ class VerifyPage extends HookConsumerWidget {
           formKey: formKey,
           gap: 16,
           children: [
-            Text(
-              context.l10n.verify,
-              style: TextStyle(
-                fontSize: 32,
-                color: colorScheme.secondary,
+            InkWell(
+              onTap: !kDebugMode
+                  ? null
+                  : () {
+                      otpController.text = "123456";
+                    },
+              child: Text(
+                context.l10n.verify,
+                style: TextStyle(
+                  fontSize: 32,
+                  color: colorScheme.secondary,
+                ),
               ),
             ),
             Text(
@@ -124,6 +132,25 @@ class VerifyPage extends HookConsumerWidget {
                         );
 
                         otpController.clear();
+
+                        resendOtpState.value.whenOrNull(
+                          data: (data) => showSuccessMessage(
+                            context: context,
+                            message: context.l10n.otpSentSuccessfully,
+                          ),
+                          error: (error, stackTrace) => castDioException(
+                            error: error,
+                            stackTrace: stackTrace,
+                            apiError: (response) => showErrorMessage(
+                              context: context,
+                              message: response.userMessage,
+                            ),
+                            orElse: () => showErrorMessage(
+                              context: context,
+                              message: context.l10n.otpIsNotValid,
+                            ),
+                          ),
+                        );
                       },
               ),
             ),
