@@ -25,17 +25,18 @@ class RegisterRepository {
     return RegisterResponse.fromJson(response.data["data"]);
   }
 
-  Future<dynamic> verify(VerifyRequest body) async {
+  Future<LoginResponse> verify(VerifyRequest body) async {
     final data = body.toJson();
 
     var response = await _dio.post("auth/verify", data: data);
     return response.data["data"];
   }
 
-  Future<dynamic> resendOtp({required String phone}) async {
+  Future<ResendOtpResponse> resendOtp({required String phone}) async {
     final data = {"phone": phone};
 
     var response = await _dio.post("auth/resend", data: data);
-    return response.data["data"];
+
+    return ResendOtpResponse.fromJson(response.data["data"]);
   }
 }

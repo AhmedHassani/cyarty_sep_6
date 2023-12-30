@@ -12,8 +12,7 @@ const String _cyApiKey = "zO7bIz1PJeqqq74W6XPSDzuADQZtLU3X";
 
 @riverpod
 Dio dio(DioRef ref) {
-  const Duration duration =
-      kDebugMode ? Duration(seconds: 10) : Duration(minutes: 2);
+  const Duration duration = Duration(minutes: 2);
 
   final dio = Dio(
     BaseOptions(

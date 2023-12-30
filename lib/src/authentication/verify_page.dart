@@ -1,5 +1,6 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/count_down/otp.dart';
+import "package:cyarty/src/authentication/login_page.dart";
 import "package:cyarty/src/main_page.dart";
 import "package:flutter/services.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
@@ -19,8 +20,8 @@ class VerifyPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final resendOtpState = useAsyncState();
-    final checkOtpState = useAsyncState();
+    final resendOtpState = useAsyncState<ResendOtpResponse>();
+    final checkOtpState = useAsyncState<LoginResponse>();
     final formKey = useFormKey();
 
     final otpController = useTextEditingController();
@@ -91,6 +92,7 @@ class VerifyPage extends HookConsumerWidget {
 
                 checkOtpState.value.whenOrNull(
                   data: (data) async {
+                    await login(ref: ref, data: data);
                     Navigator.of(context).replaceRoute(const MainPage());
                   },
                   error: (error, stackTrace) => castDioException(
