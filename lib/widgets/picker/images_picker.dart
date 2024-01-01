@@ -73,26 +73,48 @@ class ImagesPicker extends StatelessWidget {
                     ),
                     children: [
                       for (final image in controller.value)
-                        ClipRRect(
+                        InkWell(
                           borderRadius: borderRadius,
-                          child: Stack(
-                            children: [
-                              Positioned.fill(
-                                child: Image.file(
-                                  File(image.path),
-                                  fit: BoxFit.fill,
-                                ),
-                              ),
-                              IconButton(
-                                onPressed: () {
-                                  update([...value..remove(image)]);
+                          onTap: () {
+                            context.router.push(
+                              MaterialPageRoute(
+                                builder: (context) {
+                                  return Scaffold(
+                                    appBar: AppBar(),
+                                    body: FittedBox(
+                                      child: InteractiveViewer(
+                                        child: Image.file(
+                                          File(image.path),
+                                          fit: BoxFit.contain,
+                                        ),
+                                      ),
+                                    ),
+                                  );
                                 },
-                                icon: const Icon(
-                                  Icons.delete,
-                                  color: Colors.red,
-                                ),
                               ),
-                            ],
+                            );
+                          },
+                          child: ClipRRect(
+                            borderRadius: borderRadius,
+                            child: Stack(
+                              children: [
+                                Positioned.fill(
+                                  child: Image.file(
+                                    File(image.path),
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                                IconButton(
+                                  onPressed: () {
+                                    update([...value..remove(image)]);
+                                  },
+                                  icon: const Icon(
+                                    Icons.delete,
+                                    color: Colors.red,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       if (value.length < max)

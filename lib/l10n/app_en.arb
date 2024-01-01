@@ -41,6 +41,7 @@
   "pleaseSelectACity": "Please select a city",
   "profile": "Profile",
   "otpSentSuccessfully": "Otp sent successfully",
+  "imagesCompressionError": "Images compression error",
   "myPosts": "My posts",
   "logout": "Logout",
   "verify": "Verify",

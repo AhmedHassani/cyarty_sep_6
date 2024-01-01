@@ -75,4 +75,22 @@ class _GenericInterceptor extends Interceptor {
 
     return handler.next(options);
   }
+
+  @override
+  Future<void> onResponse(
+    Response response,
+    ResponseInterceptorHandler handler,
+  ) async {
+    final statusCode = response.statusCode;
+    final data = response.data;
+    if (
+      statusCode == 401 &&
+      data != null &&
+      data["message"] == "Unauthenticated."    
+    ) {
+      await _ref.read(authenticationProvider.notifier).clear();
+    }
+
+    return handler.next(response);
+  }
 }

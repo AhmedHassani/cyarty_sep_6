@@ -7,6 +7,9 @@ Future<void> showAdaptiveImagePicker({
   required ValueChanged<XFile> onFilePicked,
 }) {
   final l10n = context.l10n;
+
+  const int imageQuality = 75;
+
   return showAdaptiveActionSheet(
     context: context,
     title: Text(l10n.shareImage),
@@ -20,6 +23,7 @@ Future<void> showAdaptiveImagePicker({
         onPressed: (context) async {
           final image = await ImagePicker().pickImage(
             source: ImageSource.gallery,
+            imageQuality: imageQuality,
           );
           if (image != null) {
             onFilePicked(image);
@@ -35,6 +39,7 @@ Future<void> showAdaptiveImagePicker({
         onPressed: (context) async {
           final image = await ImagePicker().pickImage(
             source: ImageSource.camera,
+            imageQuality: imageQuality,
           );
           if (image != null) {
             onFilePicked(image);
