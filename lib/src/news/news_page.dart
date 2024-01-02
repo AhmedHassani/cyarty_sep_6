@@ -9,12 +9,10 @@ class NewsPage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final pagingController = usePagingController<NewsModel>(
-      listen: (page) async => PaginationModel.list(
-        data: await ref.read(newsRepositoryProvider).getAll(
-              page: page,
-              perPage: ApiClient.perPage,
-            ),
-      ),
+      listen: (page) => ref.read(newsRepositoryProvider).getAll(
+            page: page,
+            perPage: ApiClient.perPage,
+          ),
     );
 
     return Scaffold(

@@ -59,7 +59,7 @@
   "roomDeletedSuccessfully": "تم حذف الدردشة بنجاح",
   "registeredSuccessfully": "تم التسجيل بنجاح",
   "passwordResetSuccessfully": "تم اعادة تعيين كلمة المرور بنجاح",
-  "noItemsFoundIndicatorBuilderMessage": "لا يوجد عناصر",
+  "noItemsFoundIndicatorBuilderMessage": "لا توجد بيانات",
   "firstPageErrorIndicatorBuilderMessage": "حدث خطأ ما",
   "newPageErrorIndicatorBuilderMessage": "حدث خطأ ما",
   "phoneNumber": "رقم الهاتف",
