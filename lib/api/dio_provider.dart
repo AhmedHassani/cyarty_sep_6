@@ -77,24 +77,6 @@ class _GenericInterceptor extends Interceptor {
   }
 
   @override
-  Future<void> onResponse(
-    Response response,
-    ResponseInterceptorHandler handler,
-  ) async {
-    final statusCode = response.statusCode;
-    final data = response.data;
-    print("response.data $data");
-    if ((statusCode == 401 || statusCode == 403) &&
-        data != null &&
-        data["message"] == "Unauthenticated.") {
-      await _ref.read(authenticationProvider.notifier).clear();
-      _ref.read(appRouterProvider).replace(const LoginRoute());
-    }
-
-    return handler.next(response);
-  }
-
-  @override
   Future<void> onError(
     DioException err,
     ErrorInterceptorHandler handler,
