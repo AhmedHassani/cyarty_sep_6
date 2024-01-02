@@ -137,7 +137,7 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
                     if (!formKey.currentState!.validate()) {
                       return;
                     }
-                    final body = ProfileUpdateRequest(
+                    final body = ProfileUpdateRequest.vendor(
                       name: fullName.text,
                       serviceName: serviceName.text,
                       serviceGovernorateId: governorateId.value!,

@@ -15,22 +15,92 @@ final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
 
 ProfileUpdateRequest _$ProfileUpdateRequestFromJson(Map<String, dynamic> json) {
-  return _ProfileUpdateRequest.fromJson(json);
+  switch (json['runtimeType']) {
+    case 'vendor':
+      return _ProfileUpdateRequestVendor.fromJson(json);
+    case 'customer':
+      return _ProfileUpdateRequestCustomer.fromJson(json);
+
+    default:
+      throw CheckedFromJsonException(
+          json,
+          'runtimeType',
+          'ProfileUpdateRequest',
+          'Invalid union type "${json['runtimeType']}"!');
+  }
 }
 
 /// @nodoc
 mixin _$ProfileUpdateRequest {
   String get name => throw _privateConstructorUsedError;
-  String get serviceName => throw _privateConstructorUsedError;
-  int get serviceGovernorateId => throw _privateConstructorUsedError;
-  int get serviceCityId => throw _privateConstructorUsedError;
-  int get serviceTypeId => throw _privateConstructorUsedError;
-  String get serviceAddress => throw _privateConstructorUsedError;
-  String get serviceDescription => throw _privateConstructorUsedError;
-  String get servicePhone => throw _privateConstructorUsedError;
-  @JsonKey(name: "serviceImages[]")
-  List<XFile> get serviceImages => throw _privateConstructorUsedError;
-
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(
+            String name,
+            String serviceName,
+            int serviceGovernorateId,
+            int serviceCityId,
+            int serviceTypeId,
+            String serviceAddress,
+            String serviceDescription,
+            String servicePhone,
+            @JsonKey(name: "serviceImages[]") List<XFile> serviceImages)
+        vendor,
+    required TResult Function(String name) customer,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(
+            String name,
+            String serviceName,
+            int serviceGovernorateId,
+            int serviceCityId,
+            int serviceTypeId,
+            String serviceAddress,
+            String serviceDescription,
+            String servicePhone,
+            @JsonKey(name: "serviceImages[]") List<XFile> serviceImages)?
+        vendor,
+    TResult? Function(String name)? customer,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(
+            String name,
+            String serviceName,
+            int serviceGovernorateId,
+            int serviceCityId,
+            int serviceTypeId,
+            String serviceAddress,
+            String serviceDescription,
+            String servicePhone,
+            @JsonKey(name: "serviceImages[]") List<XFile> serviceImages)?
+        vendor,
+    TResult Function(String name)? customer,
+    required TResult orElse(),
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_ProfileUpdateRequestVendor value) vendor,
+    required TResult Function(_ProfileUpdateRequestCustomer value) customer,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_ProfileUpdateRequestVendor value)? vendor,
+    TResult? Function(_ProfileUpdateRequestCustomer value)? customer,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_ProfileUpdateRequestVendor value)? vendor,
+    TResult Function(_ProfileUpdateRequestCustomer value)? customer,
+    required TResult orElse(),
+  }) =>
+      throw _privateConstructorUsedError;
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
   $ProfileUpdateRequestCopyWith<ProfileUpdateRequest> get copyWith =>
@@ -43,16 +113,7 @@ abstract class $ProfileUpdateRequestCopyWith<$Res> {
           $Res Function(ProfileUpdateRequest) then) =
       _$ProfileUpdateRequestCopyWithImpl<$Res, ProfileUpdateRequest>;
   @useResult
-  $Res call(
-      {String name,
-      String serviceName,
-      int serviceGovernorateId,
-      int serviceCityId,
-      int serviceTypeId,
-      String serviceAddress,
-      String serviceDescription,
-      String servicePhone,
-      @JsonKey(name: "serviceImages[]") List<XFile> serviceImages});
+  $Res call({String name});
 }
 
 /// @nodoc
@@ -70,62 +131,23 @@ class _$ProfileUpdateRequestCopyWithImpl<$Res,
   @override
   $Res call({
     Object? name = null,
-    Object? serviceName = null,
-    Object? serviceGovernorateId = null,
-    Object? serviceCityId = null,
-    Object? serviceTypeId = null,
-    Object? serviceAddress = null,
-    Object? serviceDescription = null,
-    Object? servicePhone = null,
-    Object? serviceImages = null,
   }) {
     return _then(_value.copyWith(
       name: null == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      serviceName: null == serviceName
-          ? _value.serviceName
-          : serviceName // ignore: cast_nullable_to_non_nullable
-              as String,
-      serviceGovernorateId: null == serviceGovernorateId
-          ? _value.serviceGovernorateId
-          : serviceGovernorateId // ignore: cast_nullable_to_non_nullable
-              as int,
-      serviceCityId: null == serviceCityId
-          ? _value.serviceCityId
-          : serviceCityId // ignore: cast_nullable_to_non_nullable
-              as int,
-      serviceTypeId: null == serviceTypeId
-          ? _value.serviceTypeId
-          : serviceTypeId // ignore: cast_nullable_to_non_nullable
-              as int,
-      serviceAddress: null == serviceAddress
-          ? _value.serviceAddress
-          : serviceAddress // ignore: cast_nullable_to_non_nullable
-              as String,
-      serviceDescription: null == serviceDescription
-          ? _value.serviceDescription
-          : serviceDescription // ignore: cast_nullable_to_non_nullable
-              as String,
-      servicePhone: null == servicePhone
-          ? _value.servicePhone
-          : servicePhone // ignore: cast_nullable_to_non_nullable
-              as String,
-      serviceImages: null == serviceImages
-          ? _value.serviceImages
-          : serviceImages // ignore: cast_nullable_to_non_nullable
-              as List<XFile>,
     ) as $Val);
   }
 }
 
 /// @nodoc
-abstract class _$$ProfileUpdateRequestImplCopyWith<$Res>
+abstract class _$$ProfileUpdateRequestVendorImplCopyWith<$Res>
     implements $ProfileUpdateRequestCopyWith<$Res> {
-  factory _$$ProfileUpdateRequestImplCopyWith(_$ProfileUpdateRequestImpl value,
-          $Res Function(_$ProfileUpdateRequestImpl) then) =
-      __$$ProfileUpdateRequestImplCopyWithImpl<$Res>;
+  factory _$$ProfileUpdateRequestVendorImplCopyWith(
+          _$ProfileUpdateRequestVendorImpl value,
+          $Res Function(_$ProfileUpdateRequestVendorImpl) then) =
+      __$$ProfileUpdateRequestVendorImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call(
@@ -141,11 +163,13 @@ abstract class _$$ProfileUpdateRequestImplCopyWith<$Res>
 }
 
 /// @nodoc
-class __$$ProfileUpdateRequestImplCopyWithImpl<$Res>
-    extends _$ProfileUpdateRequestCopyWithImpl<$Res, _$ProfileUpdateRequestImpl>
-    implements _$$ProfileUpdateRequestImplCopyWith<$Res> {
-  __$$ProfileUpdateRequestImplCopyWithImpl(_$ProfileUpdateRequestImpl _value,
-      $Res Function(_$ProfileUpdateRequestImpl) _then)
+class __$$ProfileUpdateRequestVendorImplCopyWithImpl<$Res>
+    extends _$ProfileUpdateRequestCopyWithImpl<$Res,
+        _$ProfileUpdateRequestVendorImpl>
+    implements _$$ProfileUpdateRequestVendorImplCopyWith<$Res> {
+  __$$ProfileUpdateRequestVendorImplCopyWithImpl(
+      _$ProfileUpdateRequestVendorImpl _value,
+      $Res Function(_$ProfileUpdateRequestVendorImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -161,7 +185,7 @@ class __$$ProfileUpdateRequestImplCopyWithImpl<$Res>
     Object? servicePhone = null,
     Object? serviceImages = null,
   }) {
-    return _then(_$ProfileUpdateRequestImpl(
+    return _then(_$ProfileUpdateRequestVendorImpl(
       name: null == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
@@ -205,8 +229,8 @@ class __$$ProfileUpdateRequestImplCopyWithImpl<$Res>
 /// @nodoc
 
 @jsonSerializable
-class _$ProfileUpdateRequestImpl implements _ProfileUpdateRequest {
-  const _$ProfileUpdateRequestImpl(
+class _$ProfileUpdateRequestVendorImpl implements _ProfileUpdateRequestVendor {
+  const _$ProfileUpdateRequestVendorImpl(
       {required this.name,
       required this.serviceName,
       required this.serviceGovernorateId,
@@ -216,11 +240,14 @@ class _$ProfileUpdateRequestImpl implements _ProfileUpdateRequest {
       required this.serviceDescription,
       required this.servicePhone,
       @JsonKey(name: "serviceImages[]")
-      required final List<XFile> serviceImages})
-      : _serviceImages = serviceImages;
+      required final List<XFile> serviceImages,
+      final String? $type})
+      : _serviceImages = serviceImages,
+        $type = $type ?? 'vendor';
 
-  factory _$ProfileUpdateRequestImpl.fromJson(Map<String, dynamic> json) =>
-      _$$ProfileUpdateRequestImplFromJson(json);
+  factory _$ProfileUpdateRequestVendorImpl.fromJson(
+          Map<String, dynamic> json) =>
+      _$$ProfileUpdateRequestVendorImplFromJson(json);
 
   @override
   final String name;
@@ -247,16 +274,19 @@ class _$ProfileUpdateRequestImpl implements _ProfileUpdateRequest {
     return EqualUnmodifiableListView(_serviceImages);
   }
 
+  @JsonKey(name: 'runtimeType')
+  final String $type;
+
   @override
   String toString() {
-    return 'ProfileUpdateRequest(name: $name, serviceName: $serviceName, serviceGovernorateId: $serviceGovernorateId, serviceCityId: $serviceCityId, serviceTypeId: $serviceTypeId, serviceAddress: $serviceAddress, serviceDescription: $serviceDescription, servicePhone: $servicePhone, serviceImages: $serviceImages)';
+    return 'ProfileUpdateRequest.vendor(name: $name, serviceName: $serviceName, serviceGovernorateId: $serviceGovernorateId, serviceCityId: $serviceCityId, serviceTypeId: $serviceTypeId, serviceAddress: $serviceAddress, serviceDescription: $serviceDescription, servicePhone: $servicePhone, serviceImages: $serviceImages)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$ProfileUpdateRequestImpl &&
+            other is _$ProfileUpdateRequestVendorImpl &&
             (identical(other.name, name) || other.name == name) &&
             (identical(other.serviceName, serviceName) ||
                 other.serviceName == serviceName) &&
@@ -293,56 +323,363 @@ class _$ProfileUpdateRequestImpl implements _ProfileUpdateRequest {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$ProfileUpdateRequestImplCopyWith<_$ProfileUpdateRequestImpl>
-      get copyWith =>
-          __$$ProfileUpdateRequestImplCopyWithImpl<_$ProfileUpdateRequestImpl>(
-              this, _$identity);
+  _$$ProfileUpdateRequestVendorImplCopyWith<_$ProfileUpdateRequestVendorImpl>
+      get copyWith => __$$ProfileUpdateRequestVendorImplCopyWithImpl<
+          _$ProfileUpdateRequestVendorImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(
+            String name,
+            String serviceName,
+            int serviceGovernorateId,
+            int serviceCityId,
+            int serviceTypeId,
+            String serviceAddress,
+            String serviceDescription,
+            String servicePhone,
+            @JsonKey(name: "serviceImages[]") List<XFile> serviceImages)
+        vendor,
+    required TResult Function(String name) customer,
+  }) {
+    return vendor(
+        name,
+        serviceName,
+        serviceGovernorateId,
+        serviceCityId,
+        serviceTypeId,
+        serviceAddress,
+        serviceDescription,
+        servicePhone,
+        serviceImages);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(
+            String name,
+            String serviceName,
+            int serviceGovernorateId,
+            int serviceCityId,
+            int serviceTypeId,
+            String serviceAddress,
+            String serviceDescription,
+            String servicePhone,
+            @JsonKey(name: "serviceImages[]") List<XFile> serviceImages)?
+        vendor,
+    TResult? Function(String name)? customer,
+  }) {
+    return vendor?.call(
+        name,
+        serviceName,
+        serviceGovernorateId,
+        serviceCityId,
+        serviceTypeId,
+        serviceAddress,
+        serviceDescription,
+        servicePhone,
+        serviceImages);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(
+            String name,
+            String serviceName,
+            int serviceGovernorateId,
+            int serviceCityId,
+            int serviceTypeId,
+            String serviceAddress,
+            String serviceDescription,
+            String servicePhone,
+            @JsonKey(name: "serviceImages[]") List<XFile> serviceImages)?
+        vendor,
+    TResult Function(String name)? customer,
+    required TResult orElse(),
+  }) {
+    if (vendor != null) {
+      return vendor(
+          name,
+          serviceName,
+          serviceGovernorateId,
+          serviceCityId,
+          serviceTypeId,
+          serviceAddress,
+          serviceDescription,
+          servicePhone,
+          serviceImages);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_ProfileUpdateRequestVendor value) vendor,
+    required TResult Function(_ProfileUpdateRequestCustomer value) customer,
+  }) {
+    return vendor(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_ProfileUpdateRequestVendor value)? vendor,
+    TResult? Function(_ProfileUpdateRequestCustomer value)? customer,
+  }) {
+    return vendor?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_ProfileUpdateRequestVendor value)? vendor,
+    TResult Function(_ProfileUpdateRequestCustomer value)? customer,
+    required TResult orElse(),
+  }) {
+    if (vendor != null) {
+      return vendor(this);
+    }
+    return orElse();
+  }
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$ProfileUpdateRequestImplToJson(
+    return _$$ProfileUpdateRequestVendorImplToJson(
       this,
     );
   }
 }
 
-abstract class _ProfileUpdateRequest implements ProfileUpdateRequest {
-  const factory _ProfileUpdateRequest(
-      {required final String name,
-      required final String serviceName,
-      required final int serviceGovernorateId,
-      required final int serviceCityId,
-      required final int serviceTypeId,
-      required final String serviceAddress,
-      required final String serviceDescription,
-      required final String servicePhone,
-      @JsonKey(name: "serviceImages[]")
-      required final List<XFile> serviceImages}) = _$ProfileUpdateRequestImpl;
+abstract class _ProfileUpdateRequestVendor implements ProfileUpdateRequest {
+  const factory _ProfileUpdateRequestVendor(
+          {required final String name,
+          required final String serviceName,
+          required final int serviceGovernorateId,
+          required final int serviceCityId,
+          required final int serviceTypeId,
+          required final String serviceAddress,
+          required final String serviceDescription,
+          required final String servicePhone,
+          @JsonKey(name: "serviceImages[]")
+          required final List<XFile> serviceImages}) =
+      _$ProfileUpdateRequestVendorImpl;
 
-  factory _ProfileUpdateRequest.fromJson(Map<String, dynamic> json) =
-      _$ProfileUpdateRequestImpl.fromJson;
+  factory _ProfileUpdateRequestVendor.fromJson(Map<String, dynamic> json) =
+      _$ProfileUpdateRequestVendorImpl.fromJson;
 
   @override
   String get name;
-  @override
   String get serviceName;
-  @override
   int get serviceGovernorateId;
-  @override
   int get serviceCityId;
-  @override
   int get serviceTypeId;
-  @override
   String get serviceAddress;
-  @override
   String get serviceDescription;
-  @override
   String get servicePhone;
-  @override
   @JsonKey(name: "serviceImages[]")
   List<XFile> get serviceImages;
   @override
   @JsonKey(ignore: true)
-  _$$ProfileUpdateRequestImplCopyWith<_$ProfileUpdateRequestImpl>
+  _$$ProfileUpdateRequestVendorImplCopyWith<_$ProfileUpdateRequestVendorImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$ProfileUpdateRequestCustomerImplCopyWith<$Res>
+    implements $ProfileUpdateRequestCopyWith<$Res> {
+  factory _$$ProfileUpdateRequestCustomerImplCopyWith(
+          _$ProfileUpdateRequestCustomerImpl value,
+          $Res Function(_$ProfileUpdateRequestCustomerImpl) then) =
+      __$$ProfileUpdateRequestCustomerImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String name});
+}
+
+/// @nodoc
+class __$$ProfileUpdateRequestCustomerImplCopyWithImpl<$Res>
+    extends _$ProfileUpdateRequestCopyWithImpl<$Res,
+        _$ProfileUpdateRequestCustomerImpl>
+    implements _$$ProfileUpdateRequestCustomerImplCopyWith<$Res> {
+  __$$ProfileUpdateRequestCustomerImplCopyWithImpl(
+      _$ProfileUpdateRequestCustomerImpl _value,
+      $Res Function(_$ProfileUpdateRequestCustomerImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+  }) {
+    return _then(_$ProfileUpdateRequestCustomerImpl(
+      name: null == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+@jsonSerializable
+class _$ProfileUpdateRequestCustomerImpl
+    implements _ProfileUpdateRequestCustomer {
+  const _$ProfileUpdateRequestCustomerImpl(
+      {required this.name, final String? $type})
+      : $type = $type ?? 'customer';
+
+  factory _$ProfileUpdateRequestCustomerImpl.fromJson(
+          Map<String, dynamic> json) =>
+      _$$ProfileUpdateRequestCustomerImplFromJson(json);
+
+  @override
+  final String name;
+
+  @JsonKey(name: 'runtimeType')
+  final String $type;
+
+  @override
+  String toString() {
+    return 'ProfileUpdateRequest.customer(name: $name)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ProfileUpdateRequestCustomerImpl &&
+            (identical(other.name, name) || other.name == name));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(runtimeType, name);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ProfileUpdateRequestCustomerImplCopyWith<
+          _$ProfileUpdateRequestCustomerImpl>
+      get copyWith => __$$ProfileUpdateRequestCustomerImplCopyWithImpl<
+          _$ProfileUpdateRequestCustomerImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(
+            String name,
+            String serviceName,
+            int serviceGovernorateId,
+            int serviceCityId,
+            int serviceTypeId,
+            String serviceAddress,
+            String serviceDescription,
+            String servicePhone,
+            @JsonKey(name: "serviceImages[]") List<XFile> serviceImages)
+        vendor,
+    required TResult Function(String name) customer,
+  }) {
+    return customer(name);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(
+            String name,
+            String serviceName,
+            int serviceGovernorateId,
+            int serviceCityId,
+            int serviceTypeId,
+            String serviceAddress,
+            String serviceDescription,
+            String servicePhone,
+            @JsonKey(name: "serviceImages[]") List<XFile> serviceImages)?
+        vendor,
+    TResult? Function(String name)? customer,
+  }) {
+    return customer?.call(name);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(
+            String name,
+            String serviceName,
+            int serviceGovernorateId,
+            int serviceCityId,
+            int serviceTypeId,
+            String serviceAddress,
+            String serviceDescription,
+            String servicePhone,
+            @JsonKey(name: "serviceImages[]") List<XFile> serviceImages)?
+        vendor,
+    TResult Function(String name)? customer,
+    required TResult orElse(),
+  }) {
+    if (customer != null) {
+      return customer(name);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_ProfileUpdateRequestVendor value) vendor,
+    required TResult Function(_ProfileUpdateRequestCustomer value) customer,
+  }) {
+    return customer(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_ProfileUpdateRequestVendor value)? vendor,
+    TResult? Function(_ProfileUpdateRequestCustomer value)? customer,
+  }) {
+    return customer?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_ProfileUpdateRequestVendor value)? vendor,
+    TResult Function(_ProfileUpdateRequestCustomer value)? customer,
+    required TResult orElse(),
+  }) {
+    if (customer != null) {
+      return customer(this);
+    }
+    return orElse();
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ProfileUpdateRequestCustomerImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _ProfileUpdateRequestCustomer implements ProfileUpdateRequest {
+  const factory _ProfileUpdateRequestCustomer({required final String name}) =
+      _$ProfileUpdateRequestCustomerImpl;
+
+  factory _ProfileUpdateRequestCustomer.fromJson(Map<String, dynamic> json) =
+      _$ProfileUpdateRequestCustomerImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  @JsonKey(ignore: true)
+  _$$ProfileUpdateRequestCustomerImplCopyWith<
+          _$ProfileUpdateRequestCustomerImpl>
       get copyWith => throw _privateConstructorUsedError;
 }

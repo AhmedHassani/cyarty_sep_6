@@ -6,13 +6,13 @@ part of 'profile_update_request.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$ProfileUpdateRequestImpl _$$ProfileUpdateRequestImplFromJson(
+_$ProfileUpdateRequestVendorImpl _$$ProfileUpdateRequestVendorImplFromJson(
         Map<String, dynamic> json) =>
     $checkedCreate(
-      r'_$ProfileUpdateRequestImpl',
+      r'_$ProfileUpdateRequestVendorImpl',
       json,
       ($checkedConvert) {
-        final val = _$ProfileUpdateRequestImpl(
+        final val = _$ProfileUpdateRequestVendorImpl(
           name: $checkedConvert('name', (v) => v as String),
           serviceName: $checkedConvert('service_name', (v) => v as String),
           serviceGovernorateId:
@@ -30,6 +30,7 @@ _$ProfileUpdateRequestImpl _$$ProfileUpdateRequestImplFromJson(
                   .map((e) => const FileMultipartFileConvertor()
                       .fromJson(e as MultipartFile))
                   .toList()),
+          $type: $checkedConvert('runtimeType', (v) => v as String?),
         );
         return val;
       },
@@ -41,12 +42,13 @@ _$ProfileUpdateRequestImpl _$$ProfileUpdateRequestImplFromJson(
         'serviceAddress': 'service_address',
         'serviceDescription': 'service_description',
         'servicePhone': 'service_phone',
-        'serviceImages': 'serviceImages[]'
+        'serviceImages': 'serviceImages[]',
+        r'$type': 'runtimeType'
       },
     );
 
-Map<String, dynamic> _$$ProfileUpdateRequestImplToJson(
-        _$ProfileUpdateRequestImpl instance) =>
+Map<String, dynamic> _$$ProfileUpdateRequestVendorImplToJson(
+        _$ProfileUpdateRequestVendorImpl instance) =>
     <String, dynamic>{
       'name': instance.name,
       'service_name': instance.serviceName,
@@ -59,4 +61,27 @@ Map<String, dynamic> _$$ProfileUpdateRequestImplToJson(
       'serviceImages[]': instance.serviceImages
           .map(const FileMultipartFileConvertor().toJson)
           .toList(),
+      'runtimeType': instance.$type,
+    };
+
+_$ProfileUpdateRequestCustomerImpl _$$ProfileUpdateRequestCustomerImplFromJson(
+        Map<String, dynamic> json) =>
+    $checkedCreate(
+      r'_$ProfileUpdateRequestCustomerImpl',
+      json,
+      ($checkedConvert) {
+        final val = _$ProfileUpdateRequestCustomerImpl(
+          name: $checkedConvert('name', (v) => v as String),
+          $type: $checkedConvert('runtimeType', (v) => v as String?),
+        );
+        return val;
+      },
+      fieldKeyMap: const {r'$type': 'runtimeType'},
+    );
+
+Map<String, dynamic> _$$ProfileUpdateRequestCustomerImplToJson(
+        _$ProfileUpdateRequestCustomerImpl instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'runtimeType': instance.$type,
     };

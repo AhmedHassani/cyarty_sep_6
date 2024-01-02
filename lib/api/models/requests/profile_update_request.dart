@@ -10,7 +10,7 @@ part "profile_update_request.g.dart";
 @freezed
 class ProfileUpdateRequest with _$ProfileUpdateRequest {
   @jsonSerializable
-  const factory ProfileUpdateRequest({
+  const factory ProfileUpdateRequest.vendor({
     required String name,
     required String serviceName,
     required ID serviceGovernorateId,
@@ -20,7 +20,12 @@ class ProfileUpdateRequest with _$ProfileUpdateRequest {
     required String serviceDescription,
     required String servicePhone,
     @JsonKey(name: "serviceImages[]") required List<XFile> serviceImages,
-  }) = _ProfileUpdateRequest;
+  }) = _ProfileUpdateRequestVendor;
+
+  @jsonSerializable
+  const factory ProfileUpdateRequest.customer({
+    required String name,
+  }) = _ProfileUpdateRequestCustomer;
 
   factory ProfileUpdateRequest.fromJson(Map<String, dynamic> json) =>
       _$ProfileUpdateRequestFromJson(json);

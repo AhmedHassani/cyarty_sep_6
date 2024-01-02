@@ -80,13 +80,16 @@ class ProfileUpdatePage extends HookConsumerWidget {
           ),
           TextFormField(
             controller: fullName,
-            validator: context.validator(optional: false).maxLength(3).build(),
+            validator: context.validator(optional: false).minLength(2).build(),
             decoration: InputDecoration(
               labelText: l10n.fullName,
               prefixIcon: const Icon(Iconsax.user),
             ),
           ),
-          PhoneNumberFormField(controller: phone),
+          PhoneNumberFormField(
+            controller: phone,
+            readOnly: true,
+          ),
           if (authentication.type == UserType.vendor) ...[
             ServiceTypePicker(
               optional: false,
@@ -133,14 +136,18 @@ class ProfileUpdatePage extends HookConsumerWidget {
                 labelText: l10n.description,
               ),
             ),
-            FilledButton(
-              onPressed: state.value.isLoading
-                  ? null
-                  : () async {
-                      if (!formKey.currentState!.validate()) {
-                        return;
-                      }
-                      final body = ProfileUpdateRequest(
+          ],
+          FilledButton(
+            onPressed: state.value.isLoading
+                ? null
+                : () async {
+                    if (!formKey.currentState!.validate()) {
+                      return;
+                    }
+
+                    final ProfileUpdateRequest body;
+                    if (authentication.type == UserType.vendor) {
+                      body = ProfileUpdateRequest.vendor(
                         name: fullName.text,
                         serviceName: serviceName.text,
                         serviceGovernorateId: governorateId.value!,
@@ -151,44 +158,49 @@ class ProfileUpdatePage extends HookConsumerWidget {
                         servicePhone: phone.text,
                         serviceImages: images.value,
                       );
-                      await state(
-                        ref
-                            .read(profileRepositoryProvider)
-                            .updateProfile(id: authentication.id, body: body),
+                    } else {
+                      body = ProfileUpdateRequest.customer(
+                        name: fullName.text,
                       );
+                    }
 
-                      state.value.whenOrNull(
-                        data: (data) {
-                          context.router.pop();
+                    await state(
+                      ref
+                          .read(profileRepositoryProvider)
+                          .updateProfile(id: authentication.id, body: body),
+                    );
 
-                          context.router.replace(
-                            const PostsRoute(),
-                          );
-                        },
-                        error: (error, stackTrace) {
-                          context.router.pop();
-                          castDioException(
-                            error: error,
-                            stackTrace: stackTrace,
-                            apiError: (response) {
-                              showErrorMessage(
-                                context: context,
-                                message: response.messages["error"]!.first,
-                              );
-                            },
-                            orElse: () {
-                              showErrorMessage(
-                                context: context,
-                                message: context.l10n.defaultErrorMessage,
-                              );
-                            },
-                          );
-                        },
-                      );
-                    },
-              child: Text(l10n.updateProfile),
-            ),
-          ],
+                    state.value.whenOrNull(
+                      data: (data) {
+                        context.router.pop();
+
+                        context.router.replace(
+                          const PostsRoute(),
+                        );
+                      },
+                      error: (error, stackTrace) {
+                        context.router.pop();
+                        castDioException(
+                          error: error,
+                          stackTrace: stackTrace,
+                          apiError: (response) {
+                            showErrorMessage(
+                              context: context,
+                              message: response.messages["error"]!.first,
+                            );
+                          },
+                          orElse: () {
+                            showErrorMessage(
+                              context: context,
+                              message: context.l10n.defaultErrorMessage,
+                            );
+                          },
+                        );
+                      },
+                    );
+                  },
+            child: Text(l10n.updateProfile),
+          ),
         ],
       ),
     );
