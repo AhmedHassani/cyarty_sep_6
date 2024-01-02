@@ -2,15 +2,13 @@ import 'dart:math';
 
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/faker.dart';
-import 'package:cyarty/src/authentication/forgot_password_page.dart';
-import 'package:cyarty/src/authentication/register_page.dart';
-import 'package:cyarty/src/profile/profile.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 import 'login_repository.dart';
 
+@RoutePage()
 class LoginPage extends HookConsumerWidget {
   const LoginPage({super.key});
 
@@ -89,7 +87,7 @@ class LoginPage extends HookConsumerWidget {
           ),
           InkWell(
             onTap: () {
-              context.router.pushRoute(const RegisterPage());
+              context.router.push(const RegisterRoute());
             },
             child: Padding(
               padding: const EdgeInsets.symmetric(
@@ -118,7 +116,7 @@ class LoginPage extends HookConsumerWidget {
           ),
           InkWell(
             onTap: () {
-              context.router.pushRoute(const ForgotPasswordPage());
+              context.router.push(const ForgotPasswordRoute());
             },
             child: Padding(
               padding: const EdgeInsets.symmetric(
@@ -155,17 +153,17 @@ class LoginPage extends HookConsumerWidget {
                           switch (data.type) {
                             case UserType.customer:
                               await login(ref: ref, data: data);
-                              context.router.pushMainRoute();
+                              context.router.push(const MainRoute());
                             case UserType.vendor:
                               if (data.service == null) {
-                                context.router.pushRoute(
-                                  VendorCompleteProfilePage(
+                                context.router.push(
+                                  VendorCompleteProfileRoute(
                                     authentication: data,
                                   ),
                                 );
                               } else {
                                 await login(ref: ref, data: data);
-                                context.router.pushMainRoute();
+                                context.router.push(const MainRoute());
                               }
                           }
                         },

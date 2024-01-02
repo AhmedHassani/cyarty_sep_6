@@ -1,12 +1,11 @@
 import "package:cached_network_image/cached_network_image.dart";
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/src/chat/chat_page.dart";
-import 'package:cyarty/src/comments/comments_page.dart';
 import "package:flutter_swiper_plus/flutter_swiper_plus.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
 
+@RoutePage()
 class PostDetailsPage extends HookConsumerWidget {
   const PostDetailsPage({
     super.key,
@@ -199,8 +198,7 @@ class PostDetailsPage extends HookConsumerWidget {
                   fontSize: 12,
                 ),
                 readOnly: true,
-                onTap: () =>
-                    context.router.pushRoute(CommentsPage(id: post.id)),
+                onTap: () => context.router.push(CommentsRoute(id: post.id)),
                 decoration: InputDecoration(
                   labelText: l10n.leaveAComment,
                   contentPadding: const EdgeInsets.symmetric(
@@ -243,8 +241,8 @@ class PostDetailsPage extends HookConsumerWidget {
                 ifAuthenticated(
                   ref: ref,
                   authenticated: (authentication) {
-                    context.router.pushRoute(
-                      ChatPage(
+                    context.router.push(
+                      ChatRoute(
                         recipientId: post.user.id,
                         name: post.user.name,
                       ),

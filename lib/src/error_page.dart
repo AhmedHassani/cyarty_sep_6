@@ -1,6 +1,7 @@
 import 'package:cyarty/common_lib.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+@RoutePage()
 class ErrorPage extends HookConsumerWidget {
   const ErrorPage({super.key});
 
@@ -21,7 +22,7 @@ class ErrorPage extends HookConsumerWidget {
 
                 state.value.whenOrNull(
                   data: (data) {
-                    context.router.pushMainRoute();
+                    context.router.push(const MainRoute());
                     showSuccessMessage(
                       context: context,
                       message: l10n.logoutSuccessfully,

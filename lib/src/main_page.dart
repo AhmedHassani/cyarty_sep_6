@@ -3,9 +3,9 @@ import 'package:cyarty/src/news/news_page.dart';
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
-import "posts/post_add_page.dart";
 import "posts/posts_page.dart";
 
+@RoutePage()
 class MainPage extends HookConsumerWidget {
   const MainPage({super.key});
 
@@ -40,7 +40,7 @@ class MainPage extends HookConsumerWidget {
           ifAuthenticated(
             ref: ref,
             authenticated: (authentication) {
-              context.router.pushRoute(const PostAddPage());
+              context.router.push(const PostAddRoute());
             },
             notAuthenticated: () {
               showAuthenticationDialog(context: context);

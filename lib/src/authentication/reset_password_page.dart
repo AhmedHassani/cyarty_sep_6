@@ -6,6 +6,7 @@ import "package:iconsax/iconsax.dart";
 
 import 'login_repository.dart';
 
+@RoutePage()
 class ResetPasswordPage extends HookConsumerWidget {
   const ResetPasswordPage({
     super.key,
@@ -104,7 +105,7 @@ class ResetPasswordPage extends HookConsumerWidget {
               state.value.whenOrNull(
                 data: (data) {
                   EasyLoading.showSuccess(l10n.passwordResetSuccessfully);
-                  context.router.pushAuthenticationRoute();
+                  context.router.push(const LoginRoute());
                 },
                 error: (error, stackTrace) {
                   castDioException(

@@ -4,6 +4,7 @@ import "package:hooks_riverpod/hooks_riverpod.dart";
 
 import "post_list_tile.dart";
 
+@RoutePage()
 class PostsPage extends HookConsumerWidget {
   const PostsPage({super.key});
 

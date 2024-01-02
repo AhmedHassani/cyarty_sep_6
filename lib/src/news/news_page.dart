@@ -1,9 +1,8 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/news/news_repository.dart';
-import "package:cyarty/src/chat/chat_page.dart";
-import 'package:cyarty/src/comments/comments_page.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+@RoutePage()
 class NewsPage extends HookConsumerWidget {
   const NewsPage({super.key});
 
@@ -65,10 +64,10 @@ class NewsListTile extends StatelessWidget {
         onTap: () {
           switch (news.type) {
             case NewsType.comment:
-              context.router.pushRoute(CommentsPage(id: news.postId));
+              context.router.push(CommentsRoute(id: news.postId));
             default:
-              context.router.pushRoute(
-                ChatPage(
+              context.router.push(
+                ChatRoute(
                   recipientId: news.sender.id,
                   name: news.sender.name,
                 ),

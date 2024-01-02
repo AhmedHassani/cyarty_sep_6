@@ -13,6 +13,7 @@ import "chat_repository.dart";
 
 final DateFormat dateFormatDateTime = DateFormat("yyyy-MM-dd hh:mm a");
 
+@RoutePage()
 class ChatPage extends HookConsumerWidget {
   const ChatPage({
     super.key,

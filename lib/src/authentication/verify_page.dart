@@ -1,7 +1,6 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/count_down/otp.dart';
 import "package:cyarty/src/authentication/login_page.dart";
-import "package:cyarty/src/main_page.dart";
 import "package:flutter/services.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
@@ -10,6 +9,7 @@ import "register_repository.dart";
 const int _optLength = 6;
 const Duration _otpResendDuration = Duration(minutes: 2);
 
+@RoutePage()
 class VerifyPage extends HookConsumerWidget {
   const VerifyPage({
     super.key,
@@ -101,7 +101,7 @@ class VerifyPage extends HookConsumerWidget {
                 checkOtpState.value.whenOrNull(
                   data: (data) async {
                     await login(ref: ref, data: data);
-                    context.router.replaceRoute(const MainPage());
+                    context.router.replace(const MainRoute());
                   },
                   error: (error, stackTrace) => castDioException(
                     error: error,

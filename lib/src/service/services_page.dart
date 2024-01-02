@@ -3,9 +3,9 @@ import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/comments/post_details_page.dart';
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
-import 'service_details_page.dart';
 import 'services_repository.dart';
 
+@RoutePage()
 class ServicesPage extends HookConsumerWidget {
   const ServicesPage({super.key});
 
@@ -136,8 +136,8 @@ class ServiceTile extends StatelessWidget {
                       foregroundColor: colorScheme.onSecondary,
                     ),
                     onPressed: () {
-                      context.router.replaceRoute(
-                        ServiceDetailsPage(service: service),
+                      context.router.replace(
+                        ServiceDetailsRoute(service: service),
                       );
                     },
                     child: Text(

@@ -6,6 +6,7 @@ import "package:image_picker/image_picker.dart";
 import "post_fields.dart";
 import "post_validation.dart";
 
+@RoutePage()
 class SparePartsPostAddPage extends HookConsumerWidget {
   const SparePartsPostAddPage({super.key});
 
@@ -120,7 +121,7 @@ class SparePartsPostAddPage extends HookConsumerWidget {
                     context: context,
                     message: context.l10n.postAddedSuccessfully,
                   );
-                  context.router.pushMainRoute();
+                  context.router.push(const MainRoute());
                 },
                 error: (error, stackTrace) => castDioException(
                   error: error,

@@ -1,13 +1,13 @@
 import "package:cross_file/cross_file.dart";
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/src/error_page.dart";
-import "package:cyarty/src/posts/posts_page.dart";
 import 'package:cyarty/src/profile/profile_repository.dart';
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
 import "package:quickalert/models/quickalert_type.dart";
 import "package:quickalert/widgets/quickalert_dialog.dart";
 
+@RoutePage()
 class ProfileUpdatePage extends HookConsumerWidget {
   const ProfileUpdatePage({super.key});
 
@@ -161,8 +161,8 @@ class ProfileUpdatePage extends HookConsumerWidget {
                         data: (data) {
                           context.router.pop();
 
-                          context.router.replaceRoute(
-                            const PostsPage(),
+                          context.router.replace(
+                            const PostsRoute(),
                           );
                         },
                         error: (error, stackTrace) {

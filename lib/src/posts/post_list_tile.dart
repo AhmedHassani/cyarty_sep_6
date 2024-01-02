@@ -1,8 +1,6 @@
 import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
 import "package:cached_network_image/cached_network_image.dart";
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/src/chat/chat_page.dart";
-import 'package:cyarty/src/comments/comments_page.dart';
 import 'package:cyarty/src/comments/post_details_page.dart';
 import "package:flutter_swiper_plus/flutter_swiper_plus.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
@@ -32,7 +30,7 @@ class PostListTile extends HookConsumerWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: InkWell(
         onTap: () {
-          context.router.pushRoute(PostDetailsPage(post: post));
+          context.router.push(PostDetailsRoute(post: post));
         },
         child: ColumnPadded(
           gap: 12,
@@ -238,8 +236,8 @@ class PostListTile extends HookConsumerWidget {
                         Expanded(
                           child: InkWell(
                             onTap: () {
-                              context.router.pushRoute(
-                                CommentsPage(id: post.id),
+                              context.router.push(
+                                CommentsRoute(id: post.id),
                               );
                             },
                             child: const Icon(
@@ -293,8 +291,8 @@ class PostListTile extends HookConsumerWidget {
                                     ifAuthenticated(
                                       ref: ref,
                                       authenticated: (authentication) {
-                                        return context.router.pushRoute(
-                                          ChatPage(
+                                        return context.router.push(
+                                          ChatRoute(
                                             recipientId: post.user.id,
                                             name: post.user.name,
                                           ),

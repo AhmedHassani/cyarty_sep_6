@@ -5,8 +5,8 @@ import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
 
 import 'register_repository.dart';
-import 'verify_page.dart';
 
+@RoutePage()
 class RegisterPage extends HookConsumerWidget {
   const RegisterPage({super.key});
 
@@ -163,8 +163,8 @@ class RegisterPage extends HookConsumerWidget {
                   errorMessages.value = {};
                   EasyLoading.showSuccess(l10n.registeredSuccessfully);
 
-                  context.router.pushRoute(
-                    VerifyPage(phone: phone.text),
+                  context.router.push(
+                    VerifyRoute(phone: phone.text),
                   );
                 },
                 error: (error, stackTrace) => castDioException(
@@ -179,8 +179,8 @@ class RegisterPage extends HookConsumerWidget {
 
                     switch (errorMessage) {
                       case RegisterExceptions.isNotVerifiedError:
-                        context.router.pushRoute(
-                          VerifyPage(phone: phone.text),
+                        context.router.push(
+                          VerifyRoute(phone: phone.text),
                         );
                     }
                   },

@@ -76,23 +76,7 @@ class ImagesPicker extends StatelessWidget {
                         InkWell(
                           borderRadius: borderRadius,
                           onTap: () {
-                            context.router.push(
-                              MaterialPageRoute(
-                                builder: (context) {
-                                  return Scaffold(
-                                    appBar: AppBar(),
-                                    body: FittedBox(
-                                      child: InteractiveViewer(
-                                        child: Image.file(
-                                          File(image.path),
-                                          fit: BoxFit.contain,
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                },
-                              ),
-                            );
+                            context.router.push(ImageFileRoute(file: image));
                           },
                           child: ClipRRect(
                             borderRadius: borderRadius,
@@ -150,6 +134,31 @@ class ImagesPicker extends StatelessWidget {
           },
         );
       },
+    );
+  }
+}
+
+@RoutePage()
+class ImageFilePage extends StatelessWidget {
+  const ImageFilePage({
+    super.key,
+    required this.file,
+  });
+
+  final XFile file;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(),
+      body: FittedBox(
+        child: InteractiveViewer(
+          child: Image.file(
+            File(file.path),
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
     );
   }
 }

@@ -3,6 +3,7 @@ import "package:hooks_riverpod/hooks_riverpod.dart";
 
 import "comments_repository.dart";
 
+@RoutePage()
 class CommentsPage extends HookConsumerWidget {
   const CommentsPage({
     super.key,

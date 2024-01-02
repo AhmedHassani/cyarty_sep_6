@@ -1,5 +1,4 @@
 import "package:cyarty/common_lib.dart";
-import 'package:cyarty/src/rooms/rooms_page.dart';
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 class DefaultAppBar extends HookConsumerWidget implements PreferredSizeWidget {
@@ -35,7 +34,7 @@ class DefaultAppBar extends HookConsumerWidget implements PreferredSizeWidget {
               ifAuthenticated(
                 ref: ref,
                 authenticated: (authentication) {
-                  context.router.pushRoute(const RoomsPage());
+                  context.router.push(const RoomsRoute());
                 },
                 notAuthenticated: () {
                   showAuthenticationDialog(context: context);

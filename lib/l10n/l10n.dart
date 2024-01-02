@@ -1,2 +1,2 @@
-export "extension.dart";
 export "lib.dart";
+export "extension.dart";

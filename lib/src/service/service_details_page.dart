@@ -3,6 +3,7 @@ import "package:carousel_slider/carousel_slider.dart";
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/comments/post_details_page.dart';
 
+@RoutePage()
 class ServiceDetailsPage extends StatelessWidget {
   const ServiceDetailsPage({
     super.key,

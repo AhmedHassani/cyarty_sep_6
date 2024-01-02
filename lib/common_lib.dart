@@ -1,3 +1,5 @@
+export "package:auto_route/auto_route.dart";
+export "package:cyarty/app_router.dart";
 export "package:flutter/foundation.dart";
 export "package:flutter/material.dart";
 export "package:flutter_hooks/flutter_hooks.dart";
@@ -14,7 +16,6 @@ export "l10n/l10n.dart";
 export "launch.dart";
 export "pagination/pagination.dart";
 export "phone_number.dart";
-export "router.dart";
 export "snack_bar.dart";
 export "theme.dart";
 export "validator/validator.dart";

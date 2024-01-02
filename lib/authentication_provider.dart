@@ -1,5 +1,4 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/src/authentication/login_page.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:riverpod_annotation/riverpod_annotation.dart";
 
@@ -81,7 +80,7 @@ showAuthenticationDialog({
                     ),
                   ),
                   onTap: () {
-                    context.router.pushRoute(const LoginPage());
+                    context.router.push(const LoginRoute());
                   },
                 ),
                 const SizedBox(width: 10),

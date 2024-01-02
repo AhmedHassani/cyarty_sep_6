@@ -6,6 +6,7 @@ import "package:image_picker/image_picker.dart";
 
 import "profile.dart";
 
+@RoutePage()
 class VendorCompleteProfilePage extends HookConsumerWidget {
   const VendorCompleteProfilePage({
     super.key,
@@ -160,7 +161,7 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
                     state.value.whenOrNull(
                       data: (data) async {
                         await login(ref: ref, data: authentication);
-                        context.router.pushMainRoute();
+                        context.router.push(const MainRoute());
                       },
                       error: (error, stackTrace) {
                         castDioException(

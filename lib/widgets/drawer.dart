@@ -1,11 +1,5 @@
 import "package:cyarty/common_lib.dart";
-import 'package:cyarty/src/error_page.dart';
-import 'package:cyarty/src/posts/my_posts.dart';
-import 'package:cyarty/src/profile/profile_update_page.dart';
-import 'package:cyarty/src/settings/settings_page.dart';
 import "package:hooks_riverpod/hooks_riverpod.dart";
-
-import '../src/service/services_page.dart';
 
 class AppDrawer extends HookConsumerWidget {
   final String active;
@@ -109,7 +103,7 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.home,
                 isSelected: active != DrawerDestinations.home,
                 onTap: () {
-                  context.router.pushMainRoute();
+                  context.router.push(const MainRoute());
                 },
               ),
               const SizedBox.square(dimension: 10),
@@ -117,9 +111,7 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.services,
                 isSelected: active != DrawerDestinations.services,
                 onTap: () {
-                  context.router.replaceRoute(
-                    const ServicesPage(),
-                  );
+                  context.router.replace(const ServicesRoute());
                 },
               ),
               const SizedBox.square(dimension: 10),
@@ -131,8 +123,8 @@ class AppDrawer extends HookConsumerWidget {
                     ifAuthenticated(
                       ref: ref,
                       authenticated: (value) {
-                        context.router.replaceRoute(
-                          const ProfileUpdatePage(),
+                        context.router.replace(
+                          const ProfileUpdateRoute(),
                         );
                       },
                       notAuthenticated: () {
@@ -149,9 +141,7 @@ class AppDrawer extends HookConsumerWidget {
                   ifAuthenticated(
                     ref: ref,
                     authenticated: (value) {
-                      context.router.replaceRoute(
-                        const MyPosts(),
-                      );
+                      context.router.replace(const MyPostsRoute());
                     },
                     notAuthenticated: () {
                       showAuthenticationDialog(context: context);
@@ -164,9 +154,7 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.settings,
                 isSelected: active != DrawerDestinations.settings,
                 onTap: () {
-                  context.router.replaceRoute(
-                    const SettingsPage(),
-                  );
+                  context.router.replace(const SettingsRoute());
                 },
               ),
               const Spacer(),
@@ -176,10 +164,10 @@ class AppDrawer extends HookConsumerWidget {
                     await logoutState(logout(ref: ref));
                     logoutState.value.whenOrNull(
                       data: (data) {
-                        context.router.pushMainRoute();
+                        context.router.push(const MainRoute());
                       },
                       error: (error, stackTrace) {
-                        context.router.pushRoute(const ErrorPage());
+                        context.router.push(const ErrorRoute());
                       },
                     );
                   },
@@ -203,7 +191,9 @@ class AppDrawer extends HookConsumerWidget {
                 )
               else
                 InkWell(
-                  onTap: () => context.router.pushAuthenticationRoute(),
+                  onTap: () {
+                    context.router.push(const LoginRoute());
+                  },
                   child: Container(
                     width: 200,
                     height: 40,

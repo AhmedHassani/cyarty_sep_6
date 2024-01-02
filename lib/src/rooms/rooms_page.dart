@@ -1,10 +1,10 @@
 import "package:cyarty/common_lib.dart";
-import "package:cyarty/src/chat/chat_page.dart";
 import 'package:cyarty/src/chat/chat_repository.dart';
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:quickalert/quickalert.dart";
 
+@RoutePage()
 class RoomsPage extends HookConsumerWidget {
   const RoomsPage({super.key});
 
@@ -110,8 +110,8 @@ class RoomListTile extends StatelessWidget {
       child: InkWell(
         borderRadius: borderRadius,
         onTap: () {
-          context.router.pushRoute(
-            ChatPage(
+          context.router.push(
+            ChatRoute(
               recipientId: room.userId,
               name: room.userName,
             ),

@@ -3,6 +3,7 @@ import "package:hooks_riverpod/hooks_riverpod.dart";
 
 import "settings_provider.dart";
 
+@RoutePage()
 class SettingsPage extends HookWidget {
   const SettingsPage({super.key});
 

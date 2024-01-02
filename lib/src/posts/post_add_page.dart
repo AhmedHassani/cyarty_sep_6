@@ -1,11 +1,6 @@
 import "package:cyarty/common_lib.dart";
 
-import "cars_for_rental_post_add_page.dart";
-import "cars_for_sale_post_add_page.dart";
-import 'road_assistant_post_add_page.dart';
-import "spare_parts_post_add_page.dart";
-import "workshop_post_add_page.dart";
-
+@RoutePage()
 class PostAddPage extends StatefulWidget {
   const PostAddPage({super.key});
 
@@ -38,40 +33,40 @@ class _PostAddPageState extends State<PostAddPage> {
             PostServiceTile(
               labelText: l10n.carsForSale,
               onTap: () {
-                context.router.pushRoute(
-                  const CarForSalePostAddPage(),
+                context.router.push(
+                  const CarForSalePostAddRoute(),
                 );
               },
             ),
             PostServiceTile(
               labelText: l10n.carsRental,
               onTap: () {
-                context.router.pushRoute(
-                  const CarsOfRentalPostAddPage(),
+                context.router.push(
+                  const CarsOfRentalPostAddRoute(),
                 );
               },
             ),
             PostServiceTile(
               labelText: l10n.spareParts,
               onTap: () {
-                context.router.pushRoute(
-                  const SparePartsPostAddPage(),
+                context.router.push(
+                  const SparePartsPostAddRoute(),
                 );
               },
             ),
             PostServiceTile(
               labelText: l10n.workshops,
               onTap: () {
-                context.router.pushRoute(
-                  const WorkshopPostAddPage(),
+                context.router.push(
+                  const WorkshopPostAddRoute(),
                 );
               },
             ),
             PostServiceTile(
               labelText: l10n.roadAssistance,
               onTap: () {
-                context.router.pushRoute(
-                  const RoadAssistantPostAddPage(),
+                context.router.push(
+                  const RoadAssistantPostAddRoute(),
                 );
               },
             ),
