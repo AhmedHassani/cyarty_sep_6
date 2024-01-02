@@ -35,7 +35,7 @@ class AppDropdown<T extends Object> extends StatelessWidget {
         suffixIcon: const Icon(Icons.arrow_drop_down),
       ),
       validator: (value) {
-        if (!optional && value == null) {
+        if (!optional && this.value == null) {
           return context.l10n.requiredValidation;
         }
         return null;

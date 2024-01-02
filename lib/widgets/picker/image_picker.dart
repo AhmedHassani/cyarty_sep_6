@@ -8,7 +8,7 @@ Future<void> showAdaptiveImagePicker({
 }) {
   final l10n = context.l10n;
 
-  const int imageQuality = 75;
+  const int imageQuality = 50;
 
   return showAdaptiveActionSheet(
     context: context,
