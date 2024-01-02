@@ -108,9 +108,9 @@ class _GenericInterceptor extends Interceptor {
         data != null &&
         data["message"] == "Unauthenticated.";
 
-    final authenticationData = _ref.read(authenticationProvider) != null;
+    final authenticationData = _ref.read(authenticationProvider);
 
-    if ((isBlocked || invalidToken) && authenticationData) {
+    if ((isBlocked || invalidToken) && authenticationData != null) {
       await _ref.read(authenticationProvider.notifier).clear();
       _ref.read(appRouterProvider).replace(const LoginRoute());
     }
