@@ -12,17 +12,22 @@ class PostListTile extends HookConsumerWidget {
     super.key,
     required this.post,
     required this.currentUserPost,
+    required this.refresh,
   });
 
   final PostModel post;
   final bool currentUserPost;
+  final VoidCallback refresh;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
     final images = post.images;
     final price = post.price;
 
-    final colorScheme = Theme.of(context).colorScheme;
     final state = useAsyncState();
 
     return Card(
@@ -47,6 +52,7 @@ class PostListTile extends HookConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 gap: 12,
                 children: [
+                  if (state.value.isLoading) const LinearProgressIndicator(),
                   RowPadded(
                     gap: 12,
                     children: [
@@ -83,25 +89,54 @@ class PostListTile extends HookConsumerWidget {
                           onPressed: () {
                             showAdaptiveActionSheet(
                               context: context,
-                              title: Text(context.l10n.myPosts),
+                              title: Text(l10n.myPosts),
                               androidBorderRadius: 30,
                               actions: [
                                 BottomSheetAction(
                                   title: Text(
-                                    context.l10n.deletePost,
+                                    l10n.deletePost,
                                     style: const TextStyle(fontSize: 14),
                                   ),
-                                  onPressed: (context) {
-                                    state(
+                                  onPressed: (context) async {
+                                    await state(
                                       ref
                                           .read(postsRepositoryProvider)
                                           .deletePost(post.id),
+                                    );
+
+                                    context.router.popForced();
+                                    state.value.whenOrNull(
+                                      data: (data) {
+                                        showSuccessMessage(
+                                          context: context,
+                                          message: l10n.postDeletedSuccessfully,
+                                        );
+                                        refresh();
+                                      },
+                                      error: (error, stackTrace) {
+                                        castDioException(
+                                          error: error,
+                                          stackTrace: stackTrace,
+                                          apiError: (response) {
+                                            showErrorMessage(
+                                              context: context,
+                                              message: response.userMessage,
+                                            );
+                                          },
+                                          orElse: () {
+                                            showErrorMessage(
+                                              context: context,
+                                              message: l10n.defaultErrorMessage,
+                                            );
+                                          },
+                                        );
+                                      },
                                     );
                                   },
                                 ),
                               ],
                               cancelAction: CancelAction(
-                                title: Text(context.l10n.cancel),
+                                title: Text(l10n.cancel),
                               ),
                             );
                           },
@@ -115,15 +150,15 @@ class PostListTile extends HookConsumerWidget {
                     children: [
                       DataChip(
                         labelText: post.map(
-                          forSale: (value) => context.l10n.carsForSale,
-                          forRental: (value) => context.l10n.carsForRental,
-                          sparePart: (value) => context.l10n.spareParts,
+                          forSale: (value) => l10n.carsForSale,
+                          forRental: (value) => l10n.carsForRental,
+                          sparePart: (value) => l10n.spareParts,
                           other: (value) {
                             final name = post.serviceType.name;
                             if (name == "Road Assistance") {
-                              return context.l10n.roadAssistance;
+                              return l10n.roadAssistance;
                             } else if (name == "Workshops") {
-                              return context.l10n.workshops;
+                              return l10n.workshops;
                             } else {
                               return name;
                             }

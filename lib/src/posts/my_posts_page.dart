@@ -48,6 +48,7 @@ class MyPostsPage extends HookConsumerWidget {
                     return PostListTile(
                       post: item,
                       currentUserPost: authentication?.id == item.user.id,
+                      refresh: pagingController.refresh,
                     );
                   },
                 ),
