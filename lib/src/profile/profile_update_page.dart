@@ -1,6 +1,7 @@
 import "package:cross_file/cross_file.dart";
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/src/error_page.dart";
+import "package:cyarty/src/profile/profile.dart";
 import 'package:cyarty/src/profile/profile_repository.dart';
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
@@ -73,19 +74,8 @@ class ProfileUpdatePage extends HookConsumerWidget {
               style: const TextStyle(fontSize: 16),
             ),
           ),
-          Divider(
-            thickness: 1,
-            height: 1,
-            color: colorScheme.outlineVariant,
-          ),
-          TextFormField(
-            controller: fullName,
-            validator: context.validator(optional: false).minLength(2).build(),
-            decoration: InputDecoration(
-              labelText: l10n.fullName,
-              prefixIcon: const Icon(Iconsax.user),
-            ),
-          ),
+          Divider(thickness: 1, height: 1, color: colorScheme.outlineVariant),
+          FullNameTextField(controller: fullName),
           PhoneNumberFormField(
             controller: phone,
             readOnly: true,
@@ -184,13 +174,15 @@ class ProfileUpdatePage extends HookConsumerWidget {
                           apiError: (response) {
                             showErrorMessage(
                               context: context,
-                              message: response.messages["error"]!.first,
+                              message:
+                                  response.messages["error"]?.firstOrNull ??
+                                      l10n.defaultErrorMessage,
                             );
                           },
                           orElse: () {
                             showErrorMessage(
                               context: context,
-                              message: context.l10n.defaultErrorMessage,
+                              message: l10n.defaultErrorMessage,
                             );
                           },
                         );
@@ -220,6 +212,7 @@ class ProfileImagePicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+
     return SizedBox(
       height: 200,
       child: ListView.builder(

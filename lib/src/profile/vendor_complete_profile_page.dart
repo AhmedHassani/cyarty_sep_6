@@ -74,13 +74,8 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
             height: 1,
             color: colorScheme.outlineVariant,
           ),
-          TextFormField(
+          FullNameTextField(
             controller: fullName,
-            validator: context.validator(optional: false).minLength(2).build(),
-            decoration: InputDecoration(
-              labelText: l10n.fullName,
-              prefixIcon: const Icon(Iconsax.user),
-            ),
           ),
           PhoneNumberFormField(
             controller: phone,
@@ -182,6 +177,27 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
             child: Text(l10n.updateProfile),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class FullNameTextField extends StatelessWidget {
+  final TextEditingController controller;
+
+  const FullNameTextField({
+    super.key,
+    required this.controller,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      controller: controller,
+      validator: context.validator(optional: false).minLength(2).build(),
+      decoration: InputDecoration(
+        labelText: context.l10n.fullName,
+        prefixIcon: const Icon(Iconsax.user),
       ),
     );
   }
