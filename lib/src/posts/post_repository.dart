@@ -1,5 +1,4 @@
-import 'package:cyarty/api/api.dart';
-import 'package:cyarty/pagination/pagination_model.dart';
+import 'package:cyarty/common_lib.dart';
 import "package:dio/dio.dart";
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -86,6 +85,15 @@ class PostsRepository {
       },
     );
     final response = await _dio.post("posts", data: data);
+    return response.data["data"];
+  }
+
+  Future<void> deletePost(ID postId) async {
+    final userId = _ref.read(authenticationProvider)?.id;
+    if (userId == null) throw Exception("User id is null");
+
+    final response = await _dio.delete('users/$userId/posts/$postId');
+
     return response.data["data"];
   }
 }

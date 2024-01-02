@@ -2,6 +2,7 @@ import "package:adaptive_action_sheet/adaptive_action_sheet.dart";
 import "package:cached_network_image/cached_network_image.dart";
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/comments/post_details_page.dart';
+import "package:cyarty/src/posts/post_repository.dart";
 import "package:flutter_swiper_plus/flutter_swiper_plus.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
@@ -22,6 +23,7 @@ class PostListTile extends HookConsumerWidget {
     final price = post.price;
 
     final colorScheme = Theme.of(context).colorScheme;
+    final state = useAsyncState();
 
     return Card(
       elevation: 0,
@@ -90,8 +92,11 @@ class PostListTile extends HookConsumerWidget {
                                     style: const TextStyle(fontSize: 14),
                                   ),
                                   onPressed: (context) {
-                                    // Get.put(MyPostsController())
-                                    //     .deletePost(context, post.id);
+                                    state(
+                                      ref
+                                          .read(postsRepositoryProvider)
+                                          .deletePost(post.id),
+                                    );
                                   },
                                 ),
                               ],
