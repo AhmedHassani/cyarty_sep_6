@@ -140,6 +140,10 @@ class AppRouter extends _$AppRouter {
         guards: [_authenticatedGuard],
       ),
       AutoRoute(
+        page: CommentsRoute.page,
+        guards: [_authenticatedGuard],
+      ),
+      AutoRoute(
         page: ChatRoute.page,
         guards: [_authenticatedGuard],
       ),
