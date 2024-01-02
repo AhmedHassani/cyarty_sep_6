@@ -2,7 +2,6 @@ import "package:cross_file/cross_file.dart";
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/src/error_page.dart";
 import "package:cyarty/src/profile/profile.dart";
-import 'package:cyarty/src/profile/profile_repository.dart';
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
 import "package:quickalert/models/quickalert_type.dart";

@@ -55,6 +55,7 @@
   "newPassword": "كلمة مرور جديدة",
   "fullNameShouldNotBeEmpty": "صيغة الاسم غير صحيحة",
   "fullName": "الاسم كامل",
+  "imagesCompressionError": "فشل في معالجة الصور",
   "defaultErrorMessage": "حدث خطأ, يرجى المحاولة مرة اخرى",
   "roomDeletedSuccessfully": "تم حذف الدردشة بنجاح",
   "registeredSuccessfully": "تم التسجيل بنجاح",
