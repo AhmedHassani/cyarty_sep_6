@@ -109,7 +109,21 @@ class PostListTile extends HookConsumerWidget {
                     runSpacing: 4.0,
                     children: [
                       DataChip(
-                        labelText: post.serviceType.name,
+                        labelText: post.map(
+                          forSale: (value) => context.l10n.carsForSale,
+                          forRental: (value) => context.l10n.carsForRental,
+                          sparePart: (value) => context.l10n.spareParts,
+                          other: (value) {
+                            final name = post.serviceType.name;
+                            if (name == "Road Assistance") {
+                              return context.l10n.roadAssistance;
+                            } else if (name == "Workshops") {
+                              return context.l10n.workshops;
+                            } else {
+                              return name;
+                            }
+                          },
+                        ),
                         style: TextStyle(
                           fontSize: 10,
                           color: colorScheme.secondary,
