@@ -1,4 +1,5 @@
 import 'package:cyarty/api/api.dart';
+import 'package:cyarty/common_lib.dart';
 import "package:dio/dio.dart";
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -29,11 +30,11 @@ class ProfileRepository {
     return response.data["data"];
   }
 
-  Future<Map<String, dynamic>> updateProfile({
-    required ID id,
-    required ProfileUpdateRequest body,
-  }) async {
+  Future<Map<String, dynamic>> updateProfile(ProfileUpdateRequest body) async {
     final FormData data = FormData.fromMap(body.toJson());
+
+    final id = _ref.read(authenticationProvider)?.id;
+    if (id == null) throw Exception("User is not authenticated");
 
     final response = await _dio.post("users/$id", data: data);
     return response.data["data"];

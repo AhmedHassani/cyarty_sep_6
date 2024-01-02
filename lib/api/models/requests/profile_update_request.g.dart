@@ -30,7 +30,7 @@ _$ProfileUpdateRequestVendorImpl _$$ProfileUpdateRequestVendorImplFromJson(
                   .map((e) => const FileMultipartFileConvertor()
                       .fromJson(e as MultipartFile))
                   .toList()),
-          $type: $checkedConvert('runtimeType', (v) => v as String?),
+          $type: $checkedConvert('type', (v) => v as String?),
         );
         return val;
       },
@@ -43,7 +43,7 @@ _$ProfileUpdateRequestVendorImpl _$$ProfileUpdateRequestVendorImplFromJson(
         'serviceDescription': 'service_description',
         'servicePhone': 'service_phone',
         'serviceImages': 'serviceImages[]',
-        r'$type': 'runtimeType'
+        r'$type': 'type'
       },
     );
 
@@ -61,7 +61,7 @@ Map<String, dynamic> _$$ProfileUpdateRequestVendorImplToJson(
       'serviceImages[]': instance.serviceImages
           .map(const FileMultipartFileConvertor().toJson)
           .toList(),
-      'runtimeType': instance.$type,
+      'type': instance.$type,
     };
 
 _$ProfileUpdateRequestCustomerImpl _$$ProfileUpdateRequestCustomerImplFromJson(
@@ -72,16 +72,16 @@ _$ProfileUpdateRequestCustomerImpl _$$ProfileUpdateRequestCustomerImplFromJson(
       ($checkedConvert) {
         final val = _$ProfileUpdateRequestCustomerImpl(
           name: $checkedConvert('name', (v) => v as String),
-          $type: $checkedConvert('runtimeType', (v) => v as String?),
+          $type: $checkedConvert('type', (v) => v as String?),
         );
         return val;
       },
-      fieldKeyMap: const {r'$type': 'runtimeType'},
+      fieldKeyMap: const {r'$type': 'type'},
     );
 
 Map<String, dynamic> _$$ProfileUpdateRequestCustomerImplToJson(
         _$ProfileUpdateRequestCustomerImpl instance) =>
     <String, dynamic>{
       'name': instance.name,
-      'runtimeType': instance.$type,
+      'type': instance.$type,
     };

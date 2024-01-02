@@ -15,18 +15,15 @@ final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
 
 ProfileUpdateRequest _$ProfileUpdateRequestFromJson(Map<String, dynamic> json) {
-  switch (json['runtimeType']) {
+  switch (json['type']) {
     case 'vendor':
       return _ProfileUpdateRequestVendor.fromJson(json);
     case 'customer':
       return _ProfileUpdateRequestCustomer.fromJson(json);
 
     default:
-      throw CheckedFromJsonException(
-          json,
-          'runtimeType',
-          'ProfileUpdateRequest',
-          'Invalid union type "${json['runtimeType']}"!');
+      throw CheckedFromJsonException(json, 'type', 'ProfileUpdateRequest',
+          'Invalid union type "${json['type']}"!');
   }
 }
 
@@ -274,7 +271,7 @@ class _$ProfileUpdateRequestVendorImpl implements _ProfileUpdateRequestVendor {
     return EqualUnmodifiableListView(_serviceImages);
   }
 
-  @JsonKey(name: 'runtimeType')
+  @JsonKey(name: 'type')
   final String $type;
 
   @override
@@ -540,7 +537,7 @@ class _$ProfileUpdateRequestCustomerImpl
   @override
   final String name;
 
-  @JsonKey(name: 'runtimeType')
+  @JsonKey(name: 'type')
   final String $type;
 
   @override

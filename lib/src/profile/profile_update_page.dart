@@ -165,9 +165,7 @@ class ProfileUpdatePage extends HookConsumerWidget {
                     }
 
                     await state(
-                      ref
-                          .read(profileRepositoryProvider)
-                          .updateProfile(id: authentication.id, body: body),
+                      ref.read(profileRepositoryProvider).updateProfile(body),
                     );
 
                     state.value.whenOrNull(
@@ -199,7 +197,9 @@ class ProfileUpdatePage extends HookConsumerWidget {
                       },
                     );
                   },
-            child: Text(l10n.updateProfile),
+            child: state.value.isLoading
+                ? const ButtonLoading()
+                : Text(l10n.updateProfile),
           ),
         ],
       ),

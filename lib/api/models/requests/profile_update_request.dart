@@ -7,7 +7,9 @@ import "package:freezed_annotation/freezed_annotation.dart";
 part "profile_update_request.freezed.dart";
 part "profile_update_request.g.dart";
 
-@freezed
+@Freezed(
+  unionKey: "type",
+)
 class ProfileUpdateRequest with _$ProfileUpdateRequest {
   @jsonSerializable
   const factory ProfileUpdateRequest.vendor({
