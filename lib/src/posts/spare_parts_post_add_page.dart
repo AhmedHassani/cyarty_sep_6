@@ -59,11 +59,13 @@ class SparePartsPostAddPage extends HookConsumerWidget {
           CarBrandPicker(
             value: brand.value,
             onChanged: brand.update,
+            optional: false,
           ),
           CarModelsPicker(
             data: brand.value?.models ?? [],
             value: model.value,
             onChanged: model.update,
+            optional: false,
           ),
           CarPostAddressFormField(address),
           RowPadded(

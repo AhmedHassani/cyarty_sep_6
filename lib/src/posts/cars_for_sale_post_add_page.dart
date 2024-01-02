@@ -78,10 +78,12 @@ class CarForSalePostAddPage extends HookConsumerWidget {
             ),
           ),
           CarBrandPicker(
+            optional: false,
             value: brand.value,
             onChanged: brand.update,
           ),
           CarModelsPicker(
+            optional: false,
             data: brand.value?.models ?? [],
             value: model.value,
             onChanged: model.update,

@@ -84,8 +84,16 @@ class AppRouter extends _$AppRouter {
         guards: [_authenticatedGuard],
       ),
       AutoRoute(
+        page: PostDetailsRoute.page,
+        guards: [_authenticatedGuard],
+      ),
+      AutoRoute(
         page: PostAddRoute.page,
         guards: [_authenticatedGuard],
+      ),
+      AutoRoute(
+        page: VendorCompleteProfileRoute.page,
+        guards: [_notAuthenticatedGuard],
       ),
       AutoRoute(
         page: PostsRoute.page,
@@ -108,9 +116,19 @@ class AppRouter extends _$AppRouter {
         guards: [_notAuthenticatedGuard],
       ),
       AutoRoute(
+        page: VerifyRoute.page,
+        guards: [_notAuthenticatedGuard],
+      ),
+      AutoRoute(
+        page: ResetPasswordRoute.page,
+        guards: [_notAuthenticatedGuard],
+      ),
+      AutoRoute(
         page: RegisterRoute.page,
         guards: [_notAuthenticatedGuard],
       ),
+
+      // authentication
       AutoRoute(
         page: ProfileUpdateRoute.page,
         guards: [_authenticatedGuard],
@@ -121,16 +139,28 @@ class AppRouter extends _$AppRouter {
         page: RoomsRoute.page,
         guards: [_authenticatedGuard],
       ),
+      AutoRoute(
+        page: ChatRoute.page,
+        guards: [_authenticatedGuard],
+      ),
 
       // services
       AutoRoute(
         page: ServicesRoute.page,
         guards: [_authenticatedGuard],
       ),
+      AutoRoute(
+        page: ServiceDetailsRoute.page,
+        guards: [_authenticatedGuard],
+      ),
 
       // settings
       AutoRoute(
         page: SettingsRoute.page,
+        guards: [_authenticatedGuard],
+      ),
+      AutoRoute(
+        page: ImageFileRoute.page,
         guards: [_authenticatedGuard],
       ),
     ];

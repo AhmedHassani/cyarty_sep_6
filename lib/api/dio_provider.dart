@@ -83,14 +83,37 @@ class _GenericInterceptor extends Interceptor {
   ) async {
     final statusCode = response.statusCode;
     final data = response.data;
-    if (
-      statusCode == 401 &&
-      data != null &&
-      data["message"] == "Unauthenticated."    
-    ) {
+    print("response.data $data");
+    if ((statusCode == 401 || statusCode == 403) &&
+        data != null &&
+        data["message"] == "Unauthenticated.") {
       await _ref.read(authenticationProvider.notifier).clear();
+      _ref.read(appRouterProvider).replace(const LoginRoute());
     }
 
     return handler.next(response);
+  }
+
+  @override
+  Future<void> onError(
+    DioException err,
+    ErrorInterceptorHandler handler,
+  ) async {
+    final statusCode = err.response?.statusCode;
+    final data = err.response?.data;
+
+    final isBlocked = statusCode == 403;
+
+    final invalidToken = statusCode == 401 &&
+        data != null &&
+        data["message"] == "Unauthenticated.";
+
+    final authenticationData = _ref.read(authenticationProvider) != null;
+
+    if ((isBlocked || invalidToken) && authenticationData) {
+      await _ref.read(authenticationProvider.notifier).clear();
+      _ref.read(appRouterProvider).replace(const LoginRoute());
+    }
+    handler.next(err);
   }
 }

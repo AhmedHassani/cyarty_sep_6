@@ -13,11 +13,15 @@ Future<List<BrandModel>> getAllBrands(GetAllBrandsRef ref) {
 class CarBrandPicker extends HookConsumerWidget {
   const CarBrandPicker({
     super.key,
+    required this.optional,
     required this.value,
     required this.onChanged,
   });
 
+  final bool optional;
+
   final BrandModel? value;
+
   final ValueChanged<BrandModel?> onChanged;
 
   @override
@@ -26,30 +30,25 @@ class CarBrandPicker extends HookConsumerWidget {
     final state = ref.watch(provider);
 
     return state.when(
-      data: (data) {
-        return AppDropdown<BrandModel>(
-          items: data,
-          value: value,
-          itemAsString: (item) => item.name,
-          labelText: context.l10n.brand,
-          onChanged: onChanged,
-        );
-      },
-      error: (error, stackTrace) {
-        return ColumnPadded(
-          children: [
-            Text(context.l10n.defaultErrorMessage),
-            TextButton.icon(
-              onPressed: () => ref.refresh(provider),
-              icon: const Icon(Icons.refresh),
-              label: Text(context.l10n.refresh),
-            ),
-          ],
-        );
-      },
-      loading: () {
-        return const Center(child: CircularProgressIndicator());
-      },
+      data: (data) => AppDropdown<BrandModel>(
+        items: data,
+        value: value,
+        itemAsString: (item) => item.name,
+        labelText: context.l10n.brand,
+        optional: optional,
+        onChanged: onChanged,
+      ),
+      error: (error, stackTrace) => ColumnPadded(
+        children: [
+          Text(context.l10n.defaultErrorMessage),
+          TextButton.icon(
+            onPressed: () => ref.refresh(provider),
+            icon: const Icon(Icons.refresh),
+            label: Text(context.l10n.refresh),
+          ),
+        ],
+      ),
+      loading: () => const Center(child: CircularProgressIndicator()),
     );
   }
 }

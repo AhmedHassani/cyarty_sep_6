@@ -71,11 +71,13 @@ class CarsOfRentalPostAddPage extends HookConsumerWidget {
           CarBrandPicker(
             value: brand.value,
             onChanged: brand.update,
+            optional: false,
           ),
           CarModelsPicker(
             data: brand.value?.models ?? [],
             value: model.value,
             onChanged: model.update,
+            optional: false,
           ),
           CarPostYearPicker(year),
           CarPostColorPicker(color),

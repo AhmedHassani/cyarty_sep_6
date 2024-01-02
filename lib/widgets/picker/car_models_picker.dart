@@ -6,11 +6,16 @@ class CarModelsPicker extends StatelessWidget {
     required this.data,
     required this.value,
     required this.onChanged,
+    required this.optional,
   });
 
   final List<CarModelsModel> data;
+
   final CarModelsModel? value;
+
   final ValueChanged<CarModelsModel?> onChanged;
+
+  final bool optional;
 
   @override
   Widget build(BuildContext context) {
@@ -20,6 +25,7 @@ class CarModelsPicker extends StatelessWidget {
       itemAsString: (item) => item.name,
       labelText: context.l10n.model,
       onChanged: onChanged,
+      optional: optional,
     );
   }
 }
