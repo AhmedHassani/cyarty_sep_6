@@ -64,9 +64,10 @@ class LoginPage extends HookConsumerWidget {
             alignment: AlignmentDirectional.topEnd,
             child: Transform(
               alignment: Alignment.center,
-              transform: Directionality.of(context) == TextDirection.ltr
-                  ? Matrix4.rotationY(0)
-                  : Matrix4.rotationY(pi),
+              transform: switch (Directionality.of(context)) {
+                TextDirection.ltr => Matrix4.rotationY(0),
+                TextDirection.rtl => Matrix4.rotationY(pi),
+              },
               child: Assets.images.loginShape.image(
                 width: 180,
                 height: 180,

@@ -116,11 +116,9 @@ class ServiceTile extends StatelessWidget {
                       DataChip(
                         labelText: service.serviceType.name,
                       ),
-                      Directionality(
+                      DataChip(
+                        labelText: service.phone,
                         textDirection: TextDirection.ltr,
-                        child: DataChip(
-                          labelText: service.phone,
-                        ),
                       ),
                     ],
                   ),

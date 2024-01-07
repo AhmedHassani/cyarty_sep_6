@@ -158,16 +158,14 @@ class PostDetailsPage extends HookConsumerWidget {
                     ),
                   ),
                 if (post.phoneNumber != null)
-                  Directionality(
+                  DataChip(
+                    labelText: PhoneNumber.fromLocaleIraq(
+                      post.phoneNumber!,
+                    ),
                     textDirection: TextDirection.ltr,
-                    child: DataChip(
-                      labelText: PhoneNumber.fromLocaleIraq(
-                        post.phoneNumber!,
-                      ),
-                      style: TextStyle(
-                        fontSize: 10,
-                        color: colorScheme.secondary,
-                      ),
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: colorScheme.secondary,
                     ),
                   ),
               ],
@@ -278,14 +276,32 @@ class DataChip extends StatelessWidget {
     super.key,
     required this.labelText,
     this.style,
+    this.textDirection,
+    this.icon,
   });
 
   final String labelText;
+
+  final TextDirection? textDirection;
+
+  final IconData? icon;
+
   final TextStyle? style;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+
+    final textDirection = this.textDirection;
+
+    final text = Text(
+      labelText,
+      style: style ??
+          TextStyle(
+            fontSize: 12,
+            color: colorScheme.secondary,
+          ),
+    );
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: 14.0,
@@ -295,13 +311,20 @@ class DataChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(100),
         color: colorScheme.surfaceVariant,
       ),
-      child: Text(
-        labelText,
-        style: style ??
-            TextStyle(
-              fontSize: 12,
+      child: RowPadded(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (textDirection != null)
+            Directionality(textDirection: textDirection, child: text)
+          else
+            text,
+          if (icon != null)
+            Icon(
+              icon!,
+              size: 12,
               color: colorScheme.secondary,
             ),
+        ],
       ),
     );
   }

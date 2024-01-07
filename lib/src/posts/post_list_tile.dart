@@ -172,22 +172,22 @@ class PostListTile extends HookConsumerWidget {
                       if (post.address != null)
                         DataChip(
                           labelText: post.address!,
+                          icon: FontAwesomeIcons.locationDot,
                           style: TextStyle(
                             fontSize: 10,
                             color: colorScheme.secondary,
                           ),
                         ),
                       if (post.phoneNumber != null)
-                        Directionality(
+                        DataChip(
+                          labelText: PhoneNumber.fromLocaleIraq(
+                            post.phoneNumber!,
+                          ),
                           textDirection: TextDirection.ltr,
-                          child: DataChip(
-                            labelText: PhoneNumber.fromLocaleIraq(
-                              post.phoneNumber!,
-                            ),
-                            style: TextStyle(
-                              fontSize: 10,
-                              color: colorScheme.secondary,
-                            ),
+                          icon: FontAwesomeIcons.phone,
+                          style: TextStyle(
+                            fontSize: 10,
+                            color: colorScheme.secondary,
                           ),
                         ),
                     ],
