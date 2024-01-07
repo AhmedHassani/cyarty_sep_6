@@ -103,7 +103,7 @@ class CarsOfRentalPostAddPage extends HookConsumerWidget {
                       year: year.value.year,
                       color: color.text,
                       images: images.value,
-                      phoneNumber: PhoneNumber.toCountryIraq(phone.text),
+                      phoneNumber: PhoneNumber.toDialIraq(phone.text),
                       address: address.text,
                     );
 

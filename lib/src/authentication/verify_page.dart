@@ -88,7 +88,7 @@ class VerifyPage extends HookConsumerWidget {
                 }
 
                 final body = VerifyRequest(
-                  phone: PhoneNumber.toCountryIraq(phone),
+                  phone: PhoneNumber.toDialIraq(phone),
                   otp: otpController.text,
                 );
 
@@ -133,7 +133,7 @@ class VerifyPage extends HookConsumerWidget {
                     : () async {
                         await resendOtpState(
                           ref.read(registerRepositoryProvider).resendOtp(
-                                phone: PhoneNumber.toCountryIraq(phone),
+                                phone: PhoneNumber.toDialIraq(phone),
                               ),
                         );
 

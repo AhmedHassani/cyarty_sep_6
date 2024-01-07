@@ -58,7 +58,7 @@ class RoadAssistantPostAddPage extends HookConsumerWidget {
                       per: CarPerUnit.otp,
                       price: int.parse(price.text),
                       address: address.text,
-                      phoneNumber: PhoneNumber.toCountryIraq(phone.text),
+                      phoneNumber: PhoneNumber.toDialIraq(phone.text),
                       images: images.value,
                     );
 

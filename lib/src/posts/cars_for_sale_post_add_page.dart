@@ -126,7 +126,7 @@ class CarForSalePostAddPage extends HookConsumerWidget {
                       color: color.text,
                       distanceValue: int.tryParse(distance.text) ?? 0,
                       images: images.value,
-                      phoneNumber: PhoneNumber.toCountryIraq(phone.text),
+                      phoneNumber: PhoneNumber.toDialIraq(phone.text),
                       address: address.text,
                     );
 

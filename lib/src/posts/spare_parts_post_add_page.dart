@@ -112,7 +112,7 @@ class SparePartsPostAddPage extends HookConsumerWidget {
                 images: images.value,
                 address: address.text,
                 status: sparePartsType.value,
-                phoneNumber: PhoneNumber.toCountryIraq(phone.text),
+                phoneNumber: PhoneNumber.toDialIraq(phone.text),
               );
 
               await state(ref.read(postsRepositoryProvider).addCarPost(body));

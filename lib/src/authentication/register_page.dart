@@ -149,7 +149,7 @@ class RegisterPage extends HookConsumerWidget {
                 name: fullName.text,
                 email: null,
                 deviceId: ref.read(getDeviceIdProvider),
-                phone: PhoneNumber.toCountryIraq(phone.text),
+                phone: PhoneNumber.toDialIraq(phone.text),
                 password: password.text,
                 cPassword: password.text,
                 userType: userType.value,

@@ -60,7 +60,7 @@ class WorkshopPostAddPage extends HookConsumerWidget {
                       content: description.text,
                       per: CarPerUnit.otp,
                       address: address.text,
-                      phoneNumber: PhoneNumber.toCountryIraq(phoneNumber.text),
+                      phoneNumber: PhoneNumber.toDialIraq(phoneNumber.text),
                       images: images.value,
                     );
 

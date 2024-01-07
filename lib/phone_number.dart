@@ -1,6 +1,6 @@
 abstract final class PhoneNumber {
   /// add +964 to phone number
-  static String toCountryIraq(String phone) {
+  static String toDialIraq(String phone) {
     if (phone.startsWith("0")) {
       return phone.replaceFirst("0", "+964");
     } else if (phone.startsWith("+964")) {
@@ -13,7 +13,7 @@ abstract final class PhoneNumber {
   }
 
   /// remove +964 from phone number
-  static String fromLocaleIraq(String phone) {
+  static String fromLocalIraq(String phone) {
     if (phone.startsWith("+964")) {
       return phone.replaceFirst("+964", "0");
     } else if (phone.startsWith("0")) {

@@ -17,6 +17,10 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
     final state = useAsyncState();
 
     final formKey = useFormKey();
@@ -24,27 +28,28 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
       text: authentication.name,
     );
     final phone = useTextEditingController(
-      text: PhoneNumber.fromLocaleIraq(authentication.phone),
+      text: PhoneNumber.fromLocalIraq(authentication.phone),
     );
     final description = useTextEditingController();
     final address = useTextEditingController();
     final cities = useState(<GovernorateDetailsCityModel>[]);
-
     final governorateId = useState<ID?>(null);
     final cityId = useState<ID?>(null);
     final serviceName = useTextEditingController();
     final serviceType = useState<ID?>(null);
     final images = useState(<XFile>[]);
 
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
     return Scaffold(
       appBar: AppBar(
         elevation: 0,
         backgroundColor: Colors.transparent,
         foregroundColor: colorScheme.onSurface,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.flutter_dash),
+            onPressed: () {},
+          ),
+        ],
       ),
       drawer: const AppDrawer(active: DrawerDestinations.profile),
       body: FormBody(
@@ -140,7 +145,7 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
                       serviceTypeId: serviceType.value!,
                       serviceAddress: address.text,
                       serviceDescription: description.text,
-                      servicePhone: phone.text,
+                      servicePhone: PhoneNumber.toDialIraq(phone.text),
                       serviceImages: images.value,
                     );
                     await state(

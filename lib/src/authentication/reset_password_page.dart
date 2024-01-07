@@ -93,7 +93,7 @@ class ResetPasswordPage extends HookConsumerWidget {
               );
               final body = ResetPasswordRequest(
                 newPassword: newPassword.value.text,
-                phone: PhoneNumber.toCountryIraq(phone),
+                phone: PhoneNumber.toDialIraq(phone),
                 otp: otpResetController.value.text,
               );
               await state(

@@ -26,7 +26,7 @@ class ProfileUpdatePage extends HookConsumerWidget {
       text: authentication.name,
     );
     final phone = useTextEditingController(
-      text: PhoneNumber.fromLocaleIraq(authentication.phone),
+      text: PhoneNumber.fromLocalIraq(authentication.phone),
     );
     final serviceName = useTextEditingController(
       text: authentication.service?.name,
@@ -144,7 +144,7 @@ class ProfileUpdatePage extends HookConsumerWidget {
                         serviceTypeId: serviceTypeId.value!,
                         serviceAddress: address.text,
                         serviceDescription: description.text,
-                        servicePhone: phone.text,
+                        servicePhone: PhoneNumber.toDialIraq(phone.text),
                         serviceImages: images.value,
                       );
                     } else {

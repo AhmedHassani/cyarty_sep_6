@@ -180,7 +180,7 @@ class PostListTile extends HookConsumerWidget {
                         ),
                       if (post.phoneNumber != null)
                         DataChip(
-                          labelText: PhoneNumber.fromLocaleIraq(
+                          labelText: PhoneNumber.fromLocalIraq(
                             post.phoneNumber!,
                           ),
                           textDirection: TextDirection.ltr,

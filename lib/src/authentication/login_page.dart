@@ -140,7 +140,7 @@ class LoginPage extends HookConsumerWidget {
 
                       EasyLoading.show();
                       final body = LoginRequest(
-                        phone: PhoneNumber.toCountryIraq(phone.text),
+                        phone: PhoneNumber.toDialIraq(phone.text),
                         password: password.value.text,
                       );
                       await state(
