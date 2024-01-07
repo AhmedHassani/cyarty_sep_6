@@ -153,8 +153,8 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
                           .read(profileRepositoryProvider)
                           .updateCompleteVenderProfile(
                             id: authentication.id,
-                            body: body,
                             token: authentication.token,
+                            body: body,
                           ),
                     );
 
@@ -179,7 +179,9 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
                       },
                     );
                   },
-            child: Text(l10n.updateProfile),
+            child: state.value.isLoading
+                ? const ButtonLoading()
+                : Text(l10n.updateProfile),
           ),
         ],
       ),

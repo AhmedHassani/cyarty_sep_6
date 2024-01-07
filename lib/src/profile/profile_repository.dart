@@ -43,8 +43,8 @@ class ProfileRepository {
   }
 
   Future<Map<String, dynamic>> updateCompleteVenderProfile({
-    required String token,
     required ID id,
+    required String token,
     required ProfileUpdateRequest body,
   }) async {
     final FormData data = FormData.fromMap(body.toJson());
@@ -55,6 +55,8 @@ class ProfileRepository {
       options: Options(
         headers: {
           "Authorization": "Bearer $token",
+          // "Content-Type": "multipart/form-data",
+          // "Accept": "multipart/form-data",
         },
       ),
     );
