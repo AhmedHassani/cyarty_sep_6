@@ -100,8 +100,14 @@ class VerifyPage extends HookConsumerWidget {
 
                 checkOtpState.value.whenOrNull(
                   data: (data) async {
-                    await login(ref: ref, data: data);
-                    context.router.replace(const MainRoute());
+                    if (data.service == null && data.type == UserType.vendor) {
+                      context.router.replace(
+                        VendorCompleteProfileRoute(authentication: data),
+                      );
+                    } else {
+                      await login(ref: ref, data: data);
+                      context.router.replace(const MainRoute());
+                    }
                   },
                   error: (error, stackTrace) => castDioException(
                     error: error,

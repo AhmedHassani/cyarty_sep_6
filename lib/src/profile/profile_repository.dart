@@ -30,12 +30,18 @@ class ProfileRepository {
   }
 
   Future<Map<String, dynamic>> updateProfile(ProfileUpdateRequest body) async {
-    final FormData data = FormData.fromMap(body.toJson());
+    final FormData data = FormData.fromMap({
+      ...body.toJson(),
+      "method": "put",
+    });
 
     final id = _ref.read(authenticationProvider)?.id;
     if (id == null) throw Exception("User is not authenticated");
 
-    final response = await _dio.post("users/$id", data: data);
+    final response = await _dio.put(
+      "users/$id",
+      data: data,
+    );
     return response.data["data"];
   }
 
@@ -44,7 +50,10 @@ class ProfileRepository {
     required ID id,
     required ProfileUpdateRequest body,
   }) async {
-    final FormData data = FormData.fromMap(body.toJson());
+    final FormData data = FormData.fromMap({
+      ...body.toJson(),
+      "method": "put",
+    });
 
     final response = await _dio.post(
       "users/$id",
