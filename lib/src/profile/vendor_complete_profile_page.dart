@@ -5,6 +5,7 @@ import "package:iconsax/iconsax.dart";
 import "package:image_picker/image_picker.dart";
 
 import "profile.dart";
+import "update_profile_response.dart";
 
 @RoutePage()
 class VendorCompleteProfilePage extends HookConsumerWidget {
@@ -21,7 +22,7 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    final state = useAsyncState();
+    final state = useAsyncState<UpdateProfileResponse>();
 
     final formKey = useFormKey();
     final fullName = useTextEditingController(
@@ -115,7 +116,7 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
           TextFormField(
             controller: address,
             validator:
-                context.validator(optional: true).maxLength(1000).build(),
+                context.validator(optional: false).maxLength(1000).build(),
             decoration: InputDecoration(
               prefixIcon: const Icon(Iconsax.location),
               labelText: l10n.address,
@@ -124,7 +125,7 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
           TextFormField(
             controller: description,
             validator:
-                context.validator(optional: true).maxLength(1000).build(),
+                context.validator(optional: false).maxLength(1000).build(),
             decoration: InputDecoration(
               prefixIcon: const Icon(Iconsax.user_octagon),
               labelText: l10n.description,
@@ -160,7 +161,15 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
 
                     state.value.whenOrNull(
                       data: (data) async {
-                        await login(ref: ref, data: authentication);
+                        await login(
+                          ref: ref,
+                          data: authentication.copyWith(
+                            name: data.name,
+                            phone: data.phone,
+                            serviceType: data.serviceType,
+                            service: data.service,
+                          ),
+                        );
                         context.router.push(const MainRoute());
                       },
                       error: (error, stackTrace) {

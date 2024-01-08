@@ -3,6 +3,8 @@ import "package:dio/dio.dart";
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import 'update_profile_response.dart';
+
 part 'profile_repository.g.dart';
 
 @riverpod
@@ -29,37 +31,33 @@ class ProfileRepository {
     return response.data["data"];
   }
 
-  Future<Map<String, dynamic>> updateProfile(ProfileUpdateRequest body) async {
-    final FormData data = FormData.fromMap(body.toJson());
+  Future<UpdateProfileResponse> updateProfile(ProfileUpdateRequest body) async {
+    final data = FormData.fromMap(body.toJson());
 
     final id = _ref.read(authenticationProvider)?.id;
     if (id == null) throw Exception("User is not authenticated");
 
-    final response = await _dio.put(
+    final response = await _dio.post(
       "users/$id",
       data: data,
     );
-    return response.data["data"];
+    return UpdateProfileResponse.fromJson(response.data["data"]);
   }
 
-  Future<Map<String, dynamic>> updateCompleteVenderProfile({
+  Future<UpdateProfileResponse> updateCompleteVenderProfile({
     required ID id,
     required String token,
     required ProfileUpdateRequest body,
   }) async {
-    final FormData data = FormData.fromMap(body.toJson());
+    final data = FormData.fromMap(body.toJson());
 
-    final response = await _dio.put(
+    final response = await _dio.post(
       "users/$id",
       data: data,
       options: Options(
-        headers: {
-          "Authorization": "Bearer $token",
-          // "Content-Type": "multipart/form-data",
-          // "Accept": "multipart/form-data",
-        },
+        headers: {"Authorization": "Bearer $token"},
       ),
     );
-    return response.data["data"];
+    return UpdateProfileResponse.fromJson(response.data["data"]);
   }
 }

@@ -7,15 +7,19 @@ import "package:iconsax/iconsax.dart";
 import "package:quickalert/models/quickalert_type.dart";
 import "package:quickalert/widgets/quickalert_dialog.dart";
 
+import "update_profile_response.dart";
+
 @RoutePage()
 class ProfileUpdatePage extends HookConsumerWidget {
   const ProfileUpdatePage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = useAsyncState();
+    final state = useAsyncState<UpdateProfileResponse>();
 
     final authentication = ref.watch(authenticationProvider);
+
+    print(authentication);
     if (authentication == null) return const ErrorPage();
 
     print(authentication.type);
@@ -159,9 +163,15 @@ class ProfileUpdatePage extends HookConsumerWidget {
 
                     state.value.whenOrNull(
                       data: (data) {
-                        context.router.replace(
-                          const PostsRoute(),
-                        );
+                        ref.read(authenticationProvider.notifier).update(
+                              (state) => authentication.copyWith(
+                                name: data.name,
+                                phone: data.phone,
+                                serviceType: data.serviceType,
+                                service: data.service,
+                              ),
+                            );
+                        context.router.replace(const PostsRoute());
                       },
                       error: (error, stackTrace) {
                         castDioException(
