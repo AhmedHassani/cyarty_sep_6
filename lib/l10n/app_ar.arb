@@ -56,6 +56,8 @@
   "fullNameShouldNotBeEmpty": "صيغة الاسم غير صحيحة",
   "fullName": "الاسم كامل",
   "imagesCompressionError": "فشل في معالجة الصور",
+  "pleaseCompleteYourProfile": "يرجى اكمال الملف الشخصي",
+  "pleaseCompleteYourProfileDescription": "يرجى اكمال الملف الشخصي لتتمكن من استخدام التطبيق",
   "defaultErrorMessage": "حدث خطأ, يرجى المحاولة مرة اخرى",
   "roomDeletedSuccessfully": "تم حذف الدردشة بنجاح",
   "registeredSuccessfully": "تم التسجيل بنجاح",

@@ -1,6 +1,7 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/count_down/otp.dart';
 import "package:cyarty/src/authentication/login_page.dart";
+import "package:cyarty/vendor_authentication_provider.dart";
 import "package:flutter/services.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
@@ -101,6 +102,9 @@ class VerifyPage extends HookConsumerWidget {
                 checkOtpState.value.whenOrNull(
                   data: (data) async {
                     if (data.service == null && data.type == UserType.vendor) {
+                      await ref
+                          .read(vendorAuthenticationProvider.notifier)
+                          .updateValue(data);
                       context.router.replace(
                         VendorCompleteProfileRoute(authentication: data),
                       );

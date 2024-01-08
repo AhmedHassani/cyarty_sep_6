@@ -93,7 +93,7 @@ class AppRouter extends _$AppRouter {
       ),
       AutoRoute(
         page: VendorCompleteProfileRoute.page,
-        guards: [_notAuthenticatedGuard],
+        // guards: [_notAuthenticatedGuard],
       ),
       AutoRoute(
         page: PostsRoute.page,

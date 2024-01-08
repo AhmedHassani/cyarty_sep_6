@@ -1,16 +1,55 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/news/news_page.dart';
+import "package:cyarty/vendor_authentication_provider.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 import "posts/posts_page.dart";
 
 @RoutePage()
-class MainPage extends HookConsumerWidget {
+class MainPage extends StatefulHookConsumerWidget {
   const MainPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MainPage> createState() => _MainPageState();
+}
+
+class _MainPageState extends ConsumerState<MainPage> {
+  @override
+  void initState() {
+    super.initState();
+    Future(() {
+      final next = ref.read(vendorAuthenticationProvider);
+      print("vendorAuthentication: ${next?.toJson()}");
+      if (next == null) {
+        print("vendorAuthentication: Not Complete Profile");
+      } else {
+        print("vendorAuthentication: Complete Profile");
+        showDialog(
+          context: context,
+          builder: (context) {
+            return AlertDialog(
+              title: Text(context.l10n.pleaseCompleteYourProfile),
+              content: Text(context.l10n.pleaseCompleteYourProfileDescription),
+              actions: [
+                TextButton(
+                  onPressed: context.router.pop,
+                  child: Text(context.l10n.cancel),
+                ),
+              ],
+            );
+          },
+        );
+
+        context.router.replace(
+          VendorCompleteProfileRoute(authentication: next),
+        );
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final index = useState(0);
 
     final l10n = context.l10n;

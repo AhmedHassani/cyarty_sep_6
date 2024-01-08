@@ -42,6 +42,8 @@
   "profile": "Profile",
   "otpSentSuccessfully": "Otp sent successfully",
   "imagesCompressionError": "Images compression error",
+  "pleaseCompleteYourProfile": "Please complete your profile",
+  "pleaseCompleteYourProfileDescription": "Please complete your profile to be able to use the application",
   "myPosts": "My posts",
   "logout": "Logout",
   "verify": "Verify",

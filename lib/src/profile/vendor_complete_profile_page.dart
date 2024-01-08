@@ -1,5 +1,6 @@
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/src/authentication/login_page.dart";
+import "package:cyarty/vendor_authentication_provider.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
 import "package:image_picker/image_picker.dart";
@@ -116,7 +117,7 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
           TextFormField(
             controller: address,
             validator:
-                context.validator(optional: false).maxLength(1000).build(),
+                context.validator(optional: false).maxLength(255).build(),
             decoration: InputDecoration(
               prefixIcon: const Icon(Iconsax.location),
               labelText: l10n.address,
@@ -125,7 +126,7 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
           TextFormField(
             controller: description,
             validator:
-                context.validator(optional: false).maxLength(1000).build(),
+                context.validator(optional: false).maxLength(255).build(),
             decoration: InputDecoration(
               prefixIcon: const Icon(Iconsax.user_octagon),
               labelText: l10n.description,
@@ -161,6 +162,10 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
 
                     state.value.whenOrNull(
                       data: (data) async {
+                        await ref
+                            .read(vendorAuthenticationProvider.notifier)
+                            .clear();
+
                         await login(
                           ref: ref,
                           data: authentication.copyWith(
