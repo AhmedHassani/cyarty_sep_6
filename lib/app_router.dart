@@ -46,7 +46,7 @@ class AppRouter extends _$AppRouter {
       AutoRoute(
         initial: true,
         page: MainRoute.page,
-        guards: [_authenticatedGuard],
+        // guards: [_authenticatedGuard],
         children: [
           AutoRoute(
             initial: true,

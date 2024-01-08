@@ -170,6 +170,7 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
                             service: data.service,
                           ),
                         );
+
                         context.router.push(const MainRoute());
                       },
                       error: (error, stackTrace) {
