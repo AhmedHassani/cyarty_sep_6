@@ -1,6 +1,7 @@
 import "package:cached_network_image/cached_network_image.dart";
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/comments/post_details_page.dart';
+import "package:cyarty/src/posts/posts.dart";
 import "package:flutter_swiper_plus/flutter_swiper_plus.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
@@ -85,58 +86,68 @@ class PostListTile extends HookConsumerWidget {
                       if (currentUserPost)
                         IconButton(
                           onPressed: () {
-                            // showAdaptiveActionSheet(
-                            //   context: context,
-                            //   title: Text(l10n.myPosts),
-                            //   androidBorderRadius: 30,
-                            //   actions: [
-                            //     BottomSheetAction(
-                            //       title: Text(
-                            //         l10n.deletePost,
-                            //         style: const TextStyle(fontSize: 14),
-                            //       ),
-                            //       onPressed: (context) async {
-                            //         await state(
-                            //           ref
-                            //               .read(postsRepositoryProvider)
-                            //               .deletePost(post.id),
-                            //         );
+                            showModalBottomSheet(
+                              context: context,
+                              showDragHandle: true,
+                              builder: (context) {
+                                return Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    ListTile(
+                                      title: Text(l10n.deletePost),
+                                      leading: const Icon(
+                                        FontAwesomeIcons.trashCan,
+                                        size: 18,
+                                      ),
+                                      onTap: () async {
+                                        await state(
+                                          ref
+                                              .read(postsRepositoryProvider)
+                                              .deletePost(post.id),
+                                        );
 
-                            //         context.router.popForced();
-                            //         state.value.whenOrNull(
-                            //           data: (data) {
-                            //             showSuccessMessage(
-                            //               context: context,
-                            //               message: l10n.postDeletedSuccessfully,
-                            //             );
-                            //             refresh();
-                            //           },
-                            //           error: (error, stackTrace) {
-                            //             castDioException(
-                            //               error: error,
-                            //               stackTrace: stackTrace,
-                            //               apiError: (response) {
-                            //                 showErrorMessage(
-                            //                   context: context,
-                            //                   message: response.userMessage,
-                            //                 );
-                            //               },
-                            //               orElse: () {
-                            //                 showErrorMessage(
-                            //                   context: context,
-                            //                   message: l10n.defaultErrorMessage,
-                            //                 );
-                            //               },
-                            //             );
-                            //           },
-                            //         );
-                            //       },
-                            //     ),
-                            //   ],
-                            //   cancelAction: CancelAction(
-                            //     title: Text(l10n.cancel),
-                            //   ),
-                            // );
+                                        context.router.popForced();
+                                        state.value.whenOrNull(
+                                          data: (data) {
+                                            showSuccessMessage(
+                                              context: context,
+                                              message:
+                                                  l10n.postDeletedSuccessfully,
+                                            );
+                                            refresh();
+                                          },
+                                          error: (error, stackTrace) {
+                                            castDioException(
+                                              error: error,
+                                              stackTrace: stackTrace,
+                                              apiError: (response) {
+                                                showErrorMessage(
+                                                  context: context,
+                                                  message: response.userMessage,
+                                                );
+                                              },
+                                              orElse: () {
+                                                showErrorMessage(
+                                                  context: context,
+                                                  message:
+                                                      l10n.defaultErrorMessage,
+                                                );
+                                              },
+                                            );
+                                          },
+                                        );
+                                      },
+                                    ),
+                                    ListTile(
+                                      title: Text(l10n.cancel),
+                                      onTap: () {
+                                        context.router.pop();
+                                      },
+                                    ),
+                                  ],
+                                );
+                              },
+                            );
                           },
                           icon: Icon(Icons.adaptive.more, size: 18),
                         ),
