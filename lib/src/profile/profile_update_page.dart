@@ -166,14 +166,15 @@ class ProfileUpdatePage extends HookConsumerWidget {
                     state.value.whenOrNull(
                       data: (data) {
                         ref.read(authenticationProvider.notifier).update(
-                              (state) => authentication.copyWith(
-                                name: data.name,
-                                phone: data.phone,
-                                serviceType: data.serviceType,
-                                service: data.service,
-                                // images: data,
-                              ),
+                          (state) {
+                            return authentication.copyWith(
+                              name: data.name,
+                              phone: data.phone,
+                              serviceType: data.serviceType,
+                              service: data.service,
                             );
+                          },
+                        );
                         context.router.replaceForced(
                           const MainRoute(),
                         );
