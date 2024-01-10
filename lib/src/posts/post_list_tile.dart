@@ -303,8 +303,16 @@ class PostListTile extends HookConsumerWidget {
                         Expanded(
                           child: InkWell(
                             onTap: () {
-                              context.router.push(
-                                CommentsRoute(id: post.id),
+                              checkAuthentication(
+                                ref: ref,
+                                authenticated: (value) {
+                                  context.router.push(
+                                    CommentsRoute(id: post.id),
+                                  );
+                                },
+                                notAuthenticated: () {
+                                  showAuthenticationDialog(context: context);
+                                },
                               );
                             },
                             child: const Icon(

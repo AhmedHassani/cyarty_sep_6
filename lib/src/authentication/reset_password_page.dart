@@ -1,10 +1,8 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/faker.dart';
+import 'package:cyarty/src/authentication/authentication.dart';
 import "package:flutter_easyloading/flutter_easyloading.dart";
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import "package:iconsax/iconsax.dart";
-
-import 'login_repository.dart';
 
 @RoutePage()
 class ResetPasswordPage extends HookConsumerWidget {
@@ -69,23 +67,12 @@ class ResetPasswordPage extends HookConsumerWidget {
             labelText: l10n.newPassword,
             errorText: errorMessages.value["new_password"]?.firstOrNull,
           ),
-          TextFormField(
-            controller: otpResetController,
-            keyboardType: TextInputType.text,
-            validator: (value) {
-              if (value != null || value!.length < 6 || value.length > 6) {
-                return l10n.otpShouldBe_6Digits;
-              }
-              return null;
-            },
-            decoration: InputDecoration(
-              errorText: errorMessages.value["otp"]?.firstOrNull,
-              labelText: l10n.otp,
-              prefixIcon: const Icon(Iconsax.mobile),
-            ),
-          ),
+          OtpFormField(controller: otpResetController),
           FilledButton(
             onPressed: () async {
+              if (!formKey.currentState!.validate()) {
+                return;
+              }
               EasyLoading.show();
               final body = ResetPasswordRequest(
                 newPassword: newPassword.value.text,
@@ -96,14 +83,13 @@ class ResetPasswordPage extends HookConsumerWidget {
                 ref.read(loginRepositoryProvider).resetPassword(body),
               );
 
-              context.router.pop();
-
               EasyLoading.dismiss();
 
               state.value.whenOrNull(
                 data: (data) {
                   EasyLoading.showSuccess(l10n.passwordResetSuccessfully);
-                  context.router.pop();
+
+                  context.router.replaceForced(const LoginRoute());
                 },
                 error: (error, stackTrace) {
                   castDioException(
@@ -117,7 +103,10 @@ class ResetPasswordPage extends HookConsumerWidget {
                       );
                     },
                     orElse: () {
-                      EasyLoading.showError(l10n.defaultErrorMessage);
+                      showErrorMessage(
+                        context: context,
+                        message: l10n.defaultErrorMessage,
+                      );
                     },
                   );
                 },

@@ -148,14 +148,8 @@ class AppRouter extends _$AppRouter {
       ),
 
       // services
-      AutoRoute(
-        page: ServicesRoute.page,
-        guards: [_authenticatedGuard],
-      ),
-      AutoRoute(
-        page: ServiceDetailsRoute.page,
-        guards: [_authenticatedGuard],
-      ),
+      AutoRoute(page: ServicesRoute.page),
+      AutoRoute(page: ServiceDetailsRoute.page),
 
       // settings
       AutoRoute(page: SettingsRoute.page),

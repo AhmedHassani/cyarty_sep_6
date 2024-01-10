@@ -157,6 +157,7 @@
   "uploadOneImageValidation": "Upload at least one image",
   "deleteConfirmationMessage": "Are you sure about deleting?",
   "profileUpdatedSuccessfully": "Profile updated successfully",
+  "forgotPasswordVerify": "Verify",
   "postAddedSuccessfully": "Post added successfully",
   "yearMustBeGreaterThan": "Year must be greater than {n}",
   "@yearMustBeGreaterThan": {

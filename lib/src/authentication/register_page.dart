@@ -172,7 +172,10 @@ class RegisterPage extends HookConsumerWidget {
                   stackTrace: stackTrace,
                   apiError: (response) {
                     errorMessages.value = response.messages;
-                    EasyLoading.showError(response.userMessage);
+                    showErrorMessage(
+                      context: context,
+                      message: response.userMessage,
+                    );
 
                     final errorMessage =
                         response.messages["error"]?.firstOrNull;
@@ -185,7 +188,10 @@ class RegisterPage extends HookConsumerWidget {
                     }
                   },
                   orElse: () {
-                    EasyLoading.showError(l10n.defaultErrorMessage);
+                    showErrorMessage(
+                      context: context,
+                      message: l10n.defaultErrorMessage,
+                    );
                   },
                 ),
               );

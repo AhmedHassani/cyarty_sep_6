@@ -27,6 +27,7 @@ class PasswordFormField extends HookWidget {
         return TextFormField(
           obscureText: obscure.value,
           controller: controller,
+          textDirection: TextDirection.ltr,
           validator: (value) {
             if (value == null || value.length < 6) {
               return context.l10n.passwordShouldBeAtLeast_6Digits;

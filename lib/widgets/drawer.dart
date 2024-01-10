@@ -111,16 +111,8 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.services,
                 isSelected: active != DrawerDestinations.services,
                 onTap: () {
-                  checkAuthentication(
-                    ref: ref,
-                    authenticated: (value) {
-                      context.router.replaceForced(
-                        const ServicesRoute(),
-                      );
-                    },
-                    notAuthenticated: () {
-                      showAuthenticationDialog(context: context);
-                    },
+                  context.router.replaceForced(
+                    const ServicesRoute(),
                   );
                 },
               ),

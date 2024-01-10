@@ -108,7 +108,7 @@ class ForgotPasswordPage extends HookConsumerWidget {
                 },
               );
             },
-            child: Text(l10n.verify),
+            child: Text(l10n.forgotPasswordVerify),
           ),
         ],
       ),
