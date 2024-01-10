@@ -19,7 +19,7 @@ class PasswordFormField extends HookWidget {
   final String? errorText;
   @override
   Widget build(BuildContext context) {
-    final obscure = useState(false);
+    final obscure = useState(true);
 
     return ValueListenableBuilder(
       valueListenable: mainPasswordController ?? controller,

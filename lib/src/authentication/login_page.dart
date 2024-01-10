@@ -84,7 +84,10 @@ class LoginPage extends HookConsumerWidget {
           ),
           Padding(
             padding: padding,
-            child: PasswordFormField(controller: password),
+            child: PasswordFormField(
+              controller: password,
+              errorText: errorMessages.value["password"]?.firstOrNull,
+            ),
           ),
           InkWell(
             onTap: () {
