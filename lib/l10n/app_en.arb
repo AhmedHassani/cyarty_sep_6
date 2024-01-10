@@ -155,6 +155,7 @@
   "carPerUnitOtp": "One Time Payment",
   "carPerUnit": "Pre",
   "uploadOneImageValidation": "Upload at least one image",
+  "deleteConfirmationMessage": "Are you sure about deleting?",
   "postAddedSuccessfully": "Post added successfully",
   "yearMustBeGreaterThan": "Year must be greater than {n}",
   "@yearMustBeGreaterThan": {

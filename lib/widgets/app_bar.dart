@@ -5,9 +5,12 @@ class DefaultAppBar extends HookConsumerWidget implements PreferredSizeWidget {
   const DefaultAppBar({
     super.key,
     this.actions = const [],
+    this.showMessages = true,
   });
 
   final List<Widget> actions;
+
+  final bool showMessages;
 
   @override
   Size get preferredSize => AppBar().preferredSize;
@@ -29,20 +32,21 @@ class DefaultAppBar extends HookConsumerWidget implements PreferredSizeWidget {
             ? Assets.images.logoDark.svg(height: 36)
             : Assets.images.logoLight.svg(height: 36),
         actions: [
-          IconButton(
-            onPressed: () {
-              checkAuthentication(
-                ref: ref,
-                authenticated: (authentication) {
-                  context.router.push(const RoomsRoute());
-                },
-                notAuthenticated: () {
-                  showAuthenticationDialog(context: context);
-                },
-              );
-            },
-            icon: const Icon(Icons.chat),
-          ),
+          if (showMessages)
+            IconButton(
+              onPressed: () {
+                checkAuthentication(
+                  ref: ref,
+                  authenticated: (authentication) {
+                    context.router.push(const RoomsRoute());
+                  },
+                  notAuthenticated: () {
+                    showAuthenticationDialog(context: context);
+                  },
+                );
+              },
+              icon: const Icon(Icons.chat),
+            ),
           ...actions,
         ],
       ),

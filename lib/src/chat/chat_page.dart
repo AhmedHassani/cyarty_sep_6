@@ -280,7 +280,7 @@ class MessageListTile extends StatelessWidget {
         isCurrentUser ? colorScheme.onSecondary : colorScheme.secondary;
 
     final bodyColor =
-        isCurrentUser ? colorScheme.onSurface : colorScheme.onSurface;
+        isCurrentUser ? colorScheme.onSecondary : colorScheme.onSurface;
 
     final createdAtWidget = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8.0),
@@ -316,14 +316,16 @@ class MessageListTile extends StatelessWidget {
                       Text(
                         data.from.name,
                         style: TextStyle(
-                          fontSize: 16,
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
                           color: titleColor,
                         ),
                       ),
                       Text(
                         value.message,
                         style: TextStyle(
-                          fontSize: 15,
+                          fontSize: 12,
+                          fontWeight: FontWeight.normal,
                           color: bodyColor,
                         ),
                       ),

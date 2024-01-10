@@ -11,7 +11,7 @@ class RoomsPage extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
 
-    final state = useAsyncState();
+    final deleteState = useAsyncState();
 
     final pagingController = usePagingController<RoomModel>(
       listen: (page) async => PaginationModel.list(
@@ -20,8 +20,10 @@ class RoomsPage extends HookConsumerWidget {
     );
 
     return Scaffold(
-      drawer: const AppDrawer(active: DrawerDestinations.home),
-      appBar: const DefaultAppBar(),
+      // drawer: const AppDrawer(active: DrawerDestinations.home),
+      appBar: const DefaultAppBar(
+        showMessages: false,
+      ),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
         child: RefreshIndicator(
@@ -30,6 +32,7 @@ class RoomsPage extends HookConsumerWidget {
           },
           child: ColumnPadded(
             children: [
+              if (deleteState.value.isLoading) const LinearProgressIndicator(),
               Expanded(
                 child: PagedListView<int, RoomModel>.separated(
                   pagingController: pagingController,
@@ -38,42 +41,44 @@ class RoomsPage extends HookConsumerWidget {
                     itemBuilder: (context, item, index) {
                       return RoomListTile(
                         room: item,
-                        onDeletePressed: () async {
-                          await state(
-                            ref.read(chatRepositoryProvider).deleteRoom(
-                                  id: item.roomId,
-                                ),
-                          );
+                        onDeletePressed: deleteState.value.isLoading
+                            ? null
+                            : () async {
+                                context.router.pop();
+                                await deleteState(
+                                  ref
+                                      .read(chatRepositoryProvider)
+                                      .deleteRoom(id: item.roomId),
+                                );
 
-                          context.router.pop();
+                                deleteState.value.whenOrNull(
+                                  data: (data) {
+                                    showSuccessMessage(
+                                      context: context,
+                                      message: l10n.roomDeletedSuccessfully,
+                                    );
 
-                          state.value.whenOrNull(
-                            data: (data) {
-                              showSuccessMessage(
-                                context: context,
-                                message: l10n.roomDeletedSuccessfully,
-                              );
-
-                              pagingController.refresh();
-                            },
-                            error: (error, stackTrace) => castDioException(
-                              error: error,
-                              stackTrace: stackTrace,
-                              apiError: (response) {
-                                showErrorMessage(
-                                  context: context,
-                                  message: response.userMessage,
+                                    pagingController.refresh();
+                                  },
+                                  error: (error, stackTrace) =>
+                                      castDioException(
+                                    error: error,
+                                    stackTrace: stackTrace,
+                                    apiError: (response) {
+                                      showErrorMessage(
+                                        context: context,
+                                        message: response.userMessage,
+                                      );
+                                    },
+                                    orElse: () {
+                                      showErrorMessage(
+                                        context: context,
+                                        message: l10n.defaultErrorMessage,
+                                      );
+                                    },
+                                  ),
                                 );
                               },
-                              orElse: () {
-                                showErrorMessage(
-                                  context: context,
-                                  message: l10n.defaultErrorMessage,
-                                );
-                              },
-                            ),
-                          );
-                        },
                       );
                     },
                   ),
@@ -98,10 +103,14 @@ class RoomListTile extends StatelessWidget {
   });
 
   final RoomModel room;
-  final VoidCallback onDeletePressed;
+  final VoidCallback? onDeletePressed;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
     final borderRadius = BorderRadius.circular(8);
 
     return Card(
@@ -110,14 +119,16 @@ class RoomListTile extends StatelessWidget {
       elevation: 0,
       child: InkWell(
         borderRadius: borderRadius,
-        onTap: () {
-          context.router.push(
-            ChatRoute(
-              recipientId: room.userId,
-              name: room.userName,
-            ),
-          );
-        },
+        onTap: onDeletePressed == null
+            ? null
+            : () {
+                context.router.push(
+                  ChatRoute(
+                    recipientId: room.userId,
+                    name: room.userName,
+                  ),
+                );
+              },
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: RowPadded(
@@ -128,25 +139,47 @@ class RoomListTile extends StatelessWidget {
                   room.userName,
                   style: TextStyle(
                     fontSize: 16,
-                    color: Theme.of(context).colorScheme.onSurface,
+                    color: colorScheme.onSurface,
                   ),
                 ),
               ),
               IconButton(
-                onPressed: () {
-                  // QuickAlert.show(
-                  //   context: context,
-                  //   type: QuickAlertType.confirm,
-                  //   title: "",
-                  //   text: l10n.deleteRoom,
-                  //   confirmBtnText: l10n.yes,
-                  //   cancelBtnText: l10n.no,
-                  //   confirmBtnColor: Colors.green,
-                  //   onConfirmBtnTap: () {
-                  //     onDeletePressed();
-                  //   },
-                  // );
-                },
+                onPressed: onDeletePressed == null
+                    ? null
+                    : () {
+                        showDialog(
+                          context: context,
+                          builder: (context) {
+                            return AlertDialog(
+                              title: Text(
+                                l10n.deleteRoom,
+                                style: const TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              content: Text(
+                                l10n.deleteConfirmationMessage,
+                                style: const TextStyle(fontSize: 16),
+                              ),
+                              actions: [
+                                TextButton(
+                                  onPressed: context.router.pop,
+                                  child: Text(l10n.no),
+                                ),
+                                FilledButton(
+                                  style: FilledButton.styleFrom(
+                                    backgroundColor: colorScheme.secondary,
+                                    foregroundColor: colorScheme.onSecondary,
+                                  ),
+                                  onPressed: onDeletePressed,
+                                  child: Text(l10n.yes),
+                                ),
+                              ],
+                            );
+                          },
+                        );
+                      },
                 icon: const Icon(
                   size: 18,
                   FontAwesomeIcons.trash,

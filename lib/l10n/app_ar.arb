@@ -58,6 +58,7 @@
   "imagesCompressionError": "فشل في معالجة الصور",
   "pleaseCompleteYourProfile": "يرجى اكمال الملف الشخصي",
   "pressBackAgainToExit": "اضغط مرة اخرى للخروج",
+  "deleteConfirmationMessage": "هل انت متأكد من الحذف؟",
   "pleaseCompleteYourProfileDescription": "يرجى اكمال الملف الشخصي لتتمكن من استخدام التطبيق",
   "defaultErrorMessage": "حدث خطأ, يرجى المحاولة مرة اخرى",
   "roomDeletedSuccessfully": "تم حذف الدردشة بنجاح",
