@@ -14,9 +14,13 @@ class PasswordFormField extends HookWidget {
   });
 
   final TextEditingController controller;
+
   final TextEditingController? mainPasswordController;
+
   final String? labelText;
+
   final String? errorText;
+
   @override
   Widget build(BuildContext context) {
     final obscure = useState(true);
