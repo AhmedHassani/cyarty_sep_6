@@ -220,4 +220,3 @@ class FullNameTextField extends StatelessWidget {
     );
   }
 }
-

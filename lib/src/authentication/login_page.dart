@@ -224,14 +224,12 @@ Future<void> login({
   required WidgetRef ref,
   required LoginResponse data,
 }) async {
-  try {
-    await ref.read(authenticationProvider.notifier).update((_) => data);
-    final firebaseToken = await FirebaseMessaging.instance.getToken();
+  await ref.read(authenticationProvider.notifier).update((_) => data);
+  final String? firebaseToken = await FirebaseMessaging.instance.getToken();
 
-    if (firebaseToken != null) {
-      await ref
-          .read(loginRepositoryProvider)
-          .updateToken(firebaseToken: firebaseToken, token: data.token);
-    }
-  } finally {}
+  if (firebaseToken != null) {
+    await ref
+        .read(loginRepositoryProvider)
+        .updateToken(firebaseToken: firebaseToken, token: data.token);
+  }
 }

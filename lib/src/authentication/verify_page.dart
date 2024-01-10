@@ -111,21 +111,30 @@ class VerifyPage extends HookConsumerWidget {
                       );
                     } else {
                       await login(ref: ref, data: data);
-                      context.router.replace(const MainRoute());
+                      context.router.pushAndPopUntil(
+                        const MainRoute(),
+                        predicate: (_) => false,
+                      );
                     }
                   },
-                  error: (error, stackTrace) => castDioException(
-                    error: error,
-                    stackTrace: stackTrace,
-                    apiError: (response) => showErrorMessage(
-                      context: context,
-                      message: response.userMessage,
-                    ),
-                    orElse: () => showErrorMessage(
-                      context: context,
-                      message: context.l10n.otpIsNotValid,
-                    ),
-                  ),
+                  error: (error, stackTrace) {
+                    castDioException(
+                      error: error,
+                      stackTrace: stackTrace,
+                      apiError: (response) {
+                        showErrorMessage(
+                          context: context,
+                          message: response.userMessage,
+                        );
+                      },
+                      orElse: () {
+                        showErrorMessage(
+                          context: context,
+                          message: context.l10n.otpIsNotValid,
+                        );
+                      },
+                    );
+                  },
                 );
               },
               child: Text(context.l10n.verify),
@@ -145,22 +154,30 @@ class VerifyPage extends HookConsumerWidget {
                         otpController.clear();
 
                         resendOtpState.value.whenOrNull(
-                          data: (data) => showSuccessMessage(
-                            context: context,
-                            message: context.l10n.otpSentSuccessfully,
-                          ),
-                          error: (error, stackTrace) => castDioException(
-                            error: error,
-                            stackTrace: stackTrace,
-                            apiError: (response) => showErrorMessage(
+                          data: (data) {
+                            showSuccessMessage(
                               context: context,
-                              message: response.userMessage,
-                            ),
-                            orElse: () => showErrorMessage(
-                              context: context,
-                              message: context.l10n.otpIsNotValid,
-                            ),
-                          ),
+                              message: context.l10n.otpSentSuccessfully,
+                            );
+                          },
+                          error: (error, stackTrace) {
+                            castDioException(
+                              error: error,
+                              stackTrace: stackTrace,
+                              apiError: (response) {
+                                showErrorMessage(
+                                  context: context,
+                                  message: response.userMessage,
+                                );
+                              },
+                              orElse: () {
+                                showErrorMessage(
+                                  context: context,
+                                  message: context.l10n.otpIsNotValid,
+                                );
+                              },
+                            );
+                          },
                         );
                       },
               ),
