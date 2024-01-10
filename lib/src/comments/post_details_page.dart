@@ -208,7 +208,7 @@ class PostDetailsPage extends HookConsumerWidget {
             ),
             InkResponse(
               onTap: () {
-                ifAuthenticated(
+                checkAuthentication(
                   ref: ref,
                   authenticated: (authentication) {
                     final phone = post.user.phone;
@@ -236,7 +236,7 @@ class PostDetailsPage extends HookConsumerWidget {
             ),
             InkResponse(
               onTap: () {
-                ifAuthenticated(
+                checkAuthentication(
                   ref: ref,
                   authenticated: (authentication) {
                     context.router.push(

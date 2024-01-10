@@ -42,8 +42,9 @@ class _MainPageState extends ConsumerState<MainPage> {
           },
         );
 
-        context.router.replace(
+        context.router.pushAndPopUntil(
           VendorCompleteProfileRoute(authentication: next),
+          predicate: (_) => false,
         );
       }
     });
@@ -51,7 +52,7 @@ class _MainPageState extends ConsumerState<MainPage> {
 
   @override
   Widget build(BuildContext context) {
-    final index = useState(0);
+    final currentIndex = useState(0);
 
     final l10n = context.l10n;
     final theme = Theme.of(context);
@@ -59,11 +60,13 @@ class _MainPageState extends ConsumerState<MainPage> {
 
     final pages = [
       (
+        needAuthentication: false,
         widget: const PostsPage(),
         icon: Icons.house,
         title: l10n.home,
       ),
       (
+        needAuthentication: true,
         widget: const NewsPage(),
         icon: FontAwesomeIcons.bell,
         title: l10n.notifications,
@@ -72,13 +75,13 @@ class _MainPageState extends ConsumerState<MainPage> {
 
     return DoubleBackToExit(
       child: Scaffold(
-        body: pages[index.value].widget,
+        body: pages[currentIndex.value].widget,
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
         floatingActionButton: FloatingActionButton(
           backgroundColor: colorScheme.secondary,
           foregroundColor: colorScheme.onSecondary,
           onPressed: () {
-            ifAuthenticated(
+            checkAuthentication(
               ref: ref,
               authenticated: (authentication) {
                 context.router.push(const PostAddRoute());
@@ -94,8 +97,22 @@ class _MainPageState extends ConsumerState<MainPage> {
           type: BottomNavigationBarType.fixed,
           showSelectedLabels: false,
           showUnselectedLabels: false,
-          currentIndex: index.value,
-          onTap: index.update,
+          currentIndex: currentIndex.value,
+          onTap: (index) {
+            if (pages[index].needAuthentication) {
+              checkAuthentication(
+                ref: ref,
+                authenticated: (authentication) {
+                  currentIndex.value = index;
+                },
+                notAuthenticated: () {
+                  showAuthenticationDialog(context: context);
+                },
+              );
+            } else {
+              currentIndex.value = index;
+            }
+          },
           selectedItemColor: colorScheme.onSurface,
           unselectedItemColor: colorScheme.onSurfaceVariant,
           items: [

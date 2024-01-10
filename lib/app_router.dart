@@ -159,10 +159,7 @@ class AppRouter extends _$AppRouter {
       ),
 
       // settings
-      AutoRoute(
-        page: SettingsRoute.page,
-        guards: [_authenticatedGuard],
-      ),
+      AutoRoute(page: SettingsRoute.page),
       AutoRoute(
         page: ImageFileRoute.page,
         guards: [_authenticatedGuard],

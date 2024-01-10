@@ -307,7 +307,7 @@ class PostListTile extends HookConsumerWidget {
                             onTap: currentUserPost
                                 ? null
                                 : () {
-                                    ifAuthenticated(
+                                    checkAuthentication(
                                       ref: ref,
                                       authenticated: (authentication) {
                                         final phone = post.user.phone;
@@ -340,7 +340,7 @@ class PostListTile extends HookConsumerWidget {
                             onTap: currentUserPost
                                 ? null
                                 : () {
-                                    ifAuthenticated(
+                                    checkAuthentication(
                                       ref: ref,
                                       authenticated: (authentication) {
                                         return context.router.push(

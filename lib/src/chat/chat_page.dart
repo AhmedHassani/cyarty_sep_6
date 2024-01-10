@@ -152,7 +152,7 @@ class ChatPage extends HookConsumerWidget {
                   children: [
                     IconButton(
                       onPressed: () {
-                        ifAuthenticated(
+                        checkAuthentication(
                           ref: ref,
                           authenticated: (authentication) {
                             showAdaptiveImagePicker(
@@ -177,7 +177,7 @@ class ChatPage extends HookConsumerWidget {
                     ),
                     IconButton(
                       onPressed: () {
-                        ifAuthenticated(
+                        checkAuthentication(
                           ref: ref,
                           authenticated: (authentication) async {
                             final text = controller.text;

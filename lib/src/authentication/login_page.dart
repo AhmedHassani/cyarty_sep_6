@@ -154,17 +154,24 @@ class LoginPage extends HookConsumerWidget {
                           switch (data.type) {
                             case UserType.customer:
                               await login(ref: ref, data: data);
-                              context.router.push(const MainRoute());
+                              context.router.pushAndPopUntil(
+                                const MainRoute(),
+                                predicate: (_) => false,
+                              );
                             case UserType.vendor:
                               if (data.service == null) {
-                                context.router.push(
+                                context.router.pushAndPopUntil(
                                   VendorCompleteProfileRoute(
                                     authentication: data,
                                   ),
+                                  predicate: (_) => false,
                                 );
                               } else {
                                 await login(ref: ref, data: data);
-                                context.router.push(const MainRoute());
+                                context.router.pushAndPopUntil(
+                                  const MainRoute(),
+                                  predicate: (_) => false,
+                                );
                               }
                           }
                         },

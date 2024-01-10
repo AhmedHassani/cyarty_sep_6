@@ -27,9 +27,9 @@ class ImagesPicker extends StatelessWidget {
         return FormField<List<XFile>>(
           validator: (value) {
             if (value == null || value.isEmpty) {
-              return context.l10n.validationMinLength(1);
+              return context.l10n.uploadOneImageValidation;
             } else if (value.length < min) {
-              return context.l10n.validationMinLength(min);
+              return context.l10n.uploadOneImageValidation;
             } else {
               return null;
             }

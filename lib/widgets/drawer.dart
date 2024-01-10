@@ -31,7 +31,7 @@ class AppDrawer extends HookConsumerWidget {
               RowPadded(
                 gap: 18,
                 children: [
-                  ifAuthenticated(
+                  checkAuthentication(
                     ref: ref,
                     authenticated: (authentication) {
                       final image = authentication.images.firstOrNull;
@@ -111,7 +111,18 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.services,
                 isSelected: active != DrawerDestinations.services,
                 onTap: () {
-                  context.router.replace(const ServicesRoute());
+                  checkAuthentication(
+                    ref: ref,
+                    authenticated: (value) {
+                      context.router.pushAndPopUntil(
+                        const ServicesRoute(),
+                        predicate: (_) => false,
+                      );
+                    },
+                    notAuthenticated: () {
+                      showAuthenticationDialog(context: context);
+                    },
+                  );
                 },
               ),
               const SizedBox.square(dimension: 10),
@@ -120,11 +131,12 @@ class AppDrawer extends HookConsumerWidget {
                   titleText: l10n.profile,
                   isSelected: active != DrawerDestinations.profile,
                   onTap: () {
-                    ifAuthenticated(
+                    checkAuthentication(
                       ref: ref,
                       authenticated: (value) {
-                        context.router.replace(
+                        context.router.pushAndPopUntil(
                           const ProfileUpdateRoute(),
+                          predicate: (_) => false,
                         );
                       },
                       notAuthenticated: () {
@@ -138,10 +150,13 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.myPosts,
                 isSelected: active != DrawerDestinations.myPosts,
                 onTap: () {
-                  ifAuthenticated(
+                  checkAuthentication(
                     ref: ref,
                     authenticated: (value) {
-                      context.router.replace(const MyPostsRoute());
+                      context.router.pushAndPopUntil(
+                        const MyPostsRoute(),
+                        predicate: (_) => false,
+                      );
                     },
                     notAuthenticated: () {
                       showAuthenticationDialog(context: context);
@@ -154,7 +169,10 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.settings,
                 isSelected: active != DrawerDestinations.settings,
                 onTap: () {
-                  context.router.replace(const SettingsRoute());
+                  context.router.pushAndPopUntil(
+                    const SettingsRoute(),
+                    predicate: (_) => false,
+                  );
                 },
               ),
               const Spacer(),
@@ -164,10 +182,17 @@ class AppDrawer extends HookConsumerWidget {
                     await logoutState(logout(ref: ref));
                     logoutState.value.whenOrNull(
                       data: (data) {
-                        context.router.push(const MainRoute());
+                        context.router.pushAndPopUntil(
+                          const MainRoute(),
+                          predicate: (_) => false,
+                        );
                       },
                       error: (error, stackTrace) {
-                        context.router.push(const ErrorRoute());
+                        showErrorMessage(
+                          context: context,
+                          message: context.l10n.defaultErrorMessage,
+                        );
+                        // context.router.push(const ErrorRoute());
                       },
                     );
                   },

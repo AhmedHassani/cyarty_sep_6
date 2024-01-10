@@ -22,7 +22,7 @@ class Authentication extends _$Authentication
   Map<String, dynamic>? toJson(LoginResponse? value) => value?.toJson();
 }
 
-R ifAuthenticated<R>({
+R checkAuthentication<R>({
   required WidgetRef ref,
   required R Function(LoginResponse value) authenticated,
   required R Function() notAuthenticated,

@@ -93,7 +93,7 @@ class CommentsPage extends HookConsumerWidget {
                       );
                       return;
                     }
-                    ifAuthenticated(
+                    checkAuthentication(
                       ref: ref,
                       authenticated: (authentication) async {
                         await state(
