@@ -182,6 +182,10 @@ class AppDrawer extends HookConsumerWidget {
                     await logoutState(logout(ref: ref));
                     logoutState.value.whenOrNull(
                       data: (data) {
+                        showSuccessMessage(
+                          context: context,
+                          message: l10n.logoutSuccessfully,
+                        );
                         context.router.pushAndPopUntil(
                           const MainRoute(),
                           predicate: (_) => false,

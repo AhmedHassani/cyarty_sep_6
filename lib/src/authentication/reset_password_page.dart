@@ -86,11 +86,7 @@ class ResetPasswordPage extends HookConsumerWidget {
           ),
           FilledButton(
             onPressed: () async {
-              showDefaultDialog(
-                context: context,
-                title: "",
-                content: const Center(child: CircularProgressIndicator()),
-              );
+              EasyLoading.show();
               final body = ResetPasswordRequest(
                 newPassword: newPassword.value.text,
                 phone: PhoneNumber.toDialIraq(phone),
@@ -102,10 +98,12 @@ class ResetPasswordPage extends HookConsumerWidget {
 
               context.router.pop();
 
+              EasyLoading.dismiss();
+
               state.value.whenOrNull(
                 data: (data) {
                   EasyLoading.showSuccess(l10n.passwordResetSuccessfully);
-                  context.router.push(const LoginRoute());
+                  context.router.pop();
                 },
                 error: (error, stackTrace) {
                   castDioException(

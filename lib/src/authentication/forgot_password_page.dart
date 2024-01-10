@@ -65,43 +65,44 @@ class ForgotPasswordPage extends HookConsumerWidget {
           ),
           FilledButton(
             onPressed: () async {
-              if (!formKey.currentState!.validate()) return;
+              if (!formKey.currentState!.validate()) {
+                return;
+              }
 
-              showDefaultDialog(
-                context: context,
-                title: "",
-                content: const Center(child: CircularProgressIndicator()),
+              EasyLoading.show();
+              final body = ForgotPasswordRequest(
+                phone: PhoneNumber.toDialIraq(phone.text),
               );
 
               await state(
-                ref.read(loginRepositoryProvider).forgetPassword(
-                      ForgotPasswordRequest(
-                        phone: PhoneNumber.toDialIraq(phone.text),
-                      ),
-                    ),
+                ref.read(loginRepositoryProvider).forgetPassword(body),
               );
+
+              EasyLoading.dismiss();
 
               state.value.whenOrNull(
                 data: (data) {
-                  context.router.pop();
-                  context.router.push(
-                    ResetPasswordRoute(
-                      phone: phone.text,
-                      otp: data.otp,
-                    ),
+                  context.router.replace(
+                    ResetPasswordRoute(phone: phone.text, otp: data.otp),
                   );
                 },
                 error: (error, stackTrace) {
                   context.router.pop();
-                  return castDioException(
+                  castDioException(
                     error: error,
                     stackTrace: stackTrace,
                     apiError: (response) {
                       errorMessages.value = response.messages;
-                      EasyLoading.showError(response.userMessage);
+                      showErrorMessage(
+                        context: context,
+                        message: response.userMessage,
+                      );
                     },
                     orElse: () {
-                      EasyLoading.showError(l10n.defaultErrorMessage);
+                      showErrorMessage(
+                        context: context,
+                        message: l10n.defaultErrorMessage,
+                      );
                     },
                   );
                 },
