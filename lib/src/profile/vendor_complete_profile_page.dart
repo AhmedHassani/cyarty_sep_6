@@ -167,9 +167,8 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
                               ),
                             );
 
-                            context.router.pushAndPopUntil(
+                            context.router.replaceForced(
                               const MainRoute(),
-                              predicate: (_) => false,
                             );
                           },
                           error: (error, stackTrace) {

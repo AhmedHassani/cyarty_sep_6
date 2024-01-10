@@ -169,9 +169,8 @@ class ProfileUpdatePage extends HookConsumerWidget {
                                 service: data.service,
                               ),
                             );
-                        context.router.pushAndPopUntil(
+                        context.router.replaceForced(
                           const MainRoute(),
-                          predicate: (_) => false,
                         );
                       },
                       error: (error, stackTrace) {

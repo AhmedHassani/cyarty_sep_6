@@ -16,6 +16,7 @@ export "l10n/l10n.dart";
 export "launch.dart";
 export "pagination/pagination.dart";
 export "phone_number.dart";
+export "router.dart";
 export "snack_bar.dart";
 export "theme.dart";
 export "validator/validator.dart";

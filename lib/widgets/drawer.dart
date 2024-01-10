@@ -114,9 +114,8 @@ class AppDrawer extends HookConsumerWidget {
                   checkAuthentication(
                     ref: ref,
                     authenticated: (value) {
-                      context.router.pushAndPopUntil(
+                      context.router.replaceForced(
                         const ServicesRoute(),
-                        predicate: (_) => false,
                       );
                     },
                     notAuthenticated: () {
@@ -134,9 +133,8 @@ class AppDrawer extends HookConsumerWidget {
                     checkAuthentication(
                       ref: ref,
                       authenticated: (value) {
-                        context.router.pushAndPopUntil(
+                        context.router.replaceForced(
                           const ProfileUpdateRoute(),
-                          predicate: (_) => false,
                         );
                       },
                       notAuthenticated: () {
@@ -153,9 +151,8 @@ class AppDrawer extends HookConsumerWidget {
                   checkAuthentication(
                     ref: ref,
                     authenticated: (value) {
-                      context.router.pushAndPopUntil(
+                      context.router.replaceForced(
                         const MyPostsRoute(),
-                        predicate: (_) => false,
                       );
                     },
                     notAuthenticated: () {
@@ -169,9 +166,8 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.settings,
                 isSelected: active != DrawerDestinations.settings,
                 onTap: () {
-                  context.router.pushAndPopUntil(
+                  context.router.replaceForced(
                     const SettingsRoute(),
-                    predicate: (_) => false,
                   );
                 },
               ),
@@ -186,9 +182,8 @@ class AppDrawer extends HookConsumerWidget {
                           context: context,
                           message: l10n.logoutSuccessfully,
                         );
-                        context.router.pushAndPopUntil(
+                        context.router.replaceForced(
                           const MainRoute(),
-                          predicate: (_) => false,
                         );
                       },
                       error: (error, stackTrace) {

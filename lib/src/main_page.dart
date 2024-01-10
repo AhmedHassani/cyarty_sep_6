@@ -42,9 +42,8 @@ class _MainPageState extends ConsumerState<MainPage> {
           },
         );
 
-        context.router.pushAndPopUntil(
+        context.router.replaceForced(
           VendorCompleteProfileRoute(authentication: next),
-          predicate: (_) => false,
         );
       }
     });

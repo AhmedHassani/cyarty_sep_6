@@ -105,16 +105,12 @@ class VerifyPage extends HookConsumerWidget {
                       await ref
                           .read(vendorAuthenticationProvider.notifier)
                           .updateValue(data);
-                      context.router.pushAndPopUntil(
+                      context.router.replaceForced(
                         VendorCompleteProfileRoute(authentication: data),
-                        predicate: (_) => false,
                       );
                     } else {
                       await login(ref: ref, data: data);
-                      context.router.pushAndPopUntil(
-                        const MainRoute(),
-                        predicate: (_) => false,
-                      );
+                      context.router.replaceForced(const MainRoute());
                     }
                   },
                   error: (error, stackTrace) {
