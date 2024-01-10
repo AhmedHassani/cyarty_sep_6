@@ -17,10 +17,7 @@ class ProfileUpdatePage extends HookConsumerWidget {
 
     final authentication = ref.watch(authenticationProvider);
 
-    print(authentication);
     if (authentication == null) return const ErrorPage();
-
-    print(authentication.type);
 
     final formKey = useFormKey();
     final service = authentication.service;
@@ -40,6 +37,8 @@ class ProfileUpdatePage extends HookConsumerWidget {
       text: authentication.service?.address,
     );
     final cities = useState(<GovernorateDetailsCityModel>[]);
+
+    print(authentication.images);
 
     final governorateId = useState<ID?>(service?.governorateId);
     final cityId = useState<ID?>(service?.cityId);
@@ -172,6 +171,7 @@ class ProfileUpdatePage extends HookConsumerWidget {
                                 phone: data.phone,
                                 serviceType: data.serviceType,
                                 service: data.service,
+                                // images: data,
                               ),
                             );
                         context.router.replaceForced(
