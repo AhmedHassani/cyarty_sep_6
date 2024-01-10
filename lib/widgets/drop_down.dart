@@ -12,10 +12,15 @@ class AppDropdown<T extends Object> extends StatelessWidget {
   });
 
   final List<T> items;
+
   final ValueChanged<T?> onChanged;
+
   final String labelText;
+
   final T? value;
+
   final String Function(T item) itemAsString;
+
   final bool optional;
 
   @override
@@ -23,8 +28,10 @@ class AppDropdown<T extends Object> extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
+    final value = this.value;
+
     final controller = TextEditingController(
-      text: value == null ? null : itemAsString(value!),
+      text: value == null ? null : itemAsString(value),
     );
 
     return TextFormField(

@@ -101,7 +101,7 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
                 },
               ),
               CityPicker(
-                data: cities.value,
+                governorateId: governorateId.value,
                 value: cityId.value,
                 onChanged: cityId.update,
               ),

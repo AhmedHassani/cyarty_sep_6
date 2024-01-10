@@ -105,7 +105,7 @@ class ProfileUpdatePage extends HookConsumerWidget {
               },
             ),
             CityPicker(
-              data: cities.value,
+              governorateId: governorateId.value,
               value: cityId.value,
               onChanged: cityId.update,
             ),
@@ -126,6 +126,11 @@ class ProfileUpdatePage extends HookConsumerWidget {
                 prefixIcon: const Icon(Iconsax.user_octagon),
                 labelText: l10n.description,
               ),
+            ),
+            ImagesPicker(
+              controller: images,
+              min: 0,
+              max: 4,
             ),
           ],
           FilledButton(
@@ -239,19 +244,7 @@ class ProfileImagePicker extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  onPressed: () {
-                    // showDialog(context: context, builder: builder);
-                    // QuickAlert.show(
-                    //   context: context,
-                    //   type: QuickAlertType.confirm,
-                    //   title: l10n.image,
-                    //   text: l10n.deleteImg,
-                    //   confirmBtnText: l10n.yes,
-                    //   cancelBtnText: l10n.no,
-                    //   confirmBtnColor: Colors.green,
-                    //   onConfirmBtnTap: onRemovePressed,
-                    // );
-                  },
+                  onPressed: onRemovePressed,
                   icon: const Icon(
                     Icons.delete,
                     color: Colors.redAccent,

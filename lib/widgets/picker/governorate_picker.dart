@@ -13,6 +13,7 @@ Future<List<GovernorateDetailsModel>> getAllGovernorate(
   return ref.read(governorateRepositoryProvider).getAll();
 }
 
+
 class GovernoratePicker extends ConsumerWidget {
   const GovernoratePicker({
     super.key,

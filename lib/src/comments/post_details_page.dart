@@ -278,7 +278,7 @@ class PostDetailsPage extends HookConsumerWidget {
                   ),
                 ),
               ),
-            ]
+            ],
           ],
         ),
       ),
