@@ -9,10 +9,9 @@ class NewsPage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final pagingController = usePagingController<NewsModel>(
-      listen: (page) => ref.read(newsRepositoryProvider).getAll(
-            page: page,
-            perPage: ApiClient.perPage,
-          ),
+      listen: (page) => ref
+          .read(newsRepositoryProvider)
+          .getAll(page: page, perPage: ApiClient.perPage),
     );
 
     return Scaffold(
@@ -62,7 +61,10 @@ class NewsListTile extends StatelessWidget {
         onTap: () {
           switch (news.type) {
             case NewsType.comment:
-              context.router.push(CommentsRoute(id: news.postId));
+              final postId = news.postId;
+              if (postId != null) {
+                context.router.push(CommentsRoute(id: postId));
+              }
             default:
               context.router.push(
                 ChatRoute(

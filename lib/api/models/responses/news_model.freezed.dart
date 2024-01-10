@@ -27,8 +27,8 @@ mixin _$NewsModel {
   int get fromUserId => throw _privateConstructorUsedError;
   int get toUserId => throw _privateConstructorUsedError;
   NewsType get type => throw _privateConstructorUsedError;
-  int get postId => throw _privateConstructorUsedError;
-  int get roomId => throw _privateConstructorUsedError;
+  int? get postId => throw _privateConstructorUsedError;
+  int? get roomId => throw _privateConstructorUsedError;
   NewsSenderModel get sender => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -50,8 +50,8 @@ abstract class $NewsModelCopyWith<$Res> {
       int fromUserId,
       int toUserId,
       NewsType type,
-      int postId,
-      int roomId,
+      int? postId,
+      int? roomId,
       NewsSenderModel sender});
 
   $NewsSenderModelCopyWith<$Res> get sender;
@@ -77,8 +77,8 @@ class _$NewsModelCopyWithImpl<$Res, $Val extends NewsModel>
     Object? fromUserId = null,
     Object? toUserId = null,
     Object? type = null,
-    Object? postId = null,
-    Object? roomId = null,
+    Object? postId = freezed,
+    Object? roomId = freezed,
     Object? sender = null,
   }) {
     return _then(_value.copyWith(
@@ -110,14 +110,14 @@ class _$NewsModelCopyWithImpl<$Res, $Val extends NewsModel>
           ? _value.type
           : type // ignore: cast_nullable_to_non_nullable
               as NewsType,
-      postId: null == postId
+      postId: freezed == postId
           ? _value.postId
           : postId // ignore: cast_nullable_to_non_nullable
-              as int,
-      roomId: null == roomId
+              as int?,
+      roomId: freezed == roomId
           ? _value.roomId
           : roomId // ignore: cast_nullable_to_non_nullable
-              as int,
+              as int?,
       sender: null == sender
           ? _value.sender
           : sender // ignore: cast_nullable_to_non_nullable
@@ -150,8 +150,8 @@ abstract class _$$NewsModelImplCopyWith<$Res>
       int fromUserId,
       int toUserId,
       NewsType type,
-      int postId,
-      int roomId,
+      int? postId,
+      int? roomId,
       NewsSenderModel sender});
 
   @override
@@ -176,8 +176,8 @@ class __$$NewsModelImplCopyWithImpl<$Res>
     Object? fromUserId = null,
     Object? toUserId = null,
     Object? type = null,
-    Object? postId = null,
-    Object? roomId = null,
+    Object? postId = freezed,
+    Object? roomId = freezed,
     Object? sender = null,
   }) {
     return _then(_$NewsModelImpl(
@@ -209,14 +209,14 @@ class __$$NewsModelImplCopyWithImpl<$Res>
           ? _value.type
           : type // ignore: cast_nullable_to_non_nullable
               as NewsType,
-      postId: null == postId
+      postId: freezed == postId
           ? _value.postId
           : postId // ignore: cast_nullable_to_non_nullable
-              as int,
-      roomId: null == roomId
+              as int?,
+      roomId: freezed == roomId
           ? _value.roomId
           : roomId // ignore: cast_nullable_to_non_nullable
-              as int,
+              as int?,
       sender: null == sender
           ? _value.sender
           : sender // ignore: cast_nullable_to_non_nullable
@@ -259,9 +259,9 @@ class _$NewsModelImpl implements _NewsModel {
   @override
   final NewsType type;
   @override
-  final int postId;
+  final int? postId;
   @override
-  final int roomId;
+  final int? roomId;
   @override
   final NewsSenderModel sender;
 
@@ -318,8 +318,8 @@ abstract class _NewsModel implements NewsModel {
       required final int fromUserId,
       required final int toUserId,
       required final NewsType type,
-      required final int postId,
-      required final int roomId,
+      required final int? postId,
+      required final int? roomId,
       required final NewsSenderModel sender}) = _$NewsModelImpl;
 
   factory _NewsModel.fromJson(Map<String, dynamic> json) =
@@ -340,9 +340,9 @@ abstract class _NewsModel implements NewsModel {
   @override
   NewsType get type;
   @override
-  int get postId;
+  int? get postId;
   @override
-  int get roomId;
+  int? get roomId;
   @override
   NewsSenderModel get sender;
   @override

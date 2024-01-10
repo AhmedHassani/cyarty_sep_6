@@ -24,8 +24,8 @@ class NewsModel with _$NewsModel {
     required ID fromUserId,
     required ID toUserId,
     required NewsType type,
-    required ID postId,
-    required ID roomId,
+    required ID? postId,
+    required ID? roomId,
     required NewsSenderModel sender,
   }) = _NewsModel;
 
@@ -44,3 +44,4 @@ class NewsSenderModel with _$NewsSenderModel {
   factory NewsSenderModel.fromJson(Map<String, dynamic> json) =>
       _$NewsSenderModelFromJson(json);
 }
+

@@ -7,7 +7,7 @@ part of 'vendor_authentication_provider.dart';
 // **************************************************************************
 
 String _$vendorAuthenticationHash() =>
-    r'7500e525d989cd64d6eb3008d6274d0846369fa1';
+    r'09c5a444254973ff668fb8781c07d5401d660f3d';
 
 /// See also [VendorAuthentication].
 @ProviderFor(VendorAuthentication)

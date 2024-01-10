@@ -20,8 +20,11 @@ class PostDetailsPage extends HookConsumerWidget {
     final images = post.images;
     final price = post.price;
 
-    final colorScheme = Theme.of(context).colorScheme;
     final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
+    final authentication = ref.watch(authenticationProvider);
 
     return Scaffold(
       appBar: const DefaultAppBar(),
@@ -206,64 +209,66 @@ class PostDetailsPage extends HookConsumerWidget {
                 ),
               ),
             ),
-            InkResponse(
-              onTap: () {
-                checkAuthentication(
-                  ref: ref,
-                  authenticated: (authentication) {
-                    final phone = post.user.phone;
-                    if (phone != null) {
-                      launchPhoneCall(phone);
-                    }
-                  },
-                  notAuthenticated: () {
-                    showAuthenticationDialog(context: context);
-                  },
-                );
-              },
-              child: Container(
-                padding: const EdgeInsets.all(16.0),
-                decoration: BoxDecoration(
-                  color: colorScheme.secondary,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  size: 18,
-                  Iconsax.call,
-                  color: colorScheme.onSecondary,
-                ),
-              ),
-            ),
-            InkResponse(
-              onTap: () {
-                checkAuthentication(
-                  ref: ref,
-                  authenticated: (authentication) {
-                    context.router.push(
-                      ChatRoute(
-                        recipientId: post.user.id,
-                        name: post.user.name,
-                      ),
-                    );
-                  },
-                  notAuthenticated: () {
-                    showAuthenticationDialog(context: context);
-                  },
-                );
-              },
-              child: Container(
-                padding: const EdgeInsets.all(16.0),
-                decoration: BoxDecoration(
-                  color: colorScheme.secondary,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  size: 18,
-                  FontAwesomeIcons.solidCommentDots,
-                  color: colorScheme.onSecondary,
+            if (post.user.id != authentication?.id) ...[
+              InkResponse(
+                onTap: () {
+                  checkAuthentication(
+                    ref: ref,
+                    authenticated: (authentication) {
+                      final phone = post.user.phone;
+                      if (phone != null) {
+                        launchPhoneCall(phone);
+                      }
+                    },
+                    notAuthenticated: () {
+                      showAuthenticationDialog(context: context);
+                    },
+                  );
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(16.0),
+                  decoration: BoxDecoration(
+                    color: colorScheme.secondary,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    size: 18,
+                    Iconsax.call,
+                    color: colorScheme.onSecondary,
+                  ),
                 ),
               ),
-            ),
+              InkResponse(
+                onTap: () {
+                  checkAuthentication(
+                    ref: ref,
+                    authenticated: (authentication) {
+                      context.router.push(
+                        ChatRoute(
+                          recipientId: post.user.id,
+                          name: post.user.name,
+                        ),
+                      );
+                    },
+                    notAuthenticated: () {
+                      showAuthenticationDialog(context: context);
+                    },
+                  );
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(16.0),
+                  decoration: BoxDecoration(
+                    color: colorScheme.secondary,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    size: 18,
+                    FontAwesomeIcons.solidCommentDots,
+                    color: colorScheme.onSecondary,
+                  ),
+                ),
+              ),
+            ]
           ],
         ),
       ),
