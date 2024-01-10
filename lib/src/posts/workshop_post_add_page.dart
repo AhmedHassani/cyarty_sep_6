@@ -12,13 +12,15 @@ class WorkshopPostAddPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
     final state = useAsyncState();
     final formKey = useFormKey();
-
     final description = useTextEditingController();
     final phoneNumber = useTextEditingController();
     final address = useTextEditingController();
-    // final pre = useState<CarPerUnit?>(null);
     final images = useState(<XFile>[]);
 
     return Scaffold(
@@ -30,19 +32,15 @@ class WorkshopPostAddPage extends HookConsumerWidget {
         padding: const EdgeInsets.all(12),
         children: [
           Text(
-            context.l10n.workshops,
+            l10n.workshops,
             style: TextStyle(
               fontSize: 25,
-              color: Theme.of(context).colorScheme.secondary,
+              color: colorScheme.secondary,
             ),
           ),
           CarPostDescriptionFormField(description),
           PhoneNumberFormField(controller: phoneNumber),
           CarPostAddressFormField(address),
-          // CarPrePicker(
-          //   value: pre.value,
-          //   onChanged: pre.update,
-          // ),
           ImagesPicker(
             controller: images,
             min: PostValidation.minImages,
@@ -72,7 +70,7 @@ class WorkshopPostAddPage extends HookConsumerWidget {
                       data: (data) {
                         showSuccessMessage(
                           context: context,
-                          message: context.l10n.postAddedSuccessfully,
+                          message: l10n.postAddedSuccessfully,
                         );
                         context.router.replaceForced(const MainRoute());
                       },
@@ -85,14 +83,13 @@ class WorkshopPostAddPage extends HookConsumerWidget {
                         ),
                         orElse: () => showErrorMessage(
                           context: context,
-                          message: context.l10n.defaultErrorMessage,
+                          message: l10n.defaultErrorMessage,
                         ),
                       ),
                     );
                   },
-            child: state.value.isLoading
-                ? const ButtonLoading()
-                : Text(context.l10n.post),
+            child:
+                state.value.isLoading ? const ButtonLoading() : Text(l10n.post),
           ),
         ],
       ),

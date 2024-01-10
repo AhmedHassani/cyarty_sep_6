@@ -12,6 +12,10 @@ class SparePartsPostAddPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
     final state = useAsyncState();
     final formKey = useFormKey();
 
@@ -35,10 +39,10 @@ class SparePartsPostAddPage extends HookConsumerWidget {
         gap: 16,
         children: [
           Text(
-            context.l10n.spareParts,
+            l10n.spareParts,
             style: TextStyle(
               fontSize: 25,
-              color: Theme.of(context).colorScheme.secondary,
+              color: colorScheme.secondary,
             ),
           ),
           CarPostDescriptionFormField(description),
@@ -46,10 +50,10 @@ class SparePartsPostAddPage extends HookConsumerWidget {
           PhoneNumberFormField(controller: phone),
           CarPostAddressFormField(address),
           Text(
-            context.l10n.spareItemDetails,
+            l10n.spareItemDetails,
             style: TextStyle(
               fontSize: 14,
-              color: Theme.of(context).colorScheme.secondary,
+              color: colorScheme.secondary,
             ),
           ),
           CarSparePartsTypePicker(
@@ -73,7 +77,7 @@ class SparePartsPostAddPage extends HookConsumerWidget {
               Expanded(
                 child: CarPostYearPicker(
                   yearFrom,
-                  labelText: context.l10n.yearFrom,
+                  labelText: l10n.yearFrom,
                 ),
               ),
               Expanded(
@@ -83,7 +87,7 @@ class SparePartsPostAddPage extends HookConsumerWidget {
                     return CarPostYearPicker(
                       toYear,
                       min: value.year,
-                      labelText: context.l10n.yearTo,
+                      labelText: l10n.yearTo,
                     );
                   },
                 ),
@@ -121,25 +125,31 @@ class SparePartsPostAddPage extends HookConsumerWidget {
                 data: (data) {
                   showSuccessMessage(
                     context: context,
-                    message: context.l10n.postAddedSuccessfully,
+                    message: l10n.postAddedSuccessfully,
                   );
                   context.router.replaceForced(const MainRoute());
                 },
-                error: (error, stackTrace) => castDioException(
-                  error: error,
-                  stackTrace: stackTrace,
-                  apiError: (response) => showErrorMessage(
-                    context: context,
-                    message: response.userMessage,
-                  ),
-                  orElse: () => showErrorMessage(
-                    context: context,
-                    message: context.l10n.defaultErrorMessage,
-                  ),
-                ),
+                error: (error, stackTrace) {
+                  return castDioException(
+                    error: error,
+                    stackTrace: stackTrace,
+                    apiError: (response) {
+                      showErrorMessage(
+                        context: context,
+                        message: response.userMessage,
+                      );
+                    },
+                    orElse: () {
+                      showErrorMessage(
+                        context: context,
+                        message: l10n.defaultErrorMessage,
+                      );
+                    },
+                  );
+                },
               );
             },
-            child: Text(context.l10n.post),
+            child: Text(l10n.post),
           ),
         ],
       ),
@@ -158,11 +168,13 @@ class CarSparePartsTypePicker extends StatelessWidget {
   final ValueChanged<SparePartsType?> onChanged;
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
     return AppDropdown<SparePartsType>(
       items: SparePartsType.values,
       value: value,
-      labelText: context.l10n.itemStatus,
-      itemAsString: (item) => item.localize(context.l10n),
+      labelText: l10n.itemStatus,
+      itemAsString: (item) => item.localize(l10n),
       onChanged: onChanged,
     );
   }
