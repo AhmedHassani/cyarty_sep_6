@@ -72,7 +72,7 @@ class RoadAssistantPostAddPage extends HookConsumerWidget {
                           context: context,
                           message: context.l10n.postAddedSuccessfully,
                         );
-                        context.router.push(const MainRoute());
+                        context.router.replaceForced(const MainRoute());
                       },
                       error: (error, stackTrace) => castDioException(
                         error: error,

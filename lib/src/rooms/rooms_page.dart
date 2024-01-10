@@ -1,5 +1,6 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/chat/chat_repository.dart';
+import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
@@ -32,7 +33,6 @@ class RoomsPage extends HookConsumerWidget {
           },
           child: ColumnPadded(
             children: [
-              if (deleteState.value.isLoading) const LinearProgressIndicator(),
               Expanded(
                 child: PagedListView<int, RoomModel>.separated(
                   pagingController: pagingController,
@@ -44,12 +44,15 @@ class RoomsPage extends HookConsumerWidget {
                         onDeletePressed: deleteState.value.isLoading
                             ? null
                             : () async {
+                                EasyLoading.show();
                                 context.router.pop();
                                 await deleteState(
                                   ref
                                       .read(chatRepositoryProvider)
                                       .deleteRoom(id: item.roomId),
                                 );
+
+                                EasyLoading.dismiss();
 
                                 deleteState.value.whenOrNull(
                                   data: (data) {
