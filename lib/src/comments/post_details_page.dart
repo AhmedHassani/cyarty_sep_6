@@ -199,7 +199,17 @@ class PostDetailsPage extends HookConsumerWidget {
                   fontSize: 12,
                 ),
                 readOnly: true,
-                onTap: () => context.router.push(CommentsRoute(id: post.id)),
+                onTap: () {
+                  checkAuthentication(
+                    ref: ref,
+                    authenticated: (authentication) {
+                      context.router.push(CommentsRoute(id: post.id));
+                    },
+                    notAuthenticated: () {
+                      showAuthenticationDialog(context: context);
+                    },
+                  );
+                },
                 decoration: InputDecoration(
                   labelText: l10n.leaveAComment,
                   contentPadding: const EdgeInsets.symmetric(

@@ -103,7 +103,7 @@ class AppDrawer extends HookConsumerWidget {
                 titleText: l10n.home,
                 isSelected: active != DrawerDestinations.home,
                 onTap: () {
-                  context.router.push(const MainRoute());
+                  context.router.replaceForced(const MainRoute());
                 },
               ),
               const SizedBox.square(dimension: 10),
@@ -191,7 +191,6 @@ class AppDrawer extends HookConsumerWidget {
                           context: context,
                           message: context.l10n.defaultErrorMessage,
                         );
-                        // context.router.push(const ErrorRoute());
                       },
                     );
                   },

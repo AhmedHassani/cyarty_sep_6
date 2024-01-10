@@ -85,7 +85,6 @@ class AppRouter extends _$AppRouter {
       ),
       AutoRoute(
         page: PostDetailsRoute.page,
-        guards: [_authenticatedGuard],
       ),
       AutoRoute(
         page: PostAddRoute.page,
