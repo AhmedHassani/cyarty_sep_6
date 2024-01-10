@@ -5,10 +5,6 @@ Future<void> showAdaptiveImagePicker({
   required BuildContext context,
   required ValueChanged<XFile> onFilePicked,
 }) async {
-  final l10n = context.l10n;
-
-  const int imageQuality = 50;
-
   // return showAdaptiveActionSheet(
   //   context: context,
   //   title: Text(l10n.shareImage),
