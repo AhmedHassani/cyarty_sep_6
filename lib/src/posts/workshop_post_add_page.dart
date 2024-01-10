@@ -72,20 +72,27 @@ class WorkshopPostAddPage extends HookConsumerWidget {
                           context: context,
                           message: l10n.postAddedSuccessfully,
                         );
+
                         context.router.replaceForced(const MainRoute());
                       },
-                      error: (error, stackTrace) => castDioException(
-                        error: error,
-                        stackTrace: stackTrace,
-                        apiError: (response) => showErrorMessage(
-                          context: context,
-                          message: response.userMessage,
-                        ),
-                        orElse: () => showErrorMessage(
-                          context: context,
-                          message: l10n.defaultErrorMessage,
-                        ),
-                      ),
+                      error: (error, stackTrace) {
+                        castDioException(
+                          error: error,
+                          stackTrace: stackTrace,
+                          apiError: (response) {
+                            showErrorMessage(
+                              context: context,
+                              message: response.userMessage,
+                            );
+                          },
+                          orElse: () {
+                            showErrorMessage(
+                              context: context,
+                              message: l10n.defaultErrorMessage,
+                            );
+                          },
+                        );
+                      },
                     );
                   },
             child:
