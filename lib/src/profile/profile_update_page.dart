@@ -4,8 +4,6 @@ import "package:cyarty/src/error_page.dart";
 import "package:cyarty/src/profile/profile.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
-import "package:quickalert/models/quickalert_type.dart";
-import "package:quickalert/widgets/quickalert_dialog.dart";
 
 import "update_profile_response.dart";
 
@@ -217,8 +215,6 @@ class ProfileImagePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-
     return SizedBox(
       height: 200,
       child: ListView.builder(
@@ -242,16 +238,17 @@ class ProfileImagePicker extends StatelessWidget {
                 ),
                 IconButton(
                   onPressed: () {
-                    QuickAlert.show(
-                      context: context,
-                      type: QuickAlertType.confirm,
-                      title: l10n.image,
-                      text: l10n.deleteImg,
-                      confirmBtnText: l10n.yes,
-                      cancelBtnText: l10n.no,
-                      confirmBtnColor: Colors.green,
-                      onConfirmBtnTap: onRemovePressed,
-                    );
+                    // showDialog(context: context, builder: builder);
+                    // QuickAlert.show(
+                    //   context: context,
+                    //   type: QuickAlertType.confirm,
+                    //   title: l10n.image,
+                    //   text: l10n.deleteImg,
+                    //   confirmBtnText: l10n.yes,
+                    //   cancelBtnText: l10n.no,
+                    //   confirmBtnColor: Colors.green,
+                    //   onConfirmBtnTap: onRemovePressed,
+                    // );
                   },
                   icon: const Icon(
                     Icons.delete,

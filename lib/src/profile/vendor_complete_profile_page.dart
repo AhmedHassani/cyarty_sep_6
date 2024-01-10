@@ -1,5 +1,6 @@
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/src/authentication/login_page.dart";
+import "package:cyarty/src/profile/double_back_to_exit.dart";
 import "package:cyarty/vendor_authentication_provider.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
@@ -41,164 +42,159 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
     final serviceType = useState<ID?>(null);
     final images = useState(<XFile>[]);
 
-    return Scaffold(
-      appBar: AppBar(
-        elevation: 0,
-        backgroundColor: Colors.transparent,
-        foregroundColor: colorScheme.onSurface,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.flutter_dash),
-            onPressed: () {},
+    return DoubleBackToExit(
+      child: Scaffold(
+        body: SafeArea(
+          child: FormBody(
+            formKey: formKey,
+            gap: 16,
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16.0,
+              vertical: 16.0,
+            ),
+            children: [
+              Text(
+                l10n.welcomeTo,
+                style: TextStyle(
+                  fontSize: 24,
+                  color: colorScheme.secondary,
+                ),
+              ),
+              ValueListenableBuilder(
+                valueListenable: fullName,
+                builder: (context, value, child) => Text(
+                  value.text,
+                  style: const TextStyle(fontSize: 16),
+                ),
+              ),
+              Divider(
+                thickness: 1,
+                height: 1,
+                color: colorScheme.outlineVariant,
+              ),
+              FullNameTextField(
+                controller: fullName,
+              ),
+              PhoneNumberFormField(
+                controller: phone,
+                readOnly: true,
+              ),
+              ServiceTypePicker(
+                optional: false,
+                value: serviceType.value,
+                onChanged: serviceType.update,
+              ),
+              TextFormField(
+                controller: serviceName,
+                validator: context.validator(optional: false).build(),
+                decoration: InputDecoration(
+                  labelText: l10n.serviceName,
+                  prefixIcon: const Icon(Iconsax.category_2),
+                ),
+              ),
+              GovernoratePicker(
+                optional: false,
+                value: governorateId.value,
+                onChanged: (value) {
+                  governorateId.update(value?.id);
+                  cities.value = value?.cities ?? [];
+                },
+              ),
+              CityPicker(
+                data: cities.value,
+                value: cityId.value,
+                onChanged: cityId.update,
+              ),
+              TextFormField(
+                controller: address,
+                validator:
+                    context.validator(optional: false).maxLength(255).build(),
+                decoration: InputDecoration(
+                  prefixIcon: const Icon(Iconsax.location),
+                  labelText: l10n.address,
+                ),
+              ),
+              TextFormField(
+                controller: description,
+                validator:
+                    context.validator(optional: false).maxLength(255).build(),
+                decoration: InputDecoration(
+                  prefixIcon: const Icon(Iconsax.user_octagon),
+                  labelText: l10n.description,
+                ),
+              ),
+              FilledButton(
+                onPressed: state.value.isLoading
+                    ? null
+                    : () async {
+                        if (!formKey.currentState!.validate()) {
+                          return;
+                        }
+                        final body = ProfileUpdateRequest.vendor(
+                          name: fullName.text,
+                          serviceName: serviceName.text,
+                          serviceGovernorateId: governorateId.value!,
+                          serviceCityId: cityId.value!,
+                          serviceTypeId: serviceType.value!,
+                          serviceAddress: address.text,
+                          serviceDescription: description.text,
+                          servicePhone: PhoneNumber.toDialIraq(phone.text),
+                          serviceImages: images.value,
+                        );
+                        await state(
+                          ref
+                              .read(profileRepositoryProvider)
+                              .updateCompleteVenderProfile(
+                                id: authentication.id,
+                                token: authentication.token,
+                                body: body,
+                              ),
+                        );
+
+                        state.value.whenOrNull(
+                          data: (data) async {
+                            await ref
+                                .read(vendorAuthenticationProvider.notifier)
+                                .clear();
+
+                            await login(
+                              ref: ref,
+                              data: authentication.copyWith(
+                                name: data.name,
+                                phone: data.phone,
+                                serviceType: data.serviceType,
+                                service: data.service,
+                              ),
+                            );
+
+                            context.router.pushAndPopUntil(
+                              const MainRoute(),
+                              predicate: (_) => false,
+                            );
+                          },
+                          error: (error, stackTrace) {
+                            castDioException(
+                              error: error,
+                              stackTrace: stackTrace,
+                              apiError: (response) => showErrorMessage(
+                                context: context,
+                                message: response.userMessage,
+                              ),
+                              orElse: () => showErrorMessage(
+                                context: context,
+                                message: context.l10n.defaultErrorMessage,
+                              ),
+                            );
+                          },
+                        );
+                      },
+                child: state.value.isLoading
+                    ? const ButtonLoading()
+                    : Text(l10n.updateProfile),
+              ),
+            ],
           ),
-        ],
-      ),
-      drawer: const AppDrawer(active: DrawerDestinations.profile),
-      body: FormBody(
-        formKey: formKey,
-        gap: 16,
-        padding: const EdgeInsets.symmetric(
-          horizontal: 16.0,
-          vertical: 16.0,
         ),
-        children: [
-          Text(
-            l10n.welcomeTo,
-            style: TextStyle(
-              fontSize: 24,
-              color: colorScheme.secondary,
-            ),
-          ),
-          ValueListenableBuilder(
-            valueListenable: fullName,
-            builder: (context, value, child) => Text(
-              value.text,
-              style: const TextStyle(fontSize: 16),
-            ),
-          ),
-          Divider(
-            thickness: 1,
-            height: 1,
-            color: colorScheme.outlineVariant,
-          ),
-          FullNameTextField(
-            controller: fullName,
-          ),
-          PhoneNumberFormField(
-            controller: phone,
-            readOnly: true,
-          ),
-          ServiceTypePicker(
-            optional: false,
-            value: serviceType.value,
-            onChanged: serviceType.update,
-          ),
-          TextFormField(
-            controller: serviceName,
-            validator: context.validator(optional: false).build(),
-            decoration: InputDecoration(
-              labelText: l10n.serviceName,
-              prefixIcon: const Icon(Iconsax.category_2),
-            ),
-          ),
-          GovernoratePicker(
-            optional: false,
-            value: governorateId.value,
-            onChanged: (value) {
-              governorateId.update(value?.id);
-              cities.value = value?.cities ?? [];
-            },
-          ),
-          CityPicker(
-            data: cities.value,
-            value: cityId.value,
-            onChanged: cityId.update,
-          ),
-          TextFormField(
-            controller: address,
-            validator:
-                context.validator(optional: false).maxLength(255).build(),
-            decoration: InputDecoration(
-              prefixIcon: const Icon(Iconsax.location),
-              labelText: l10n.address,
-            ),
-          ),
-          TextFormField(
-            controller: description,
-            validator:
-                context.validator(optional: false).maxLength(255).build(),
-            decoration: InputDecoration(
-              prefixIcon: const Icon(Iconsax.user_octagon),
-              labelText: l10n.description,
-            ),
-          ),
-          FilledButton(
-            onPressed: state.value.isLoading
-                ? null
-                : () async {
-                    if (!formKey.currentState!.validate()) {
-                      return;
-                    }
-                    final body = ProfileUpdateRequest.vendor(
-                      name: fullName.text,
-                      serviceName: serviceName.text,
-                      serviceGovernorateId: governorateId.value!,
-                      serviceCityId: cityId.value!,
-                      serviceTypeId: serviceType.value!,
-                      serviceAddress: address.text,
-                      serviceDescription: description.text,
-                      servicePhone: PhoneNumber.toDialIraq(phone.text),
-                      serviceImages: images.value,
-                    );
-                    await state(
-                      ref
-                          .read(profileRepositoryProvider)
-                          .updateCompleteVenderProfile(
-                            id: authentication.id,
-                            token: authentication.token,
-                            body: body,
-                          ),
-                    );
-
-                    state.value.whenOrNull(
-                      data: (data) async {
-                        await ref
-                            .read(vendorAuthenticationProvider.notifier)
-                            .clear();
-
-                        await login(
-                          ref: ref,
-                          data: authentication.copyWith(
-                            name: data.name,
-                            phone: data.phone,
-                            serviceType: data.serviceType,
-                            service: data.service,
-                          ),
-                        );
-
-                        context.router.push(const MainRoute());
-                      },
-                      error: (error, stackTrace) {
-                        castDioException(
-                          error: error,
-                          stackTrace: stackTrace,
-                          apiError: (response) => showErrorMessage(
-                            context: context,
-                            message: response.userMessage,
-                          ),
-                          orElse: () => showErrorMessage(
-                            context: context,
-                            message: context.l10n.defaultErrorMessage,
-                          ),
-                        );
-                      },
-                    );
-                  },
-            child: state.value.isLoading
-                ? const ButtonLoading()
-                : Text(l10n.updateProfile),
-          ),
-        ],
       ),
     );
   }
@@ -224,3 +220,4 @@ class FullNameTextField extends StatelessWidget {
     );
   }
 }
+

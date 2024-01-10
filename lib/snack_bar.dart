@@ -4,15 +4,18 @@ void showErrorMessage({
   required BuildContext context,
   required String message,
 }) {
+  final theme = Theme.of(context);
+  final colorScheme = theme.colorScheme;
+  final textTheme = theme.textTheme;
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
+      behavior: SnackBarBehavior.floating,
+      duration: const Duration(seconds: 2),
+      backgroundColor: colorScheme.error,
       content: Text(
         message,
-        style: TextStyle(
-          color: Theme.of(context).colorScheme.onError,
-        ),
+        style: textTheme.bodySmall?.copyWith(color: colorScheme.onError),
       ),
-      backgroundColor: Theme.of(context).colorScheme.error,
     ),
   );
 }
@@ -21,15 +24,19 @@ void showSuccessMessage({
   required BuildContext context,
   required String message,
 }) {
+  final theme = Theme.of(context);
+  final colorScheme = theme.colorScheme;
+  final textTheme = theme.textTheme;
+
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
+      behavior: SnackBarBehavior.floating,
+      duration: const Duration(seconds: 2),
+      backgroundColor: colorScheme.primary,
       content: Text(
         message,
-        style: TextStyle(
-          color: Theme.of(context).colorScheme.onPrimary,
-        ),
+        style: textTheme.bodySmall?.copyWith(color: colorScheme.onPrimary),
       ),
-      backgroundColor: Theme.of(context).colorScheme.primary,
     ),
   );
 }

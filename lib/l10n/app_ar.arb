@@ -57,6 +57,7 @@
   "fullName": "الاسم كامل",
   "imagesCompressionError": "فشل في معالجة الصور",
   "pleaseCompleteYourProfile": "يرجى اكمال الملف الشخصي",
+  "pressBackAgainToExit": "اضغط مرة اخرى للخروج",
   "pleaseCompleteYourProfileDescription": "يرجى اكمال الملف الشخصي لتتمكن من استخدام التطبيق",
   "defaultErrorMessage": "حدث خطأ, يرجى المحاولة مرة اخرى",
   "roomDeletedSuccessfully": "تم حذف الدردشة بنجاح",

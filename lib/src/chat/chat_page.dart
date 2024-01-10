@@ -6,8 +6,6 @@ import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:image_picker/image_picker.dart";
 import "package:intl/intl.dart";
 import 'package:path/path.dart';
-import "package:quickalert/models/quickalert_type.dart";
-import "package:quickalert/widgets/quickalert_dialog.dart";
 
 import "chat_repository.dart";
 
@@ -31,7 +29,6 @@ class ChatPage extends HookConsumerWidget {
     final image = useState<XFile?>(null);
 
     final l10n = context.l10n;
-
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
@@ -222,18 +219,18 @@ class ChatPage extends HookConsumerWidget {
                                 castDioException(
                                   error: error,
                                   stackTrace: stackTrace,
-                                  apiError: (response) => QuickAlert.show(
-                                    context: context,
-                                    type: QuickAlertType.error,
-                                    title: "",
-                                    text: response.userMessage,
-                                  ),
-                                  orElse: () => QuickAlert.show(
-                                    context: context,
-                                    type: QuickAlertType.error,
-                                    title: "",
-                                    text: context.l10n.defaultErrorMessage,
-                                  ),
+                                  apiError: (response) {
+                                    showErrorMessage(
+                                      context: context,
+                                      message: response.userMessage,
+                                    );
+                                  },
+                                  orElse: () {
+                                    showErrorMessage(
+                                      context: context,
+                                      message: l10n.defaultErrorMessage,
+                                    );
+                                  },
                                 );
                               },
                             );

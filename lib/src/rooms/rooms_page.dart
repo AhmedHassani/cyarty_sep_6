@@ -2,7 +2,6 @@ import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/chat/chat_repository.dart';
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
-import "package:quickalert/quickalert.dart";
 
 @RoutePage()
 class RoomsPage extends HookConsumerWidget {
@@ -10,6 +9,8 @@ class RoomsPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+
     final state = useAsyncState();
 
     final pagingController = usePagingController<RoomModel>(
@@ -48,29 +49,28 @@ class RoomsPage extends HookConsumerWidget {
 
                           state.value.whenOrNull(
                             data: (data) {
-                              QuickAlert.show(
+                              showSuccessMessage(
                                 context: context,
-                                type: QuickAlertType.success,
-                                title: "",
-                                text: context.l10n.roomDeletedSuccessfully,
+                                message: l10n.roomDeletedSuccessfully,
                               );
+
                               pagingController.refresh();
                             },
                             error: (error, stackTrace) => castDioException(
                               error: error,
                               stackTrace: stackTrace,
-                              apiError: (response) => QuickAlert.show(
-                                context: context,
-                                type: QuickAlertType.error,
-                                title: "",
-                                text: response.userMessage,
-                              ),
-                              orElse: () => QuickAlert.show(
-                                context: context,
-                                type: QuickAlertType.error,
-                                title: "",
-                                text: context.l10n.defaultErrorMessage,
-                              ),
+                              apiError: (response) {
+                                showErrorMessage(
+                                  context: context,
+                                  message: response.userMessage,
+                                );
+                              },
+                              orElse: () {
+                                showErrorMessage(
+                                  context: context,
+                                  message: l10n.defaultErrorMessage,
+                                );
+                              },
                             ),
                           );
                         },
@@ -103,6 +103,7 @@ class RoomListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final borderRadius = BorderRadius.circular(8);
+
     return Card(
       margin: const EdgeInsets.all(0),
       shape: RoundedRectangleBorder(borderRadius: borderRadius),
@@ -133,18 +134,18 @@ class RoomListTile extends StatelessWidget {
               ),
               IconButton(
                 onPressed: () {
-                  QuickAlert.show(
-                    context: context,
-                    type: QuickAlertType.confirm,
-                    title: "",
-                    text: context.l10n.deleteRoom,
-                    confirmBtnText: context.l10n.yes,
-                    cancelBtnText: context.l10n.no,
-                    confirmBtnColor: Colors.green,
-                    onConfirmBtnTap: () {
-                      onDeletePressed();
-                    },
-                  );
+                  // QuickAlert.show(
+                  //   context: context,
+                  //   type: QuickAlertType.confirm,
+                  //   title: "",
+                  //   text: l10n.deleteRoom,
+                  //   confirmBtnText: l10n.yes,
+                  //   cancelBtnText: l10n.no,
+                  //   confirmBtnColor: Colors.green,
+                  //   onConfirmBtnTap: () {
+                  //     onDeletePressed();
+                  //   },
+                  // );
                 },
                 icon: const Icon(
                   size: 18,
