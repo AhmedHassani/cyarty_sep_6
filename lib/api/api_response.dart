@@ -18,6 +18,10 @@ class ApiErrorResponseConverter
         ),
       );
     } else if (json is List) {
+      if (json.isEmpty) {
+        return {};
+      }
+
       final list = json.map((e) => e as Map<String, dynamic>).toList();
 
       return {

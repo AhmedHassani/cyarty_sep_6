@@ -4,6 +4,7 @@ import "package:cyarty/src/authentication/login_page.dart";
 import "package:cyarty/vendor_authentication_provider.dart";
 import "package:flutter/services.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
+import "package:iconsax/iconsax.dart";
 
 import "register_repository.dart";
 
@@ -192,9 +193,14 @@ class OtpFormField extends StatelessWidget {
     super.key,
     required this.controller,
     this.onChanged,
+    this.errorText,
   });
+
   final TextEditingController controller;
+
   final ValueChanged<String>? onChanged;
+
+  final String? errorText;
 
   @override
   Widget build(BuildContext context) {
@@ -207,9 +213,13 @@ class OtpFormField extends StatelessWidget {
         return null;
       },
       inputFormatters: [
-        FilteringTextInputFormatter.allow(RegExp("[a-zA-Z0-9]")),
+        FilteringTextInputFormatter.digitsOnly,
       ],
-      decoration: const InputDecoration(),
+      decoration: InputDecoration(
+        errorText: errorText,
+        labelText: context.l10n.otp,
+        prefixIcon: const Icon(Iconsax.mobile),
+      ),
       onChanged: onChanged,
     );
   }
