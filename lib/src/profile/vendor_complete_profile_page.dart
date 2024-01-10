@@ -167,6 +167,11 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
                               ),
                             );
 
+                            showSuccessMessage(
+                              context: context,
+                              message: l10n.profileUpdatedSuccessfully,
+                            );
+
                             context.router.replaceForced(
                               const MainRoute(),
                             );

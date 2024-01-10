@@ -4,8 +4,16 @@ import "package:cyarty/src/error_page.dart";
 import "package:cyarty/src/profile/profile.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
+import "package:riverpod_annotation/riverpod_annotation.dart";
 
 import "update_profile_response.dart";
+
+part 'profile_update_page.g.dart';
+
+@riverpod
+Future<Map<String, dynamic>> getProfile(GetProfileRef ref) {
+  return ref.read(profileRepositoryProvider).getProfile();
+}
 
 @RoutePage()
 class ProfileUpdatePage extends HookConsumerWidget {
@@ -174,6 +182,10 @@ class ProfileUpdatePage extends HookConsumerWidget {
                               service: data.service,
                             );
                           },
+                        );
+                        showSuccessMessage(
+                          context: context,
+                          message: l10n.profileUpdatedSuccessfully,
                         );
                         context.router.replaceForced(
                           const MainRoute(),

@@ -60,4 +60,12 @@ class ProfileRepository {
     );
     return UpdateProfileResponse.fromJson(response.data["data"]);
   }
+
+  Future<Map<String, dynamic>> getProfile() {
+    final id = _ref.read(authenticationProvider)?.id;
+    if (id == null) throw Exception("User is not authenticated");
+    return _dio.get("users/$id").then((response) {
+      return response.data["data"];
+    });
+  }
 }

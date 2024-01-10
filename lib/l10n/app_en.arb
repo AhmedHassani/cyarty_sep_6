@@ -156,6 +156,7 @@
   "carPerUnit": "Pre",
   "uploadOneImageValidation": "Upload at least one image",
   "deleteConfirmationMessage": "Are you sure about deleting?",
+  "profileUpdatedSuccessfully": "Profile updated successfully",
   "postAddedSuccessfully": "Post added successfully",
   "yearMustBeGreaterThan": "Year must be greater than {n}",
   "@yearMustBeGreaterThan": {
