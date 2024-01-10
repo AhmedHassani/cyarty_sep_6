@@ -2,6 +2,7 @@ import "package:cached_network_image/cached_network_image.dart";
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/comments/post_details_page.dart';
 import "package:cyarty/src/posts/posts.dart";
+import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:flutter_swiper_plus/flutter_swiper_plus.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
@@ -51,7 +52,7 @@ class PostListTile extends HookConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 gap: 12,
                 children: [
-                  if (state.value.isLoading) const LinearProgressIndicator(),
+                  // if (state.value.isLoading) const LinearProgressIndicator(),
                   RowPadded(
                     gap: 12,
                     children: [
@@ -100,11 +101,14 @@ class PostListTile extends HookConsumerWidget {
                                         size: 18,
                                       ),
                                       onTap: () async {
+                                        EasyLoading.show();
                                         await state(
                                           ref
                                               .read(postsRepositoryProvider)
                                               .deletePost(post.id),
                                         );
+
+                                        EasyLoading.dismiss();
 
                                         context.router.popForced();
                                         state.value.whenOrNull(
