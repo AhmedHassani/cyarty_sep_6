@@ -1,6 +1,7 @@
 import "package:cached_network_image/cached_network_image.dart";
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/comments/post_details_page.dart';
+import "package:flutter/services.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 import 'services_repository.dart';
@@ -117,8 +118,21 @@ class ServiceTile extends StatelessWidget {
                         labelText: service.serviceType.name,
                       ),
                       DataChip(
-                        labelText: service.phone,
-                        textDirection: TextDirection.ltr,
+                        labelText: service.governorate.name,
+                      ),
+                      DataChip(
+                        labelText: service.city.name,
+                      ),
+                      InkWell(
+                        onTap: () {
+                          Clipboard.setData(
+                            ClipboardData(text: service.phone),
+                          );
+                        },
+                        child: DataChip(
+                          labelText: service.phone,
+                          textDirection: TextDirection.ltr,
+                        ),
                       ),
                     ],
                   ),

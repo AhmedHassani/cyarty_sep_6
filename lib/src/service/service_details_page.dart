@@ -2,6 +2,7 @@ import "package:cached_network_image/cached_network_image.dart";
 import "package:carousel_slider/carousel_slider.dart";
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/comments/post_details_page.dart';
+import "package:flutter/services.dart";
 
 @RoutePage()
 class ServiceDetailsPage extends StatelessWidget {
@@ -34,10 +35,14 @@ class ServiceDetailsPage extends StatelessWidget {
             CarouselSlider(
               options: CarouselOptions(
                 viewportFraction: 1,
-                aspectRatio: 1.5,
-                autoPlay: true,
+                aspectRatio: 3 / 2,
+                autoPlay: service.images.length > 1,
               ),
               items: [
+                if (service.images.isEmpty)
+                  Assets.images.carParts.image(
+                    fit: BoxFit.fitHeight,
+                  ),
                 for (final image in service.images)
                   if (validImageExtension(image.imagePath))
                     CachedNetworkImage(
@@ -45,7 +50,9 @@ class ServiceDetailsPage extends StatelessWidget {
                       fit: BoxFit.cover,
                     )
                   else
-                    Assets.images.carParts.image(fit: BoxFit.cover),
+                    Assets.images.carParts.image(
+                      fit: BoxFit.cover,
+                    ),
               ],
             ),
             Wrap(
@@ -61,9 +68,16 @@ class ServiceDetailsPage extends StatelessWidget {
                 DataChip(
                   labelText: service.city.name,
                 ),
-                DataChip(
-                  labelText: service.phone,
-                  textDirection: TextDirection.ltr,
+                InkWell(
+                  onTap: () {
+                    Clipboard.setData(
+                      ClipboardData(text: service.phone),
+                    );
+                  },
+                  child: DataChip(
+                    labelText: service.phone,
+                    textDirection: TextDirection.ltr,
+                  ),
                 ),
               ],
             ),
