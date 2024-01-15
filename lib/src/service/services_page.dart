@@ -89,7 +89,7 @@ class ServiceTile extends StatelessWidget {
                 vertical: 48.0,
               ),
               child: ColumnPadded(
-                gap: 24,
+                spacing: 24,
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [

@@ -40,7 +40,7 @@ class PostListTile extends HookConsumerWidget {
           context.router.push(PostDetailsRoute(post: post));
         },
         child: ColumnPadded(
-          gap: 12,
+          spacing: 12,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
@@ -50,11 +50,11 @@ class PostListTile extends HookConsumerWidget {
               ),
               child: ColumnPadded(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                gap: 12,
+                spacing: 12,
                 children: [
                   // if (state.value.isLoading) const LinearProgressIndicator(),
                   RowPadded(
-                    gap: 12,
+                    spacing: 12,
                     children: [
                       Assets.images.user.image(
                         height: 38,
@@ -423,7 +423,7 @@ class SearchField extends StatelessWidget {
     );
 
     return RowPadded(
-      gap: 12,
+      spacing: 12,
       children: [
         Expanded(
           child: ValueListenableBuilder(

@@ -66,7 +66,7 @@ class CommentsPage extends HookConsumerWidget {
               vertical: 24.0,
             ),
             child: RowPadded(
-              gap: 12,
+              spacing: 12,
               children: [
                 Expanded(
                   child: TextField(
@@ -152,7 +152,7 @@ class CommentListTile extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return RowPadded(
-      gap: 12,
+      spacing: 12,
       children: [
         Assets.images.user.image(
           width: 36,
@@ -161,7 +161,7 @@ class CommentListTile extends StatelessWidget {
         ),
         Expanded(
           child: ColumnPadded(
-            gap: 4,
+            spacing: 4,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(comment.user!.name!),

@@ -20,7 +20,7 @@ class _PostAddPageState extends State<PostAddPage> {
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: ColumnPadded(
-          gap: 16,
+          spacing: 16,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(

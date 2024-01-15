@@ -47,7 +47,7 @@ class ResetPasswordPage extends HookConsumerWidget {
           vertical: 12.0,
           horizontal: 14,
         ),
-        gap: 14,
+        spacing: 14,
         children: [
           InkWell(
             onTap: () {

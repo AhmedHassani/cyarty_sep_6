@@ -58,7 +58,7 @@ class RegisterPage extends HookConsumerWidget {
           vertical: 12.0,
           horizontal: 14,
         ),
-        gap: 20,
+        spacing: 20,
         children: [
           InkWell(
             onTap: !kDebugMode
@@ -108,7 +108,7 @@ class RegisterPage extends HookConsumerWidget {
             labelText: l10n.confirmPassword,
           ),
           RowPadded(
-            gap: 15,
+            spacing: 15,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               for (final type in UserType.values)

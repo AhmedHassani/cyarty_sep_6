@@ -47,7 +47,7 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
         body: SafeArea(
           child: FormBody(
             formKey: formKey,
-            gap: 16,
+            spacing: 16,
             padding: const EdgeInsets.symmetric(
               horizontal: 16.0,
               vertical: 16.0,

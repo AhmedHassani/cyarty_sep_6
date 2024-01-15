@@ -41,7 +41,7 @@ class CarPostPicker extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8),
       scrollDirection: Axis.horizontal,
       child: RowPadded(
-        gap: 8,
+        spacing: 8,
         children: [
           if (optional)
             _ActionChip(

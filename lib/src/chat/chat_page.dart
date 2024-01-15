@@ -48,7 +48,7 @@ class ChatPage extends HookConsumerWidget {
         elevation: 0,
         backgroundColor: colorScheme.secondary,
         title: RowPadded(
-          gap: 10,
+          spacing: 10,
           children: [
             Assets.images.user.image(
               height: 46,
@@ -148,7 +148,7 @@ class ChatPage extends HookConsumerWidget {
                     ],
                   ),
                 RowPadded(
-                  gap: 12,
+                  spacing: 12,
                   children: [
                     IconButton(
                       onPressed: () {
@@ -310,7 +310,7 @@ class MessageListTile extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8.0),
                   ),
                   child: ColumnPadded(
-                    gap: 10,
+                    spacing: 10,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(

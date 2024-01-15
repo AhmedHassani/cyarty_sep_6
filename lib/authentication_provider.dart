@@ -46,7 +46,7 @@ showAuthenticationDialog({
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10.0),
         child: ColumnPadded(
-          gap: 24,
+          spacing: 24,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(

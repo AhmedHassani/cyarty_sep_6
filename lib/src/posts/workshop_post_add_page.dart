@@ -28,7 +28,7 @@ class WorkshopPostAddPage extends HookConsumerWidget {
       appBar: const DefaultAppBar(),
       body: FormBody(
         formKey: formKey,
-        gap: 12,
+        spacing: 12,
         padding: const EdgeInsets.all(12),
         children: [
           Text(

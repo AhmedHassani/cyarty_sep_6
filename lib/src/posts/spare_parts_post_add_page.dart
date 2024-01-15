@@ -36,7 +36,7 @@ class SparePartsPostAddPage extends HookConsumerWidget {
       body: FormBody(
         formKey: formKey,
         padding: const EdgeInsets.all(16.0),
-        gap: 16,
+        spacing: 16,
         children: [
           Text(
             l10n.spareParts,

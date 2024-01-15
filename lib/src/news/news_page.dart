@@ -77,11 +77,11 @@ class NewsListTile extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(12.0),
           child: ColumnPadded(
-            gap: 6,
+            spacing: 6,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               RowPadded(
-                gap: 12,
+                spacing: 12,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(

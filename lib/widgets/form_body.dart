@@ -1,11 +1,6 @@
 import "package:flutter/material.dart";
 import "package:useful_hook/useful_hook.dart";
 
-enum FormBodyActionsType {
-  normal,
-  sticky,
-}
-
 class BottomScreenPadding extends StatelessWidget {
   const BottomScreenPadding({
     super.key,
@@ -31,7 +26,7 @@ class FormBody extends StatelessWidget {
   const FormBody({
     super.key,
     required this.formKey,
-    this.gap = 16,
+    this.spacing = 16,
     this.padding = const EdgeInsetsDirectional.symmetric(vertical: 14),
     this.actions = const [],
     this.center = false,
@@ -46,7 +41,7 @@ class FormBody extends StatelessWidget {
 
   final EdgeInsetsGeometry padding;
 
-  final double gap;
+  final double spacing;
 
   final bool center;
 
@@ -54,7 +49,7 @@ class FormBody extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget current = ColumnPadded(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      gap: gap,
+      spacing: spacing,
       children: [
         ...children,
         ...actions,

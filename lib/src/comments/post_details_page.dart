@@ -31,11 +31,11 @@ class PostDetailsPage extends HookConsumerWidget {
       body: Padding(
         padding: const EdgeInsets.all(8.0),
         child: ColumnPadded(
-          gap: 16,
+          spacing: 16,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             RowPadded(
-              gap: 12,
+              spacing: 12,
               children: [
                 Assets.images.user.image(
                   height: 38,
@@ -189,7 +189,7 @@ class PostDetailsPage extends HookConsumerWidget {
         height: 120,
         margin: const EdgeInsets.all(16.0),
         child: RowPadded(
-          gap: 8,
+          spacing: 8,
           children: [
             Expanded(
               child: TextField(

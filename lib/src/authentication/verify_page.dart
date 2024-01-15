@@ -55,7 +55,7 @@ class VerifyPage extends HookConsumerWidget {
             horizontal: 16,
           ),
           formKey: formKey,
-          gap: 16,
+          spacing: 16,
           children: [
             InkWell(
               onTap: !kDebugMode

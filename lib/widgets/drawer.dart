@@ -29,7 +29,7 @@ class AppDrawer extends HookConsumerWidget {
             children: [
               const SizedBox.square(dimension: 50),
               RowPadded(
-                gap: 18,
+                spacing: 18,
                 children: [
                   checkAuthentication(
                     ref: ref,
@@ -53,7 +53,7 @@ class AppDrawer extends HookConsumerWidget {
                   ),
                   Expanded(
                     child: ColumnPadded(
-                      gap: 2,
+                      spacing: 2,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         if (authentication == null)

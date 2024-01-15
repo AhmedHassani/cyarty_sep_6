@@ -22,7 +22,7 @@ class ServiceDetailsPage extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: ColumnPadded(
-          gap: 24.0,
+          spacing: 24.0,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
