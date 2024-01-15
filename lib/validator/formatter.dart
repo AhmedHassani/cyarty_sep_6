@@ -1,6 +1,6 @@
 import "package:flutter/services.dart";
 
-class ToEnglishNumbersInputFormatter extends TextInputFormatter {
+class EnglishNumbersOnlyInputFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(
     TextEditingValue oldValue,

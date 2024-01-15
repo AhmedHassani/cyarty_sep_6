@@ -97,7 +97,7 @@ class CarForSalePostAddPage extends HookConsumerWidget {
             controller: distance,
             validator: context.validator(optional: true).build(),
             inputFormatters: [
-              FilteringTextInputFormatter.digitsOnly,
+              EnglishNumbersOnlyInputFormatter(),
             ],
             keyboardType: TextInputType.number,
             decoration: InputDecoration(

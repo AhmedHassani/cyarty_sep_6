@@ -212,9 +212,7 @@ class OtpFormField extends StatelessWidget {
         }
         return null;
       },
-      inputFormatters: [
-        ToEnglishNumbersInputFormatter(),
-      ],
+      inputFormatters: [EnglishNumbersOnlyInputFormatter()],
       decoration: InputDecoration(
         errorText: errorText,
         labelText: context.l10n.otp,

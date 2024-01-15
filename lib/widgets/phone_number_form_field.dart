@@ -42,7 +42,9 @@ class PhoneNumberFormField extends StatelessWidget {
       textDirection: TextDirection.ltr,
       keyboardType: TextInputType.phone,
       validator: context.validator(optional: optional).phoneNumberIQ().build(),
-      inputFormatters: const [EnglishNumbersInputFormatter()],
+      inputFormatters: [
+        EnglishNumbersOnlyInputFormatter(),
+      ],
       decoration: InputDecoration(
         errorText: errorText,
         labelText: context.l10n.phoneNumber,

@@ -58,6 +58,7 @@ class CarPostYearPicker extends StatelessWidget {
         labelText: labelText ?? context.l10n.year,
         prefixIcon: const Icon(Iconsax.calendar),
       ),
+      // inputFormatters: [EnglishNumbersOnlyInputFormatter()],
       onTap: () {
         showDialog(
           context: context,
@@ -119,7 +120,7 @@ class CarPostPriceFormField extends StatelessWidget {
       controller: controller,
       validator: context.validator(optional: false).build(),
       inputFormatters: [
-        FilteringTextInputFormatter.digitsOnly,
+        EnglishNumbersOnlyInputFormatter(),
       ],
       keyboardType: TextInputType.number,
       decoration: InputDecoration(
