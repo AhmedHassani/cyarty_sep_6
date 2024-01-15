@@ -10,8 +10,11 @@ class PhoneNumberFormField extends StatelessWidget {
   });
 
   final TextEditingController controller;
+
   final String? errorText;
+
   final bool readOnly;
+
   final bool optional;
 
   @override

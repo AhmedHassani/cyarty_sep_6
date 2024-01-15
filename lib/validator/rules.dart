@@ -15,7 +15,7 @@ class AppValidationBuilder extends ValidationBuilder {
 
   ValidationBuilder phoneNumberIQ() {
     return regExp(
-      RegExp(r"^07[0-9][0-9]{8}$"),
+      RegExp(r"^(0)?7[0-9]{9}$"),
       _l10n.validationPhoneNumberIQ,
     );
   }
