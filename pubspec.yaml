@@ -30,7 +30,7 @@ dependencies:
   iconsax: ^0.0.8
 
   # image
-  cached_network_image: ^3.2.3
+  cached_network_image: ^3.3.1
   image_picker: ^1.0.5
   flutter_native_image: ^0.0.6+1
   carousel_slider: ^4.2.1

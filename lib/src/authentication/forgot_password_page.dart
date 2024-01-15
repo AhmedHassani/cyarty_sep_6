@@ -59,9 +59,10 @@ class ForgotPasswordPage extends HookConsumerWidget {
             ),
           ),
           const SizedBox.square(dimension: 35),
-          PhoneNumberFormField(
+          PhoneIQLocalFormField(
             controller: phone,
             errorText: errorMessages.value["phone"]?.firstOrNull,
+            optional: false,
           ),
           FilledButton(
             onPressed: () async {
@@ -83,7 +84,10 @@ class ForgotPasswordPage extends HookConsumerWidget {
               state.value.whenOrNull(
                 data: (data) {
                   context.router.replace(
-                    ResetPasswordRoute(phone: phone.text, otp: data.otp),
+                    ResetPasswordRoute(
+                      phone: phone.text,
+                      otp: data.otp,
+                    ),
                   );
                 },
                 error: (error, stackTrace) {

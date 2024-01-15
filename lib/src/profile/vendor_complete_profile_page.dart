@@ -75,9 +75,10 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
               FullNameTextField(
                 controller: fullName,
               ),
-              PhoneNumberFormField(
+              PhoneIQLocalFormField(
                 controller: phone,
                 readOnly: true,
+                optional: false,
               ),
               ServiceTypePicker(
                 optional: false,

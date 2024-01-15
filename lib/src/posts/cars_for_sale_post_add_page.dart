@@ -68,7 +68,10 @@ class CarForSalePostAddPage extends HookConsumerWidget {
           ),
           CarPostDescriptionFormField(description),
           CarPostPriceFormField(price),
-          PhoneNumberFormField(controller: phone),
+          PhoneIQLocalFormField(
+            controller: phone,
+            optional: false,
+          ),
           CarPostAddressFormField(address),
           Text(
             context.l10n.carDetails,

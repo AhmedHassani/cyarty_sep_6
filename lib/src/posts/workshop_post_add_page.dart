@@ -39,7 +39,10 @@ class WorkshopPostAddPage extends HookConsumerWidget {
             ),
           ),
           CarPostDescriptionFormField(description),
-          PhoneNumberFormField(controller: phoneNumber),
+          PhoneIQLocalFormField(
+            controller: phoneNumber,
+            optional: false,
+          ),
           CarPostAddressFormField(address),
           ImagesPicker(
             controller: images,

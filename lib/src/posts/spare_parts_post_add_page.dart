@@ -47,7 +47,10 @@ class SparePartsPostAddPage extends HookConsumerWidget {
           ),
           CarPostDescriptionFormField(description),
           CarPostPriceFormField(price),
-          PhoneNumberFormField(controller: phone),
+          PhoneIQLocalFormField(
+            controller: phone,
+            optional: false,
+          ),
           CarPostAddressFormField(address),
           Text(
             l10n.spareItemDetails,

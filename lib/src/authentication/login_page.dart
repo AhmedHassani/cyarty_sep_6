@@ -77,8 +77,9 @@ class LoginPage extends HookConsumerWidget {
           ),
           Padding(
             padding: padding,
-            child: PhoneNumberFormField(
+            child: PhoneIQLocalFormField(
               controller: phone,
+              optional: false,
               errorText: errorMessages.value["phone"]?.firstOrNull,
             ),
           ),

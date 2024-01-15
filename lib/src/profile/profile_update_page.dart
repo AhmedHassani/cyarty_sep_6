@@ -84,9 +84,10 @@ class ProfileUpdatePage extends HookConsumerWidget {
           ),
           Divider(thickness: 1, height: 1, color: colorScheme.outlineVariant),
           FullNameTextField(controller: fullName),
-          PhoneNumberFormField(
+          PhoneIQLocalFormField(
             controller: phone,
             readOnly: true,
+            optional: false,
           ),
           if (authentication.type == UserType.vendor) ...[
             ServiceTypePicker(
