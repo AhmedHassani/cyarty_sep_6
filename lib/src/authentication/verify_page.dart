@@ -213,7 +213,7 @@ class OtpFormField extends StatelessWidget {
         return null;
       },
       inputFormatters: [
-        FilteringTextInputFormatter.digitsOnly,
+        ToEnglishNumbersInputFormatter(),
       ],
       decoration: InputDecoration(
         errorText: errorText,
