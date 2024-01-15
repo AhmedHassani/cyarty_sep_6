@@ -93,7 +93,7 @@ class RegisterPage extends HookConsumerWidget {
               prefixIcon: const Icon(Iconsax.user),
             ),
           ),
-          PhoneIQLocalFormField(
+          PhoneNumberFormField(
             controller: phone,
             optional: false,
             errorText: errorMessages.value["phone"]?.firstOrNull,

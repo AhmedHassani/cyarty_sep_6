@@ -39,7 +39,7 @@ class WorkshopPostAddPage extends HookConsumerWidget {
             ),
           ),
           CarPostDescriptionFormField(description),
-          PhoneIQLocalFormField(
+          PhoneNumberFormField(
             controller: phoneNumber,
             optional: false,
           ),

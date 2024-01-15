@@ -6,8 +6,6 @@ import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
 import "package:riverpod_annotation/riverpod_annotation.dart";
 
-import "update_profile_response.dart";
-
 part 'profile_update_page.g.dart';
 
 @riverpod
@@ -84,7 +82,7 @@ class ProfileUpdatePage extends HookConsumerWidget {
           ),
           Divider(thickness: 1, height: 1, color: colorScheme.outlineVariant),
           FullNameTextField(controller: fullName),
-          PhoneIQLocalFormField(
+          PhoneNumberFormField(
             controller: phone,
             readOnly: true,
             optional: false,

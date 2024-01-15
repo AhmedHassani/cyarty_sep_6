@@ -59,7 +59,7 @@ class CarsOfRentalPostAddPage extends HookConsumerWidget {
               ),
             ],
           ),
-          PhoneIQLocalFormField(
+          PhoneNumberFormField(
             controller: phone,
             optional: false,
           ),

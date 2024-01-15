@@ -38,7 +38,7 @@ class RoadAssistantPostAddPage extends HookConsumerWidget {
           ),
           CarPostDescriptionFormField(description),
           CarPostPriceFormField(price),
-          PhoneIQLocalFormField(
+          PhoneNumberFormField(
             controller: phone,
             optional: false,
           ),

@@ -1,13 +1,11 @@
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/src/authentication/login_page.dart";
-import "package:cyarty/src/profile/double_back_to_exit.dart";
 import "package:cyarty/vendor_authentication_provider.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
 import "package:image_picker/image_picker.dart";
 
 import "profile.dart";
-import "update_profile_response.dart";
 
 @RoutePage()
 class VendorCompleteProfilePage extends HookConsumerWidget {
@@ -75,7 +73,7 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
               FullNameTextField(
                 controller: fullName,
               ),
-              PhoneIQLocalFormField(
+              PhoneNumberFormField(
                 controller: phone,
                 readOnly: true,
                 optional: false,
