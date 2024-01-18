@@ -125,6 +125,7 @@ class CarPostPriceFormField extends StatelessWidget {
       decoration: InputDecoration(
         labelText: context.l10n.price,
         prefixIcon: const Icon(Iconsax.money),
+        suffixIcon: const Icon(Iconsax.dollar_circle),
       ),
     );
   }
