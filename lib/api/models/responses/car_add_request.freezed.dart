@@ -81,7 +81,6 @@ mixin _$CarPostAddRequest {
             String? address,
             String content,
             CarPerUnit per,
-            int price,
             @JsonKey(name: "images[]") List<XFile> images)
         roadAssistant,
     required TResult Function(
@@ -144,7 +143,6 @@ mixin _$CarPostAddRequest {
             String? address,
             String content,
             CarPerUnit per,
-            int price,
             @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult? Function(
@@ -207,7 +205,6 @@ mixin _$CarPostAddRequest {
             String? address,
             String content,
             CarPerUnit per,
-            int price,
             @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult Function(
@@ -616,7 +613,6 @@ class _$CarForSalePostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            int price,
             @JsonKey(name: "images[]") List<XFile> images)
         roadAssistant,
     required TResult Function(
@@ -683,7 +679,6 @@ class _$CarForSalePostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            int price,
             @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult? Function(
@@ -750,7 +745,6 @@ class _$CarForSalePostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            int price,
             @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult Function(
@@ -1137,7 +1131,6 @@ class _$CarForRentalPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            int price,
             @JsonKey(name: "images[]") List<XFile> images)
         roadAssistant,
     required TResult Function(
@@ -1204,7 +1197,6 @@ class _$CarForRentalPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            int price,
             @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult? Function(
@@ -1271,7 +1263,6 @@ class _$CarForRentalPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            int price,
             @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult Function(
@@ -1411,7 +1402,6 @@ abstract class _$$CarRoadAssistantPostAddRequestImplCopyWith<$Res>
       String? address,
       String content,
       CarPerUnit per,
-      int price,
       @JsonKey(name: "images[]") List<XFile> images});
 }
 
@@ -1433,7 +1423,6 @@ class __$$CarRoadAssistantPostAddRequestImplCopyWithImpl<$Res>
     Object? address = freezed,
     Object? content = null,
     Object? per = null,
-    Object? price = null,
     Object? images = null,
   }) {
     return _then(_$CarRoadAssistantPostAddRequestImpl(
@@ -1457,10 +1446,6 @@ class __$$CarRoadAssistantPostAddRequestImplCopyWithImpl<$Res>
           ? _value.per
           : per // ignore: cast_nullable_to_non_nullable
               as CarPerUnit,
-      price: null == price
-          ? _value.price
-          : price // ignore: cast_nullable_to_non_nullable
-              as int,
       images: null == images
           ? _value._images
           : images // ignore: cast_nullable_to_non_nullable
@@ -1481,7 +1466,6 @@ class _$CarRoadAssistantPostAddRequestImpl
       required this.address,
       required this.content,
       required this.per,
-      required this.price,
       @JsonKey(name: "images[]") required final List<XFile> images,
       final String? $type})
       : _images = images,
@@ -1502,8 +1486,6 @@ class _$CarRoadAssistantPostAddRequestImpl
   final String content;
   @override
   final CarPerUnit per;
-  @override
-  final int price;
   final List<XFile> _images;
   @override
   @JsonKey(name: "images[]")
@@ -1518,7 +1500,7 @@ class _$CarRoadAssistantPostAddRequestImpl
 
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'CarPostAddRequest.roadAssistant(type: $type, phoneNumber: $phoneNumber, address: $address, content: $content, per: $per, price: $price, images: $images)';
+    return 'CarPostAddRequest.roadAssistant(type: $type, phoneNumber: $phoneNumber, address: $address, content: $content, per: $per, images: $images)';
   }
 
   @override
@@ -1531,7 +1513,6 @@ class _$CarRoadAssistantPostAddRequestImpl
       ..add(DiagnosticsProperty('address', address))
       ..add(DiagnosticsProperty('content', content))
       ..add(DiagnosticsProperty('per', per))
-      ..add(DiagnosticsProperty('price', price))
       ..add(DiagnosticsProperty('images', images));
   }
 
@@ -1546,14 +1527,13 @@ class _$CarRoadAssistantPostAddRequestImpl
             (identical(other.address, address) || other.address == address) &&
             (identical(other.content, content) || other.content == content) &&
             (identical(other.per, per) || other.per == per) &&
-            (identical(other.price, price) || other.price == price) &&
             const DeepCollectionEquality().equals(other._images, _images));
   }
 
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(runtimeType, type, phoneNumber, address,
-      content, per, price, const DeepCollectionEquality().hash(_images));
+      content, per, const DeepCollectionEquality().hash(_images));
 
   @JsonKey(ignore: true)
   @override
@@ -1600,7 +1580,6 @@ class _$CarRoadAssistantPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            int price,
             @JsonKey(name: "images[]") List<XFile> images)
         roadAssistant,
     required TResult Function(
@@ -1626,8 +1605,7 @@ class _$CarRoadAssistantPostAddRequestImpl
             @JsonKey(name: "images[]") List<XFile> images)
         workshops,
   }) {
-    return roadAssistant(
-        type, phoneNumber, address, content, per, price, images);
+    return roadAssistant(type, phoneNumber, address, content, per, images);
   }
 
   @override
@@ -1667,7 +1645,6 @@ class _$CarRoadAssistantPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            int price,
             @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult? Function(
@@ -1694,7 +1671,7 @@ class _$CarRoadAssistantPostAddRequestImpl
         workshops,
   }) {
     return roadAssistant?.call(
-        type, phoneNumber, address, content, per, price, images);
+        type, phoneNumber, address, content, per, images);
   }
 
   @override
@@ -1734,7 +1711,6 @@ class _$CarRoadAssistantPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            int price,
             @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult Function(
@@ -1762,8 +1738,7 @@ class _$CarRoadAssistantPostAddRequestImpl
     required TResult orElse(),
   }) {
     if (roadAssistant != null) {
-      return roadAssistant(
-          type, phoneNumber, address, content, per, price, images);
+      return roadAssistant(type, phoneNumber, address, content, per, images);
     }
     return orElse();
   }
@@ -1824,7 +1799,6 @@ abstract class CarRoadAssistantPostAddRequest implements CarPostAddRequest {
           required final String? address,
           required final String content,
           required final CarPerUnit per,
-          required final int price,
           @JsonKey(name: "images[]") required final List<XFile> images}) =
       _$CarRoadAssistantPostAddRequestImpl;
 
@@ -1841,7 +1815,6 @@ abstract class CarRoadAssistantPostAddRequest implements CarPostAddRequest {
   String get content;
   @override
   CarPerUnit get per;
-  int get price;
   @override
   @JsonKey(name: "images[]")
   List<XFile> get images;
@@ -2123,7 +2096,6 @@ class _$CarSparePartsPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            int price,
             @JsonKey(name: "images[]") List<XFile> images)
         roadAssistant,
     required TResult Function(
@@ -2190,7 +2162,6 @@ class _$CarSparePartsPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            int price,
             @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult? Function(
@@ -2257,7 +2228,6 @@ class _$CarSparePartsPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            int price,
             @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult Function(
@@ -2576,7 +2546,6 @@ class _$CarWorkshopsPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            int price,
             @JsonKey(name: "images[]") List<XFile> images)
         roadAssistant,
     required TResult Function(
@@ -2642,7 +2611,6 @@ class _$CarWorkshopsPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            int price,
             @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult? Function(
@@ -2708,7 +2676,6 @@ class _$CarWorkshopsPostAddRequestImpl
             String? address,
             String content,
             CarPerUnit per,
-            int price,
             @JsonKey(name: "images[]") List<XFile> images)?
         roadAssistant,
     TResult Function(

@@ -18,7 +18,6 @@ class RoadAssistantPostAddPage extends HookConsumerWidget {
     final description = useTextEditingController();
     final phone = useTextEditingController();
     final address = useTextEditingController();
-    final price = useTextEditingController();
     final images = useState(<XFile>[]);
 
     return Scaffold(
@@ -37,7 +36,6 @@ class RoadAssistantPostAddPage extends HookConsumerWidget {
             ),
           ),
           CarPostDescriptionFormField(description),
-          CarPostPriceFormField(price),
           PhoneNumberFormField(
             controller: phone,
             optional: false,
@@ -59,7 +57,6 @@ class RoadAssistantPostAddPage extends HookConsumerWidget {
                     final body = CarRoadAssistantPostAddRequest(
                       content: description.text,
                       per: CarPerUnit.otp,
-                      price: int.parse(price.text),
                       address: address.text,
                       phoneNumber: PhoneNumber.toDialIraq(phone.text),
                       images: images.value,

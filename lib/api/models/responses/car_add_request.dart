@@ -59,7 +59,6 @@ class CarPostAddRequest with _$CarPostAddRequest, _CarPostMixin {
     required String? address,
     required String content,
     required CarPerUnit per,
-    required int price,
     @JsonKey(name: "images[]") required List<XFile> images,
   }) = CarRoadAssistantPostAddRequest;
 

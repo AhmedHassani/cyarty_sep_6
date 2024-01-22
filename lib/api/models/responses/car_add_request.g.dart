@@ -151,7 +151,6 @@ _$CarRoadAssistantPostAddRequestImpl
               content: $checkedConvert('content', (v) => v as String),
               per: $checkedConvert(
                   'per', (v) => $enumDecode(_$CarPerUnitEnumMap, v)),
-              price: $checkedConvert('price', (v) => v as int),
               images: $checkedConvert(
                   'images[]',
                   (v) => (v as List<dynamic>)
@@ -177,7 +176,6 @@ Map<String, dynamic> _$$CarRoadAssistantPostAddRequestImplToJson(
       'address': instance.address,
       'content': instance.content,
       'per': _$CarPerUnitEnumMap[instance.per]!,
-      'price': instance.price,
       'images[]': instance.images
           .map(const FileMultipartFileConvertor().toJson)
           .toList(),
