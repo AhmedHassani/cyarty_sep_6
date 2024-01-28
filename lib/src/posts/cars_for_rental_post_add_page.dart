@@ -53,7 +53,7 @@ class CarsOfRentalPostAddPage extends HookConsumerWidget {
               Expanded(
                 child: CarPrePicker(
                   value: pre.value,
-                  onChanged: pre.updateNullable,
+                  onChanged: pre.maybeUpdate,
                   items: CarPerUnit.values,
                 ),
               ),

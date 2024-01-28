@@ -120,7 +120,7 @@ class RegisterPage extends HookConsumerWidget {
                         activeColor: colorScheme.secondary,
                         value: type,
                         groupValue: userType.value,
-                        onChanged: userType.updateNullable,
+                        onChanged: userType.maybeUpdate,
                       ),
                       Text(
                         switch (type) {

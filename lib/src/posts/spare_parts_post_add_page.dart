@@ -61,7 +61,7 @@ class SparePartsPostAddPage extends HookConsumerWidget {
           ),
           CarSparePartsTypePicker(
             value: sparePartsType.value,
-            onChanged: sparePartsType.updateNullable,
+            onChanged: sparePartsType.maybeUpdate,
           ),
           CarBrandPicker(
             value: brand.value,
