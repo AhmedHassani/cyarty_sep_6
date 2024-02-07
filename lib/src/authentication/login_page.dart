@@ -243,3 +243,4 @@ Future<void> login({
         .updateToken(firebaseToken: firebaseToken, token: data.token);
   }
 }
+

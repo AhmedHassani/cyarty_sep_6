@@ -158,6 +158,9 @@
   "deleteConfirmationMessage": "Are you sure about deleting?",
   "profileUpdatedSuccessfully": "Profile updated successfully",
   "forgotPasswordVerify": "Verify",
+  "privacyMessage1": "By continuing, you agree to our",
+  "privacyMessage2": "Privacy Policy",
+  "validationPrivacyAgreement": "You must agree to the privacy policy",
   "postAddedSuccessfully": "Post added successfully",
   "yearMustBeGreaterThan": "Year must be greater than {n}",
   "@yearMustBeGreaterThan": {

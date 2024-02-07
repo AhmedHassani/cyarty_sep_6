@@ -1,8 +1,10 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/faker.dart';
+import "package:flutter/gestures.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
+import "package:url_launcher/url_launcher_string.dart";
 
 import 'register_repository.dart';
 
@@ -16,6 +18,7 @@ class RegisterPage extends HookConsumerWidget {
     final formKey = useFormKey();
     final errorMessages = useState<Map<String, List<String>>>({});
 
+    final privacyAgree = useState(false);
     final userType = useState(UserType.values.first);
     final fullName = useTextEditingController();
     final phone = useTextEditingController();
@@ -107,6 +110,10 @@ class RegisterPage extends HookConsumerWidget {
             controller: confirmPassword,
             mainPasswordController: password,
             labelText: l10n.confirmPassword,
+          ),
+          PrivacyCheckBoxTile(
+            value: privacyAgree.value,
+            onChanged: privacyAgree.maybeUpdate,
           ),
           RowPadded(
             spacing: 15,
@@ -207,4 +214,70 @@ class RegisterPage extends HookConsumerWidget {
 
 class RegisterExceptions {
   static const String isNotVerifiedError = "Verify your account";
+}
+
+class PrivacyCheckBoxTile extends StatelessWidget {
+  const PrivacyCheckBoxTile({
+    super.key,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final bool value;
+  final ValueChanged<bool?> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
+    return FormField(
+      initialValue: value,
+      validator: (value) {
+        if (value == false) {
+          return l10n.validationPrivacyAgreement;
+        }
+
+        return null;
+      },
+      builder: (field) {
+        return CheckboxListTile(
+          title: Text.rich(
+            TextSpan(
+              text: l10n.privacyMessage1,
+              children: [
+                TextSpan(
+                  text: l10n.privacyMessage2,
+                  style: TextStyle(color: colorScheme.secondary),
+                  recognizer: TapGestureRecognizer()
+                    ..onTap = () {
+                      launchUrlString("https://cyarty.com/privacy");
+                    },
+                ),
+              ],
+            ),
+            style: TextStyle(
+              fontSize: 14,
+              color: colorScheme.onBackground,
+            ),
+          ),
+          subtitle: !field.hasError
+              ? null
+              : Text(
+                  field.errorText ?? "",
+                  style: TextStyle(fontSize: 10, color: colorScheme.error),
+                ),
+          controlAffinity: ListTileControlAffinity.leading,
+          value: value,
+          onChanged: (value) {
+            onChanged(value);
+            field.didChange(value);
+            field.validate();
+            field.save();
+          },
+        );
+      },
+    );
+  }
 }
