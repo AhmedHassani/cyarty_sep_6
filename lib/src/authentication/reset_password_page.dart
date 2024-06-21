@@ -1,6 +1,7 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/faker.dart';
 import 'package:cyarty/src/authentication/authentication.dart';
+import 'package:flutter_async_hook/flutter_async_hook.dart';
 import "package:flutter_easyloading/flutter_easyloading.dart";
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -17,7 +18,7 @@ class ResetPasswordPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = useAsyncState();
+    final state = useAsyncSnapshot();
     final formKey = useFormKey();
     final errorMessages = useState<Map<String, List<String>>>({});
 
@@ -38,7 +39,7 @@ class ResetPasswordPage extends HookConsumerWidget {
             Icons.adaptive.arrow_back,
             color: colorScheme.onBackground,
           ),
-          onPressed: context.router.pop,
+          onPressed: context.router.popForced,
         ),
       ),
       body: FormBody(

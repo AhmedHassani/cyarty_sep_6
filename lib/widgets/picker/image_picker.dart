@@ -26,7 +26,7 @@ Future<void> showAdaptiveImagePicker({
               );
               if (image != null) {
                 onFilePicked(image);
-                context.router.pop();
+                context.router.popForced();
               }
             },
           ),
@@ -40,7 +40,7 @@ Future<void> showAdaptiveImagePicker({
               );
               if (image != null) {
                 onFilePicked(image);
-                context.router.pop();
+                context.router.popForced();
               }
             },
           ),
@@ -48,7 +48,7 @@ Future<void> showAdaptiveImagePicker({
             leading: const Icon(Icons.cancel),
             title: Text(l10n.cancel),
             onTap: () {
-              context.router.pop();
+              context.router.popForced();
             },
           ),
         ],

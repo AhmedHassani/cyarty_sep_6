@@ -12,8 +12,8 @@ _$ImageModelImpl _$$ImageModelImplFromJson(Map<String, dynamic> json) =>
       json,
       ($checkedConvert) {
         final val = _$ImageModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
-          serviceId: $checkedConvert('service_id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
+          serviceId: $checkedConvert('service_id', (v) => (v as num).toInt()),
           imagePath: $checkedConvert('image_path', (v) => v as String),
         );
         return val;

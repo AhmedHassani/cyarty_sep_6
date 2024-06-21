@@ -13,7 +13,7 @@ _$MessageTextRequestImpl _$$MessageTextRequestImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$MessageTextRequestImpl(
-          toUserId: $checkedConvert('to_user_id', (v) => v as int),
+          toUserId: $checkedConvert('to_user_id', (v) => (v as num).toInt()),
           message: $checkedConvert('message', (v) => v as String),
           $type: $checkedConvert('content_type', (v) => v as String?),
         );
@@ -37,7 +37,7 @@ _$MessageImageRequestImpl _$$MessageImageRequestImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$MessageImageRequestImpl(
-          toUserId: $checkedConvert('to_user_id', (v) => v as int),
+          toUserId: $checkedConvert('to_user_id', (v) => (v as num).toInt()),
           image: $checkedConvert(
               'image',
               (v) => const FileMultipartFileConvertor()

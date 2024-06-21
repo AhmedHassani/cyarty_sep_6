@@ -1,4 +1,7 @@
 import "package:cyarty/common_lib.dart";
+import "package:cyarty/preferences.dart";
+import "package:cyarty/widgets/flex_separated.dart";
+import "package:gap/gap.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:riverpod_annotation/riverpod_annotation.dart";
 
@@ -6,20 +9,23 @@ part "authentication_provider.g.dart";
 
 @riverpod
 class Authentication extends _$Authentication
-    with NullableObjectPreferenceProviderMixin<LoginResponse> {
+    with NullablePreferenceNotifierMixin<LoginResponse> {
   @protected
   @override
-  String get key => "authentication";
+  String get key => Preferences.authentication;
 
   @override
   LoginResponse? build() => firstBuild();
 
   @override
-  LoginResponse? fromJson(Map<String, dynamic>? map) =>
-      map == null ? null : LoginResponse.fromJson(map);
+  LoginResponse? fromJson(Map<String, dynamic>? map) {
+    return map == null ? null : LoginResponse.fromJson(map);
+  }
 
   @override
-  Map<String, dynamic>? toJson(LoginResponse? value) => value?.toJson();
+  Map<String, dynamic>? toJson(LoginResponse? value) {
+    return value?.toJson();
+  }
 }
 
 R checkAuthentication<R>({
@@ -45,8 +51,8 @@ showAuthenticationDialog({
       height: 100,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10.0),
-        child: ColumnPadded(
-          spacing: 24,
+        child: ColumnSeparated(
+          separatorBuilder: (_) => const Gap(24),
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
@@ -106,7 +112,7 @@ showAuthenticationDialog({
                     ),
                   ),
                   onTap: () {
-                    context.router.pop();
+                    context.router.popForced();
                   },
                 ),
               ],

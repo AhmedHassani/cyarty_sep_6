@@ -13,7 +13,7 @@ _$UpdateProfileResponseImpl _$$UpdateProfileResponseImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$UpdateProfileResponseImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           name: $checkedConvert('name', (v) => v as String),
           email: $checkedConvert('email', (v) => v as String?),
           phone: $checkedConvert('phone', (v) => v as String),

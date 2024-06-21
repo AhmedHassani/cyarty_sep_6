@@ -1,5 +1,7 @@
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/repository/brand_repository.dart";
+import "package:cyarty/widgets/flex_separated.dart";
+import "package:gap/gap.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:riverpod_annotation/riverpod_annotation.dart";
 
@@ -38,7 +40,8 @@ class CarBrandPicker extends HookConsumerWidget {
         optional: optional,
         onChanged: onChanged,
       ),
-      error: (error, stackTrace) => ColumnPadded(
+      error: (error, stackTrace) => ColumnSeparated(
+        separatorBuilder: (_) => const Gap(16),
         children: [
           Text(context.l10n.defaultErrorMessage),
           TextButton.icon(

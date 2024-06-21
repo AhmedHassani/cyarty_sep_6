@@ -1,6 +1,8 @@
 import "dart:io";
 
 import "package:cyarty/common_lib.dart";
+import "package:cyarty/widgets/flex_separated.dart";
+import "package:gap/gap.dart";
 import "package:iconsax/iconsax.dart";
 import "package:image_picker/image_picker.dart";
 
@@ -45,7 +47,8 @@ class ImagesPicker extends StatelessWidget {
 
             final borderRadius = BorderRadius.circular(12.0);
 
-            return ColumnPadded(
+            return ColumnSeparated(
+              separatorBuilder: (_) => const Gap(16),
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (value.isEmpty)

@@ -13,7 +13,7 @@ _$GovernorateDetailsModelImpl _$$GovernorateDetailsModelImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$GovernorateDetailsModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           name: $checkedConvert('name', (v) => v as String),
           cities: $checkedConvert(
               'cities',
@@ -41,7 +41,7 @@ _$GovernorateDetailsCityModelImpl _$$GovernorateDetailsCityModelImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$GovernorateDetailsCityModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           name: $checkedConvert('name', (v) => v as String),
         );
         return val;

@@ -1,5 +1,7 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/news/news_repository.dart';
+import 'package:cyarty/widgets/flex_separated.dart';
+import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 @RoutePage()
@@ -76,12 +78,12 @@ class NewsListTile extends StatelessWidget {
         },
         child: Padding(
           padding: const EdgeInsets.all(12.0),
-          child: ColumnPadded(
-            spacing: 6,
+          child: ColumnSeparated(
+            separatorBuilder: (_) => const Gap(6),
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              RowPadded(
-                spacing: 12,
+              RowSeparated(
+                separatorBuilder: (_) => const Gap(12),
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(

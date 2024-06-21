@@ -1,5 +1,8 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/posts/post_repository.dart';
+import "package:cyarty/widgets/flex_separated.dart";
+import "package:flutter_async_hook/flutter_async_hook.dart";
+import "package:gap/gap.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:image_picker/image_picker.dart";
 
@@ -12,7 +15,7 @@ class CarsOfRentalPostAddPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = useAsyncState();
+    final state = useAsyncSnapshot();
 
     final formKey = useFormKey();
 
@@ -44,7 +47,8 @@ class CarsOfRentalPostAddPage extends HookConsumerWidget {
             ),
           ),
           CarPostDescriptionFormField(description),
-          RowPadded(
+          RowSeparated(
+            separatorBuilder: (_) => const Gap(16),
             children: [
               Expanded(
                 flex: 2,

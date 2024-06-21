@@ -12,14 +12,16 @@ _$ServiceModelImpl _$$ServiceModelImplFromJson(Map<String, dynamic> json) =>
       json,
       ($checkedConvert) {
         final val = _$ServiceModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           name: $checkedConvert('name', (v) => v as String),
           address: $checkedConvert('address', (v) => v as String?),
           phone: $checkedConvert('phone', (v) => v as String),
-          governorateId: $checkedConvert('governorate_id', (v) => v as int),
-          cityId: $checkedConvert('city_id', (v) => v as int),
-          userId: $checkedConvert('user_id', (v) => v as int),
-          serviceTypeId: $checkedConvert('service_type_id', (v) => v as int),
+          governorateId:
+              $checkedConvert('governorate_id', (v) => (v as num).toInt()),
+          cityId: $checkedConvert('city_id', (v) => (v as num).toInt()),
+          userId: $checkedConvert('user_id', (v) => (v as num).toInt()),
+          serviceTypeId:
+              $checkedConvert('service_type_id', (v) => (v as num).toInt()),
           description: $checkedConvert('description', (v) => v as String?),
           createdAt:
               $checkedConvert('created_at', (v) => DateTime.parse(v as String)),

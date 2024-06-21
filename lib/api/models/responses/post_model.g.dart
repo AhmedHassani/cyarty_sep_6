@@ -13,7 +13,7 @@ _$PostCarForSaleModelImpl _$$PostCarForSaleModelImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$PostCarForSaleModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           phoneNumber: $checkedConvert('phone_number', (v) => v as String?),
           address: $checkedConvert('address', (v) => v as String?),
           postedAgo: $checkedConvert('posted_ago', (v) => v as String),
@@ -85,7 +85,7 @@ _$PostCarForRentalModelImpl _$$PostCarForRentalModelImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$PostCarForRentalModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           phoneNumber: $checkedConvert('phone_number', (v) => v as String?),
           address: $checkedConvert('address', (v) => v as String?),
           postedAgo: $checkedConvert('posted_ago', (v) => v as String),
@@ -151,7 +151,7 @@ _$PostSparePartModelImpl _$$PostSparePartModelImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$PostSparePartModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           phoneNumber: $checkedConvert('phone_number', (v) => v as String?),
           address: $checkedConvert('address', (v) => v as String?),
           postedAgo: $checkedConvert('posted_ago', (v) => v as String),
@@ -213,7 +213,7 @@ _$PostOtherModelImpl _$$PostOtherModelImplFromJson(Map<String, dynamic> json) =>
       json,
       ($checkedConvert) {
         final val = _$PostOtherModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           phoneNumber: $checkedConvert('phone_number', (v) => v as String?),
           address: $checkedConvert('address', (v) => v as String?),
           postedAgo: $checkedConvert('posted_ago', (v) => v as String),
@@ -271,7 +271,7 @@ _$PostUserModelImpl _$$PostUserModelImplFromJson(Map<String, dynamic> json) =>
       json,
       ($checkedConvert) {
         final val = _$PostUserModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           name: $checkedConvert('name', (v) => v as String),
           userType: $checkedConvert(
               'user_type', (v) => $enumDecode(_$UserTypeEnumMap, v)),
@@ -302,7 +302,7 @@ _$PostServiceModelImpl _$$PostServiceModelImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$PostServiceModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           name: $checkedConvert('name', (v) => v as String),
           address: $checkedConvert('address', (v) => v as String?),
         );
@@ -325,7 +325,7 @@ _$PostServiceTypeModelImpl _$$PostServiceTypeModelImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$PostServiceTypeModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           name: $checkedConvert('name', (v) => v as String),
         );
         return val;
@@ -345,9 +345,9 @@ _$PostImageModelImpl _$$PostImageModelImplFromJson(Map<String, dynamic> json) =>
       json,
       ($checkedConvert) {
         final val = _$PostImageModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           imagePath: $checkedConvert('image_path', (v) => v as String),
-          postId: $checkedConvert('post_id', (v) => v as int),
+          postId: $checkedConvert('post_id', (v) => (v as num).toInt()),
         );
         return val;
       },
@@ -368,7 +368,7 @@ _$PostBrandModelImpl _$$PostBrandModelImplFromJson(Map<String, dynamic> json) =>
       json,
       ($checkedConvert) {
         final val = _$PostBrandModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           name: $checkedConvert('name', (v) => v as String),
         );
         return val;
@@ -388,9 +388,9 @@ _$PostModelModelImpl _$$PostModelModelImplFromJson(Map<String, dynamic> json) =>
       json,
       ($checkedConvert) {
         final val = _$PostModelModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           name: $checkedConvert('name', (v) => v as String),
-          brandId: $checkedConvert('brand_id', (v) => v as int),
+          brandId: $checkedConvert('brand_id', (v) => (v as num).toInt()),
         );
         return val;
       },
@@ -412,7 +412,7 @@ _$PostCarForSaleDataImpl _$$PostCarForSaleDataImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$PostCarForSaleDataImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           year: $checkedConvert('year', (v) => v as String),
           color: $checkedConvert('color', (v) => v as String),
           distanceValue: $checkedConvert('distance_value', (v) => v as String?),
@@ -466,7 +466,7 @@ _$PostSparePartImpl _$$PostSparePartImplFromJson(Map<String, dynamic> json) =>
       json,
       ($checkedConvert) {
         final val = _$PostSparePartImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           fromYear: $checkedConvert('from_year', (v) => v as String),
           toYear: $checkedConvert('to_year', (v) => v as String),
           brand: $checkedConvert('brand',

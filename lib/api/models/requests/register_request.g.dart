@@ -55,7 +55,7 @@ _$RegisterResponseImpl _$$RegisterResponseImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$RegisterResponseImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           phone: $checkedConvert('phone', (v) => v as String),
           email: $checkedConvert('email', (v) => v as String?),
           otp: $checkedConvert('otp', (v) => v as String),

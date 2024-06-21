@@ -1,6 +1,8 @@
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/repository/governorate_repository.dart";
 import 'package:cyarty/list.dart';
+import "package:cyarty/widgets/flex_separated.dart";
+import "package:gap/gap.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:riverpod_annotation/riverpod_annotation.dart";
 
@@ -12,7 +14,6 @@ Future<List<GovernorateDetailsModel>> getAllGovernorate(
 ) {
   return ref.read(governorateRepositoryProvider).getAll();
 }
-
 
 class GovernoratePicker extends ConsumerWidget {
   const GovernoratePicker({
@@ -44,7 +45,8 @@ class GovernoratePicker extends ConsumerWidget {
         );
       },
       error: (error, stackTrace) {
-        return ColumnPadded(
+        return ColumnSeparated(
+          separatorBuilder: (_) => const Gap(16),
           children: [
             Text(context.l10n.defaultErrorMessage),
             TextButton.icon(

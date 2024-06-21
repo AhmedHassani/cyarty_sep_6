@@ -1,7 +1,10 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/faker.dart';
+import "package:cyarty/widgets/flex_separated.dart";
 import "package:flutter/gestures.dart";
+import "package:flutter_async_hook/flutter_async_hook.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
+import "package:gap/gap.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
 import "package:url_launcher/url_launcher_string.dart";
@@ -14,7 +17,7 @@ class RegisterPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = useAsyncState<RegisterResponse>();
+    final state = useAsyncSnapshot<RegisterResponse>();
     final formKey = useFormKey();
     final errorMessages = useState<Map<String, List<String>>>({});
 
@@ -39,7 +42,7 @@ class RegisterPage extends HookConsumerWidget {
             Icons.adaptive.arrow_back,
             color: colorScheme.onBackground,
           ),
-          onPressed: context.router.pop,
+          onPressed: context.router.popForced,
         ),
         actions: [
           if (kDebugMode)
@@ -115,8 +118,8 @@ class RegisterPage extends HookConsumerWidget {
             value: privacyAgree.value,
             onChanged: privacyAgree.maybeUpdate,
           ),
-          RowPadded(
-            spacing: 15,
+          RowSeparated(
+            separatorBuilder: (_) => const Gap(15),
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               for (final type in UserType.values)

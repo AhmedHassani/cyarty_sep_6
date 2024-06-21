@@ -13,7 +13,7 @@ _$GovernorateModelImpl _$$GovernorateModelImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$GovernorateModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           name: $checkedConvert('name', (v) => v as String),
         );
         return val;

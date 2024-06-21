@@ -15,10 +15,12 @@ _$ProfileUpdateRequestVendorImpl _$$ProfileUpdateRequestVendorImplFromJson(
         final val = _$ProfileUpdateRequestVendorImpl(
           name: $checkedConvert('name', (v) => v as String),
           serviceName: $checkedConvert('service_name', (v) => v as String),
-          serviceGovernorateId:
-              $checkedConvert('service_governorate_id', (v) => v as int),
-          serviceCityId: $checkedConvert('service_city_id', (v) => v as int),
-          serviceTypeId: $checkedConvert('service_type_id', (v) => v as int),
+          serviceGovernorateId: $checkedConvert(
+              'service_governorate_id', (v) => (v as num).toInt()),
+          serviceCityId:
+              $checkedConvert('service_city_id', (v) => (v as num).toInt()),
+          serviceTypeId:
+              $checkedConvert('service_type_id', (v) => (v as num).toInt()),
           serviceAddress:
               $checkedConvert('service_address', (v) => v as String),
           serviceDescription:

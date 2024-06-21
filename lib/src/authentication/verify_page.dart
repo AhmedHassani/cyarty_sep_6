@@ -2,6 +2,7 @@ import "package:cyarty/common_lib.dart";
 import 'package:cyarty/count_down/otp.dart';
 import "package:cyarty/src/authentication/login_page.dart";
 import "package:cyarty/vendor_authentication_provider.dart";
+import "package:flutter_async_hook/flutter_async_hook.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
 
@@ -21,8 +22,8 @@ class VerifyPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final resendOtpState = useAsyncState<ResendOtpResponse>();
-    final checkOtpState = useAsyncState<LoginResponse>();
+    final resendOtpState = useAsyncSnapshot<ResendOtpResponse>();
+    final checkOtpState = useAsyncSnapshot<LoginResponse>();
 
     final formKey = useFormKey();
 
@@ -44,7 +45,7 @@ class VerifyPage extends HookConsumerWidget {
             Icons.adaptive.arrow_back,
             color: colorScheme.onBackground,
           ),
-          onPressed: context.router.pop,
+          onPressed: context.router.popForced,
         ),
       ),
       body: SafeArea(
@@ -104,7 +105,7 @@ class VerifyPage extends HookConsumerWidget {
                     if (data.service == null && data.type == UserType.vendor) {
                       await ref
                           .read(vendorAuthenticationProvider.notifier)
-                          .updateValue(data);
+                          .updateState(data);
                       context.router.replaceForced(
                         VendorCompleteProfileRoute(authentication: data),
                       );

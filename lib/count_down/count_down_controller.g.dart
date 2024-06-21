@@ -9,7 +9,7 @@ part of 'count_down_controller.dart';
 _$CountDownValueValueInProgressImpl
     _$$CountDownValueValueInProgressImplFromJson(Map<String, dynamic> json) =>
         _$CountDownValueValueInProgressImpl(
-          Duration(microseconds: json['duration'] as int),
+          Duration(microseconds: (json['duration'] as num).toInt()),
           $type: json['runtimeType'] as String?,
         );
 

@@ -1,5 +1,4 @@
 {
-  // "debug.toolBarLocation": "commandCenter",
   "explorer.fileNesting.enabled": true,
   "explorer.fileNesting.expand": false,
   "explorer.fileNesting.patterns": {
@@ -24,5 +23,6 @@
     "quickalert",
     "swiper",
     "xmark"
-  ]
+  ],
+  "dart.flutterSdkPath": ".fvm/versions/3.19.6"
 }

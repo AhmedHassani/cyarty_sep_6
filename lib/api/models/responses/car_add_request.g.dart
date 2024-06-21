@@ -21,12 +21,13 @@ _$CarForSalePostAddRequestImpl _$$CarForSalePostAddRequestImplFromJson(
               'per', (v) => $enumDecode(_$CarPerUnitEnumMap, v)),
           unit: $checkedConvert(
               'unit', (v) => $enumDecode(_$CarDistanceUnitEnumMap, v)),
-          price: $checkedConvert('price', (v) => v as int),
-          brandId: $checkedConvert('brand_id', (v) => v as int),
-          modelId: $checkedConvert('model_id', (v) => v as int),
-          year: $checkedConvert('year', (v) => v as int),
+          price: $checkedConvert('price', (v) => (v as num).toInt()),
+          brandId: $checkedConvert('brand_id', (v) => (v as num).toInt()),
+          modelId: $checkedConvert('model_id', (v) => (v as num).toInt()),
+          year: $checkedConvert('year', (v) => (v as num).toInt()),
           color: $checkedConvert('color', (v) => v as String),
-          distanceValue: $checkedConvert('distance_value', (v) => v as int),
+          distanceValue:
+              $checkedConvert('distance_value', (v) => (v as num).toInt()),
           images: $checkedConvert(
               'images[]',
               (v) => (v as List<dynamic>)
@@ -95,11 +96,11 @@ _$CarForRentalPostAddRequestImpl _$$CarForRentalPostAddRequestImplFromJson(
           content: $checkedConvert('content', (v) => v as String),
           per: $checkedConvert(
               'per', (v) => $enumDecode(_$CarPerUnitEnumMap, v)),
-          year: $checkedConvert('year', (v) => v as int),
+          year: $checkedConvert('year', (v) => (v as num).toInt()),
           color: $checkedConvert('color', (v) => v as String),
-          price: $checkedConvert('price', (v) => v as int),
-          brandId: $checkedConvert('brand_id', (v) => v as int),
-          modelId: $checkedConvert('model_id', (v) => v as int),
+          price: $checkedConvert('price', (v) => (v as num).toInt()),
+          brandId: $checkedConvert('brand_id', (v) => (v as num).toInt()),
+          modelId: $checkedConvert('model_id', (v) => (v as num).toInt()),
           images: $checkedConvert(
               'images[]',
               (v) => (v as List<dynamic>)
@@ -195,11 +196,11 @@ _$CarSparePartsPostAddRequestImpl _$$CarSparePartsPostAddRequestImplFromJson(
           content: $checkedConvert('content', (v) => v as String),
           per: $checkedConvert(
               'per', (v) => $enumDecode(_$CarPerUnitEnumMap, v)),
-          price: $checkedConvert('price', (v) => v as int),
-          brandId: $checkedConvert('brand_id', (v) => v as int),
-          modelId: $checkedConvert('model_id', (v) => v as int),
-          fromYear: $checkedConvert('from_year', (v) => v as int),
-          toYear: $checkedConvert('to_year', (v) => v as int),
+          price: $checkedConvert('price', (v) => (v as num).toInt()),
+          brandId: $checkedConvert('brand_id', (v) => (v as num).toInt()),
+          modelId: $checkedConvert('model_id', (v) => (v as num).toInt()),
+          fromYear: $checkedConvert('from_year', (v) => (v as num).toInt()),
+          toYear: $checkedConvert('to_year', (v) => (v as num).toInt()),
           status: $checkedConvert(
               'status', (v) => $enumDecode(_$SparePartsTypeEnumMap, v)),
           images: $checkedConvert(

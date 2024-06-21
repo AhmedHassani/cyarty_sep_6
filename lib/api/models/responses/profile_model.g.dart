@@ -12,7 +12,7 @@ _$ProfileModelImpl _$$ProfileModelImplFromJson(Map<String, dynamic> json) =>
       json,
       ($checkedConvert) {
         final val = _$ProfileModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           token: $checkedConvert('token', (v) => v as String?),
           name: $checkedConvert('name', (v) => v as String),
           type:
@@ -63,7 +63,7 @@ _$ProfileServiceTypeModelImpl _$$ProfileServiceTypeModelImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$ProfileServiceTypeModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           name: $checkedConvert('name', (v) => v as String?),
           description: $checkedConvert('description', (v) => v as String?),
           imagePath: $checkedConvert('image_path', (v) => v as String?),
@@ -95,8 +95,8 @@ _$ProfilePivotModelImpl _$$ProfilePivotModelImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$ProfilePivotModelImpl(
-          userId: $checkedConvert('user_id', (v) => v as int?),
-          serviceId: $checkedConvert('service_id', (v) => v as int?),
+          userId: $checkedConvert('user_id', (v) => (v as num?)?.toInt()),
+          serviceId: $checkedConvert('service_id', (v) => (v as num?)?.toInt()),
         );
         return val;
       },
@@ -117,14 +117,16 @@ _$ProfileServiceModelImpl _$$ProfileServiceModelImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$ProfileServiceModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           name: $checkedConvert('name', (v) => v as String?),
           address: $checkedConvert('address', (v) => v as String?),
           phone: $checkedConvert('phone', (v) => v as String?),
-          governorateId: $checkedConvert('governorate_id', (v) => v as int?),
-          cityId: $checkedConvert('city_id', (v) => v as int?),
-          userId: $checkedConvert('user_id', (v) => v as int?),
-          serviceTypeId: $checkedConvert('service_type_id', (v) => v as int?),
+          governorateId:
+              $checkedConvert('governorate_id', (v) => (v as num?)?.toInt()),
+          cityId: $checkedConvert('city_id', (v) => (v as num?)?.toInt()),
+          userId: $checkedConvert('user_id', (v) => (v as num?)?.toInt()),
+          serviceTypeId:
+              $checkedConvert('service_type_id', (v) => (v as num?)?.toInt()),
           description: $checkedConvert('description', (v) => v as String?),
           createdAt: $checkedConvert('created_at', (v) => v as String?),
           updatedAt: $checkedConvert('updated_at', (v) => v as String?),
@@ -171,8 +173,8 @@ _$ProfileServiceImagesModelImpl _$$ProfileServiceImagesModelImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$ProfileServiceImagesModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
-          serviceId: $checkedConvert('service_id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
+          serviceId: $checkedConvert('service_id', (v) => (v as num).toInt()),
           imagePath: $checkedConvert('image_path', (v) => v as String),
         );
         return val;

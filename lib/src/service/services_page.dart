@@ -1,7 +1,9 @@
 import "package:cached_network_image/cached_network_image.dart";
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/comments/post_details_page.dart';
+import "package:cyarty/widgets/flex_separated.dart";
 import "package:flutter/services.dart";
+import "package:gap/gap.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 import 'services_repository.dart';
@@ -88,8 +90,8 @@ class ServiceTile extends StatelessWidget {
                 horizontal: 16.0,
                 vertical: 48.0,
               ),
-              child: ColumnPadded(
-                spacing: 24,
+              child: ColumnSeparated(
+                separatorBuilder: (_) => const Gap(24),
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [

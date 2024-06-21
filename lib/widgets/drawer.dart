@@ -1,4 +1,7 @@
 import "package:cyarty/common_lib.dart";
+import "package:cyarty/widgets/flex_separated.dart";
+import "package:flutter_async_hook/flutter_async_hook.dart";
+import "package:gap/gap.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 class AppDrawer extends HookConsumerWidget {
@@ -13,7 +16,7 @@ class AppDrawer extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final size = MediaQuery.sizeOf(context);
 
-    final logoutState = useAsyncState();
+    final logoutState = useAsyncSnapshot();
     final l10n = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
 
@@ -28,8 +31,8 @@ class AppDrawer extends HookConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox.square(dimension: 50),
-              RowPadded(
-                spacing: 18,
+              RowSeparated(
+                separatorBuilder: (_) => const Gap(18),
                 children: [
                   checkAuthentication(
                     ref: ref,
@@ -52,8 +55,8 @@ class AppDrawer extends HookConsumerWidget {
                     ),
                   ),
                   Expanded(
-                    child: ColumnPadded(
-                      spacing: 2,
+                    child: ColumnSeparated(
+                      separatorBuilder: (_) => const Gap(2),
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         if (authentication == null)

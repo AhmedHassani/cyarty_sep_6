@@ -13,8 +13,8 @@ _$MessageTextModelImpl _$$MessageTextModelImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$MessageTextModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
-          roomId: $checkedConvert('room_id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
+          roomId: $checkedConvert('room_id', (v) => (v as num).toInt()),
           createdAt:
               $checkedConvert('created_at', (v) => DateTime.parse(v as String)),
           updatedAt:
@@ -56,8 +56,8 @@ _$MessageImageModelImpl _$$MessageImageModelImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$MessageImageModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
-          roomId: $checkedConvert('room_id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
+          roomId: $checkedConvert('room_id', (v) => (v as num).toInt()),
           createdAt:
               $checkedConvert('created_at', (v) => DateTime.parse(v as String)),
           updatedAt:
@@ -100,8 +100,8 @@ _$MessageFallbackModelImpl _$$MessageFallbackModelImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$MessageFallbackModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
-          roomId: $checkedConvert('room_id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
+          roomId: $checkedConvert('room_id', (v) => (v as num).toInt()),
           createdAt:
               $checkedConvert('created_at', (v) => DateTime.parse(v as String)),
           updatedAt:
@@ -137,7 +137,7 @@ Map<String, dynamic> _$$MessageFallbackModelImplToJson(
 _$MessageUserModelImpl _$$MessageUserModelImplFromJson(
         Map<String, dynamic> json) =>
     _$MessageUserModelImpl(
-      id: json['id'] as int,
+      id: (json['id'] as num).toInt(),
       name: json['name'] as String,
     );
 

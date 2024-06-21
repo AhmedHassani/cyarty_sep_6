@@ -3,6 +3,7 @@ import "dart:math";
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/posts/post_repository.dart';
 import "package:faker/faker.dart";
+import "package:flutter_async_hook/flutter_async_hook.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:image_picker/image_picker.dart";
 
@@ -15,7 +16,7 @@ class CarForSalePostAddPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = useAsyncState();
+    final state = useAsyncSnapshot();
 
     final formKey = useFormKey();
 

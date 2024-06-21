@@ -54,13 +54,13 @@ dependencies:
   shared_preferences: ^2.2.2
 
   # firebase
-  firebase_core: ^2.13.0
-  firebase_analytics: ^10.7.4
-  firebase_messaging: ^14.6.1
+  firebase_core: ^3.1.0
+  firebase_analytics: ^11.0.1
+  firebase_messaging: ^15.0.1
 
   # model
   freezed_annotation: ^2.4.1
-  json_annotation: ^4.8.1
+  json_annotation: ^4.9.0
   faker: ^2.1.0
 
   # riverpod
@@ -79,13 +79,15 @@ dependencies:
   alice: ^0.4.1
 
   # router
-  auto_route: ^7.8.3
+  auto_route: ^8.1.4
+  gap: ^3.0.1
+  flutter_async_hook: ^0.0.3
 
 dev_dependencies:
   build_runner: ^2.4.7
   # lint
-  custom_lint: ^0.5.7
-  flutter_lints: ^3.0.1
+  custom_lint: ^0.6.4
+  flutter_lints: ^4.0.0
   riverpod_lint: ^2.3.7
   #
   flutter_test:
@@ -94,7 +96,7 @@ dev_dependencies:
   json_serializable: ^6.7.1
   riverpod_generator: ^2.3.9
   # router
-  auto_route_generator: ^7.3.1
+  auto_route_generator: ^8.0.0
 
 flutter:
   uses-material-design: true
@@ -118,3 +120,34 @@ flutter:
 flutter_gen:
   integrations:
     flutter_svg: true
+
+
+scripts:
+  g: rps gen build
+  w: rps gen watch
+
+  get: fvm flutter pub get
+
+  deeplink:
+    default: adb shell 'am start -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "http://com.fadiramzi.cyarty${0}"' com.fadiramzi.cyarty
+    item: rps deeplink default /items/1234567890123
+
+  build:
+    appbundle: fvm flutter build appbundle --release --flavor ${0} --dart-define-from-file env/${0}.json
+
+    apk:
+      default: fvm flutter build apk --release --flavor ${0} --dart-define-from-file env/${0}.json
+      development: rps build apk default development
+      staging: rps build apk default staging
+      production: rps build apk default production
+
+    ios: fvm flutter clean && fvm flutter pub get && cd ios && pod install && cd ../
+  uninstall:
+    android: adb uninstall com.fadiramzi.cyarty
+
+  gen:
+    watch: fvm dart run build_runner watch --delete-conflicting-outputs
+    build: fvm dart run build_runner build --delete-conflicting-outputs
+    clean: find . -name "*.g.dart" -o -name "*.freezed.dart" | xargs rm
+
+  fix-format: fvm dart fix --apply && fvm dart format -o write ./lib

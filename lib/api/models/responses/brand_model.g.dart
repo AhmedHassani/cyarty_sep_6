@@ -12,7 +12,7 @@ _$BrandModelImpl _$$BrandModelImplFromJson(Map<String, dynamic> json) =>
       json,
       ($checkedConvert) {
         final val = _$BrandModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           name: $checkedConvert('name', (v) => v as String),
           models: $checkedConvert(
               'models',
@@ -40,9 +40,9 @@ _$CarModelsModelImpl _$$CarModelsModelImplFromJson(Map<String, dynamic> json) =>
       json,
       ($checkedConvert) {
         final val = _$CarModelsModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           name: $checkedConvert('name', (v) => v as String),
-          brandId: $checkedConvert('brand_id', (v) => v as int),
+          brandId: $checkedConvert('brand_id', (v) => (v as num).toInt()),
         );
         return val;
       },

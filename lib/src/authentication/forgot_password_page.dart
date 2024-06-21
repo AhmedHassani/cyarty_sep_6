@@ -1,5 +1,6 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/faker.dart';
+import "package:flutter_async_hook/flutter_async_hook.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
@@ -11,7 +12,7 @@ class ForgotPasswordPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = useAsyncState<ForgotPasswordResponse>();
+    final state = useAsyncSnapshot<ForgotPasswordResponse>();
     final formKey = useFormKey();
     final errorMessages = useState<Map<String, List<String>>>({});
 
@@ -31,7 +32,7 @@ class ForgotPasswordPage extends HookConsumerWidget {
             Icons.adaptive.arrow_back,
             color: colorScheme.onBackground,
           ),
-          onPressed: context.router.pop,
+          onPressed: context.router.popForced,
         ),
       ),
       body: FormBody(
@@ -91,7 +92,7 @@ class ForgotPasswordPage extends HookConsumerWidget {
                   );
                 },
                 error: (error, stackTrace) {
-                  context.router.pop();
+                  context.router.popForced();
                   castDioException(
                     error: error,
                     stackTrace: stackTrace,

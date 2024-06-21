@@ -8,7 +8,7 @@ part 'alice.g.dart';
 Raw<Alice> alice(AliceRef ref) {
   return Alice(
     navigatorKey: navigatorKey,
-    showNotification: true,
-    showInspectorOnShake: true,
+    showNotification: kDebugMode,
+    showInspectorOnShake: kDebugMode,
   );
 }

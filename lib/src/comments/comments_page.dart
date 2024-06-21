@@ -1,4 +1,7 @@
 import "package:cyarty/common_lib.dart";
+import "package:cyarty/widgets/flex_separated.dart";
+import "package:flutter_async_hook/flutter_async_hook.dart";
+import "package:gap/gap.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 import "comments_repository.dart";
@@ -14,7 +17,7 @@ class CommentsPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = useAsyncState<ApiDataResponse<CommentAddResponse>>();
+    final state = useAsyncSnapshot<ApiDataResponse<CommentAddResponse>>();
     final controller = useTextEditingController();
     final focusNode = useFocusNode();
 
@@ -65,8 +68,8 @@ class CommentsPage extends HookConsumerWidget {
               horizontal: 24.0,
               vertical: 24.0,
             ),
-            child: RowPadded(
-              spacing: 12,
+            child: RowSeparated(
+              separatorBuilder: (_) => const Gap(12),
               children: [
                 Expanded(
                   child: TextField(
@@ -151,8 +154,8 @@ class CommentListTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return RowPadded(
-      spacing: 12,
+    return RowSeparated(
+      separatorBuilder: (_) => const Gap(12),
       children: [
         Assets.images.user.image(
           width: 36,
@@ -160,8 +163,8 @@ class CommentListTile extends StatelessWidget {
           fit: BoxFit.cover,
         ),
         Expanded(
-          child: ColumnPadded(
-            spacing: 4,
+          child: ColumnSeparated(
+            separatorBuilder: (_) => const Gap(4),
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(comment.user!.name!),

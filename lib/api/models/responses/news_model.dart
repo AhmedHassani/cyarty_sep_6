@@ -44,4 +44,3 @@ class NewsSenderModel with _$NewsSenderModel {
   factory NewsSenderModel.fromJson(Map<String, dynamic> json) =>
       _$NewsSenderModelFromJson(json);
 }
-

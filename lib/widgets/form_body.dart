@@ -1,5 +1,6 @@
+import "package:cyarty/widgets/flex_separated.dart";
 import "package:flutter/material.dart";
-import "package:useful_hook/useful_hook.dart";
+import "package:gap/gap.dart";
 
 class BottomScreenPadding extends StatelessWidget {
   const BottomScreenPadding({
@@ -47,9 +48,9 @@ class FormBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget current = ColumnPadded(
+    Widget current = ColumnSeparated(
+      separatorBuilder: (_) => Gap(spacing),
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: spacing,
       children: [
         ...children,
         ...actions,

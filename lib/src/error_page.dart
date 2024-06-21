@@ -1,4 +1,5 @@
 import 'package:cyarty/common_lib.dart';
+import 'package:flutter_async_hook/flutter_async_hook.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 @RoutePage()
@@ -7,7 +8,7 @@ class ErrorPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = useAsyncState();
+    final state = useAsyncSnapshot();
     final l10n = context.l10n;
 
     return Scaffold(

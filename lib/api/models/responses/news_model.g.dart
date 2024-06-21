@@ -12,17 +12,18 @@ _$NewsModelImpl _$$NewsModelImplFromJson(Map<String, dynamic> json) =>
       json,
       ($checkedConvert) {
         final val = _$NewsModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           title: $checkedConvert('title', (v) => v as String),
           content: $checkedConvert('content', (v) => v as String?),
           createdAt:
               $checkedConvert('created_at', (v) => DateTime.parse(v as String)),
-          fromUserId: $checkedConvert('from_user_id', (v) => v as int),
-          toUserId: $checkedConvert('to_user_id', (v) => v as int),
+          fromUserId:
+              $checkedConvert('from_user_id', (v) => (v as num).toInt()),
+          toUserId: $checkedConvert('to_user_id', (v) => (v as num).toInt()),
           type:
               $checkedConvert('type', (v) => $enumDecode(_$NewsTypeEnumMap, v)),
-          postId: $checkedConvert('post_id', (v) => v as int?),
-          roomId: $checkedConvert('room_id', (v) => v as int?),
+          postId: $checkedConvert('post_id', (v) => (v as num?)?.toInt()),
+          roomId: $checkedConvert('room_id', (v) => (v as num?)?.toInt()),
           sender: $checkedConvert('sender',
               (v) => NewsSenderModel.fromJson(v as Map<String, dynamic>)),
         );
@@ -63,7 +64,7 @@ _$NewsSenderModelImpl _$$NewsSenderModelImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$NewsSenderModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           name: $checkedConvert('name', (v) => v as String),
         );
         return val;

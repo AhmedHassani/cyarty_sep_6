@@ -12,7 +12,7 @@ _$CommentModelImpl _$$CommentModelImplFromJson(Map<String, dynamic> json) =>
       json,
       ($checkedConvert) {
         final val = _$CommentModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           content: $checkedConvert('content', (v) => v as String?),
           commentedAt: $checkedConvert(
               'commented_at', (v) => DateTime.parse(v as String)),
@@ -42,7 +42,7 @@ _$CommentUserModelImpl _$$CommentUserModelImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$CommentUserModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           name: $checkedConvert('name', (v) => v as String?),
           userType: $checkedConvert(
               'user_type', (v) => $enumDecodeNullable(_$UserTypeEnumMap, v)),

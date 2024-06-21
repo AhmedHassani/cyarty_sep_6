@@ -3,6 +3,7 @@ import 'dart:math';
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/faker.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter_async_hook/flutter_async_hook.dart';
 import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
@@ -14,7 +15,7 @@ class LoginPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = useAsyncState<LoginResponse>();
+    final state = useAsyncSnapshot<LoginResponse>();
     final formKey = useFormKey();
     final errorMessages = useState<Map<String, List<String>>>({});
 
@@ -219,7 +220,7 @@ class LoginPage extends HookConsumerWidget {
                             .read(authenticationProvider.notifier)
                             .update((state) => data);
 
-                        context.router.pop();
+                        context.router.popForced();
                       },
                 child: const Text("Fake Login"),
               ),
@@ -243,4 +244,3 @@ Future<void> login({
         .updateToken(firebaseToken: firebaseToken, token: data.token);
   }
 }
-

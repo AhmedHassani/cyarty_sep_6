@@ -6,7 +6,7 @@ part of 'alice.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$aliceHash() => r'bdb64dda5811ca68139ec865e0a1dc0b9a68aff5';
+String _$aliceHash() => r'24583aa30ae7a94e5ec4753e473e7f5aaf69aadf';
 
 /// See also [alice].
 @ProviderFor(alice)

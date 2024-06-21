@@ -47,10 +47,10 @@ extension DurationFormat on Duration {
       formatted += isArabic ? " و " : " ";
     }
 
-    if (timeParts.isNotEmpty){
+    if (timeParts.isNotEmpty) {
       formatted += timeParts.join(":");
     }
-    
+
     return formatted.isEmpty ? "0" : formatted;
   }
 }

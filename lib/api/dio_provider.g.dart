@@ -6,7 +6,7 @@ part of 'dio_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$dioHash() => r'bfa8ece45e3b96b2d676bd449c3f06b162c5bcb5';
+String _$dioHash() => r'7caddc9e6b9d5be9d4857eda876abebbcc64d63c';
 
 /// See also [dio].
 @ProviderFor(dio)

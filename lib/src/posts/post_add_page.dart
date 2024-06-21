@@ -1,4 +1,6 @@
 import "package:cyarty/common_lib.dart";
+import "package:cyarty/widgets/flex_separated.dart";
+import "package:gap/gap.dart";
 
 @RoutePage()
 class PostAddPage extends StatefulWidget {
@@ -19,8 +21,8 @@ class _PostAddPageState extends State<PostAddPage> {
       appBar: const DefaultAppBar(),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
-        child: ColumnPadded(
-          spacing: 16,
+        child: ColumnSeparated(
+          separatorBuilder: (_) => const Gap(16),
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(

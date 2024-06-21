@@ -13,14 +13,16 @@ _$ServiceDetailsModelImpl _$$ServiceDetailsModelImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$ServiceDetailsModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           name: $checkedConvert('name', (v) => v as String),
           address: $checkedConvert('address', (v) => v as String?),
           phone: $checkedConvert('phone', (v) => v as String),
           description: $checkedConvert('description', (v) => v as String?),
-          serviceTypeId: $checkedConvert('service_type_id', (v) => v as int),
-          governorateId: $checkedConvert('governorate_id', (v) => v as int),
-          cityId: $checkedConvert('city_id', (v) => v as int),
+          serviceTypeId:
+              $checkedConvert('service_type_id', (v) => (v as num).toInt()),
+          governorateId:
+              $checkedConvert('governorate_id', (v) => (v as num).toInt()),
+          cityId: $checkedConvert('city_id', (v) => (v as num).toInt()),
           serviceType: $checkedConvert('service_type',
               (v) => ServiceTypeModel.fromJson(v as Map<String, dynamic>)),
           images: $checkedConvert(

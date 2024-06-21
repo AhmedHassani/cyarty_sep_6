@@ -1,7 +1,9 @@
 import "package:cached_network_image/cached_network_image.dart";
 import "package:cyarty/common_lib.dart";
+import "package:cyarty/widgets/flex_separated.dart";
 import "package:flutter_swiper_plus/flutter_swiper_plus.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
+import "package:gap/gap.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
 
@@ -30,12 +32,12 @@ class PostDetailsPage extends HookConsumerWidget {
       appBar: const DefaultAppBar(),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
-        child: ColumnPadded(
-          spacing: 16,
+        child: ColumnSeparated(
+          separatorBuilder: (_) => const Gap(16),
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            RowPadded(
-              spacing: 12,
+            RowSeparated(
+              separatorBuilder: (_) => const Gap(12),
               children: [
                 Assets.images.user.image(
                   height: 38,
@@ -188,8 +190,8 @@ class PostDetailsPage extends HookConsumerWidget {
       bottomNavigationBar: Container(
         height: 120,
         margin: const EdgeInsets.all(16.0),
-        child: RowPadded(
-          spacing: 8,
+        child: RowSeparated(
+          separatorBuilder: (_) => const Gap(8),
           children: [
             Expanded(
               child: TextField(
@@ -326,7 +328,8 @@ class DataChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(100),
         color: colorScheme.surfaceVariant,
       ),
-      child: RowPadded(
+      child: RowSeparated(
+        separatorBuilder: (_) => const Gap(16),
         mainAxisSize: MainAxisSize.min,
         children: [
           if (textDirection != null)

@@ -13,7 +13,7 @@ _$ServiceTypeModelImpl _$$ServiceTypeModelImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$ServiceTypeModelImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           name: $checkedConvert('name', (v) => v as String),
         );
         return val;

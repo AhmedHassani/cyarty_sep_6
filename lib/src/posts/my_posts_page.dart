@@ -1,5 +1,7 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/posts/post_repository.dart';
+import "package:cyarty/widgets/flex_separated.dart";
+import "package:gap/gap.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 import "post_list_tile.dart";
@@ -27,7 +29,8 @@ class MyPostsPage extends HookConsumerWidget {
         onRefresh: () async {
           pagingController.refresh();
         },
-        child: ColumnPadded(
+        child: ColumnSeparated(
+          separatorBuilder: (_) => const Gap(16.0),
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(

@@ -34,7 +34,7 @@ class _MainPageState extends ConsumerState<MainPage> {
               content: Text(context.l10n.pleaseCompleteYourProfileDescription),
               actions: [
                 TextButton(
-                  onPressed: context.router.pop,
+                  onPressed: context.router.popForced,
                   child: Text(context.l10n.cancel),
                 ),
               ],

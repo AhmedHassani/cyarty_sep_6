@@ -1,7 +1,10 @@
 import "dart:io";
 
 import "package:cyarty/common_lib.dart";
+import "package:cyarty/widgets/flex_separated.dart";
+import "package:flutter_async_hook/flutter_async_hook.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
+import "package:gap/gap.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:image_picker/image_picker.dart";
 import "package:intl/intl.dart";
@@ -25,7 +28,7 @@ class ChatPage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = useTextEditingController();
-    final messageState = useAsyncState();
+    final messageState = useAsyncSnapshot();
     final image = useState<XFile?>(null);
 
     final l10n = context.l10n;
@@ -47,8 +50,8 @@ class ChatPage extends HookConsumerWidget {
       appBar: AppBar(
         elevation: 0,
         backgroundColor: colorScheme.secondary,
-        title: RowPadded(
-          spacing: 10,
+        title: RowSeparated(
+          separatorBuilder: (_) => const Gap(10),
           children: [
             Assets.images.user.image(
               height: 46,
@@ -110,7 +113,8 @@ class ChatPage extends HookConsumerWidget {
                 vertical: 16.0,
               ),
             ),
-            child: ColumnPadded(
+            child: ColumnSeparated(
+              separatorBuilder: (_) => const Gap(16.0),
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (messageState.value.isLoading)
@@ -118,7 +122,8 @@ class ChatPage extends HookConsumerWidget {
                     color: colorScheme.onSurface,
                   ),
                 if (image.value != null)
-                  RowPadded(
+                  RowSeparated(
+                    separatorBuilder: (_) => const Gap(16.0),
                     children: [
                       ClipRRect(
                         borderRadius: BorderRadius.circular(16.0),
@@ -147,8 +152,8 @@ class ChatPage extends HookConsumerWidget {
                       ),
                     ],
                   ),
-                RowPadded(
-                  spacing: 12,
+                RowSeparated(
+                  separatorBuilder: (_) => const Gap(12),
                   children: [
                     IconButton(
                       onPressed: () {
@@ -309,8 +314,8 @@ class MessageListTile extends StatelessWidget {
                     color: backgroundColor,
                     borderRadius: BorderRadius.circular(8.0),
                   ),
-                  child: ColumnPadded(
-                    spacing: 10,
+                  child: ColumnSeparated(
+                    separatorBuilder: (_) => const Gap(10),
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(

@@ -33,13 +33,13 @@ _$CommentAddResponseImpl _$$CommentAddResponseImplFromJson(
       ($checkedConvert) {
         final val = _$CommentAddResponseImpl(
           content: $checkedConvert('content', (v) => v as String),
-          postId: $checkedConvert('post_id', (v) => v as int),
-          userId: $checkedConvert('user_id', (v) => v as int),
+          postId: $checkedConvert('post_id', (v) => (v as num).toInt()),
+          userId: $checkedConvert('user_id', (v) => (v as num).toInt()),
           updatedAt:
               $checkedConvert('updated_at', (v) => DateTime.parse(v as String)),
           createdAt:
               $checkedConvert('created_at', (v) => DateTime.parse(v as String)),
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
         );
         return val;
       },

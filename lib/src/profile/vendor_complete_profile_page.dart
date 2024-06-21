@@ -1,6 +1,7 @@
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/src/authentication/login_page.dart";
 import "package:cyarty/vendor_authentication_provider.dart";
+import "package:flutter_async_hook/flutter_async_hook.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
 import "package:image_picker/image_picker.dart";
@@ -22,7 +23,7 @@ class VendorCompleteProfilePage extends HookConsumerWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    final state = useAsyncState<UpdateProfileResponse>();
+    final state = useAsyncSnapshot<UpdateProfileResponse>();
 
     final formKey = useFormKey();
     final fullName = useTextEditingController(

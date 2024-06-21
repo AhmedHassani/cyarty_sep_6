@@ -31,7 +31,7 @@ _$LoginResponseImpl _$$LoginResponseImplFromJson(Map<String, dynamic> json) =>
       json,
       ($checkedConvert) {
         final val = _$LoginResponseImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           token: $checkedConvert('token', (v) => v as String),
           name: $checkedConvert('name', (v) => v as String),
           type:
@@ -87,7 +87,7 @@ _$LoginResponseServiceTypeImpl _$$LoginResponseServiceTypeImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$LoginResponseServiceTypeImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           nameEn: $checkedConvert('name', (v) => v as String),
           nameAr: $checkedConvert('name_ar', (v) => v as String),
           description: $checkedConvert('description', (v) => v as String),
@@ -119,13 +119,15 @@ _$LoginResponseServiceImpl _$$LoginResponseServiceImplFromJson(
       json,
       ($checkedConvert) {
         final val = _$LoginResponseServiceImpl(
-          id: $checkedConvert('id', (v) => v as int),
+          id: $checkedConvert('id', (v) => (v as num).toInt()),
           name: $checkedConvert('name', (v) => v as String),
           address: $checkedConvert('address', (v) => v as String?),
           phone: $checkedConvert('phone', (v) => v as String),
-          governorateId: $checkedConvert('governorate_id', (v) => v as int),
-          cityId: $checkedConvert('city_id', (v) => v as int),
-          serviceTypeId: $checkedConvert('service_type_id', (v) => v as int),
+          governorateId:
+              $checkedConvert('governorate_id', (v) => (v as num).toInt()),
+          cityId: $checkedConvert('city_id', (v) => (v as num).toInt()),
+          serviceTypeId:
+              $checkedConvert('service_type_id', (v) => (v as num).toInt()),
           description: $checkedConvert('description', (v) => v as String?),
           images: $checkedConvert('images',
               (v) => (v as List<dynamic>).map((e) => e as String).toList()),

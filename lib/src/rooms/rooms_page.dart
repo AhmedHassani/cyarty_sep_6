@@ -1,7 +1,10 @@
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/chat/chat_repository.dart';
+import "package:cyarty/widgets/flex_separated.dart";
+import "package:flutter_async_hook/flutter_async_hook.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
+import "package:gap/gap.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 @RoutePage()
@@ -12,7 +15,7 @@ class RoomsPage extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
 
-    final deleteState = useAsyncState();
+    final deleteState = useAsyncSnapshot();
 
     final pagingController = usePagingController<RoomModel>(
       listen: (page) async => PaginationModel.list(
@@ -31,7 +34,8 @@ class RoomsPage extends HookConsumerWidget {
           onRefresh: () async {
             pagingController.refresh();
           },
-          child: ColumnPadded(
+          child: ColumnSeparated(
+            separatorBuilder: (_) => const Gap(16.0),
             children: [
               Expanded(
                 child: PagedListView<int, RoomModel>.separated(
@@ -45,7 +49,7 @@ class RoomsPage extends HookConsumerWidget {
                             ? null
                             : () async {
                                 EasyLoading.show();
-                                context.router.pop();
+                                context.router.popForced();
                                 await deleteState(
                                   ref
                                       .read(chatRepositoryProvider)
@@ -134,7 +138,8 @@ class RoomListTile extends StatelessWidget {
               },
         child: Padding(
           padding: const EdgeInsets.all(8.0),
-          child: RowPadded(
+          child: RowSeparated(
+            separatorBuilder: (_) => const Gap(16.0),
             children: [
               Assets.images.user.image(height: 64, width: 64),
               Expanded(
@@ -167,7 +172,7 @@ class RoomListTile extends StatelessWidget {
                               ),
                               actions: [
                                 TextButton(
-                                  onPressed: context.router.pop,
+                                  onPressed: context.router.popForced,
                                   child: Text(l10n.no),
                                 ),
                                 FilledButton(

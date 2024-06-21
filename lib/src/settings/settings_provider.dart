@@ -1,3 +1,4 @@
+import "package:cyarty/preferences.dart";
 import "package:flutter/material.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
 import "package:riverpod_annotation/riverpod_annotation.dart";
@@ -62,10 +63,14 @@ class AppSettings with _$AppSettings {
 
 @riverpod
 class SettingsPreference extends _$SettingsPreference
-    with ObjectPreferenceProviderMixin {
+    with PreferenceNotifierMixin {
   @override
   @protected
-  String get key => "settings";
+  String get key => Preferences.settings;
+
+  @override
+  @protected
+  AppSettings get defaultState => AppSettings();
 
   @override
   AppSettings fromJson(Map<String, dynamic> map) => AppSettings.fromJson(map);
@@ -74,7 +79,7 @@ class SettingsPreference extends _$SettingsPreference
   Map<String, dynamic> toJson(AppSettings value) => value.toJson();
 
   @override
-  AppSettings build() => firstBuild(AppSettings());
+  AppSettings build() => firstBuild();
 
   Future<AppSettings> toggleThemeMode(Brightness defaultBrightness) async {
     final themeMode = switch (state.themeMode) {
@@ -83,14 +88,14 @@ class SettingsPreference extends _$SettingsPreference
       ThemeMode.light => ThemeMode.dark,
       ThemeMode.dark => ThemeMode.light,
     };
-    return updateValue(state.copyWith(themeMode: themeMode));
+    return updateState(state.copyWith(themeMode: themeMode));
   }
 
   Future<AppSettings> setLocale(Locale locale) {
-    return updateValue(state.copyWith(locale: locale));
+    return updateState(state.copyWith(locale: locale));
   }
 
   Future<AppSettings> setThemeMode(ThemeMode themeMode) {
-    return updateValue(state.copyWith(themeMode: themeMode));
+    return updateState(state.copyWith(themeMode: themeMode));
   }
 }

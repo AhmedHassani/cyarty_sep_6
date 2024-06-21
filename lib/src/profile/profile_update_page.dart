@@ -2,6 +2,7 @@ import "package:cross_file/cross_file.dart";
 import "package:cyarty/common_lib.dart";
 import "package:cyarty/src/error_page.dart";
 import "package:cyarty/src/profile/profile.dart";
+import "package:flutter_async_hook/flutter_async_hook.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:iconsax/iconsax.dart";
 import "package:riverpod_annotation/riverpod_annotation.dart";
@@ -19,7 +20,7 @@ class ProfileUpdatePage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = useAsyncState<UpdateProfileResponse>();
+    final state = useAsyncSnapshot<UpdateProfileResponse>();
 
     final authentication = ref.watch(authenticationProvider);
 

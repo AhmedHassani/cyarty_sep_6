@@ -2,9 +2,12 @@ import "package:cached_network_image/cached_network_image.dart";
 import "package:cyarty/common_lib.dart";
 import 'package:cyarty/src/comments/post_details_page.dart';
 import "package:cyarty/src/posts/posts.dart";
+import "package:cyarty/widgets/flex_separated.dart";
+import "package:flutter_async_hook/flutter_async_hook.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:flutter_swiper_plus/flutter_swiper_plus.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
+import "package:gap/gap.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
 class PostListTile extends HookConsumerWidget {
@@ -28,7 +31,7 @@ class PostListTile extends HookConsumerWidget {
     final images = post.images;
     final price = post.price;
 
-    final state = useAsyncState();
+    final state = useAsyncSnapshot();
 
     return Card(
       elevation: 0,
@@ -39,8 +42,8 @@ class PostListTile extends HookConsumerWidget {
         onTap: () {
           context.router.push(PostDetailsRoute(post: post));
         },
-        child: ColumnPadded(
-          spacing: 12,
+        child: ColumnSeparated(
+          separatorBuilder: (_) => const Gap(12),
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
@@ -48,13 +51,13 @@ class PostListTile extends HookConsumerWidget {
                 horizontal: 12.0,
                 vertical: 8.0,
               ),
-              child: ColumnPadded(
+              child: ColumnSeparated(
+                separatorBuilder: (_) => const Gap(12),
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 12,
                 children: [
                   // if (state.value.isLoading) const LinearProgressIndicator(),
-                  RowPadded(
-                    spacing: 12,
+                  RowSeparated(
+                    separatorBuilder: (_) => const Gap(12),
                     children: [
                       Assets.images.user.image(
                         height: 38,
@@ -145,7 +148,7 @@ class PostListTile extends HookConsumerWidget {
                                     ListTile(
                                       title: Text(l10n.cancel),
                                       onTap: () {
-                                        context.router.pop();
+                                        context.router.popForced();
                                       },
                                     ),
                                   ],
@@ -422,8 +425,8 @@ class SearchField extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
     );
 
-    return RowPadded(
-      spacing: 12,
+    return RowSeparated(
+      separatorBuilder: (_) => const Gap(12),
       children: [
         Expanded(
           child: ValueListenableBuilder(

@@ -1,7 +1,8 @@
 import "package:cyarty/l10n/extension.dart";
+import "package:cyarty/widgets/flex_separated.dart";
 import "package:flutter/material.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
-import "package:useful_hook/useful_hook.dart";
+import "package:gap/gap.dart";
 
 part "category_picker.g.dart";
 
@@ -40,8 +41,8 @@ class CarPostPicker extends StatelessWidget {
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 8),
       scrollDirection: Axis.horizontal,
-      child: RowPadded(
-        spacing: 8,
+      child: RowSeparated(
+        separatorBuilder: (_) => const Gap(8),
         children: [
           if (optional)
             _ActionChip(
