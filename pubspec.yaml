@@ -68,7 +68,7 @@ dependencies:
   flutter_hooks: ^0.20.3
   riverpod_annotation: ^2.3.3
   useful_hook:
-    path: ../useful_hook
+    path: packages/useful_hook
 
   # validator
   form_validator: ^2.1.1

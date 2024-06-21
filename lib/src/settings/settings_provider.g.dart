@@ -34,7 +34,7 @@ Map<String, dynamic> _$$AppSettingsImplToJson(_$AppSettingsImpl instance) =>
 // **************************************************************************
 
 String _$settingsPreferenceHash() =>
-    r'28a7d770f47e5c0641e0893e17ae95f1572cd8a4';
+    r'a2e4b381cfadec966bd29ca45c8c967d49eab272';
 
 /// See also [SettingsPreference].
 @ProviderFor(SettingsPreference)
