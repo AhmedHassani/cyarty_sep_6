@@ -6,7 +6,7 @@ publish_to: "none"
 version: 1.1.2+4
 
 environment:
-  sdk: '>=3.2.3 <4.0.0'
+  sdk: ">=3.2.3 <4.0.0"
 
 dependencies:
   flutter:
@@ -34,7 +34,6 @@ dependencies:
   image_picker: ^1.0.5
   flutter_native_image: ^0.0.6+1
   carousel_slider: ^4.2.1
-
 
   # localizations
   flutter_localizations:
@@ -121,33 +120,41 @@ flutter_gen:
   integrations:
     flutter_svg: true
 
-
 scripts:
   g: rps gen build
   w: rps gen watch
 
-  get: fvm flutter pub get
-
-  deeplink:
-    default: adb shell 'am start -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "http://com.fadiramzi.cyarty${0}"' com.fadiramzi.cyarty
-    item: rps deeplink default /items/1234567890123
+  get:
+    $script: fvm flutter pub get
+    $description: Get dependencies
 
   build:
-    appbundle: fvm flutter build appbundle --release --flavor ${0} --dart-define-from-file env/${0}.json
-
+    appbundle:
+      $script: fvm flutter build appbundle --release
+      $description: Build appbundle
     apk:
-      default: fvm flutter build apk --release --flavor ${0} --dart-define-from-file env/${0}.json
-      development: rps build apk default development
-      staging: rps build apk default staging
-      production: rps build apk default production
+      $script: fvm flutter build apk --release
+      $description: Build apk
+    ios:
+      $script: fvm flutter clean && fvm flutter pub get && cd ios && pod install && cd ../ && flutter build ipa
+      $description: clean and update for ios build ipa
 
-    ios: fvm flutter clean && fvm flutter pub get && cd ios && pod install && cd ../
   uninstall:
-    android: adb uninstall com.fadiramzi.cyarty
+    android:
+      $script: adb uninstall com.fadiramzi.cyarty
+      $description: uninstall android app
 
   gen:
-    watch: fvm dart run build_runner watch --delete-conflicting-outputs
-    build: fvm dart run build_runner build --delete-conflicting-outputs
-    clean: find . -name "*.g.dart" -o -name "*.freezed.dart" | xargs rm
+    watch:
+      $script: fvm dart run build_runner watch --delete-conflicting-outputs
+      $description: Generate files
+    build:
+      $script: fvm dart run build_runner build --delete-conflicting-outputs
+      $description: Generate files
+    clean:
+      $script: find . -name "*.g.dart" -o -name "*.freezed.dart" | xargs rm
+      $description: Clean generated files
 
-  fix-format: fvm dart fix --apply && fvm dart format -o write ./lib
+  fix-format:
+    $script: fvm dart fix --apply && fvm dart format -o write ./lib
+    $description: Fix and format dart files

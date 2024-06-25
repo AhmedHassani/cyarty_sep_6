@@ -1,14 +1,28 @@
-### Cyarty
+### Cyarty - تطبيق سيارتي
 
-Getting Started
+## Getting Started
 ```bash
-flutter pub get
+dart pub global activate fvm
 ```
 
 ```bash
-flutter run
+fvm use
 ```
 
-### TODO
-- [ ] image compression
-- [ ] fix placeholders in l10n
+
+## Command Line
+
+```bash
+dart pub global activate rps
+```
+
+get available commands
+```bash
+rps ls
+```
+
+
+run command by adding rps at the beginning
+```bash
+rps get
+```
