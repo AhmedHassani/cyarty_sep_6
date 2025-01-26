@@ -2,6 +2,7 @@ import "package:cyarty/common_lib.dart";
 import "package:flutter_easyloading/flutter_easyloading.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
+import "l10n/app_localizations.dart";
 import "src/settings/settings_provider.dart";
 
 class MainApp extends HookConsumerWidget {

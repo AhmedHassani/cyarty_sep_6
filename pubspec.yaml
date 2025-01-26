@@ -3,7 +3,7 @@ description: A new Flutter project.
 
 publish_to: "none"
 
-version: 1.1.2+8
+version: 1.2.3+13
 
 environment:
   sdk: ">=3.2.3 <4.0.0"
@@ -32,10 +32,9 @@ dependencies:
   # image
   cached_network_image: ^3.3.1
   image_picker: ^1.0.5
-  flutter_native_image: ^0.0.6+1
   carousel_slider: ^4.2.1
 
-  # localizations
+  # localizationsunique_identifier
   flutter_localizations:
     sdk: flutter
   intl: any
@@ -46,7 +45,7 @@ dependencies:
   # utils
   path: ^1.8.3
   url_launcher: ^6.1.11
-  unique_identifier: ^0.3.0
+  unique_identifier: ^0.4.0
   flutter_phone_direct_caller: ^2.1.1
 
   # cache
@@ -75,7 +74,7 @@ dependencies:
   # file
   cross_file: ^0.3.3+7
   flutter_svg: ^2.0.9
-  alice: ^0.4.1
+  #alice: ^1.0.0
 
   # router
   auto_route: ^8.1.4
