@@ -28,7 +28,6 @@ class ImagesPicker extends StatelessWidget {
       builder: (context, value, child) {
         return FormField<List<XFile>>(
           validator: (List<XFile>? value) {
-            // max
             if (value != null && value.length > max) {
               return context.l10n.maxFilesValidation(max);
             } else if ((value == null || value.isEmpty) && min > 0) {

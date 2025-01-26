@@ -8,12 +8,12 @@ import "package:riverpod_annotation/riverpod_annotation.dart";
 
 part 'dio_provider.g.dart';
 
-const String _cyApiKey = "zO7bIz1PJeqqq74W6XPSDzuADQZtLU3X";
+const String _cyApiKey = "OwiQgoqoXtfK7fXggXpKohYnGJxUJIaVFWbN089CgL6M7DUj7ScS3aSNhIaRbLFCkTNJx4hVPHxqapo2uvZgBno7MyxgqZFqac0IaXkPbzx3M6VNInu5SvsKeMqNojOQn2yl0oDyqVGsvR70ua2tTT1KbpYApLzOs5zUzFElhAMJ62TOnCyYfvn8dovhP7rb9W5lb1Hbg7tC4kCMVO4aqldUdDfM4qKXM6pBWsz7OECrCjHqd0ewNuTgRuDpgbw6";
+    //"zO7bIz1PJeqqq74W6XPSDzuADQZtLU3X";
 
 @riverpod
 Dio dio(DioRef ref) {
   const Duration duration = Duration(minutes: 2);
-
   final dio = Dio(
     BaseOptions(
       baseUrl: "${ApiClient.baseURL}/api/v1/",

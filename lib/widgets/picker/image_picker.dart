@@ -6,9 +6,7 @@ Future<void> showAdaptiveImagePicker({
   required ValueChanged<XFile> onFilePicked,
 }) async {
   final l10n = context.l10n;
-
   const int imageQuality = 50;
-
   showModalBottomSheet(
     context: context,
     showDragHandle: true,

@@ -35,7 +35,7 @@ class ColorStringJsonConverter extends JsonConverter<Color, String> {
   String toJson(Color object) => object.value.toString();
 }
 
-const Locale defaultLocale = Locale("ar");
+const Locale defaultLocale = Locale("en");
 const ThemeMode defaultThemeMode = ThemeMode.system;
 const Color defaultSeedColor = Color(0xff009B9F);
 

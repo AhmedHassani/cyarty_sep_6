@@ -53,6 +53,7 @@ Future<void> showLanguageDialog({
           final provider = settingsPreferenceProvider;
           final locale = ref.watch(provider).locale;
 
+
           final languages = [
             (
               locale: const Locale("en"),

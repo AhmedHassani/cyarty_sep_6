@@ -204,8 +204,7 @@ class LoginPage extends HookConsumerWidget {
                     : () async {
                         const data = LoginResponse(
                           id: 9,
-                          token:
-                              "2|uWrzdbQzEL91lgf0IDr4BumHNujI4c10DHAZI5ru6ce39c53",
+                          token:"2|uWrzdbQzEL91lgf0IDr4BumHNujI4c10DHAZI5ru6ce39c53",
                           name: "محمد اثير",
                           type: UserType.customer,
                           phone: "+9647707868927",
@@ -236,11 +235,15 @@ Future<void> login({
   required LoginResponse data,
 }) async {
   await ref.read(authenticationProvider.notifier).update((_) => data);
-  final String? firebaseToken = await FirebaseMessaging.instance.getToken();
-
-  if (firebaseToken != null) {
-    await ref
-        .read(loginRepositoryProvider)
-        .updateToken(firebaseToken: firebaseToken, token: data.token);
+  try {
+    final String? firebaseToken = await FirebaseMessaging.instance.getToken();
+    if (firebaseToken != null) {
+      await ref
+          .read(loginRepositoryProvider)
+          .updateToken(firebaseToken: firebaseToken, token: data.token);
+    }
+  }catch(e){
+    print("APNS token has not been set yet");
   }
+
 }
