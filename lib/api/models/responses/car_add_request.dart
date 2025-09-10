@@ -3,6 +3,8 @@ import "package:cyarty/common_lib.dart";
 import "package:dio/dio.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
 
+import "../../../l10n/app_localizations.dart";
+
 part "car_add_request.freezed.dart";
 part "car_add_request.g.dart";
 

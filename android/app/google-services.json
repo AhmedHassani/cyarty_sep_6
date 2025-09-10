@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "624637751146",
+    "project_id": "cyarty-dev",
+    "storage_bucket": "cyarty-dev.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:624637751146:android:275fedbd6ff683b190ff13",
+        "android_client_info": {
+          "package_name": "com.bytetiq.cyarty"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "624637751146-t03784pt22qqbhht9dqosa9v6mr9m2q0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBeOI1HKwVS_wwar5hVKRcP_GP651Zr3A0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "624637751146-t03784pt22qqbhht9dqosa9v6mr9m2q0.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "624637751146-qj7q2ucrnbhsgjd6blapoe162qgqqqjc.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.fadiramzi.cyarty"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

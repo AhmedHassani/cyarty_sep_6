@@ -2,6 +2,8 @@ import "package:cyarty/l10n/l10n.dart";
 import "package:flutter/material.dart";
 import "package:form_validator/form_validator.dart";
 
+import "../l10n/app_localizations.dart";
+
 class AppFormValidatorLocale extends FormValidatorLocale {
   final BuildContext context;
 

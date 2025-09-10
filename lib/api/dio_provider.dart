@@ -30,7 +30,7 @@ Dio dio(DioRef ref) {
   );
 
   dio.interceptors.addAll([
-    if (kDebugMode) ref.read(aliceProvider).getDioInterceptor(),
+   // if (kDebugMode) ref.read(aliceProvider).getDioInterceptor(),
     _GenericInterceptor(ref),
     AwesomeDioInterceptor(
       logRequestTimeout: true,
